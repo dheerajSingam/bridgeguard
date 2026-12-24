@@ -1,6 +1,6 @@
-# BridgeGuard — Compiler-backed API compatibility foundation
+# BridgeGuard — Kotlin Multiplatform Swift API compatibility validator
 
-BridgeGuard investigates and detects breaking changes in Swift-facing APIs exported by Kotlin Multiplatform libraries. The project includes the reproducible Phase 0 feasibility experiments and a platform-independent Kotlin compatibility engine.
+BridgeGuard investigates and detects breaking changes in Swift-facing APIs exported by Kotlin Multiplatform libraries. The project includes a standalone development CLI, reproducible compiler experiments, and a platform-independent Kotlin compatibility engine.
 
 ## Verified problem
 
@@ -26,6 +26,24 @@ The five independently executed Kotlin mutations all caused real Swift consumer 
 | HiddenFromObjC | Passed, identical dumps | Failed |
 | Return type nullability | ABI difference | Failed |
 | Added conflicting public class name | ABI difference | Failed |
+
+## Quick start
+
+Build the development CLI from source with JDK 17+ and Gradle 8.14.3:
+
+```sh
+./gradlew :cli:installDist
+cli/build/install/bridgeguard/bin/bridgeguard --help
+```
+
+The offline development build also supports `./cli/build.sh` followed by `./bridgeguard --help`. See the [CLI reference](docs/cli-reference.md) for prerequisites and usage.
+
+```sh
+bridgeguard snapshot --framework ./Shared.framework --output baseline.json
+bridgeguard check --old ./old/Shared.xcframework --new ./new/Shared.xcframework --fixtures ./swift-contract-tests
+```
+
+Exit 1 means a detected break, 2 an execution error, and 3 potential or inconclusive analysis. Live extraction requires macOS and an ARM64 iOS simulator SDK.
 
 ## Reproduce
 

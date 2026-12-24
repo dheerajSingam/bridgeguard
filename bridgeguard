@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+root="$(cd "$(dirname "$0")" && pwd)"
+if [[ ! -f "$root/cli/build/bridgeguard.jar" ]]; then
+    echo 'Build BridgeGuard first with ./cli/build.sh' >&2
+    exit 2
+fi
+java="${JAVA_HOME:+$JAVA_HOME/bin/}java"
+exec "$java" -cp "$root/cli/build/bridgeguard.jar:$root/cli/build/lib/*" io.bridgeguard.cli.MainKt "$@"

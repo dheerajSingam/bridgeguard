@@ -23,3 +23,7 @@ The development CLI, Gradle plugin and broader benchmark qualification remain se
 - Verified genuine captured Kotlin/Native 2.3.21 symbol graphs: 83 declarations per export-name variant, exact BG002 finding, typed nullability, overloads and protocol requirement. Tested all four additional real variants' structural findings.
 - Verified actual unchanged Swift consumer compilation against captured KMP-generated header modules, plus the earlier successful real framework and XCFramework checks.
 - Kept incomplete declaration inventory coverage explicit; label/hidden cases have confirmed source regressions but incomplete structural identity evidence.
+
+## Phase 3 — standalone CLI
+
+Implemented snapshot, compare, check and doctor, with JSON, Markdown and console reports, SemVer recommendations and exit codes 0–3. Offline compilation and live Swift importer verification passed. A development distribution is available through the packaging script. Conventional Gradle distribution execution is pending normal-host verification.
