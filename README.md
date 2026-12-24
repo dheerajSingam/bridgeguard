@@ -1,6 +1,6 @@
-# BridgeGuard — Phase 0
+# BridgeGuard — Core compatibility engine
 
-BridgeGuard investigates and detects breaking changes in Swift-facing APIs exported by Kotlin Multiplatform libraries. This public research checkpoint contains the reproducible feasibility experiments that establish the problem, published before the production CLI and Gradle plugin release.
+BridgeGuard investigates and detects breaking changes in Swift-facing APIs exported by Kotlin Multiplatform libraries. The project includes the reproducible Phase 0 feasibility experiments and a platform-independent Kotlin compatibility engine.
 
 ## Verified problem
 
@@ -62,8 +62,18 @@ python3 -m unittest discover -s fixtures/importer-probe -p 'test_*.py' -v
 - [Actual exported-name experiment](fixtures/feasibility/evidence/kmp-exported-name/results.json)
 - [Actual additional KMP experiments](fixtures/feasibility/evidence/kmp-additional-variants/results.json)
 
-Raw evidence is preserved with local home paths, temporary directory paths and the host name redacted for public sharing. Commands, compiler diagnostics, API dumps and actual exit codes are otherwise retained. The Phase 0 repository is an open-source research checkpoint; the production CLI and plugin are being developed and qualified separately.
+Raw evidence is preserved with local home paths, temporary directory paths and the host name redacted for public sharing. Commands, compiler diagnostics, API dumps and actual exit codes are otherwise retained. This open-source repository progresses phase by phase; the production CLI and plugin are being qualified separately.
 
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Phase 1 — Core engine
+
+The Kotlin/JVM core provides versioned canonical API snapshots, deterministic serialization, supported rule classifications BG001–BG015, explicit unknown coverage and a semantic-version recommendation policy. It deliberately requires compiler evidence when an identity or signature cannot be classified reliably.
+
+```sh
+./gradlew :core:check
+```
+
+The official Gradle 8.14.3 wrapper embeds a verified distribution checksum. See [core usage and rule coverage](core/README.md) and [compatibility rules](docs/compatibility-rules.md). The compiler integration and CLI follow in the next phases.
