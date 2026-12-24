@@ -1,15 +1,23 @@
 # Getting started
 
-BridgeGuard's local development CLI requires a JDK 17 or newer. For live iOS artifact extraction, use macOS with Xcode and its iOS simulator SDK configured.
+BridgeGuard's CLI requires a JDK 17 or newer. For live iOS artifact extraction, use macOS with Xcode and its iOS simulator SDK configured.
 
-## Use the local development package
+## Install from source
 
-Use the locally prepared `dist/bridgeguard-0.1.0-dev.zip` (the archive was extracted and verified with a real comparison). To rebuild and unpack:
+```sh
+./gradlew :cli:installDist
+export PATH="$PWD/cli/build/install/bridgeguard/bin:$PATH"
+bridgeguard --version
+```
+
+## Use the local package
+
+Use the locally prepared `dist/bridgeguard-0.1.0.zip` (the archive was extracted and verified with a real comparison). The archive is generated locally; it is not checked into the repository. To rebuild and unpack:
 
 ```sh
 ./scripts/package-dev.sh
-unzip dist/bridgeguard-0.1.0-dev.zip -d /tmp/bridgeguard-dev
-/tmp/bridgeguard-dev/bridgeguard-0.1.0-dev/bin/bridgeguard --help
+unzip dist/bridgeguard-0.1.0.zip -d /tmp/bridgeguard-release
+/tmp/bridgeguard-release/bridgeguard-0.1.0/bin/bridgeguard --help
 ```
 
 Set `JAVA_HOME` if `java` is unavailable on PATH. The archive contains the CLI and its pinned JVM dependencies. It does not install Xcode or Gradle.
@@ -31,4 +39,4 @@ bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework \
   --fixtures swift-contract-tests --format markdown --report bridgeguard-report.md
 ```
 
-See [CLI options](cli-reference.md) and [known feasibility limits](feasibility-report.md). Real KMP extraction and consumer regression detection have been verified. Release qualification remains in progress.
+See [CLI options](cli-reference.md), the [local included-build example](../examples/kmp/README.md), and [known feasibility limits](feasibility-report.md). Real KMP extraction and consumer regression detection have been verified. The ordinary Gradle build and KMP plugin example also passed on the measured macOS host. Public publication and remote CI verification are pending.

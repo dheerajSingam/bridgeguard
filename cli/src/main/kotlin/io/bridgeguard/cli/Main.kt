@@ -12,7 +12,7 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import kotlin.system.exitProcess
 
-private const val VERSION = "0.1.0-dev"
+private const val VERSION = "0.1.0"
 private val initialTarget = ApiTarget("ios", "simulator", "arm64")
 private val artifactTarget = ArtifactResolver.Target.IOS_SIMULATOR_ARM64
 
@@ -33,8 +33,8 @@ class BridgeGuardCli {
         return try {
             when (arguments.first()) {
                 "snapshot" -> snapshot(Options(arguments.drop(1), setOf("framework", "header", "graphs", "module", "output", "target", "deployment-target", "framework-search-path", "module-search-path"), setOf("framework-search-path", "module-search-path")))
-                "compare" -> compare(Options(arguments.drop(1), setOf("baseline", "candidate", "format", "report", "current-version", "proposed-version", "zero-major-policy")))
-                "check" -> check(Options(arguments.drop(1), setOf("old", "new", "target", "fixtures", "deployment-target", "format", "report", "current-version", "proposed-version", "zero-major-policy", "old-framework-path", "new-framework-path", "old-module-path", "new-module-path"), setOf("old-framework-path", "new-framework-path", "old-module-path", "new-module-path")))
+                "compare" -> compare(Options(arguments.drop(1), setOf("baseline", "candidate", "format", "report", "color", "current-version", "proposed-version", "zero-major-policy")))
+                "check" -> check(Options(arguments.drop(1), setOf("old", "new", "target", "fixtures", "deployment-target", "format", "report", "color", "current-version", "proposed-version", "zero-major-policy", "old-framework-path", "new-framework-path", "old-module-path", "new-module-path"), setOf("old-framework-path", "new-framework-path", "old-module-path", "new-module-path")))
                 "doctor" -> {
                     require(arguments.size == 1) { "doctor does not accept options" }
                     doctor()
@@ -127,6 +127,12 @@ class BridgeGuardCli {
 
     private fun emit(comparison: ComparisonReport?, contracts: ContractResult?, options: Options, extractionError: String? = null, artifactFinding: ArtifactFinding? = null, recommendation: VersionRecommendation? = null) {
         val format = options.optional("format") ?: "console"
+        val color = when (options.optional("color") ?: "never") {
+            "never" -> false
+            "always" -> true
+            "auto" -> System.console() != null
+            else -> throw IllegalArgumentException("Invalid --color: expected never, always or auto")
+        }
         val output = when (format) {
             "console" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false)
             "markdown" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = true)
@@ -134,7 +140,24 @@ class BridgeGuardCli {
             else -> throw IllegalArgumentException("Unknown report format: $format")
         }
         options.optional("report")?.let { write(Path.of(it), output) }
-        print(output)
+        print(if (format == "console" && color) colorReport(output) else output)
+    }
+
+    private fun colorReport(report: String): String = report.lineSequence().joinToString("\n") { line ->
+        val status = when {
+            line.startsWith("Structural result: ") -> line.removePrefix("Structural result: ")
+            line.startsWith("BG") -> line.substringAfter('[', "").substringBefore(']')
+            line.startsWith("CONFIRMED_INCOMPATIBILITY:") -> "BREAKING"
+            line.startsWith("PASSED:") -> "COMPATIBLE"
+            else -> ""
+        }
+        val code = when (status) {
+            "BREAKING" -> "31"
+            "POTENTIAL_BREAKING", "INCONCLUSIVE", "UNKNOWN" -> "33"
+            "COMPATIBLE" -> "32"
+            else -> null
+        }
+        if (code == null) line else "\u001b[${code}m$line\u001b[0m"
     }
 
     private fun versionOptions(options: Options): Triple<SemVer, SemVer, ZeroMajorPolicy>? {
@@ -225,7 +248,7 @@ class BridgeGuardCli {
     }
 
     private val help = """
-        BridgeGuard $VERSION — Swift API compatibility validator (development)
+        BridgeGuard $VERSION — Swift API compatibility validator
 
         snapshot --framework ARTIFACT --output FILE [--target ios-simulator-arm64]
         snapshot --header HEADER --module NAME --output FILE
@@ -235,6 +258,7 @@ class BridgeGuardCli {
         Search paths: snapshot --framework-search-path PATH --module-search-path PATH
         check --old-framework-path PATH --new-framework-path PATH --old-module-path PATH --new-module-path PATH
         Search path options may be repeated.
+        compare/check --color never|auto|always (console only)
         compare/check --current-version 1.4.0 --proposed-version 1.5.0 [--zero-major-policy minor|major]
         doctor
         --version

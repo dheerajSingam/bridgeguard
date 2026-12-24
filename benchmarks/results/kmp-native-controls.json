@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "scope": "Known compatible usage controls; independent direct Kotlin/Native framework builds; no Kotlin ABI validator measurements",
+  "target": "arm64-apple-ios15.0-simulator",
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "expectedConsumerStatus": "PASSED",
+      "commands": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.62
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.782
+        },
+        "consumer": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.986
+        }
+      },
+      "swiftApiDigester": {
+        "scenario": "baseline",
+        "dump": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.167
+        }
+      }
+    },
+    {
+      "scenario": "body-only",
+      "expectedConsumerStatus": "PASSED",
+      "commands": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.411
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 10.691
+        },
+        "consumer": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.982
+        },
+        "bridgeguard": {
+          "exitCode": 3,
+          "elapsedSeconds": 54.068
+        }
+      },
+      "headerChanged": false,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "rules": [],
+      "extractionError": null,
+      "swiftApiDigester": {
+        "scenario": "body-only",
+        "dump": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.15
+        },
+        "compare": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.04
+        },
+        "diagnostics": [
+          "",
+          "/* Generic Signature Changes */",
+          "",
+          "/* RawRepresentable Changes */",
+          "",
+          "/* Removed Decls */",
+          "",
+          "/* Moved Decls */",
+          "",
+          "/* Renamed Decls */",
+          "",
+          "/* Type Changes */",
+          "",
+          "/* Decl Attribute changes */",
+          "",
+          "/* Fixed-layout Type Changes */",
+          "",
+          "/* Protocol Conformance Change */",
+          "",
+          "/* Protocol Requirement Change */",
+          "",
+          "/* Class Inheritance Change */",
+          "",
+          "/* Others */"
+        ]
+      },
+      "supportedDeclarations": {
+        "baseline": 83,
+        "candidate": 83
+      }
+    },
+    {
+      "scenario": "add-unrelated-class",
+      "expectedConsumerStatus": "PASSED",
+      "commands": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.166
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.067
+        },
+        "consumer": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.067
+        },
+        "bridgeguard": {
+          "exitCode": 3,
+          "elapsedSeconds": 51.983
+        }
+      },
+      "headerChanged": true,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "rules": [
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        }
+      ],
+      "extractionError": null,
+      "swiftApiDigester": {
+        "scenario": "add-unrelated-class",
+        "dump": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.153
+        },
+        "compare": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.035
+        },
+        "diagnostics": [
+          "",
+          "/* Generic Signature Changes */",
+          "",
+          "/* RawRepresentable Changes */",
+          "",
+          "/* Removed Decls */",
+          "",
+          "/* Moved Decls */",
+          "",
+          "/* Renamed Decls */",
+          "",
+          "/* Type Changes */",
+          "",
+          "/* Decl Attribute changes */",
+          "",
+          "/* Fixed-layout Type Changes */",
+          "",
+          "/* Protocol Conformance Change */",
+          "",
+          "/* Protocol Requirement Change */",
+          "",
+          "/* Class Inheritance Change */",
+          "",
+          "/* Others */"
+        ]
+      },
+      "supportedDeclarations": {
+        "baseline": 83,
+        "candidate": 86
+      }
+    },
+    {
+      "scenario": "formatting",
+      "expectedConsumerStatus": "PASSED",
+      "commands": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.683
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.339
+        },
+        "consumer": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.067
+        },
+        "bridgeguard": {
+          "exitCode": 3,
+          "elapsedSeconds": 50.905
+        }
+      },
+      "headerChanged": false,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "rules": [],
+      "extractionError": null,
+      "swiftApiDigester": {
+        "scenario": "formatting",
+        "dump": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.153
+        },
+        "compare": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.038
+        },
+        "diagnostics": [
+          "",
+          "/* Generic Signature Changes */",
+          "",
+          "/* RawRepresentable Changes */",
+          "",
+          "/* Removed Decls */",
+          "",
+          "/* Moved Decls */",
+          "",
+          "/* Renamed Decls */",
+          "",
+          "/* Type Changes */",
+          "",
+          "/* Decl Attribute changes */",
+          "",
+          "/* Fixed-layout Type Changes */",
+          "",
+          "/* Protocol Conformance Change */",
+          "",
+          "/* Protocol Requirement Change */",
+          "",
+          "/* Class Inheritance Change */",
+          "",
+          "/* Others */"
+        ]
+      },
+      "supportedDeclarations": {
+        "baseline": 83,
+        "candidate": 83
+      }
+    }
+  ],
+  "toolchain": {
+    "kotlin": "2.3.21",
+    "jdk": "21.0.5",
+    "xcode": "26.3",
+    "swift": "6.2.4",
+    "sdk": "iOS Simulator 26.2",
+    "host": "macOS ARM64"
+  },
+  "summary": {
+    "controls": 3,
+    "consumerPasses": 3,
+    "bridgeguardConfirmedRegressions": 0,
+    "bridgeguardInconclusiveStructuralResults": 3,
+    "headerDiffChanges": 1,
+    "digesterNonemptyChangeDiagnostics": 0
+  }
+}

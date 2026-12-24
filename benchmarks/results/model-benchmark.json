@@ -1,0 +1,710 @@
+{
+    "schemaVersion": 1,
+    "scope": "40 authored normalized API scenarios, one real Swift importer fixture, and one real KMP artifact scenario",
+    "javaVersion": "21.0.5",
+    "os": "Mac OS X",
+    "architecture": "aarch64",
+    "count": 42,
+    "matched": 42,
+    "inconclusive": 8,
+    "potential": 8,
+    "inconclusiveRate": 0.19047619047619047,
+    "exactLabelAgreement": 1.0,
+    "confirmedBinarySubset": {
+        "truePositive": 17,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "trueNegative": 9,
+        "abstained": 0,
+        "precision": 1.0,
+        "recall": 1.0
+    },
+    "scenarios": [
+        {
+            "id": "removed-class",
+            "description": "Remove exported User",
+            "source": "authored-model",
+            "rationale": "Existing references to User no longer resolve",
+            "expected": "BREAKING",
+            "expectedRule": "BG001",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 7816667,
+            "findings": [
+                {
+                    "ruleId": "BG001",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "removed-method",
+            "description": "Remove lookup method",
+            "source": "authored-model",
+            "rationale": "Existing calls cannot resolve the method",
+            "expected": "BREAKING",
+            "expectedRule": "BG001",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 203625,
+            "findings": [
+                {
+                    "ruleId": "BG001",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "removed-property",
+            "description": "Remove property",
+            "source": "authored-model",
+            "rationale": "Existing property accesses cease to resolve",
+            "expected": "BREAKING",
+            "expectedRule": "BG001",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 57625,
+            "findings": [
+                {
+                    "ruleId": "BG001",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "stable-id-rename",
+            "description": "Swift name changes under same compiler identity",
+            "source": "authored-model",
+            "rationale": "Previous name is absent for the identified declaration",
+            "expected": "BREAKING",
+            "expectedRule": "BG002",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 107000,
+            "findings": [
+                {
+                    "ruleId": "BG002",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "argument-label",
+            "description": "Rename argument label",
+            "source": "authored-model",
+            "rationale": "Existing labeled call is invalid",
+            "expected": "BREAKING",
+            "expectedRule": "BG003",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 1346042,
+            "findings": [
+                {
+                    "ruleId": "BG003",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "argument-unlabeled",
+            "description": "Remove required Swift label",
+            "source": "authored-model",
+            "rationale": "Old labeled call cannot resolve identical declaration",
+            "expected": "BREAKING",
+            "expectedRule": "BG003",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 118833,
+            "findings": [
+                {
+                    "ruleId": "BG003",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "return-type",
+            "description": "Change String result to Int",
+            "source": "authored-model",
+            "rationale": "Type conversion and consumer context require compiler evidence",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG004",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 321625,
+            "findings": [
+                {
+                    "ruleId": "BG004",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "parameter-type",
+            "description": "Change String parameter to Int",
+            "source": "authored-model",
+            "rationale": "Type aliases and overload resolution require compiler evidence",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG004",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 82250,
+            "findings": [
+                {
+                    "ruleId": "BG004",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "parameter-count",
+            "description": "Add parameter",
+            "source": "authored-model",
+            "rationale": "Default arguments may preserve previous calls",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG004",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 103167,
+            "findings": [
+                {
+                    "ruleId": "BG004",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "nullable-result",
+            "description": "Return becomes nullable",
+            "source": "authored-model",
+            "rationale": "Some optional-aware consumers still compile",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG005",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 90083,
+            "findings": [
+                {
+                    "ruleId": "BG005",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "nonnull-result",
+            "description": "Return becomes non-null",
+            "source": "authored-model",
+            "rationale": "Optional-aware syntax may become invalid",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG005",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 72583,
+            "findings": [
+                {
+                    "ruleId": "BG005",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "unknown-nullability",
+            "description": "Nullability evidence unavailable",
+            "source": "authored-model",
+            "rationale": "Missing optionality cannot establish compatibility",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": "BG005",
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 1080000,
+            "findings": [
+                {
+                    "ruleId": "BG005",
+                    "severity": "UNKNOWN"
+                }
+            ]
+        },
+        {
+            "id": "read-only",
+            "description": "Writable property becomes read-only",
+            "source": "authored-model",
+            "rationale": "Existing assignment loses setter",
+            "expected": "BREAKING",
+            "expectedRule": "BG006",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 55333,
+            "findings": [
+                {
+                    "ruleId": "BG006",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "setter-added",
+            "description": "Read-only property becomes writable",
+            "source": "authored-model",
+            "rationale": "Previous reads remain valid",
+            "expected": "COMPATIBLE",
+            "expectedRule": null,
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 45458,
+            "findings": [
+            ]
+        },
+        {
+            "id": "required-protocol",
+            "description": "Required protocol member added",
+            "source": "authored-model",
+            "rationale": "Existing conforming types need a new implementation",
+            "expected": "BREAKING",
+            "expectedRule": "BG007",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 214167,
+            "findings": [
+                {
+                    "ruleId": "BG007",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "optional-protocol",
+            "description": "Optional protocol member added",
+            "source": "authored-model",
+            "rationale": "Existing conformers need not implement optional requirement",
+            "expected": "COMPATIBLE",
+            "expectedRule": "BG015",
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 110667,
+            "findings": [
+                {
+                    "ruleId": "BG015",
+                    "severity": "COMPATIBLE"
+                }
+            ]
+        },
+        {
+            "id": "unknown-protocol",
+            "description": "Protocol member required status missing",
+            "source": "authored-model",
+            "rationale": "Cannot establish conformity obligation",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": "BG007",
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 59167,
+            "findings": [
+                {
+                    "ruleId": "BG007",
+                    "severity": "UNKNOWN"
+                }
+            ]
+        },
+        {
+            "id": "initializer-removed",
+            "description": "Public initializer removed",
+            "source": "authored-model",
+            "rationale": "Existing construction calls cease to resolve",
+            "expected": "BREAKING",
+            "expectedRule": "BG008",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 177709,
+            "findings": [
+                {
+                    "ruleId": "BG008",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "class-final",
+            "description": "Open class becomes final",
+            "source": "authored-model",
+            "rationale": "External subclasses cannot compile",
+            "expected": "BREAKING",
+            "expectedRule": "BG009",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 45416,
+            "findings": [
+                {
+                    "ruleId": "BG009",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "class-open",
+            "description": "Final class becomes open",
+            "source": "authored-model",
+            "rationale": "Existing non-subclassing clients still compile",
+            "expected": "COMPATIBLE",
+            "expectedRule": null,
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 59167,
+            "findings": [
+            ]
+        },
+        {
+            "id": "overload-added",
+            "description": "Additional overload",
+            "source": "authored-model",
+            "rationale": "Overload choice may change or become ambiguous",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG010",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 90708,
+            "findings": [
+                {
+                    "ruleId": "BG010",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "enum-case-removed",
+            "description": "Remove enum case",
+            "source": "authored-model",
+            "rationale": "Previous case references become invalid",
+            "expected": "BREAKING",
+            "expectedRule": "BG011",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 40958,
+            "findings": [
+                {
+                    "ruleId": "BG011",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "enum-case-added",
+            "description": "Add enum case",
+            "source": "authored-model",
+            "rationale": "Exhaustive switches may require changes",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG011",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 51584,
+            "findings": [
+                {
+                    "ruleId": "BG011",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "higher-minimum-ios",
+            "description": "Availability increases",
+            "source": "authored-model",
+            "rationale": "Consumers on previous deployment versions may fail",
+            "expected": "POTENTIAL_BREAKING",
+            "expectedRule": "BG012",
+            "actual": "POTENTIAL_BREAKING",
+            "matched": true,
+            "elapsedNanos": 354959,
+            "findings": [
+                {
+                    "ruleId": "BG012",
+                    "severity": "POTENTIAL_BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "unavailable",
+            "description": "Declaration becomes unavailable",
+            "source": "authored-model",
+            "rationale": "Existing use is no longer available",
+            "expected": "BREAKING",
+            "expectedRule": "BG012",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 63625,
+            "findings": [
+                {
+                    "ruleId": "BG012",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "lower-minimum-ios",
+            "description": "Availability expands",
+            "source": "authored-model",
+            "rationale": "Old deployment targets remain supported",
+            "expected": "COMPATIBLE",
+            "expectedRule": null,
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 63208,
+            "findings": [
+            ]
+        },
+        {
+            "id": "module-rename",
+            "description": "Module name changes",
+            "source": "authored-model",
+            "rationale": "Previous import fails",
+            "expected": "BREAKING",
+            "expectedRule": "BG013",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 46500,
+            "findings": [
+                {
+                    "ruleId": "BG013",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "slice-removed",
+            "description": "Simulator slice removed",
+            "source": "authored-model",
+            "rationale": "Candidate explicitly supports only device target",
+            "expected": "BREAKING",
+            "expectedRule": "BG014",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 44541,
+            "findings": [
+                {
+                    "ruleId": "BG014",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "target-uncertain",
+            "description": "Target differs with unknown inventory",
+            "source": "authored-model",
+            "rationale": "Candidate may still ship baseline target",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": null,
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 1288375,
+            "findings": [
+            ]
+        },
+        {
+            "id": "new-class",
+            "description": "Add non-overlapping class",
+            "source": "authored-model",
+            "rationale": "Existing declarations stay available",
+            "expected": "COMPATIBLE",
+            "expectedRule": "BG015",
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 61209,
+            "findings": [
+                {
+                    "ruleId": "BG015",
+                    "severity": "COMPATIBLE"
+                }
+            ]
+        },
+        {
+            "id": "new-method",
+            "description": "Add non-overlapping method",
+            "source": "authored-model",
+            "rationale": "Existing calls stay valid",
+            "expected": "COMPATIBLE",
+            "expectedRule": "BG015",
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 56958,
+            "findings": [
+                {
+                    "ruleId": "BG015",
+                    "severity": "COMPATIBLE"
+                }
+            ]
+        },
+        {
+            "id": "same-declarations",
+            "description": "Unchanged API",
+            "source": "authored-model",
+            "rationale": "Equal complete known observations",
+            "expected": "COMPATIBLE",
+            "expectedRule": null,
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 99167,
+            "findings": [
+            ]
+        },
+        {
+            "id": "reordered",
+            "description": "Reorder API declarations",
+            "source": "authored-model",
+            "rationale": "Ordering has no source semantics",
+            "expected": "COMPATIBLE",
+            "expectedRule": null,
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 63833,
+            "findings": [
+            ]
+        },
+        {
+            "id": "formatting",
+            "description": "Whitespace around type punctuation",
+            "source": "authored-model",
+            "rationale": "Formatting does not change known type spelling",
+            "expected": "COMPATIBLE",
+            "expectedRule": null,
+            "actual": "COMPATIBLE",
+            "matched": true,
+            "elapsedNanos": 97958,
+            "findings": [
+            ]
+        },
+        {
+            "id": "disjoint-ids",
+            "description": "Remove one method and add another",
+            "source": "authored-model",
+            "rationale": "Removal breaks previous callers; identities cannot prove rename",
+            "expected": "BREAKING",
+            "expectedRule": "BG001",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 67709,
+            "findings": [
+                {
+                    "ruleId": "BG001",
+                    "severity": "BREAKING"
+                },
+                {
+                    "ruleId": "BG015",
+                    "severity": "COMPATIBLE"
+                }
+            ]
+        },
+        {
+            "id": "incomplete-removal",
+            "description": "Method absent from incomplete graph",
+            "source": "authored-model",
+            "rationale": "Unknown inventory cannot certify removal",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": "BG001",
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 170250,
+            "findings": [
+                {
+                    "ruleId": "BG001",
+                    "severity": "UNKNOWN"
+                }
+            ]
+        },
+        {
+            "id": "unknown-inheritance",
+            "description": "Change parent class",
+            "source": "authored-model",
+            "rationale": "Current rule set does not classify inherited surface",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": "BG004",
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 150084,
+            "findings": [
+                {
+                    "ruleId": "BG004",
+                    "severity": "UNKNOWN"
+                }
+            ]
+        },
+        {
+            "id": "compiler-identity-change",
+            "description": "Different identity schemes after compiler change",
+            "source": "authored-model",
+            "rationale": "Identity scheme change makes matching unreliable",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": null,
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 40042,
+            "findings": [
+            ]
+        },
+        {
+            "id": "dependency-type-unknown",
+            "description": "Dependency resolution leaves unresolved return type",
+            "source": "authored-model",
+            "rationale": "Missing type evidence cannot prove compatibility",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": "BG004",
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 61750,
+            "findings": [
+                {
+                    "ruleId": "BG004",
+                    "severity": "UNKNOWN"
+                }
+            ]
+        },
+        {
+            "id": "unknown-availability",
+            "description": "Availability unobserved",
+            "source": "authored-model",
+            "rationale": "Missing availability cannot establish previous guarantee",
+            "expected": "INCONCLUSIVE",
+            "expectedRule": "BG012",
+            "actual": "INCONCLUSIVE",
+            "matched": true,
+            "elapsedNanos": 67500,
+            "findings": [
+                {
+                    "ruleId": "BG012",
+                    "severity": "UNKNOWN"
+                }
+            ]
+        },
+        {
+            "id": "compiler-imported-rename",
+            "description": "Actual compiler-imported Objective-C method rename",
+            "source": "real-swift-importer",
+            "rationale": "Actual Swift 6.2.4 baseline type-check succeeds; candidate missing member diagnostic confirms failure",
+            "expected": "BREAKING",
+            "expectedRule": "BG002",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 385750,
+            "findings": [
+                {
+                    "ruleId": "BG002",
+                    "severity": "BREAKING"
+                }
+            ]
+        },
+        {
+            "id": "kmp-exported-name",
+            "description": "Actual Kotlin/Native ObjCName Swift-only rename",
+            "source": "real-kmp-artifact",
+            "rationale": "Actual Kotlin 2.3.21 frameworks and identical ABI dumps; unchanged Swift consumer passed baseline and failed candidate",
+            "expected": "BREAKING",
+            "expectedRule": "BG002",
+            "actual": "BREAKING",
+            "matched": true,
+            "elapsedNanos": 2216833,
+            "findings": [
+                {
+                    "ruleId": "BG002",
+                    "severity": "BREAKING"
+                }
+            ]
+        }
+    ]
+}

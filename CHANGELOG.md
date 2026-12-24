@@ -1,17 +1,12 @@
 # Changelog
 
-## Phase 0
+## 0.1.0
 
-- Reproduced actual Kotlin/Native Swift API incompatibility and three annotation-only Kotlin ABI gaps.
-- Preserved five real KMP scenarios and structured extraction outputs.
-- Added reproducible experiment runner, portable artifact resolver and feasibility CI.
-
-## Phase 1
-
-- Added deterministic, versioned Kotlin/JVM API snapshots, conservative comparison rules BG001–BG015 and semantic version recommendations.
-- Added 30 executable core checks and pinned Gradle wrapper.
-
-## Phase 2
-
-- Added Swift symbol graph normalization, live Apple compiler extraction and unchanged consumer contract runner.
-- Added real KMP graph and compiler regression tests and macOS verification CI.
+- Reproducible KMP Swift API regression experiments on ARM64 iOS simulator, including three Swift-facing API changes with identical Kotlin ABI dumps.
+- Kotlin/JVM canonical snapshot model, deterministic comparison and 15 conservative rule identifiers.
+- Framework and XCFramework artifact resolution, Objective-C header imports and Swift compiler symbol graph extraction.
+- Compiler-backed Swift consumer contracts with separate caches and distinct regression, dependency, baseline and toolchain statuses.
+- CLI snapshot, compare, check and doctor, console/JSON/Markdown reports, optional color, version guidance, and CI exit codes.
+- Gradle plugin with producer wiring, baseline management, TestKit tests and a real KMP sample.
+- 42 labeled model/importer benchmark scenarios and eight actual KMP usage scenarios, reproducible evidence, Gradle wrapper and standalone distribution packaging.
+- Full inventory completeness, additional targets, direct Swift export and compiler/dependency upgrade matrices remain outside verified scope.

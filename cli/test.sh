@@ -27,6 +27,16 @@ assert report['versionRecommendation']['meetsRecommendation'] is False
 PY
 printf 'PASS saved graph snapshots, real BG002 finding, JSON report and exit 1\n'
 status=0
+"$cli" compare --baseline "$work/baseline.json" --candidate "$work/candidate.json" --color always --report "$work/plain.txt" > "$work/colored.txt" || status=$?
+test "$status" = 1
+python3 - "$work/colored.txt" "$work/plain.txt" <<'PYTEST'
+import sys
+from pathlib import Path
+assert b'\x1b[31m' in Path(sys.argv[1]).read_bytes()
+assert b'\x1b[' not in Path(sys.argv[2]).read_bytes()
+PYTEST
+printf 'PASS optional console color; saved report has no escape sequences\n'
+status=0
 "$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --format markdown > "$work/inconclusive.md" || status=$?
 test "$status" = 3
 grep -q INCONCLUSIVE "$work/inconclusive.md"

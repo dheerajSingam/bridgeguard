@@ -26,8 +26,19 @@ The development CLI, Gradle plugin and broader benchmark qualification remain se
 
 ## Phase 3 — standalone CLI
 
-Implemented snapshot, compare, check and doctor, with JSON, Markdown and console reports, SemVer recommendations and exit codes 0–3. Offline compilation and live Swift importer verification passed. A development distribution is available through the packaging script. Conventional Gradle distribution execution is pending normal-host verification.
+Implemented snapshot, compare, check and doctor, with JSON, Markdown and console reports, SemVer recommendations and exit codes 0–3. Offline compilation and live Swift importer verification passed. The development distribution was verified through direct compilation; Phase 4 also verified conventional Gradle packaging.
 
 ## Phase 4 — Gradle plugin and CI
 
 Verified conventional Gradle check, distribution and benchmark on macOS; all three TestKit tests passed, including configuration-cache reuse, stale producer rejection and baseline protection. The included KMP example linked its real simulator framework, extracted 83 declarations and explicitly updated the baseline. Both host commands returned 0. CI configured for Linux and macOS; remote runs remain unverified. See fixtures/feasibility/evidence/gradle-plugin-verification.
+
+
+## Phase 5 — benchmark and 0.1.0 preparation
+
+- 42 independently labeled model/importer cases executed, 42 matched. The benchmark includes 40 authored model fixtures and two real compiler fixtures; it measures the finite suite only.
+- Eight compiler-backed KMP usage cases were independently exercised: five confirmed regressions and three compatible-use controls. Kotlin ABI identified two of the five regressions; Digester emitted diagnostics for all five and none for the three controls; header diffs changed for the five regressions and one control.
+- Conventional Gradle distribution (development version) and standalone CLI execution verified. The 0.1.0 CLI passed saved and live Swift tests, including console color with plain reports. Its local standalone ZIP was independently unpacked, checksum-verified, and executed against actual saved KMP graphs (83 each, BG002 / exit 1 / SemVer 2.0.0).
+- The GitHub workflow configurations cover core, CLI, KMP builds, plugin TestKit, benchmark and distribution. Remote workflow status remains unverified. The sandbox cannot resolve GitHub and browser access was unavailable. The normal host is used for push and conventional Gradle execution.
+- Remaining research: full symbol inventory, independent compiler and dependency upgrade matrices, and additional third-party tool evaluations. Package registry publication remains pending coordinate ownership and authorization.
+
+Reproduce: `./gradlew check :cli:installDist :cli:distZip :benchmarks:runBenchmark`, `./cli/test.sh`, `./scripts/package-dev.sh` and the [benchmark instructions](benchmarks/README.md). See the [feasibility report](docs/feasibility-report.md).

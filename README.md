@@ -1,111 +1,122 @@
-# BridgeGuard — Kotlin Multiplatform Swift API compatibility validator
+# BridgeGuard
 
-BridgeGuard investigates and detects breaking changes in Swift-facing APIs exported by Kotlin Multiplatform libraries. The project includes a standalone development CLI, reproducible compiler experiments, and a platform-independent Kotlin compatibility engine.
+BridgeGuard is a local-first developer tool for detecting breaking changes in the Swift-facing public API of Kotlin Multiplatform libraries.
 
-## Verified problem
+## Real demonstration: Kotlin ABI passes, Swift API breaks
 
-Kotlin/Native 2.3.21 exported the same Kotlin method under a different Swift name after adding an annotation:
+On Kotlin/Native 2.3.21, changing only the exported name of an existing Kotlin method produced a real Swift compatibility regression in an ARM64 iOS simulator framework:
 
 ```diff
 + @ObjCName(swiftName = "lookupUser")
   fun getUser(id: String): User = User(id, null)
 ```
 
-Both ARM64 iOS simulator frameworks built, Kotlin ABI validation passed, and the JVM and KLib ABI dumps were byte-identical. The unchanged Swift source compiled against the baseline and failed against the candidate:
+The two versions' JVM and KLib ABI dumps were identical, and `checkKotlinAbi` succeeded. The generated Objective-C selector `getUserId:` stayed the same. The unchanged Swift caller compiled against the baseline and failed against the candidate:
 
 ```text
 error: value of type 'UserService' has no member 'getUser'
 ```
 
-The five independently executed Kotlin mutations all caused real Swift consumer regressions. Three preserved the Kotlin ABI dumps and passed Kotlin ABI validation. Swift API Digester and raw header differences detected changes in these five positive cases. The local development BridgeGuard prototype confirmed all five consumer failures; its saved JSON reports are included as evidence. Full inventory coverage and generalized accuracy remain unestablished.
+BridgeGuard's full check returned exit 1 with `BG002 BREAKING` (`getUser` → `lookupUser`) and `CONFIRMED_INCOMPATIBILITY`. Swift API Digester also reported the rename. The test used actual generated Kotlin frameworks and Swift 6.2.4 / iOS SDK 26.2. Both artifacts yielded 83 supported symbol graph declarations.
 
-| Mutation | Kotlin ABI check | Unchanged Swift consumer |
-| --- | --- | --- |
-| Exported Swift name | Passed, identical dumps | Failed |
-| Argument label | Passed, identical dumps | Failed |
-| HiddenFromObjC | Passed, identical dumps | Failed |
-| Return type nullability | ABI difference | Failed |
-| Added conflicting public class name | ABI difference | Failed |
+[Full actual compatibility report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-full-report.json) · [Technical feasibility evidence](docs/feasibility-report.md).
 
-## Quick start
+The initial functionality is verified against five real KMP Swift-regressing changes, with three changes invisible to Kotlin ABI validation. The full CLI confirmed all five consumer failures. The Gradle plugin and conventional CLI distribution have been tested. The benchmark contains 42 independently labeled model/importer cases, plus eight actual KMP usage scenarios (five regressions and three compatible-use controls). The 0.1.0 release preparation includes source, tests, CLI distributions, and CI workflows. Remote CI and broader compiler matrices remain unverified.
 
-Build the development CLI from source with JDK 17+ and Gradle 8.14.3:
+## Reproduce the experiments
 
-```sh
-./gradlew :cli:installDist
-cli/build/install/bridgeguard/bin/bridgeguard --help
-```
-
-The offline development build also supports `./cli/build.sh` followed by `./bridgeguard --help`. See the [CLI reference](docs/cli-reference.md) for prerequisites and usage.
-
-```sh
-bridgeguard snapshot --framework ./Shared.framework --output baseline.json
-bridgeguard check --old ./old/Shared.xcframework --new ./new/Shared.xcframework --fixtures ./swift-contract-tests
-```
-
-Exit 1 means a detected break, 2 an execution error, and 3 potential or inconclusive analysis. Live extraction requires macOS and an ARM64 iOS simulator SDK.
-
-## Gradle integration
-
-Use the local included build to apply `io.bridgeguard` and configure the framework module and baseline. The real KMP example and three TestKit tests passed on macOS. See the [Gradle plugin guide](docs/gradle-plugin.md) and [KMP example](examples/kmp/README.md).
-
-## Reproduce
-
-Requires an ARM64 Mac, JDK 21, Gradle 8.14.3, Python 3, Xcode with its simulator SDK, and dependency download access. The measured tuple was Kotlin/Native 2.3.21, Xcode 26.3, Swift 6.2.4 and iOS simulator SDK 26.2. The CI configuration selects Xcode 26.0.1, consistent with Kotlin's documented matrix; remote CI execution is pending.
-
-```sh
-python3 fixtures/feasibility/run.py --gradle /path/to/gradle-8.14.3/bin/gradle --scenario exported-name
-```
-
-Omit `--scenario` to run all five mutations. The runner creates a fresh timestamped evidence directory. A first native compiler run can download LLVM and dependencies; progress is shown live. Building the frameworks and type-checking fixtures does not establish binary, runtime or behavioral compatibility.
-
-Compare the independent Objective-C importer probe:
+From this directory, with Xcode and its iOS simulator SDK configured on an ARM64 Mac:
 
 ```sh
 python3 fixtures/importer-probe/run.py --platform ios-simulator --output fixtures/importer-probe/out/reproduction
 python3 fixtures/importer-probe/analyze.py fixtures/importer-probe/out/reproduction/baseline/graphs fixtures/importer-probe/out/reproduction/candidate/graphs
 ```
 
-Portable checks (JDK 17+ for artifact resolution):
+For the KMP experiment, install JDK 21, Gradle 8.14.3 and Xcode 26.0 with the simulator SDK. The project pins Kotlin 2.3.21 and downloads its dependencies through Gradle:
+
+```sh
+python3 fixtures/feasibility/run.py --gradle ./gradle-8.14.3/bin/gradle --scenario exported-name
+```
+
+The runner compares Native/JVM Kotlin ABI dumps, invokes the Kotlin ABI validator, type-checks unchanged Swift source and probes four extraction methods. It records all actual command outcomes and returns a distinct inconclusive exit code when setup or analysis fails. An omitted `--output` creates a unique directory automatically. To run remaining real changes and the Gradle verification together, use `./scripts/verify-normal-host.sh`.
+
+## Install and try the CLI
+
+Build and install the conventional distribution using JDK 17+ and the included Gradle 8.14.3 wrapper. On macOS live extraction requires Xcode and the simulator SDK.
+
+```sh
+./gradlew :cli:installDist
+export PATH="$PWD/cli/build/install/bridgeguard/bin:$PATH"
+bridgeguard --version
+```
+
+For an offline build with the extracted Gradle 8.14.3 distribution, use the following commands:
+
+```sh
+./cli/build.sh
+./bridgeguard --help
+./bridgeguard snapshot --graphs fixtures/feasibility/evidence/kmp-exported-name/extraction/baseline/symbolgraph --module Shared --output /tmp/bridgeguard-baseline.json
+./bridgeguard snapshot --graphs fixtures/feasibility/evidence/kmp-exported-name/extraction/exported-name/symbolgraph --module Shared --output /tmp/bridgeguard-candidate.json
+./bridgeguard compare --baseline /tmp/bridgeguard-baseline.json --candidate /tmp/bridgeguard-candidate.json
+```
+
+The actual result is `BG002 BREAKING` and exit 1. On a configured ARM64 Mac, `snapshot --framework ARTIFACT --output FILE` extracts live Swift symbol graphs; `check --old ARTIFACT --new ARTIFACT --fixtures DIRECTORY` adds real Swift consumer compilation. Unsupported/unknown coverage yields an inconclusive exit status. See the [CLI reference](docs/cli-reference.md) for formats and exit codes, and the [actual comparison report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-compare.json).
+
+## Gradle plugin
+
+Apply the plugin through a local included build as described in the [Gradle plugin guide](docs/gradle-plugin.md). The default link task is `linkReleaseFrameworkIosSimulatorArm64`.
+
+```kotlin
+bridgeGuard {
+    moduleName.set("Shared")
+    baseline.set(layout.projectDirectory.file("api/baseline.json"))
+    consumerFixtures.set(layout.projectDirectory.dir("swift-contract-tests"))
+}
+```
+
+Run `bridgeGuardDump` to extract a candidate, `bridgeGuardUpdateBaseline` to explicitly approve it, and `bridgeGuardCheck` for later checks. The default policy fails on confirmed breaks and inconclusive coverage. The local KMP example linked a real framework and generated 83 declarations. All three Gradle TestKit tests passed, including configuration-cache reuse. See [actual verification evidence](fixtures/feasibility/evidence/gradle-plugin-verification/README.md).
+
+## Benchmark and tool scope
+
+| Measured cohort | Outcome |
+| --- | --- |
+| Authored model and captured importer scenarios | 42/42 expected classifications |
+| Real KMP Swift-regressing variants | 5/5 confirmed by unchanged Swift consumer |
+| Real KMP compatible-use controls | 3/3 passed Swift consumer, structural coverage inconclusive |
+| Kotlin ABI validation on five regressions | 2/5 changed ABI, 3 identical dumps |
+| Swift API Digester | Changes on five regressions, no change diagnostics on three controls |
+| Raw header comparison | Changes on five regressions and one compatible addition |
+
+These are the measured finite cases. Kotlin ABI validation covers Kotlin public ABI, Digester diagnoses the imported Swift API, and BridgeGuard provides stable snapshots, explicit rule findings and downstream source contracts. See [benchmark results](benchmarks/README.md) for exact scope, timing and reproduction.
+
+## Known limitations
+
+Only ARM64 iOS simulator artifacts are supported for live extraction. Swift-only interfaces, direct Swift export, SKIE wrappers, complete declaration inventory, binary/link/runtime validation, and compiler/dependency upgrade matrices are outside the verified scope. For unchanged live snapshots the default check exits 3 because inventory completeness remains unknown. Source contract successes establish only the selected usage sites. Registry publication is pending namespace verification and authorization.
+
+## Tested foundation
+
+The [Kotlin/JVM Swift consumer contract runner](consumer-testing/README.md) verifies unchanged Swift fixtures with separate caches, using actual import and type-check invocations. It distinguishes confirmed source incompatibility from dependency, toolchain and baseline failures.
+
+The dependency-free JVM [artifact resolver](artifact-resolver/README.md) supports selecting the iOS simulator ARM64 framework slice and discovering its public Objective-C module and headers. It is callable from Kotlin and can be tested using a local JDK 17 or later:
 
 ```sh
 ./artifact-resolver/test.sh
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
-python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
 python3 -m unittest discover -s fixtures/importer-probe -p 'test_*.py' -v
+python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
 ```
 
-## Evidence and design
+## Project documents
 
-- [Feasibility report](docs/feasibility-report.md)
-- [Reference research](docs/research-notes.md)
-- [KMP experiment fixtures and instructions](fixtures/feasibility/README.md)
-- [Actual five-case KMP evaluation](benchmarks/results/kmp-real-variants.json)
-- [Actual exported-name experiment](fixtures/feasibility/evidence/kmp-exported-name/results.json)
-- [Actual additional KMP experiments](fixtures/feasibility/evidence/kmp-additional-variants/results.json)
-
-Raw evidence is preserved with local home paths, temporary directory paths and the host name redacted for public sharing. Commands, compiler diagnostics, API dumps and actual exit codes are otherwise retained. This open-source repository progresses phase by phase; the production CLI and plugin are being qualified separately.
+- [Getting started](docs/getting-started.md), [CLI](docs/cli-reference.md), [Gradle plugin](docs/gradle-plugin.md) and [troubleshooting](docs/troubleshooting.md).
+- [Architecture](docs/architecture.md), [extractor design](docs/extractor-design.md) and [compatibility rules](docs/compatibility-rules.md).
+- [Benchmark methodology and measured model results](docs/benchmark-methodology.md) and [roadmap](docs/roadmap.md).
+- [Technical feasibility report](docs/feasibility-report.md), including actual commands, diagnostics, measured extraction outputs and outstanding limitations.
+- [Reference and tool research](docs/research-notes.md), including the existing Kotlin/Swift tools and historical issue hypotheses.
+- [KMP experiment](fixtures/feasibility/README.md) and [Swift importer experiment](fixtures/importer-probe/README.md), with reproducible fixtures.
+- [Progress and implementation plan](PROGRESS.md).
+- [Phase 0 CI workflow](.github/workflows/feasibility.yml).
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
-
-## Phase 1 — Core engine
-
-The Kotlin/JVM core provides versioned canonical API snapshots, deterministic serialization, supported rule classifications BG001–BG015, explicit unknown coverage and a semantic-version recommendation policy. It deliberately requires compiler evidence when an identity or signature cannot be classified reliably.
-
-```sh
-./gradlew :core:check
-```
-
-The official Gradle 8.14.3 wrapper embeds a verified distribution checksum. See [core usage and rule coverage](core/README.md) and [compatibility rules](docs/compatibility-rules.md). The compiler integration is included in Phase 2, with the standalone CLI following in Phase 3.
-
-## Phase 2 — Swift extraction and consumer contracts
-
-The structured Swift symbol graph extractor normalizes compiler-provided identities and public declarations. Live extraction uses the selected iOS simulator SDK. The consumer runner type-checks unchanged Swift fixtures against both artifacts using separate module caches, distinguishing actual regressions, existing baseline failures, missing dependencies and toolchain failures.
-
-```sh
-./gradlew :extractors:swift:check :extractors:compiler:check :consumer-testing:check
-```
-
-The real Kotlin/Native fixtures demonstrate exactly one stable rename and four additional source regressions (three annotation-only ABI gaps across the five cases). Structural inventory completeness remains unknown where not established. See [extractor design](docs/extractor-design.md). Apple-specific tests require macOS with a usable Xcode installation; portable parsing tests run on any supported JVM host.
+Apache License 2.0. See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.

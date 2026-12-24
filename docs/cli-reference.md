@@ -1,6 +1,6 @@
-# Development CLI reference
+# CLI reference
 
-BridgeGuard's provisional CLI can build deterministic snapshots from saved Swift symbol graphs or actual iOS simulator framework artifacts, compare snapshots and type-check consumer fixtures against two framework versions. The actual KMP annotation-only rename experiment is verified end-to-end; complete declaration inventory coverage remains under investigation. The launcher reports version `0.1.0-dev`.
+BridgeGuard's CLI can build deterministic snapshots from saved Swift symbol graphs or actual iOS simulator framework artifacts, compare snapshots and type-check consumer fixtures against two framework versions. The actual KMP annotation-only rename experiment is verified end-to-end; complete declaration inventory coverage remains under investigation. The launcher reports version `0.1.0`.
 
 ## Build locally
 
@@ -12,7 +12,7 @@ Use JDK 17 or newer and extract Gradle 8.14.3 into the repository root. The offl
 ./bridgeguard --help
 ```
 
-A conventional Gradle multi-module build is defined in `settings.gradle.kts` and the module build files. Its execution is pending because the agent sandbox denies Gradle's required socket. The offline build above was actually compiled and tested. On a supported normal host, the intended Gradle distribution task is `:cli:installDist`.
+The conventional Gradle multi-module build and distribution were also verified on macOS ARM64. Run `./gradlew :cli:installDist :cli:distZip` on a normal host. The installed launcher is `cli/build/install/bridgeguard/bin/bridgeguard`.
 
 ## Commands
 
@@ -26,7 +26,7 @@ A conventional Gradle multi-module build is defined in `settings.gradle.kts` and
 ```
 
 - Artifact snapshots and full checks currently support `--target ios-simulator-arm64` and an optional `--deployment-target` (default `15.0`). The artifact may be a `.framework` or `.xcframework`. The resolver supports public modules with Objective-C headers. Saved symbol graph snapshots require the matching module name and target.
-- `compare` and `check` accept `--format console|json|markdown` and optional `--report FILE`. The report is also printed to stdout. JSON includes finding evidence, before/after declarations, snapshots and compiler diagnostics when present. Markdown can be written to a GitHub Actions job summary.
+- `compare` and `check` accept `--format console|json|markdown` and optional `--report FILE`. The report is also printed to stdout. Console colors may be enabled with `--color always` or `--color auto`; the default is `never` and saved reports remain plain text. JSON includes finding evidence, before/after declarations, snapshots and compiler diagnostics when present. Markdown can be written to a GitHub Actions job summary.
 - `check` optionally accepts `--fixtures DIRECTORY`, reading all Swift source files under it. Tests use the same temporary source copy and different module caches. `--verbose` prints exception details.
 - Paths can contain spaces. The CLI does not update a baseline implicitly. Snapshot writes only to the requested output path.
 
@@ -47,4 +47,4 @@ Currently the symbol graph extractor marks inventory completeness unknown, so a 
 
 ## Limitations
 
-The actual Kotlin/Native 2.3.21 fixture yielded 83 supported declarations. General KMP declaration inventory completeness has not yet been established. The CLI currently supports one target, header-only import with no binary evidence, no Swift-only interface import, no direct Swift export, and explicit repeatable framework and module dependency search paths via `--framework-search-path`, `--module-search-path` for snapshot and `--old-framework-path`, `--new-framework-path`, `--old-module-path`, `--new-module-path` for check. A source type-check does not establish binary or runtime compatibility. If the baseline XCFramework metadata establishes the requested target and the candidate has no matching slice, check reports BG014 and exit 1. A baseline with unverified target evidence yields an inconclusive result. The current project is a development build, not a published package.
+The actual Kotlin/Native 2.3.21 fixture yielded 83 supported declarations. General KMP declaration inventory completeness has not yet been established. The CLI currently supports one target, header-only import with no binary evidence, no Swift-only interface import, no direct Swift export, and explicit repeatable framework and module dependency search paths via `--framework-search-path`, `--module-search-path` for snapshot and `--old-framework-path`, `--new-framework-path`, `--old-module-path`, `--new-module-path` for check. A source type-check does not establish binary or runtime compatibility. If the baseline XCFramework metadata establishes the requested target and the candidate has no matching slice, check reports BG014 and exit 1. A baseline with unverified target evidence yields an inconclusive result. The 0.1.0 distribution is prepared locally; public package registry publication is pending.

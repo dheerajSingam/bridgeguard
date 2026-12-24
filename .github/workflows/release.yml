@@ -1,0 +1,39 @@
+name: Release preparation
+on:
+  push:
+    branches: [main]
+    paths: ['benchmarks/**', 'cli/**', 'core/**', 'extractors/**', '*.gradle.kts', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Verify model benchmark and package CLI
+        run: ./gradlew --no-daemon --console=plain :core:check :benchmarks:runBenchmark :cli:installDist :cli:distZip
+      - name: Verify installation and checksum
+        run: |
+          cli/build/install/bridgeguard/bin/bridgeguard --version
+          cd cli/build/distributions
+          sha256sum *.zip > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bridgeguard-release-preparation
+          path: |
+            cli/build/distributions/*.zip
+            cli/build/distributions/SHA256SUMS
+            benchmarks/build/reports/model-benchmark.json
+          if-no-files-found: error
