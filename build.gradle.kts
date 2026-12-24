@@ -31,6 +31,9 @@ subprojects {
 val executableTests = mapOf(
     ":artifact-resolver" to ("io.bridgeguard.artifact.ArtifactResolverTest" to false),
     ":core" to ("io.bridgeguard.core.CoreTestKt" to false),
+    ":extractors:swift" to ("io.bridgeguard.extractors.swift.SymbolGraphExtractorTestKt" to true),
+    ":extractors:compiler" to ("io.bridgeguard.compiler.SwiftSymbolGraphCommandTestKt" to true),
+    ":consumer-testing" to ("io.bridgeguard.consumer.ConsumerContractTestKt" to true),
 )
 
 executableTests.forEach { (path, configuration) ->

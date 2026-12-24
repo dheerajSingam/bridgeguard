@@ -11,4 +11,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "bridgeguard"
-include("artifact-resolver", "core")
+include("artifact-resolver", "core", "extractors:swift", "extractors:compiler", "consumer-testing")

@@ -16,3 +16,10 @@ The development CLI, Gradle plugin and broader benchmark qualification remain se
 - Added SemVer recommendations for complete supported observations.
 - Executed 30 core checks. The importer-specific coverage and runtime compiler integration follow in Phase 2.
 - Added the official pinned Gradle wrapper (distribution and wrapper JAR checksums verified against Gradle's published checksums).
+
+## Phase 2 — Compiler integration
+
+- Implemented live `swift-symbolgraph-extract` invocation, saved graph parser and Swift consumer contracts with isolated compiler caches.
+- Verified genuine captured Kotlin/Native 2.3.21 symbol graphs: 83 declarations per export-name variant, exact BG002 finding, typed nullability, overloads and protocol requirement. Tested all four additional real variants' structural findings.
+- Verified actual unchanged Swift consumer compilation against captured KMP-generated header modules, plus the earlier successful real framework and XCFramework checks.
+- Kept incomplete declaration inventory coverage explicit; label/hidden cases have confirmed source regressions but incomplete structural identity evidence.

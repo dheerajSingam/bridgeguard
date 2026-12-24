@@ -1,0 +1,218 @@
+package io.bridgeguard.consumer
+
+import io.bridgeguard.artifact.ArtifactResolver
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.Path
+import java.util.concurrent.TimeUnit
+import kotlin.io.path.exists
+import kotlin.io.path.isDirectory
+import kotlin.io.path.isRegularFile
+import kotlin.io.path.readText
+import kotlin.io.path.writeText
+
+/** Results are scoped to the exact Swift source fixtures, target and toolchain. */
+enum class ContractStatus {
+    PASSED,
+    CONFIRMED_INCOMPATIBILITY,
+    BASELINE_COMPILATION_FAILED,
+    MISSING_DEPENDENCIES,
+    TOOLCHAIN_FAILURE,
+    INVALID_CONFIGURATION,
+    INCONCLUSIVE
+}
+
+data class CompilerEvidence(
+    val command: List<String>,
+    val exitCode: Int?,
+    val stdout: String,
+    val stderr: String,
+    val executionError: String? = null
+)
+
+data class ContractResult(
+    val status: ContractStatus,
+    val explanation: String,
+    val baselineImport: CompilerEvidence? = null,
+    val baselineCompile: CompilerEvidence? = null,
+    val candidateImport: CompilerEvidence? = null,
+    val candidateCompile: CompilerEvidence? = null,
+    val sdk: String? = null,
+    val swiftVersion: String? = null,
+    val sdkProbe: CompilerEvidence? = null,
+    val versionProbe: CompilerEvidence? = null
+)
+
+data class ContractConfiguration(
+    val baseline: ArtifactResolver.ResolvedFramework,
+    val candidate: ArtifactResolver.ResolvedFramework,
+    val fixtures: Path,
+    val deploymentTarget: String = "15.0",
+    val baselineFrameworkSearchPaths: List<Path> = emptyList(),
+    val candidateFrameworkSearchPaths: List<Path> = emptyList(),
+    val baselineModuleSearchPaths: List<Path> = emptyList(),
+    val candidateModuleSearchPaths: List<Path> = emptyList(),
+    val timeoutSeconds: Long = 120
+)
+
+class ConsumerContractRunner {
+    fun check(configuration: ContractConfiguration): ContractResult {
+        val invalid = validate(configuration)
+        if (invalid != null) return ContractResult(ContractStatus.INVALID_CONFIGURATION, invalid)
+        if (!System.getProperty("os.name").startsWith("Mac")) {
+            return ContractResult(ContractStatus.TOOLCHAIN_FAILURE, "An Apple Swift toolchain is required for this target")
+        }
+        var work: Path? = null
+        return try {
+            work = Files.createTempDirectory("bridgeguard-contract-")
+            execute(configuration, work)
+        } catch (error: IOException) {
+            ContractResult(ContractStatus.INCONCLUSIVE, "Could not prepare consumer fixtures: ${error.message}")
+        } finally {
+            work?.let { directory ->
+                Files.walk(directory).use { paths ->
+                    paths.sorted(Comparator.reverseOrder()).forEach { Files.deleteIfExists(it) }
+                }
+            }
+        }
+    }
+
+    private fun validate(config: ContractConfiguration): String? {
+        if (config.baseline.target() != ArtifactResolver.Target.IOS_SIMULATOR_ARM64 ||
+            config.candidate.target() != ArtifactResolver.Target.IOS_SIMULATOR_ARM64) {
+            return "Only ios-simulator-arm64 is currently supported"
+        }
+        if (!config.deploymentTarget.matches(Regex("[0-9]+(?:\\.[0-9]+){1,2}"))) {
+            return "Invalid iOS deployment target: ${config.deploymentTarget}"
+        }
+        if (config.timeoutSeconds !in 1..3600) return "Compiler timeout must be between 1 and 3600 seconds"
+        if (!config.fixtures.isDirectory()) return "Swift fixture directory does not exist: ${config.fixtures}"
+        val searchPaths = config.baselineFrameworkSearchPaths + config.candidateFrameworkSearchPaths +
+            config.baselineModuleSearchPaths + config.candidateModuleSearchPaths
+        return searchPaths.firstOrNull { !it.isDirectory() }?.let { "Search directory does not exist: $it" }
+    }
+
+    private fun execute(config: ContractConfiguration, work: Path): ContractResult {
+        val fixtureDirectory = work.resolve("fixtures")
+        Files.createDirectories(fixtureDirectory)
+        val originalRoot = config.fixtures.toRealPath()
+        val sources = Files.walk(originalRoot).use { paths ->
+            paths.filter { it.isRegularFile() && it.fileName.toString().endsWith(".swift") }
+                .sorted().toList()
+        }
+        if (sources.isEmpty()) return ContractResult(ContractStatus.INVALID_CONFIGURATION, "No Swift source fixtures found")
+        val copies = sources.map { source ->
+            if (!source.toRealPath().startsWith(originalRoot)) {
+                return ContractResult(ContractStatus.INVALID_CONFIGURATION, "Fixture escapes its source directory: $source")
+            }
+            val copy = fixtureDirectory.resolve(originalRoot.relativize(source))
+            Files.createDirectories(copy.parent)
+            Files.copy(source, copy)
+            copy.toString()
+        }
+        val sdkEvidence = run(listOf("xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"), work, "sdk", config.timeoutSeconds)
+        val sdk = sdkEvidence.stdout.trim()
+        if (sdkEvidence.exitCode != 0 || sdk.isEmpty() || !Path.of(sdk).isDirectory()) {
+            return ContractResult(ContractStatus.TOOLCHAIN_FAILURE, "Cannot locate iOS simulator SDK: ${sdkEvidence.stderr.trim()}", sdkProbe = sdkEvidence)
+        }
+        val versionEvidence = run(listOf("xcrun", "swiftc", "--version"), work, "version", config.timeoutSeconds)
+        if (versionEvidence.exitCode != 0) {
+            return ContractResult(ContractStatus.TOOLCHAIN_FAILURE, "Cannot invoke Swift compiler: ${versionEvidence.stderr.trim()}", sdk = sdk, sdkProbe = sdkEvidence, versionProbe = versionEvidence)
+        }
+        val version = (versionEvidence.stdout + versionEvidence.stderr).trim()
+        val target = "arm64-apple-ios${config.deploymentTarget}-simulator"
+        val baseline = compileSide(config.baseline, config.baselineFrameworkSearchPaths, config.baselineModuleSearchPaths,
+            copies, sdk, target, work, "baseline", config.timeoutSeconds)
+        val baselineStatus = classifyFailure(baseline.first, baseline.second, copies, baseline = true)
+        if (baselineStatus != null) return ContractResult(baselineStatus, "Baseline contract did not compile successfully",
+            baseline.first, baseline.second, sdk = sdk, swiftVersion = version, sdkProbe = sdkEvidence, versionProbe = versionEvidence)
+        val candidate = compileSide(config.candidate, config.candidateFrameworkSearchPaths, config.candidateModuleSearchPaths,
+            copies, sdk, target, work, "candidate", config.timeoutSeconds)
+        val status = classifyFailure(candidate.first, candidate.second, copies, baseline = false) ?: ContractStatus.PASSED
+        val explanation = when (status) {
+            ContractStatus.PASSED -> "The same Swift fixtures type-checked against both frameworks"
+            ContractStatus.CONFIRMED_INCOMPATIBILITY -> "The unchanged Swift fixtures compiled against the baseline and failed with a source API diagnostic against the candidate"
+            ContractStatus.MISSING_DEPENDENCIES -> "Candidate import or dependency resolution failed"
+            ContractStatus.TOOLCHAIN_FAILURE -> "Candidate compiler execution failed"
+            else -> "Candidate compilation failed without a supported, attributable source API diagnostic"
+        }
+        return ContractResult(status, explanation, baseline.first, baseline.second, candidate.first, candidate.second, sdk, version, sdkEvidence, versionEvidence)
+    }
+
+    private fun compileSide(
+        framework: ArtifactResolver.ResolvedFramework,
+        dependencies: List<Path>,
+        modules: List<Path>,
+        sources: List<String>,
+        sdk: String,
+        target: String,
+        work: Path,
+        side: String,
+        timeout: Long
+    ): Pair<CompilerEvidence, CompilerEvidence?> {
+        val cache = Files.createDirectory(work.resolve("$side-cache"))
+        val importProbe = work.resolve("$side-import.swift")
+        importProbe.writeText("import ${framework.moduleName()}\n")
+        val search = (listOf(framework.frameworkSearchPath()) + dependencies).flatMap { listOf("-F", it.toAbsolutePath().toString()) } +
+            modules.flatMap { listOf("-I", it.toAbsolutePath().toString()) }
+        val command = listOf("xcrun", "swiftc", "-typecheck", "-target", target, "-sdk", sdk,
+            "-module-cache-path", cache.toString()) + search
+        val imported = run(command + importProbe.toString(), work, "$side-import", timeout)
+        val compiled = if (imported.exitCode == 0) run(command + sources, work, "$side-contract", timeout) else null
+        return imported to compiled
+    }
+
+    private fun classifyFailure(imported: CompilerEvidence, compiled: CompilerEvidence?, sources: List<String>, baseline: Boolean): ContractStatus? {
+        if (imported.executionError != null || imported.exitCode !in listOf(0, 1)) return ContractStatus.TOOLCHAIN_FAILURE
+        if (imported.exitCode == 1) {
+            if (toolchainDiagnostic(imported.stderr)) return ContractStatus.TOOLCHAIN_FAILURE
+            return if (dependencyError(imported.stderr)) ContractStatus.MISSING_DEPENDENCIES else ContractStatus.INCONCLUSIVE
+        }
+        if (compiled == null || compiled.executionError != null || compiled.exitCode !in listOf(0, 1)) return ContractStatus.TOOLCHAIN_FAILURE
+        if (compiled.exitCode == 0) return null
+        if (toolchainDiagnostic(compiled.stderr)) return ContractStatus.TOOLCHAIN_FAILURE
+        if (dependencyError(compiled.stderr)) return ContractStatus.MISSING_DEPENDENCIES
+        if (baseline) return ContractStatus.BASELINE_COMPILATION_FAILED
+        val sourceDiagnostics = compiled.stderr.lineSequence().filter { line ->
+            sources.any { source -> line.startsWith("$source:") } && line.contains(": error:")
+        }
+        return if (sourceDiagnostics.any { sourceApiError(it) }) ContractStatus.CONFIRMED_INCOMPATIBILITY else ContractStatus.INCONCLUSIVE
+    }
+
+    private fun dependencyError(diagnostics: String): Boolean = listOf(
+        "no such module", "could not build objective-c module", "missing required module", "failed to build module",
+        "cannot load module", "could not find module"
+    ).any { diagnostics.lowercase().contains(it) }
+
+    private fun toolchainDiagnostic(diagnostics: String): Boolean = listOf(
+        "unable to load standard library", "module compiled with", "invalid sdk", "failed to load module cache",
+        "permission denied", "operation not permitted", "unable to execute command", "compiler crashed"
+    ).any { diagnostics.lowercase().contains(it) }
+
+    private fun sourceApiError(diagnostic: String): Boolean = listOf(
+        "has no member", "incorrect argument label", "missing argument for parameter", "extra argument",
+        "cannot convert value of type", "cannot assign value of type", "get-only property", "is inaccessible due to",
+        "ambiguous use of", "does not conform to protocol", "cannot find type", "cannot find '", "is unavailable",
+        "value of optional type", "cannot use optional chaining", "requires that"
+    ).any { diagnostic.contains(it) }
+
+    private fun run(command: List<String>, work: Path, name: String, timeout: Long): CompilerEvidence {
+        val stdout = work.resolve("$name.stdout")
+        val stderr = work.resolve("$name.stderr")
+        return try {
+            val process = ProcessBuilder(command).directory(work.toFile()).redirectOutput(stdout.toFile()).redirectError(stderr.toFile()).start()
+            if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
+                process.descendants().forEach { it.destroyForcibly() }
+                process.destroyForcibly()
+                CompilerEvidence(command, null, read(stdout), read(stderr), "Compiler timed out after $timeout seconds")
+            } else CompilerEvidence(command, process.exitValue(), read(stdout), read(stderr))
+        } catch (error: IOException) {
+            CompilerEvidence(command, null, read(stdout), read(stderr), error.message)
+        } catch (error: InterruptedException) {
+            Thread.currentThread().interrupt()
+            CompilerEvidence(command, null, read(stdout), read(stderr), "Interrupted")
+        }
+    }
+
+    private fun read(path: Path): String = if (path.exists()) path.readText() else ""
+}

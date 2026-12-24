@@ -1,0 +1,83 @@
+package io.bridgeguard.consumer
+
+import io.bridgeguard.artifact.ArtifactResolver
+import java.nio.file.Files
+import java.nio.file.Path
+import kotlin.io.path.writeText
+
+fun main(args: Array<String>) {
+    val root = Path.of(args.single())
+    val probe = root.resolve("fixtures/importer-probe")
+    val work = Files.createTempDirectory("bridgeguard consumer test ")
+    val resolver = ArtifactResolver()
+    val target = ArtifactResolver.Target.IOS_SIMULATOR_ARM64
+    try {
+        fun framework(variant: String): ArtifactResolver.ResolvedFramework {
+            val dir = work.resolve(variant).resolve("BridgeSample.framework")
+            val header = dir.resolve("Headers/BridgeSample.h")
+            Files.createDirectories(header.parent)
+            Files.copy(probe.resolve("$variant/BridgeSample.h"), header)
+            val map = dir.resolve("Modules/module.modulemap")
+            Files.createDirectories(map.parent)
+            map.writeText("framework module BridgeSample { umbrella header \"BridgeSample.h\" export * }\n")
+            return resolver.resolve(dir, target)
+        }
+        val baseline = framework("baseline")
+        val candidate = framework("candidate")
+        val runner = ConsumerContractRunner()
+        val source = work.resolve("source fixtures")
+        Files.createDirectories(source)
+        Files.copy(probe.resolve("swift/Consumer.swift"), source.resolve("Consumer.swift"))
+        val config = ContractConfiguration(baseline, candidate, source)
+        check(runner.check(config.copy(fixtures = work.resolve("missing"))).status == ContractStatus.INVALID_CONFIGURATION)
+        check(runner.check(config.copy(deploymentTarget = "abc")).status == ContractStatus.INVALID_CONFIGURATION)
+        println("PASS invalid configuration and deployment target")
+        if (!System.getProperty("os.name").startsWith("Mac")) {
+            check(runner.check(config).status == ContractStatus.TOOLCHAIN_FAILURE)
+            println("PASS Apple toolchain requirement; Swift integration not run on this host")
+            return
+        }
+        val regression = runner.check(config)
+        check(regression.status == ContractStatus.CONFIRMED_INCOMPATIBILITY) { regression.toString() }
+        check(regression.baselineCompile?.exitCode == 0 && regression.candidateCompile?.exitCode == 1)
+        check(regression.candidateCompile?.stderr?.contains("has no member 'lookup'") == true)
+        println("PASS real Swift baseline success / candidate exported-name regression (paths with spaces)")
+        val same = runner.check(config.copy(candidate = baseline))
+        check(same.status == ContractStatus.PASSED) { same.toString() }
+        println("PASS unchanged Swift API against both artifacts")
+        val missingImport = work.resolve("bad fixtures")
+        Files.createDirectories(missingImport)
+        missingImport.resolve("Bad.swift").writeText("import DefinitelyMissingBridgeGuardModule\n")
+        val missing = runner.check(config.copy(fixtures = missingImport))
+        check(missing.status == ContractStatus.MISSING_DEPENDENCIES) { missing.toString() }
+        check(missing.candidateCompile == null)
+        println("PASS missing dependencies are not classified as regression")
+        missingImport.resolve("Bad.swift").writeText("import BridgeSample\nfunc example(_ service: UserService) { service.notInBaseline() }\n")
+        val invalidBaseline = runner.check(config.copy(fixtures = missingImport))
+        check(invalidBaseline.status == ContractStatus.BASELINE_COMPILATION_FAILED) { invalidBaseline.toString() }
+        check(invalidBaseline.candidateCompile == null)
+        println("PASS baseline compilation failure stops candidate comparison")
+        // Compile the actual generated Kotlin/Native header surface captured in Phase 0.
+        // These reconstructed modules intentionally need no binary because the contract is source type-checking.
+        val captured = root.resolve("fixtures/feasibility/evidence/kmp-exported-name/extraction")
+        fun capturedFramework(variant: String): ArtifactResolver.ResolvedFramework {
+            val generated = captured.resolve(variant)
+            val dir = work.resolve("kmp-$variant/Shared.framework")
+            Files.createDirectories(dir.resolve("Headers"))
+            Files.createDirectories(dir.resolve("Modules"))
+            Files.copy(generated.resolve("Shared.h"), dir.resolve("Headers/Shared.h"))
+            Files.copy(generated.resolve("module.modulemap"), dir.resolve("Modules/module.modulemap"))
+            Files.copy(generated.resolve("Info.plist"), dir.resolve("Info.plist"))
+            return resolver.resolve(dir, target)
+        }
+        val kmpResult = runner.check(ContractConfiguration(capturedFramework("baseline"), capturedFramework("exported-name"),
+            root.resolve("fixtures/feasibility/swift")))
+        check(kmpResult.status == ContractStatus.CONFIRMED_INCOMPATIBILITY) { kmpResult.toString() }
+        check(kmpResult.baselineCompile?.exitCode == 0 && kmpResult.candidateCompile?.exitCode == 1)
+        check(kmpResult.candidateCompile.stderr.contains("has no member 'getUser'"))
+        println("PASS real Swift compilation against captured Kotlin/Native generated headers and quoted module maps")
+
+    } finally {
+        Files.walk(work).use { it.sorted(Comparator.reverseOrder()).forEach { path -> Files.deleteIfExists(path) } }
+    }
+}

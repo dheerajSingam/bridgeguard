@@ -1,0 +1,32 @@
+name: Swift extraction and contracts
+on:
+  push:
+    branches: [main]
+    paths: ['extractors/**', 'consumer-testing/**', 'artifact-resolver/**', 'core/**', '*.gradle.kts', '.github/workflows/extraction.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apple:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - run: |
+          test "$(uname -m)" = arm64
+          test -d "$DEVELOPER_DIR"
+          xcrun --sdk iphonesimulator --show-sdk-path
+      - name: Verify live extraction and consumer checks
+        run: ./gradlew --no-daemon --console=plain :extractors:swift:check :extractors:compiler:check :consumer-testing:check

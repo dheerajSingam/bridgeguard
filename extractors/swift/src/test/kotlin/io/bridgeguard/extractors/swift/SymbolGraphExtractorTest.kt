@@ -1,0 +1,146 @@
+package io.bridgeguard.extractors.swift
+
+import io.bridgeguard.core.ApiTarget
+import io.bridgeguard.core.ApiType
+import io.bridgeguard.core.CompatibilityEngine
+import io.bridgeguard.core.ComparisonStatus
+import io.bridgeguard.core.Severity
+import io.bridgeguard.core.DeclarationKind
+import io.bridgeguard.core.Nullability
+import io.bridgeguard.core.SnapshotJson
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.nio.file.Files
+import java.nio.file.Path
+
+fun main(args: Array<String>) {
+    val root = Path.of(args.single())
+    val evidence = root.resolve("fixtures/importer-probe/evidence")
+    val extractor = SymbolGraphExtractor()
+    val ios = ApiTarget("ios", "simulator", "arm64")
+    val mac = ApiTarget("macos", null, "arm64")
+    val iosBaseline = evidence.resolve("ios-simulator/baseline/graphs")
+    val iosCandidate = evidence.resolve("ios-simulator/candidate/graphs")
+    val baseline = extractor.extract(iosBaseline, "BridgeSample", ios)
+    val candidate = extractor.extract(iosCandidate, "BridgeSample", ios)
+    check(baseline.declarations.size == 5 && candidate.declarations.size == 5)
+    check(baseline.extraction.completeKinds.isEmpty())
+    check(baseline.extraction.identityScheme == "swift-symbol-graph-precise")
+    val service = baseline.declarations.single { it.kind == DeclarationKind.CLASS }
+    check(service.name == "UserService" && service.open == true)
+    check(service.inheritance == listOf("c:objc(cs)NSObject"))
+    check(service.conformances?.contains("s:SQ") == true)
+    val method = baseline.declarations.single { it.kind == DeclarationKind.METHOD }
+    val renamed = candidate.declarations.single { it.kind == DeclarationKind.METHOD }
+    check(method.owner == service.identity && method.identity == renamed.identity)
+    check(method.name == "lookup" && renamed.name == "find")
+    check(method.selector == "lookupId:" && renamed.selector == "lookupId:")
+    val report = CompatibilityEngine.compare(baseline, candidate)
+    check(report.status == ComparisonStatus.BREAKING)
+    val finding = report.findings.single()
+    check(finding.ruleId == "BG002" && finding.severity == Severity.BREAKING && finding.identity == method.identity)
+    check(CompatibilityEngine.compare(baseline, baseline).status == ComparisonStatus.INCONCLUSIVE)
+    check(method.parameters?.single()?.label == "id")
+    check(method.parameters?.single()?.type == ApiType("String", Nullability.NON_NULL))
+    check(method.returnType == ApiType("String", Nullability.NON_NULL))
+    val properties = baseline.declarations.filter { it.kind == DeclarationKind.PROPERTY }.associateBy { it.name }
+    check(properties.getValue("name").writable == false)
+    check(properties.getValue("name").propertyType == ApiType("String", Nullability.NON_NULL))
+    check(properties.getValue("nickname").writable == true)
+    check(properties.getValue("nickname").propertyType == ApiType("String", Nullability.NULLABLE))
+    val initializer = baseline.declarations.single { it.kind == DeclarationKind.INITIALIZER }
+    check(initializer.parameters == emptyList<Any>() && initializer.selector == "init")
+    check(initializer.returnType == null && initializer.availability == null)
+    check(SnapshotJson.decode(SnapshotJson.encode(baseline)) == baseline)
+    val kmp = root.resolve("fixtures/feasibility/evidence/kmp-exported-name/extraction")
+    val kmpBaseline = extractor.extract(kmp.resolve("baseline/symbolgraph"), "Shared", ios)
+    val kmpCandidate = extractor.extract(kmp.resolve("exported-name/symbolgraph"), "Shared", ios)
+    check(kmpBaseline.declarations.size == 83 && kmpCandidate.declarations.size == 83)
+    val realFinding = CompatibilityEngine.compare(kmpBaseline, kmpCandidate).findings.single()
+    check(realFinding.ruleId == "BG002" && realFinding.severity == Severity.BREAKING)
+    check(realFinding.before?.name == "getUser" && realFinding.after?.name == "lookupUser")
+    check(realFinding.identity == "c:objc(cs)SharedUserService(im)getUserId:")
+    val declarations = kmpBaseline.declarations.associateBy { it.identity }
+    check(declarations.getValue("c:objc(cs)SharedUser(py)displayName").propertyType?.nullability == Nullability.NULLABLE)
+    check(declarations.getValue("c:objc(cs)SharedUser(py)displayName").writable == true)
+    check(declarations.getValue("c:objc(cs)SharedUserService(im)optionalUserId:").returnType?.nullability == Nullability.NULLABLE)
+    check(declarations.getValue("c:objc(pl)SharedUserRepository(im)findId:").required == true)
+    check(declarations.getValue("c:objc(cs)SharedRegion").kind == DeclarationKind.CLASS)
+    check(kmpBaseline.declarations.count { it.owner == "c:objc(cs)SharedUserService" && it.name == "describe" } == 2)
+    println("PASS real Kotlin/Native 2.3.21 symbol graphs, 83 supported symbols and exact BG002 rename")
+    val additional = root.resolve("fixtures/feasibility/evidence/kmp-additional-variants/extraction")
+    val additionalBaseline = extractor.extract(additional.resolve("baseline/symbolgraph"), "Shared", ios)
+    fun comparison(variant: String) = CompatibilityEngine.compare(additionalBaseline,
+        extractor.extract(additional.resolve("$variant/symbolgraph"), "Shared", ios))
+    val labelReport = comparison("argument-label")
+    check(labelReport.status == ComparisonStatus.INCONCLUSIVE)
+    check(labelReport.findings.any { it.ruleId == "BG001" && it.severity == Severity.UNKNOWN })
+    check(labelReport.findings.none { it.ruleId == "BG002" || it.ruleId == "BG003" }) // selector identity changed
+    val hiddenReport = comparison("hidden-export")
+    check(hiddenReport.status == ComparisonStatus.INCONCLUSIVE)
+    check(hiddenReport.findings.single().identity == "c:objc(cs)SharedUserService(im)visibleFeature")
+    check(hiddenReport.findings.single().severity == Severity.UNKNOWN)
+    val nullableReport = comparison("nullability")
+    check(nullableReport.status == ComparisonStatus.POTENTIAL_BREAKING)
+    check(nullableReport.findings.single().ruleId == "BG005")
+    val collisionReport = comparison("name-collision")
+    check(collisionReport.status == ComparisonStatus.POTENTIAL_BREAKING)
+    check(collisionReport.findings.any { it.ruleId == "BG004" && it.severity == Severity.POTENTIAL_BREAKING })
+    check(collisionReport.findings.none { it.ruleId == "BG002" && it.severity == Severity.BREAKING })
+    println("PASS real KMP argument label, hidden export, nullable return, and compiler name collision classifications")
+    val macBaseline = extractor.extract(evidence.resolve("macos-clt/baseline/graphs"), "BridgeSample", mac)
+    val macCandidate = extractor.extract(evidence.resolve("macos-clt/candidate/graphs"), "BridgeSample", mac)
+    check(macBaseline.declarations.size == 5 && macCandidate.declarations.size == 5)
+    check(macBaseline.declarations.single { it.kind == DeclarationKind.METHOD }.identity == method.identity)
+    check(macCandidate.declarations.single { it.kind == DeclarationKind.METHOD }.name == "find")
+    println("PASS real iOS and macOS Swift symbol graphs, stable rename identity, typed signatures and properties, deterministic serialization")
+
+    val source = iosBaseline.resolve("BridgeSample.symbols.json")
+    val original = Json.parseToJsonElement(Files.readString(source)).jsonObject
+    val temp = Files.createTempDirectory("bridgeguard-graph-tests")
+    try {
+        fun write(name: String, graph: JsonObject) = temp.resolve(name).also { Files.writeString(it, graph.toString()) }
+        val reordered = original.replacing("symbols", JsonArray(original.getValue("symbols").jsonArray.reversed()))
+            .replacing("relationships", JsonArray(original.getValue("relationships").jsonArray.reversed()))
+        val reorderedFile = write("reordered.symbols.json", reordered)
+        check(SnapshotJson.encode(extractor.extractFiles(listOf(reorderedFile), "BridgeSample", ios)) == SnapshotJson.encode(baseline))
+        check(extractor.extractFiles(listOf(source, reorderedFile), "BridgeSample", ios) == baseline)
+        expectError("Conflicting declarations") { extractor.extractFiles(listOf(source, iosCandidate.resolve("BridgeSample.symbols.json")), "BridgeSample", ios) }
+        expectError("Expected module") { extractor.extract(iosBaseline, "WrongModule", ios) }
+        expectError("Expected target") { extractor.extract(iosBaseline, "BridgeSample", mac) }
+        expectError("No .symbols.json") { extractor.extractFiles(emptyList(), "BridgeSample", ios) }
+        val empty = write("empty.symbols.json", original.replacing("symbols", JsonArray(emptyList())))
+        expectError("No supported public symbols") { extractor.extractFiles(listOf(empty), "BridgeSample", ios) }
+        val metadata = original.getValue("metadata").jsonObject
+        val invalidFormat = write("format.symbols.json", original.replacing("metadata", metadata.replacing("formatVersion", JsonObject(mapOf("major" to JsonPrimitive(1), "minor" to JsonPrimitive(0), "patch" to JsonPrimitive(0))))))
+        expectError("Unsupported symbol graph format") { extractor.extractFiles(listOf(invalidFormat), "BridgeSample", ios) }
+        val malformedFile = temp.resolve("malformed.symbols.json")
+        Files.writeString(malformedFile, "{broken")
+        expectError("Invalid symbol graph") { extractor.extractFiles(listOf(malformedFile), "BridgeSample", ios) }
+        val symbols = original.getValue("symbols").jsonArray
+        val unknownProperty = symbols.map { item ->
+            val symbol = item.jsonObject
+            if (symbol.getValue("names").jsonObject.getValue("title").jsonPrimitive.content == "nickname") {
+                JsonObject(symbol - "declarationFragments")
+            } else symbol
+        }
+        val unknown = write("unknown.symbols.json", original.replacing("symbols", JsonArray(unknownProperty)))
+        val unknownSnapshot = extractor.extractFiles(listOf(unknown), "BridgeSample", ios)
+        val unknownNickname = unknownSnapshot.declarations.single { it.name == "nickname" }
+        check(unknownNickname.writable == null && unknownNickname.propertyType == null)
+        println("PASS ordering, duplicate reconciliation and conflicts, validation of format/module/target/empty/malformed graphs, unknown property metadata")
+    } finally {
+        temp.toFile().deleteRecursively()
+    }
+}
+
+private fun JsonObject.replacing(key: String, value: kotlinx.serialization.json.JsonElement): JsonObject = JsonObject(this + (key to value))
+private fun expectError(message: String, action: () -> Unit) {
+    val error = runCatching(action).exceptionOrNull()
+    check(error is SymbolGraphException && error.message.orEmpty().contains(message)) { "Expected '$message', got $error" }
+}

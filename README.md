@@ -1,4 +1,4 @@
-# BridgeGuard — Core compatibility engine
+# BridgeGuard — Compiler-backed API compatibility foundation
 
 BridgeGuard investigates and detects breaking changes in Swift-facing APIs exported by Kotlin Multiplatform libraries. The project includes the reproducible Phase 0 feasibility experiments and a platform-independent Kotlin compatibility engine.
 
@@ -76,4 +76,14 @@ The Kotlin/JVM core provides versioned canonical API snapshots, deterministic se
 ./gradlew :core:check
 ```
 
-The official Gradle 8.14.3 wrapper embeds a verified distribution checksum. See [core usage and rule coverage](core/README.md) and [compatibility rules](docs/compatibility-rules.md). The compiler integration and CLI follow in the next phases.
+The official Gradle 8.14.3 wrapper embeds a verified distribution checksum. See [core usage and rule coverage](core/README.md) and [compatibility rules](docs/compatibility-rules.md). The compiler integration is included in Phase 2, with the standalone CLI following in Phase 3.
+
+## Phase 2 — Swift extraction and consumer contracts
+
+The structured Swift symbol graph extractor normalizes compiler-provided identities and public declarations. Live extraction uses the selected iOS simulator SDK. The consumer runner type-checks unchanged Swift fixtures against both artifacts using separate module caches, distinguishing actual regressions, existing baseline failures, missing dependencies and toolchain failures.
+
+```sh
+./gradlew :extractors:swift:check :extractors:compiler:check :consumer-testing:check
+```
+
+The real Kotlin/Native fixtures demonstrate exactly one stable rename and four additional source regressions (three annotation-only ABI gaps across the five cases). Structural inventory completeness remains unknown where not established. See [extractor design](docs/extractor-design.md). Apple-specific tests require macOS with a usable Xcode installation; portable parsing tests run on any supported JVM host.
