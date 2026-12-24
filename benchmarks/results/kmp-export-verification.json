@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "scenario": "kmp-exported-name",
+  "provenance": "Actual Kotlin/Native 2.3.21 framework builds on macOS ARM64, Xcode 26.3 and Swift 6.2.4",
+  "expected": "BREAKING",
+  "consumerFixtureSha256": "22296b265fa4bc0027e4750d6ec66db890158659f66c53729574572940829445",
+  "abiFiles": [
+    {
+      "name": "bridgeguard-feasibility.api",
+      "baselineSha256": "a9df81211aba70c81e881018fbafe7de903e0b0307b05d55f8960cd032e8ab2d",
+      "candidateSha256": "a9df81211aba70c81e881018fbafe7de903e0b0307b05d55f8960cd032e8ab2d",
+      "identical": true
+    },
+    {
+      "name": "bridgeguard-feasibility.klib.api",
+      "baselineSha256": "6b8c6249a90076a156f7ab20762e7e630536fb610f144f4e753c8fa7cde3c5d7",
+      "candidateSha256": "6b8c6249a90076a156f7ab20762e7e630536fb610f144f4e753c8fa7cde3c5d7",
+      "identical": true
+    }
+  ],
+  "toolchain": {
+    "kotlin": "2.3.21",
+    "gradle": "8.14.3",
+    "jdk": "21.0.5",
+    "xcode": "26.3",
+    "swift": "6.2.4",
+    "target": "arm64-apple-ios15.0-simulator",
+    "sdk": "26.2"
+  },
+  "measurements": {
+    "kotlinAbiValidation": {
+      "candidateCheckExit": 0,
+      "dumpDiffExit": 0,
+      "candidateCheckSeconds": 8.742,
+      "detectedSwiftRename": false
+    },
+    "swiftConsumerContract": {
+      "baselineTypecheckExit": 0,
+      "candidateTypecheckExit": 1,
+      "baselineSeconds": 0.971,
+      "candidateSeconds": 0.934,
+      "detectedSwiftRename": true
+    },
+    "rawHeaderDiff": {
+      "exit": 1,
+      "seconds": 0.01,
+      "detectedSwiftRename": true
+    },
+    "swiftApiDigester": {
+      "compareExit": 0,
+      "baselineDumpSeconds": 26.054,
+      "candidateDumpSeconds": 25.831,
+      "compareSeconds": 0.063,
+      "detectedSwiftRename": true
+    },
+    "bridgeguard": {
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "ruleIds": [
+        "BG002"
+      ],
+      "baselineSupportedDeclarations": 83,
+      "candidateSupportedDeclarations": 83,
+      "baselineSymbolGraphSeconds": 26.171,
+      "candidateSymbolGraphSeconds": 25.74,
+      "detectedSwiftRename": true,
+      "completeInventoryEstablished": false
+    }
+  },
+  "limitations": "One real KMP scenario. Model-level benchmark is separate; no generalized precision/recall or external tool success claims."
+}

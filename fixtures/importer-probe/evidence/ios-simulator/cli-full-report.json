@@ -1,0 +1,487 @@
+{
+    "schemaVersion": 1,
+    "structuralStatus": "BREAKING",
+    "baseline": {
+        "schemaVersion": 1,
+        "module": "BridgeSample",
+        "target": {
+            "platform": "ios",
+            "variant": "simulator",
+            "architecture": "arm64"
+        },
+        "extraction": {
+            "method": "swift-symbolgraph-extract",
+            "identityScheme": "swift-symbol-graph-precise",
+            "completeKinds": [
+            ],
+            "toolchain": {
+                "deploymentTarget": "15.0.0",
+                "sdkVersion": "26.2",
+                "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+                "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+                "symbolGraphFormat": "0.6.0",
+                "targetEvidence": "UNVERIFIED"
+            },
+            "limitations": [
+                "Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+                "Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+                "Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+                "Symbol graph coverage is unverified for generated KMP artifacts; absent declarations are inconclusive.",
+                "Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved."
+            ]
+        },
+        "availableTargets": null,
+        "declarations": [
+            {
+                "identity": "c:objc(cs)BGUserService",
+                "kind": "CLASS",
+                "name": "UserService",
+                "owner": null,
+                "parameters": null,
+                "returnType": null,
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": true,
+                "availability": null,
+                "selector": null,
+                "genericParameters": null,
+                "inheritance": [
+                    "c:objc(cs)NSObject"
+                ],
+                "conformances": [
+                    "c:objc(pl)NSObject",
+                    "s:SH",
+                    "s:SQ",
+                    "s:s23CustomStringConvertibleP",
+                    "s:s28CustomDebugStringConvertibleP",
+                    "s:s7CVarArgP"
+                ]
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(im)init",
+                "kind": "INITIALIZER",
+                "name": "init",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": [
+                ],
+                "returnType": null,
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": "init",
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(im)lookupId:",
+                "kind": "METHOD",
+                "name": "lookup",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": [
+                    {
+                        "label": "id",
+                        "type": {
+                            "spelling": "String",
+                            "nullability": "NON_NULL"
+                        }
+                    }
+                ],
+                "returnType": {
+                    "spelling": "String",
+                    "nullability": "NON_NULL"
+                },
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": "lookupId:",
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(py)name",
+                "kind": "PROPERTY",
+                "name": "name",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": null,
+                "returnType": null,
+                "propertyType": {
+                    "spelling": "String",
+                    "nullability": "NON_NULL"
+                },
+                "writable": false,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": null,
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(py)nickname",
+                "kind": "PROPERTY",
+                "name": "nickname",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": null,
+                "returnType": null,
+                "propertyType": {
+                    "spelling": "String",
+                    "nullability": "NULLABLE"
+                },
+                "writable": true,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": null,
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            }
+        ]
+    },
+    "candidate": {
+        "schemaVersion": 1,
+        "module": "BridgeSample",
+        "target": {
+            "platform": "ios",
+            "variant": "simulator",
+            "architecture": "arm64"
+        },
+        "extraction": {
+            "method": "swift-symbolgraph-extract",
+            "identityScheme": "swift-symbol-graph-precise",
+            "completeKinds": [
+            ],
+            "toolchain": {
+                "deploymentTarget": "15.0.0",
+                "sdkVersion": "26.2",
+                "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+                "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+                "symbolGraphFormat": "0.6.0",
+                "targetEvidence": "UNVERIFIED"
+            },
+            "limitations": [
+                "Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+                "Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+                "Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+                "Symbol graph coverage is unverified for generated KMP artifacts; absent declarations are inconclusive.",
+                "Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved."
+            ]
+        },
+        "availableTargets": null,
+        "declarations": [
+            {
+                "identity": "c:objc(cs)BGUserService",
+                "kind": "CLASS",
+                "name": "UserService",
+                "owner": null,
+                "parameters": null,
+                "returnType": null,
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": true,
+                "availability": null,
+                "selector": null,
+                "genericParameters": null,
+                "inheritance": [
+                    "c:objc(cs)NSObject"
+                ],
+                "conformances": [
+                    "c:objc(pl)NSObject",
+                    "s:SH",
+                    "s:SQ",
+                    "s:s23CustomStringConvertibleP",
+                    "s:s28CustomDebugStringConvertibleP",
+                    "s:s7CVarArgP"
+                ]
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(im)init",
+                "kind": "INITIALIZER",
+                "name": "init",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": [
+                ],
+                "returnType": null,
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": "init",
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(im)lookupId:",
+                "kind": "METHOD",
+                "name": "find",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": [
+                    {
+                        "label": "id",
+                        "type": {
+                            "spelling": "String",
+                            "nullability": "NON_NULL"
+                        }
+                    }
+                ],
+                "returnType": {
+                    "spelling": "String",
+                    "nullability": "NON_NULL"
+                },
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": "lookupId:",
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(py)name",
+                "kind": "PROPERTY",
+                "name": "name",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": null,
+                "returnType": null,
+                "propertyType": {
+                    "spelling": "String",
+                    "nullability": "NON_NULL"
+                },
+                "writable": false,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": null,
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            {
+                "identity": "c:objc(cs)BGUserService(py)nickname",
+                "kind": "PROPERTY",
+                "name": "nickname",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": null,
+                "returnType": null,
+                "propertyType": {
+                    "spelling": "String",
+                    "nullability": "NULLABLE"
+                },
+                "writable": true,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": null,
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            }
+        ]
+    },
+    "findings": [
+        {
+            "ruleId": "BG002",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)BGUserService(im)lookupId:",
+            "message": "Exported name changed for the same stable identity",
+            "before": {
+                "identity": "c:objc(cs)BGUserService(im)lookupId:",
+                "kind": "METHOD",
+                "name": "lookup",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": [
+                    {
+                        "label": "id",
+                        "type": {
+                            "spelling": "String",
+                            "nullability": "NON_NULL"
+                        }
+                    }
+                ],
+                "returnType": {
+                    "spelling": "String",
+                    "nullability": "NON_NULL"
+                },
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": "lookupId:",
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            "after": {
+                "identity": "c:objc(cs)BGUserService(im)lookupId:",
+                "kind": "METHOD",
+                "name": "find",
+                "owner": "c:objc(cs)BGUserService",
+                "parameters": [
+                    {
+                        "label": "id",
+                        "type": {
+                            "spelling": "String",
+                            "nullability": "NON_NULL"
+                        }
+                    }
+                ],
+                "returnType": {
+                    "spelling": "String",
+                    "nullability": "NON_NULL"
+                },
+                "propertyType": null,
+                "writable": null,
+                "required": null,
+                "open": null,
+                "availability": null,
+                "selector": "lookupId:",
+                "genericParameters": null,
+                "inheritance": null,
+                "conformances": null
+            },
+            "evidence": [
+                "lookup",
+                "find"
+            ],
+            "remediation": null
+        }
+    ],
+    "coverageWarnings": [
+        "Baseline: Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+        "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+        "Baseline: Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+        "Baseline: Symbol graph coverage is unverified for generated KMP artifacts; absent declarations are inconclusive.",
+        "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+        "Candidate: Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+        "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+        "Candidate: Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+        "Candidate: Symbol graph coverage is unverified for generated KMP artifacts; absent declarations are inconclusive.",
+        "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+        "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+        "Some matched declarations have unknown fields: availability."
+    ],
+    "extractionError": null,
+    "contracts": {
+        "status": "CONFIRMED_INCOMPATIBILITY",
+        "explanation": "The unchanged Swift fixtures compiled against the baseline and failed with a source API diagnostic against the candidate",
+        "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "sdkProbe": {
+            "command": [
+                "xcrun",
+                "--sdk",
+                "iphonesimulator",
+                "--show-sdk-path"
+            ],
+            "exitCode": 0,
+            "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk\n",
+            "stderr": "",
+            "executionError": null
+        },
+        "versionProbe": {
+            "command": [
+                "xcrun",
+                "swiftc",
+                "--version"
+            ],
+            "exitCode": 0,
+            "stdout": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\n",
+            "stderr": "swift-driver version: 1.127.15 ",
+            "executionError": null
+        },
+        "baselineImport": {
+            "command": [
+                "xcrun",
+                "swiftc",
+                "-typecheck",
+                "-target",
+                "arm64-apple-ios15.0-simulator",
+                "-sdk",
+                "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+                "-module-cache-path",
+                "<TMP>/bridgeguard-contract-2856609606899393424/baseline-cache",
+                "-F",
+                "<PROJECT>/fixtures/importer-probe/out/ios-simulator/baseline",
+                "<TMP>/bridgeguard-contract-2856609606899393424/baseline-import.swift"
+            ],
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "",
+            "executionError": null
+        },
+        "baselineCompile": {
+            "command": [
+                "xcrun",
+                "swiftc",
+                "-typecheck",
+                "-target",
+                "arm64-apple-ios15.0-simulator",
+                "-sdk",
+                "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+                "-module-cache-path",
+                "<TMP>/bridgeguard-contract-2856609606899393424/baseline-cache",
+                "-F",
+                "<PROJECT>/fixtures/importer-probe/out/ios-simulator/baseline",
+                "<TMP>/bridgeguard-contract-2856609606899393424/fixtures/Consumer.swift"
+            ],
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "",
+            "executionError": null
+        },
+        "candidateImport": {
+            "command": [
+                "xcrun",
+                "swiftc",
+                "-typecheck",
+                "-target",
+                "arm64-apple-ios15.0-simulator",
+                "-sdk",
+                "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+                "-module-cache-path",
+                "<TMP>/bridgeguard-contract-2856609606899393424/candidate-cache",
+                "-F",
+                "<PROJECT>/fixtures/importer-probe/out/ios-simulator/candidate",
+                "<TMP>/bridgeguard-contract-2856609606899393424/candidate-import.swift"
+            ],
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "",
+            "executionError": null
+        },
+        "candidateCompile": {
+            "command": [
+                "xcrun",
+                "swiftc",
+                "-typecheck",
+                "-target",
+                "arm64-apple-ios15.0-simulator",
+                "-sdk",
+                "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+                "-module-cache-path",
+                "<TMP>/bridgeguard-contract-2856609606899393424/candidate-cache",
+                "-F",
+                "<PROJECT>/fixtures/importer-probe/out/ios-simulator/candidate",
+                "<TMP>/bridgeguard-contract-2856609606899393424/fixtures/Consumer.swift"
+            ],
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "<TMP>/bridgeguard-contract-2856609606899393424/fixtures/Consumer.swift:4:13: error: value of type 'UserService' has no member 'lookup'\n2 | \n3 | func consumer(_ service: UserService) -> String {\n4 |     service.lookup(id: \"123\")\n  |             `- error: value of type 'UserService' has no member 'lookup'\n5 | }\n6 | \n",
+            "executionError": null
+        }
+    }
+}

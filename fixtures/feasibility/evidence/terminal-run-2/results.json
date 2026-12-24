@@ -1,0 +1,190 @@
+{
+  "commands": {
+    "baseline-abi-update": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/terminal-run-2/projects/baseline",
+        "updateKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 6.797,
+      "exitCode": 1,
+      "stderr": "logs/baseline-abi-update.stderr",
+      "stdout": "logs/baseline-abi-update.stdout"
+    },
+    "baseline-framework": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/terminal-run-2/projects/baseline",
+        "linkReleaseFrameworkIosSimulatorArm64"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 6.985,
+      "exitCode": 1,
+      "stderr": "logs/baseline-framework.stderr",
+      "stdout": "logs/baseline-framework.stdout"
+    },
+    "clang-version": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "--version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.128,
+      "exitCode": 0,
+      "stderr": "logs/clang-version.stderr",
+      "stdout": "logs/clang-version.stdout"
+    },
+    "find-clang": {
+      "command": [
+        "xcrun",
+        "--find",
+        "clang"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.012,
+      "exitCode": 0,
+      "stderr": "logs/find-clang.stderr",
+      "stdout": "logs/find-clang.stdout"
+    },
+    "find-swift-api-digester": {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-api-digester"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.009,
+      "exitCode": 0,
+      "stderr": "logs/find-swift-api-digester.stderr",
+      "stdout": "logs/find-swift-api-digester.stdout"
+    },
+    "find-swift-symbolgraph-extract": {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-symbolgraph-extract"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.008,
+      "exitCode": 0,
+      "stderr": "logs/find-swift-symbolgraph-extract.stderr",
+      "stdout": "logs/find-swift-symbolgraph-extract.stdout"
+    },
+    "gradle-version": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.6,
+      "exitCode": 0,
+      "stderr": "logs/gradle-version.stderr",
+      "stdout": "logs/gradle-version.stdout"
+    },
+    "java-version": {
+      "command": [
+        "/Applications/PyCharm.app/Contents/jbr/Contents/Home/bin/java",
+        "-version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.122,
+      "exitCode": 0,
+      "stderr": "logs/java-version.stderr",
+      "stdout": "logs/java-version.stdout"
+    },
+    "macos-version": {
+      "command": [
+        "sw_vers"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.018,
+      "exitCode": 0,
+      "stderr": "logs/macos-version.stderr",
+      "stdout": "logs/macos-version.stdout"
+    },
+    "simulator-sdk": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.01,
+      "exitCode": 0,
+      "stderr": "logs/simulator-sdk.stderr",
+      "stdout": "logs/simulator-sdk.stdout"
+    },
+    "swift-version": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "--version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.385,
+      "exitCode": 0,
+      "stderr": "logs/swift-version.stderr",
+      "stdout": "logs/swift-version.stdout"
+    },
+    "uname": {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.004,
+      "exitCode": 0,
+      "stderr": "logs/uname.stderr",
+      "stdout": "logs/uname.stdout"
+    },
+    "xcode-sdks": {
+      "command": [
+        "xcodebuild",
+        "-showsdks"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.275,
+      "exitCode": 0,
+      "stderr": "logs/xcode-sdks.stderr",
+      "stdout": "logs/xcode-sdks.stdout"
+    },
+    "xcode-version": {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.329,
+      "exitCode": 0,
+      "stderr": "logs/xcode-version.stderr",
+      "stdout": "logs/xcode-version.stdout"
+    }
+  },
+  "consumerSha256": "22296b265fa4bc0027e4750d6ec66db890158659f66c53729574572940829445",
+  "expectedGradleVersion": "8.14.3",
+  "kotlinVersion": "2.3.21",
+  "preflight": {
+    "ready": true,
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk"
+  },
+  "scenarios": {
+    "baseline": {
+      "status": "INCONCLUSIVE"
+    }
+  },
+  "status": "INCONCLUSIVE",
+  "target": "arm64-apple-ios15.0-simulator"
+}

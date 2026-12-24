@@ -1,0 +1,444 @@
+{
+  "target": "arm64-apple-macosx15.0",
+  "developerDir": "/Library/Developer/CommandLineTools",
+  "commands": [
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "exitCode": 0,
+      "stdout": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk\n",
+      "stderr": "",
+      "elapsedSeconds": 0.009
+    },
+    {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple Swift version 6.1 (swiftlang-6.1.0.110.21 clang-1700.0.13.3)\nTarget: arm64-apple-macosx15.0\n",
+      "stderr": "swift-driver version: 1.120.5 ",
+      "elapsedSeconds": 0.19
+    },
+    {
+      "command": [
+        "xcrun",
+        "clang",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "stderr": "",
+      "elapsedSeconds": 0.02
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "exitCode": 0,
+      "stdout": "15.4\n",
+      "stderr": "",
+      "elapsedSeconds": 0.008
+    },
+    {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline/swift-cache",
+        "<PROJECT>/fixtures/importer-probe/swift/Consumer.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsedSeconds": 36.335
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift-api-digester",
+        "-dump-sdk",
+        "-abort-on-module-fail",
+        "-module",
+        "BridgeSample",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline/swift-cache",
+        "-o",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline/digester.json"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsedSeconds": 0.201
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift-symbolgraph-extract",
+        "-module-name",
+        "BridgeSample",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline/swift-cache",
+        "-output-dir",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline/graphs",
+        "-minimum-access-level",
+        "public"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsedSeconds": 0.131
+    },
+    {
+      "command": [
+        "xcrun",
+        "clang",
+        "-x",
+        "objective-c",
+        "-fsyntax-only",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline",
+        "-Xclang",
+        "-ast-dump=json",
+        "-Xclang",
+        "-ast-dump-filter=BGUserService",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline/BridgeSample.framework/Headers/BridgeSample.h"
+      ],
+      "exitCode": 0,
+      "stdout": "Written to baseline/clang.json (7318 bytes)",
+      "stderr": "",
+      "elapsedSeconds": 0.239
+    },
+    {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate/swift-cache",
+        "<PROJECT>/fixtures/importer-probe/swift/Consumer.swift"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "<PROJECT>/fixtures/importer-probe/swift/Consumer.swift:4:13: error: value of type 'UserService' has no member 'lookup'\n2 | \n3 | func consumer(_ service: UserService) -> String {\n4 |     service.lookup(id: \"123\")\n  |             `- error: value of type 'UserService' has no member 'lookup'\n5 | }\n6 | \n",
+      "elapsedSeconds": 36.524
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift-api-digester",
+        "-dump-sdk",
+        "-abort-on-module-fail",
+        "-module",
+        "BridgeSample",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate/swift-cache",
+        "-o",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate/digester.json"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsedSeconds": 0.178
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift-symbolgraph-extract",
+        "-module-name",
+        "BridgeSample",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate/swift-cache",
+        "-output-dir",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate/graphs",
+        "-minimum-access-level",
+        "public"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsedSeconds": 0.126
+    },
+    {
+      "command": [
+        "xcrun",
+        "clang",
+        "-x",
+        "objective-c",
+        "-fsyntax-only",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-F",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate",
+        "-Xclang",
+        "-ast-dump=json",
+        "-Xclang",
+        "-ast-dump-filter=BGUserService",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate/BridgeSample.framework/Headers/BridgeSample.h"
+      ],
+      "exitCode": 0,
+      "stdout": "Written to candidate/clang.json (7319 bytes)",
+      "stderr": "",
+      "elapsedSeconds": 0.245
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift-api-digester",
+        "-diagnose-sdk",
+        "-input-paths",
+        "<PROJECT>/fixtures/importer-probe/out/verified/baseline/digester.json",
+        "-input-paths",
+        "<PROJECT>/fixtures/importer-probe/out/verified/candidate/digester.json",
+        "-compiler-style-diags"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "\n/* Generic Signature Changes */\n\n/* RawRepresentable Changes */\n\n/* Removed Decls */\n\n/* Moved Decls */\n\n/* Renamed Decls */\nAPI breakage: func UserService.lookup(id:) has been renamed to func find(id:)\n\n/* Type Changes */\n\n/* Decl Attribute changes */\n\n/* Fixed-layout Type Changes */\n\n/* Protocol Conformance Change */\n\n/* Protocol Requirement Change */\n\n/* Class Inheritance Change */\n\n/* Others */\n",
+      "elapsedSeconds": 0.061
+    }
+  ],
+  "variants": {
+    "baseline": {
+      "typecheckExit": 0,
+      "digesterExit": 0,
+      "symbolgraphExit": 0,
+      "clangExit": 0,
+      "digesterDeclarations": [
+        {
+          "name": "UserService",
+          "kind": "TypeDecl",
+          "usr": "c:objc(cs)BGUserService"
+        },
+        {
+          "name": "init()",
+          "kind": "Constructor",
+          "usr": "c:objc(cs)BGUserService(im)init"
+        },
+        {
+          "name": "lookup(id:)",
+          "kind": "Function",
+          "usr": "c:objc(cs)BGUserService(im)lookupId:"
+        },
+        {
+          "name": "name",
+          "kind": "Var",
+          "usr": "c:objc(cs)BGUserService(py)name"
+        },
+        {
+          "name": "nickname",
+          "kind": "Var",
+          "usr": "c:objc(cs)BGUserService(py)nickname"
+        }
+      ],
+      "symbols": [
+        {
+          "title": "nickname",
+          "precise": "c:objc(cs)BGUserService(py)nickname",
+          "kind": "swift.property",
+          "declaration": "var nickname: String? { get set }"
+        },
+        {
+          "title": "UserService",
+          "precise": "c:objc(cs)BGUserService",
+          "kind": "swift.class",
+          "declaration": "class UserService"
+        },
+        {
+          "title": "lookup(id:)",
+          "precise": "c:objc(cs)BGUserService(im)lookupId:",
+          "kind": "swift.method",
+          "declaration": "func lookup(id identifier: String) -> String"
+        },
+        {
+          "title": "name",
+          "precise": "c:objc(cs)BGUserService(py)name",
+          "kind": "swift.property",
+          "declaration": "var name: String { get }"
+        },
+        {
+          "title": "init()",
+          "precise": "c:objc(cs)BGUserService(im)init",
+          "kind": "swift.init",
+          "declaration": "init()"
+        }
+      ],
+      "clangDeclaration": {
+        "class": "BGUserService",
+        "methods": [
+          {
+            "selector": "init",
+            "swiftNameAttributes": [
+              "swift_name(\"init()\")"
+            ]
+          },
+          {
+            "selector": "lookupId:",
+            "swiftNameAttributes": [
+              "swift_name(\"lookup(id:)\")"
+            ]
+          },
+          {
+            "selector": "name",
+            "swiftNameAttributes": []
+          },
+          {
+            "selector": "nickname",
+            "swiftNameAttributes": []
+          },
+          {
+            "selector": "setNickname:",
+            "swiftNameAttributes": []
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "typecheckExit": 1,
+      "digesterExit": 0,
+      "symbolgraphExit": 0,
+      "clangExit": 0,
+      "digesterDeclarations": [
+        {
+          "name": "UserService",
+          "kind": "TypeDecl",
+          "usr": "c:objc(cs)BGUserService"
+        },
+        {
+          "name": "init()",
+          "kind": "Constructor",
+          "usr": "c:objc(cs)BGUserService(im)init"
+        },
+        {
+          "name": "find(id:)",
+          "kind": "Function",
+          "usr": "c:objc(cs)BGUserService(im)lookupId:"
+        },
+        {
+          "name": "name",
+          "kind": "Var",
+          "usr": "c:objc(cs)BGUserService(py)name"
+        },
+        {
+          "name": "nickname",
+          "kind": "Var",
+          "usr": "c:objc(cs)BGUserService(py)nickname"
+        }
+      ],
+      "symbols": [
+        {
+          "title": "nickname",
+          "precise": "c:objc(cs)BGUserService(py)nickname",
+          "kind": "swift.property",
+          "declaration": "var nickname: String? { get set }"
+        },
+        {
+          "title": "UserService",
+          "precise": "c:objc(cs)BGUserService",
+          "kind": "swift.class",
+          "declaration": "class UserService"
+        },
+        {
+          "title": "find(id:)",
+          "precise": "c:objc(cs)BGUserService(im)lookupId:",
+          "kind": "swift.method",
+          "declaration": "func find(id identifier: String) -> String"
+        },
+        {
+          "title": "init()",
+          "precise": "c:objc(cs)BGUserService(im)init",
+          "kind": "swift.init",
+          "declaration": "init()"
+        },
+        {
+          "title": "name",
+          "precise": "c:objc(cs)BGUserService(py)name",
+          "kind": "swift.property",
+          "declaration": "var name: String { get }"
+        }
+      ],
+      "clangDeclaration": {
+        "class": "BGUserService",
+        "methods": [
+          {
+            "selector": "init",
+            "swiftNameAttributes": [
+              "swift_name(\"init()\")"
+            ]
+          },
+          {
+            "selector": "lookupId:",
+            "swiftNameAttributes": [
+              "swift_name(\"find(id:)\")"
+            ]
+          },
+          {
+            "selector": "name",
+            "swiftNameAttributes": []
+          },
+          {
+            "selector": "nickname",
+            "swiftNameAttributes": []
+          },
+          {
+            "selector": "setNickname:",
+            "swiftNameAttributes": []
+          }
+        ]
+      }
+    }
+  },
+  "digesterDiagnosisExit": 0,
+  "expectedConsumerFailureObserved": true
+}

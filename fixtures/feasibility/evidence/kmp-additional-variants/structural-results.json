@@ -1,0 +1,110 @@
+[
+  {
+    "variant": "argument-label",
+    "exit": 3,
+    "status": "INCONCLUSIVE",
+    "findings": [
+      {
+        "ruleId": "BG001",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUserService(im)getUserId:"
+      },
+      {
+        "ruleId": "BG010",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUserService(im)getUserUserId:"
+      }
+    ]
+  },
+  {
+    "variant": "hidden-export",
+    "exit": 3,
+    "status": "INCONCLUSIVE",
+    "findings": [
+      {
+        "ruleId": "BG001",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUserService(im)visibleFeature"
+      }
+    ]
+  },
+  {
+    "variant": "nullability",
+    "exit": 3,
+    "status": "POTENTIAL_BREAKING",
+    "findings": [
+      {
+        "ruleId": "BG005",
+        "severity": "POTENTIAL_BREAKING",
+        "identity": "c:objc(cs)SharedUserService(im)getUserId:"
+      }
+    ]
+  },
+  {
+    "variant": "name-collision",
+    "exit": 3,
+    "status": "POTENTIAL_BREAKING",
+    "findings": [
+      {
+        "ruleId": "BG001",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser(py)displayName"
+      },
+      {
+        "ruleId": "BG001",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser(py)id"
+      },
+      {
+        "ruleId": "BG004",
+        "severity": "POTENTIAL_BREAKING",
+        "identity": "c:objc(cs)SharedUserService(im)getUserId:"
+      },
+      {
+        "ruleId": "BG004",
+        "severity": "POTENTIAL_BREAKING",
+        "identity": "c:objc(cs)SharedUserService(im)optionalUserId:"
+      },
+      {
+        "ruleId": "BG004",
+        "severity": "POTENTIAL_BREAKING",
+        "identity": "c:objc(pl)SharedUserRepository(im)findId:"
+      },
+      {
+        "ruleId": "BG008",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser(im)initWithId:displayName:"
+      },
+      {
+        "ruleId": "BG010",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser(im)initWithSerial:"
+      },
+      {
+        "ruleId": "BG015",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser(py)serial"
+      },
+      {
+        "ruleId": "BG015",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser_"
+      },
+      {
+        "ruleId": "BG015",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser_(im)initWithId:displayName:"
+      },
+      {
+        "ruleId": "BG015",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser_(py)displayName"
+      },
+      {
+        "ruleId": "BG015",
+        "severity": "UNKNOWN",
+        "identity": "c:objc(cs)SharedUser_(py)id"
+      }
+    ]
+  }
+]

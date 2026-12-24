@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "scope": "Five actual independent Kotlin/Native 2.3.21 Swift-regressing mutations, validated by unchanged source against both frameworks; all are positive scenarios",
+  "toolchain": {
+    "gradle": "8.14.3",
+    "kotlin": "2.3.21",
+    "jdk": "21.0.5",
+    "xcode": "26.3",
+    "swift": "6.2.4",
+    "sdk": "iOS Simulator 26.2",
+    "target": "arm64-apple-ios15.0-simulator"
+  },
+  "scenarios": [
+    {
+      "scenario": "exported-name",
+      "actualSwiftConsumerLabel": "BREAKING",
+      "kotlinAbiCheckExit": 0,
+      "kotlinAbiDumpDiffExit": 0,
+      "kotlinAbiDifferenceObserved": false,
+      "rawHeaderDiffExit": 1,
+      "swiftApiDigesterCompareExit": 0,
+      "swiftApiDigesterDiagnostics": [
+        "(Shared.h): Func UserService.getUser(id:) has been renamed to Func lookupUser(id:)"
+      ],
+      "bridgeguardStructuralStatus": "BREAKING",
+      "bridgeguardContractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "bridgeguardRules": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING"
+        }
+      ],
+      "bridgeguardSupportedDeclarations": {
+        "baseline": 83,
+        "candidate": 83
+      },
+      "elapsedSeconds": {
+        "frameworkBuild": 21.24,
+        "kotlinAbiCheck": 8.742,
+        "swiftConsumer": 0.934,
+        "symbolGraph": 25.74,
+        "digesterDump": 25.831,
+        "headerDiff": 0.01
+      }
+    },
+    {
+      "scenario": "argument-label",
+      "actualSwiftConsumerLabel": "BREAKING",
+      "kotlinAbiCheckExit": 0,
+      "kotlinAbiDumpDiffExit": 0,
+      "kotlinAbiDifferenceObserved": false,
+      "rawHeaderDiffExit": 1,
+      "swiftApiDigesterCompareExit": 0,
+      "swiftApiDigesterDiagnostics": [
+        "(Shared.h): Func UserService.getUser(id:) has ObjC name change from getUserId: to getUserUserId:",
+        "(Shared.h): Func UserService.getUser(id:) has been renamed to Func getUser(userId:)"
+      ],
+      "bridgeguardStructuralStatus": "INCONCLUSIVE",
+      "bridgeguardContractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "bridgeguardRules": [
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG010",
+          "severity": "UNKNOWN"
+        }
+      ],
+      "bridgeguardSupportedDeclarations": {
+        "baseline": 83,
+        "candidate": 83
+      },
+      "elapsedSeconds": {
+        "frameworkBuild": 21.102,
+        "kotlinAbiCheck": 9.463,
+        "swiftConsumer": 0.95,
+        "symbolGraph": 25.997,
+        "digesterDump": 25.988,
+        "headerDiff": 0.007
+      }
+    },
+    {
+      "scenario": "hidden-export",
+      "actualSwiftConsumerLabel": "BREAKING",
+      "kotlinAbiCheckExit": 0,
+      "kotlinAbiDumpDiffExit": 0,
+      "kotlinAbiDifferenceObserved": false,
+      "rawHeaderDiffExit": 1,
+      "swiftApiDigesterCompareExit": 0,
+      "swiftApiDigesterDiagnostics": [
+        "(Shared.h): Func UserService.visibleFeature() has been removed"
+      ],
+      "bridgeguardStructuralStatus": "INCONCLUSIVE",
+      "bridgeguardContractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "bridgeguardRules": [
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        }
+      ],
+      "bridgeguardSupportedDeclarations": {
+        "baseline": 83,
+        "candidate": 82
+      },
+      "elapsedSeconds": {
+        "frameworkBuild": 20.655,
+        "kotlinAbiCheck": 9.289,
+        "swiftConsumer": 0.969,
+        "symbolGraph": 25.781,
+        "digesterDump": 25.901,
+        "headerDiff": 0.009
+      }
+    },
+    {
+      "scenario": "nullability",
+      "actualSwiftConsumerLabel": "BREAKING",
+      "kotlinAbiCheckExit": 1,
+      "kotlinAbiDumpDiffExit": 1,
+      "kotlinAbiDifferenceObserved": true,
+      "rawHeaderDiffExit": 1,
+      "swiftApiDigesterCompareExit": 0,
+      "swiftApiDigesterDiagnostics": [
+        "(Shared.h): Func UserService.getUser(id:) has return type change from Shared.User to Shared.User?"
+      ],
+      "bridgeguardStructuralStatus": "POTENTIAL_BREAKING",
+      "bridgeguardContractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "bridgeguardRules": [
+        {
+          "id": "BG005",
+          "severity": "POTENTIAL_BREAKING"
+        }
+      ],
+      "bridgeguardSupportedDeclarations": {
+        "baseline": 83,
+        "candidate": 83
+      },
+      "elapsedSeconds": {
+        "frameworkBuild": 20.74,
+        "kotlinAbiCheck": 10.686,
+        "swiftConsumer": 0.958,
+        "symbolGraph": 26.143,
+        "digesterDump": 25.288,
+        "headerDiff": 0.005
+      }
+    },
+    {
+      "scenario": "name-collision",
+      "actualSwiftConsumerLabel": "BREAKING",
+      "kotlinAbiCheckExit": 1,
+      "kotlinAbiDumpDiffExit": 1,
+      "kotlinAbiDifferenceObserved": true,
+      "rawHeaderDiffExit": 1,
+      "swiftApiDigesterCompareExit": 0,
+      "swiftApiDigesterDiagnostics": [
+        "(Shared.h): Constructor User.init(id:displayName:) has been removed",
+        "(Shared.h): Var User.displayName has been removed",
+        "(Shared.h): Var User.id has been removed",
+        "(Shared.h): Func UserRepository.find(id:) has return type change from Shared.User? to Shared.User_?",
+        "(Shared.h): Func UserService.getUser(id:) has return type change from Shared.User to Shared.User_",
+        "(Shared.h): Func UserService.optionalUser(id:) has return type change from Shared.User? to Shared.User_?"
+      ],
+      "bridgeguardStructuralStatus": "POTENTIAL_BREAKING",
+      "bridgeguardContractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "bridgeguardRules": [
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING"
+        },
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING"
+        },
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG010",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        }
+      ],
+      "bridgeguardSupportedDeclarations": {
+        "baseline": 83,
+        "candidate": 86
+      },
+      "elapsedSeconds": {
+        "frameworkBuild": 21.285,
+        "kotlinAbiCheck": 34.295,
+        "swiftConsumer": 0.948,
+        "symbolGraph": 56.056,
+        "digesterDump": 26.042,
+        "headerDiff": 0.03
+      }
+    }
+  ],
+  "counts": {
+    "actualSwiftRegressions": 5,
+    "kotlinAbiGapReproduced": 3,
+    "kotlinAbiDifferenceObserved": 2,
+    "bridgeguardConfirmedConsumerFailures": 5,
+    "bridgeguardStructuralBreaking": 1,
+    "bridgeguardStructuralPotentialBreaking": 2,
+    "bridgeguardStructuralInconclusive": 2,
+    "rawHeaderDiffChanged": 5,
+    "digesterReportedChanges": 5
+  },
+  "limitations": "All five scenarios are confirmed source regressions. This set measures detection/abstention of those positives only. False positives, precision, specificity and general-world accuracy cannot be estimated without independently labeled compatible scenarios. Kotlin ABI difference is a change to Kotlin ABI, not necessarily detection of the specific Swift regression. Structural findings are distinct from confirmed consumer source failures."
+}

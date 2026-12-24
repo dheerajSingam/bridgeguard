@@ -1,0 +1,118 @@
+{
+  "experiment": "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants",
+  "checks": [
+    {
+      "scenario": "argument-label",
+      "status": "VERIFIED",
+      "expectedContract": "CONFIRMED_INCOMPATIBILITY",
+      "contract": "CONFIRMED_INCOMPATIBILITY",
+      "structuralStatus": "INCONCLUSIVE",
+      "rules": [
+        "BG001",
+        "BG010"
+      ],
+      "exitCode": 1,
+      "command": [
+        "<PROJECT>/bridgeguard",
+        "check",
+        "--old",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--new",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--fixtures",
+        "<PROJECT>/fixtures/feasibility/swift",
+        "--format",
+        "json",
+        "--report",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/bridgeguard-cli-verification-4xjyvp3u/argument-label.json"
+      ]
+    },
+    {
+      "scenario": "hidden-export",
+      "status": "VERIFIED",
+      "expectedContract": "CONFIRMED_INCOMPATIBILITY",
+      "contract": "CONFIRMED_INCOMPATIBILITY",
+      "structuralStatus": "INCONCLUSIVE",
+      "rules": [
+        "BG001"
+      ],
+      "exitCode": 1,
+      "command": [
+        "<PROJECT>/bridgeguard",
+        "check",
+        "--old",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--new",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--fixtures",
+        "<PROJECT>/fixtures/feasibility/swift",
+        "--format",
+        "json",
+        "--report",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/bridgeguard-cli-verification-4xjyvp3u/hidden-export.json"
+      ]
+    },
+    {
+      "scenario": "name-collision",
+      "status": "VERIFIED",
+      "expectedContract": "CONFIRMED_INCOMPATIBILITY",
+      "contract": "CONFIRMED_INCOMPATIBILITY",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "rules": [
+        "BG001",
+        "BG001",
+        "BG004",
+        "BG004",
+        "BG004",
+        "BG008",
+        "BG010",
+        "BG015",
+        "BG015",
+        "BG015",
+        "BG015",
+        "BG015"
+      ],
+      "exitCode": 1,
+      "command": [
+        "<PROJECT>/bridgeguard",
+        "check",
+        "--old",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--new",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--fixtures",
+        "<PROJECT>/fixtures/feasibility/swift",
+        "--format",
+        "json",
+        "--report",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/bridgeguard-cli-verification-4xjyvp3u/name-collision.json"
+      ]
+    },
+    {
+      "scenario": "nullability",
+      "status": "VERIFIED",
+      "expectedContract": "CONFIRMED_INCOMPATIBILITY",
+      "contract": "CONFIRMED_INCOMPATIBILITY",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "rules": [
+        "BG005"
+      ],
+      "exitCode": 1,
+      "command": [
+        "<PROJECT>/bridgeguard",
+        "check",
+        "--old",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--new",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--fixtures",
+        "<PROJECT>/fixtures/feasibility/swift",
+        "--format",
+        "json",
+        "--report",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/bridgeguard-cli-verification-4xjyvp3u/nullability.json"
+      ]
+    }
+  ],
+  "verified": true
+}

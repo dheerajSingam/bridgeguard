@@ -1,0 +1,11 @@
+--- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/Shared.h	2026-12-24 22:25:50
++++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/Shared.h	2026-12-24 22:30:30
+@@ -195,7 +195,7 @@
+ + (instancetype)new __attribute__((availability(swift, unavailable, message="use object initializers instead")));
+ - (NSString *)describeNumber:(int32_t)number __attribute__((swift_name("describe(number:)")));
+ - (NSString *)describeValue:(NSString *)value __attribute__((swift_name("describe(value:)")));
+-- (SharedUser *)getUserId:(NSString *)id __attribute__((swift_name("getUser(id:)")));
++- (SharedUser * _Nullable)getUserId:(NSString *)id __attribute__((swift_name("getUser(id:)")));
+ - (SharedUser * _Nullable)optionalUserId:(NSString *)id __attribute__((swift_name("optionalUser(id:)")));
+ - (NSString *)visibleFeature __attribute__((swift_name("visibleFeature()")));
+ @property BOOL active __attribute__((swift_name("active")));

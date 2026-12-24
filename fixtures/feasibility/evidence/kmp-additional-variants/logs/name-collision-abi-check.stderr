@@ -1,0 +1,49 @@
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':checkKotlinAbi'.
+> ABI check failed for project bridgeguard-feasibility
+  
+  
+  <<<ABI has changed>>>
+  --- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/api/bridgeguard-feasibility.api
+  +++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/kotlin/abi-legacy/bridgeguard-feasibility.api
+  @@ -1,3 +1,8 @@
+  +public final class bridgeguard/another/User {
+  +	public fun <init> (I)V
+  +	public final fun getSerial ()I
+  +}
+  +
+   public final class bridgeguard/sample/ApiKt {
+   	public static final fun currentRegion ()Lbridgeguard/sample/Region;
+   }
+  
+  
+  <<<ABI has changed>>>
+  --- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/api/bridgeguard-feasibility.klib.api
+  +++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/kotlin/abi-legacy/bridgeguard-feasibility.klib.api
+  @@ -21,6 +21,13 @@
+       abstract fun find(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserRepository.find|find(kotlin.String){}[0]
+   }
+   
+  +final class bridgeguard.another/User { // bridgeguard.another/User|null[0]
+  +    constructor <init>(kotlin/Int) // bridgeguard.another/User.<init>|<init>(kotlin.Int){}[0]
+  +
+  +    final val serial // bridgeguard.another/User.serial|{}serial[0]
+  +        final fun <get-serial>(): kotlin/Int // bridgeguard.another/User.serial.<get-serial>|<get-serial>(){}[0]
+  +}
+  +
+   final class bridgeguard.sample/User { // bridgeguard.sample/User|null[0]
+       constructor <init>(kotlin/String, kotlin/String?) // bridgeguard.sample/User.<init>|<init>(kotlin.String;kotlin.String?){}[0]
+   
+  
+  You can run ':updateKotlinAbi' task to create or overwrite reference ABI declarations
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 16m 18s

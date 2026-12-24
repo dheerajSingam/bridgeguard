@@ -1,0 +1,81 @@
+name: Phase 0 feasibility
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test evidence collector
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Test symbol identity analysis
+        run: python3 -m unittest discover -s fixtures/importer-probe -p 'test_*.py' -v
+      - name: Test KMP experiment preparation
+        run: python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
+      - name: Test JVM artifact resolution
+        run: artifact-resolver/test.sh
+
+  kmp-ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+          cache-disabled: true
+      - name: Verify host and selected Xcode
+        run: |
+          test "$(uname -m)" = arm64
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-path
+      - name: Exercise Swift importer on iOS simulator
+        run: |
+          python3 fixtures/importer-probe/run.py --platform ios-simulator --output fixtures/importer-probe/out/ci
+          python3 fixtures/importer-probe/analyze.py fixtures/importer-probe/out/ci/baseline/graphs fixtures/importer-probe/out/ci/candidate/graphs
+      - name: Build and compare actual Kotlin frameworks
+        run: python3 fixtures/feasibility/run.py --output fixtures/feasibility/build/ci
+      - name: Resolve compiler-built XCFramework
+        if: ${{ !cancelled() }}
+        run: |
+          fixtures/importer-probe/build-xcframework.sh fixtures/importer-probe/out/ci-xcframework
+          artifact-resolver/test.sh fixtures/importer-probe/out/ci-xcframework/BridgeSample.xcframework
+      - name: Upload experiment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kmp-feasibility-evidence
+          path: |
+            fixtures/importer-probe/out/ci/results.json
+            fixtures/importer-probe/out/ci/**/digester.json
+            fixtures/importer-probe/out/ci/**/graphs/*.json
+            fixtures/importer-probe/out/ci/**/clang.json
+            fixtures/feasibility/build/ci/results.json
+            fixtures/feasibility/build/ci/logs/
+            fixtures/feasibility/build/ci/extraction/**/Shared.h
+            fixtures/feasibility/build/ci/extraction/**/digester.json
+            fixtures/feasibility/build/ci/extraction/**/symbolgraph/*.json
+            fixtures/feasibility/build/ci/projects/**/api/**
+          if-no-files-found: warn

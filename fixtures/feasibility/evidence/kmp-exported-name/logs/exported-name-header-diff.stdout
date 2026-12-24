@@ -1,0 +1,11 @@
+--- <PROJECT>/fixtures/feasibility/build/terminal-run-20261224-184023-xit6nn14/extraction/baseline/Shared.h	2026-12-24 18:41:21
++++ <PROJECT>/fixtures/feasibility/build/terminal-run-20261224-184023-xit6nn14/extraction/exported-name/Shared.h	2026-12-24 18:43:02
+@@ -195,7 +195,7 @@
+ + (instancetype)new __attribute__((availability(swift, unavailable, message="use object initializers instead")));
+ - (NSString *)describeNumber:(int32_t)number __attribute__((swift_name("describe(number:)")));
+ - (NSString *)describeValue:(NSString *)value __attribute__((swift_name("describe(value:)")));
+-- (SharedUser *)getUserId:(NSString *)id __attribute__((swift_name("getUser(id:)")));
++- (SharedUser *)getUserId:(NSString *)id __attribute__((swift_name("lookupUser(id:)")));
+ - (SharedUser * _Nullable)optionalUserId:(NSString *)id __attribute__((swift_name("optionalUser(id:)")));
+ - (NSString *)visibleFeature __attribute__((swift_name("visibleFeature()")));
+ @property BOOL active __attribute__((swift_name("active")));

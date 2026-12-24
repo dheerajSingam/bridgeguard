@@ -1,0 +1,30 @@
+
+/* Generic Signature Changes */
+
+/* RawRepresentable Changes */
+
+/* Removed Decls */
+(Shared.h): Constructor User.init(id:displayName:) has been removed
+(Shared.h): Var User.displayName has been removed
+(Shared.h): Var User.id has been removed
+
+/* Moved Decls */
+
+/* Renamed Decls */
+
+/* Type Changes */
+(Shared.h): Func UserRepository.find(id:) has return type change from Shared.User? to Shared.User_?
+(Shared.h): Func UserService.getUser(id:) has return type change from Shared.User to Shared.User_
+(Shared.h): Func UserService.optionalUser(id:) has return type change from Shared.User? to Shared.User_?
+
+/* Decl Attribute changes */
+
+/* Fixed-layout Type Changes */
+
+/* Protocol Conformance Change */
+
+/* Protocol Requirement Change */
+
+/* Class Inheritance Change */
+
+/* Others */

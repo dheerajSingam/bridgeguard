@@ -1,0 +1,7 @@
+<PROJECT>/fixtures/feasibility/swift/Consumer.swift:7:29: error: value of type 'UserService' has no member 'visibleFeature'
+ 5 |     let _: String = user.id
+ 6 |     let _: User? = service.optionalUser(id: "missing")
+ 7 |     let _: String = service.visibleFeature()
+   |                             `- error: value of type 'UserService' has no member 'visibleFeature'
+ 8 |     service.active = false
+ 9 | }

@@ -1,0 +1,7 @@
+<PROJECT>/fixtures/feasibility/swift/Consumer.swift:4:30: error: value of type 'UserService' has no member 'getUser'
+ 2 | 
+ 3 | func checkExistingUsage(service: UserService) {
+ 4 |     let user: User = service.getUser(id: "42")
+   |                              `- error: value of type 'UserService' has no member 'getUser'
+ 5 |     let _: String = user.id
+ 6 |     let _: User? = service.optionalUser(id: "missing")

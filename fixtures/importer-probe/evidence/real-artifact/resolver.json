@@ -1,0 +1,9 @@
+{
+  "command": [
+    "<PROJECT>/artifact-resolver/test.sh",
+    "<PROJECT>/fixtures/importer-probe/out/real-artifact-verified/BridgeSample.framework"
+  ],
+  "exitCode": 0,
+  "stdout": "PASS standalone framework with unknown target evidence\nPASS simulator platform metadata\nPASS device standalone rejected\nPASS select simulator ARM64 slice from metadata\nPASS missing simulator slice\nPASS missing ARM64 architecture\nPASS ambiguous matching slices\nPASS duplicate slice identifiers\nPASS selected slice directory missing\nPASS unsupported static library slice\nPASS malformed plist\nPASS duplicate plist dictionary key\nPASS external entity attempt rejected\nPASS traversal path rejected\nPASS out-of-bundle symlink rejected\nPASS framework without module map\nPASS module map referencing missing header\nPASS multiple top-level modules explicitly unsupported\nPASS unclosed module map\nPASS declared module name, comments, public and private headers, spaces\nPASS invalid directory, unsupported extension and unsupported target\nPASS actual binary plist converted by macOS plutil\n22 artifact resolver scenarios passed\nResolved actual artifact: BridgeSample\nFramework: <PROJECT>/fixtures/importer-probe/out/real-artifact-verified/BridgeSample.framework\nHeader: <PROJECT>/fixtures/importer-probe/out/real-artifact-verified/BridgeSample.framework/Headers/BridgeSample.h\nTarget evidence: FRAMEWORK_PLATFORM_METADATA\n",
+  "stderr": ""
+}

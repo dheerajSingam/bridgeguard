@@ -1,0 +1,10 @@
+**/build/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+.gradle/
+.gradle-local/
+.konan-local/
+.kotlin/
+gradle-*/
+fixtures/importer-probe/out/

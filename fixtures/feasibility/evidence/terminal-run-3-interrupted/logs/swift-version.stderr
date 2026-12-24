@@ -1,0 +1,1 @@
+swift-driver version: 1.127.15 <unknown>:0: warning: using sysroot for 'iPhoneSimulator' but targeting 'MacOSX'

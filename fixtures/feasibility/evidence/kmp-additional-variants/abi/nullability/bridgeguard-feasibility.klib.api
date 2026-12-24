@@ -1,0 +1,49 @@
+// Klib ABI Dump
+// Targets: [iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <bridgeguard-feasibility>
+final enum class bridgeguard.sample/Region : kotlin/Enum<bridgeguard.sample/Region> { // bridgeguard.sample/Region|null[0]
+    enum entry NORTH // bridgeguard.sample/Region.NORTH|null[0]
+    enum entry SOUTH // bridgeguard.sample/Region.SOUTH|null[0]
+
+    final val entries // bridgeguard.sample/Region.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<bridgeguard.sample/Region> // bridgeguard.sample/Region.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): bridgeguard.sample/Region // bridgeguard.sample/Region.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<bridgeguard.sample/Region> // bridgeguard.sample/Region.values|values#static(){}[0]
+}
+
+abstract interface bridgeguard.sample/UserRepository { // bridgeguard.sample/UserRepository|null[0]
+    abstract fun find(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserRepository.find|find(kotlin.String){}[0]
+}
+
+final class bridgeguard.sample/User { // bridgeguard.sample/User|null[0]
+    constructor <init>(kotlin/String, kotlin/String?) // bridgeguard.sample/User.<init>|<init>(kotlin.String;kotlin.String?){}[0]
+
+    final val id // bridgeguard.sample/User.id|{}id[0]
+        final fun <get-id>(): kotlin/String // bridgeguard.sample/User.id.<get-id>|<get-id>(){}[0]
+
+    final var displayName // bridgeguard.sample/User.displayName|{}displayName[0]
+        final fun <get-displayName>(): kotlin/String? // bridgeguard.sample/User.displayName.<get-displayName>|<get-displayName>(){}[0]
+        final fun <set-displayName>(kotlin/String?) // bridgeguard.sample/User.displayName.<set-displayName>|<set-displayName>(kotlin.String?){}[0]
+}
+
+final class bridgeguard.sample/UserService { // bridgeguard.sample/UserService|null[0]
+    constructor <init>() // bridgeguard.sample/UserService.<init>|<init>(){}[0]
+
+    final var active // bridgeguard.sample/UserService.active|{}active[0]
+        final fun <get-active>(): kotlin/Boolean // bridgeguard.sample/UserService.active.<get-active>|<get-active>(){}[0]
+        final fun <set-active>(kotlin/Boolean) // bridgeguard.sample/UserService.active.<set-active>|<set-active>(kotlin.Boolean){}[0]
+
+    final fun describe(kotlin/Int): kotlin/String // bridgeguard.sample/UserService.describe|describe(kotlin.Int){}[0]
+    final fun describe(kotlin/String): kotlin/String // bridgeguard.sample/UserService.describe|describe(kotlin.String){}[0]
+    final fun getUser(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserService.getUser|getUser(kotlin.String){}[0]
+    final fun optionalUser(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserService.optionalUser|optionalUser(kotlin.String){}[0]
+    final fun visibleFeature(): kotlin/String // bridgeguard.sample/UserService.visibleFeature|visibleFeature(){}[0]
+}
+
+final fun bridgeguard.sample/currentRegion(): bridgeguard.sample/Region // bridgeguard.sample/currentRegion|currentRegion(){}[0]

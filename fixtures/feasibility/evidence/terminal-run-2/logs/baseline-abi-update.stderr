@@ -1,0 +1,26 @@
+e: file://<PROJECT>/fixtures/feasibility/build/terminal-run-2/projects/baseline/build.gradle.kts:20:9: Using 'variants: NamedDomainObjectContainer<AbiValidationMultiplatformVariantSpec>' is an error. Variants DSL was removed and is no longer supported.
+e: file://<PROJECT>/fixtures/feasibility/build/terminal-run-2/projects/baseline/build.gradle.kts:20:9: Using 'variants: NamedDomainObjectContainer<AbiValidationMultiplatformVariantSpec>' is an error. Variants DSL was removed and is no longer supported.
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '<PROJECT>/fixtures/feasibility/build/terminal-run-2/projects/baseline/build.gradle.kts' line: 20
+
+* What went wrong:
+Script compilation errors:
+
+  Line 20:         variants.named("main") {
+                   ^ Using 'variants: NamedDomainObjectContainer<AbiValidationMultiplatformVariantSpec>' is an error. Variants DSL was removed and is no longer supported.
+
+  Line 20:         variants.named("main") {
+                   ^ Using 'variants: NamedDomainObjectContainer<AbiValidationMultiplatformVariantSpec>' is an error. Variants DSL was removed and is no longer supported.
+
+2 errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 6s

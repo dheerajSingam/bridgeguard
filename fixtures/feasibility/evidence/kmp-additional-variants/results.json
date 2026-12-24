@@ -1,0 +1,1232 @@
+{
+  "commands": {
+    "argument-label-abi-check": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label",
+        "checkKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 9.463,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-abi-check.stderr",
+      "stdout": "logs/argument-label-abi-check.stdout"
+    },
+    "argument-label-abi-diff": {
+      "command": [
+        "diff",
+        "-ru",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/api"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.015,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-abi-diff.stderr",
+      "stdout": "logs/argument-label-abi-diff.stdout"
+    },
+    "argument-label-abi-update": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label",
+        "updateKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 6.96,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-abi-update.stderr",
+      "stdout": "logs/argument-label-abi-update.stdout"
+    },
+    "argument-label-clang-ast": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-x",
+        "objective-c-header",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/build/bin/iosSimulatorArm64/releaseFramework",
+        "-fmodules",
+        "-fmodules-cache-path=<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/cache-clang",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework/Headers/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.628,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-clang-ast.stderr",
+      "stdout": "logs/argument-label-clang-ast.stdout"
+    },
+    "argument-label-digester": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-api-digester",
+        "-dump-sdk",
+        "-module",
+        "Shared",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/cache-digester",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/digester.json"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 25.988,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-digester.stderr",
+      "stdout": "logs/argument-label-digester.stdout"
+    },
+    "argument-label-digester-compare": {
+      "command": [
+        "xcrun",
+        "swift-api-digester",
+        "-diagnose-sdk",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/digester.json",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/digester.json",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/digester-diagnostics.txt"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.061,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-digester-compare.stderr",
+      "stdout": "logs/argument-label-digester-compare.stdout"
+    },
+    "argument-label-framework": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label",
+        "linkReleaseFrameworkIosSimulatorArm64"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 21.102,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-framework.stderr",
+      "stdout": "logs/argument-label-framework.stdout"
+    },
+    "argument-label-header-diff": {
+      "command": [
+        "diff",
+        "-u",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/Shared.h",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.007,
+      "exitCode": 1,
+      "stderr": "logs/argument-label-header-diff.stderr",
+      "stdout": "logs/argument-label-header-diff.stdout"
+    },
+    "argument-label-swift-Consumer": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/cache-Consumer",
+        "<PROJECT>/fixtures/feasibility/swift/Consumer.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.95,
+      "exitCode": 1,
+      "stderr": "logs/argument-label-swift-Consumer.stderr",
+      "stdout": "logs/argument-label-swift-Consumer.stdout"
+    },
+    "argument-label-swift-ImportOnly": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/cache-ImportOnly",
+        "<PROJECT>/fixtures/feasibility/swift/ImportOnly.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.215,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-swift-ImportOnly.stderr",
+      "stdout": "logs/argument-label-swift-ImportOnly.stdout"
+    },
+    "argument-label-symbolgraph": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-symbolgraph-extract",
+        "-module-name",
+        "Shared",
+        "-minimum-access-level",
+        "public",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/argument-label/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/cache-symbolgraph",
+        "-output-dir",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/argument-label/symbolgraph"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 25.997,
+      "exitCode": 0,
+      "stderr": "logs/argument-label-symbolgraph.stderr",
+      "stdout": "logs/argument-label-symbolgraph.stdout"
+    },
+    "baseline-abi-check": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline",
+        "checkKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 7.397,
+      "exitCode": 0,
+      "stderr": "logs/baseline-abi-check.stderr",
+      "stdout": "logs/baseline-abi-check.stdout"
+    },
+    "baseline-abi-update": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline",
+        "updateKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 8.954,
+      "exitCode": 0,
+      "stderr": "logs/baseline-abi-update.stderr",
+      "stdout": "logs/baseline-abi-update.stdout"
+    },
+    "baseline-clang-ast": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-x",
+        "objective-c-header",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework",
+        "-fmodules",
+        "-fmodules-cache-path=<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/cache-clang",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework/Headers/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.603,
+      "exitCode": 0,
+      "stderr": "logs/baseline-clang-ast.stderr",
+      "stdout": "logs/baseline-clang-ast.stdout"
+    },
+    "baseline-digester": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-api-digester",
+        "-dump-sdk",
+        "-module",
+        "Shared",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/cache-digester",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/digester.json"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 27.255,
+      "exitCode": 0,
+      "stderr": "logs/baseline-digester.stderr",
+      "stdout": "logs/baseline-digester.stdout"
+    },
+    "baseline-framework": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline",
+        "linkReleaseFrameworkIosSimulatorArm64"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 24.039,
+      "exitCode": 0,
+      "stderr": "logs/baseline-framework.stderr",
+      "stdout": "logs/baseline-framework.stdout"
+    },
+    "baseline-swift-Consumer": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/cache-Consumer",
+        "<PROJECT>/fixtures/feasibility/swift/Consumer.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.027,
+      "exitCode": 0,
+      "stderr": "logs/baseline-swift-Consumer.stderr",
+      "stdout": "logs/baseline-swift-Consumer.stdout"
+    },
+    "baseline-swift-ImportOnly": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/cache-ImportOnly",
+        "<PROJECT>/fixtures/feasibility/swift/ImportOnly.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.902,
+      "exitCode": 0,
+      "stderr": "logs/baseline-swift-ImportOnly.stderr",
+      "stdout": "logs/baseline-swift-ImportOnly.stdout"
+    },
+    "baseline-symbolgraph": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-symbolgraph-extract",
+        "-module-name",
+        "Shared",
+        "-minimum-access-level",
+        "public",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/cache-symbolgraph",
+        "-output-dir",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/symbolgraph"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 27.994,
+      "exitCode": 0,
+      "stderr": "logs/baseline-symbolgraph.stderr",
+      "stdout": "logs/baseline-symbolgraph.stdout"
+    },
+    "clang-version": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "--version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.123,
+      "exitCode": 0,
+      "stderr": "logs/clang-version.stderr",
+      "stdout": "logs/clang-version.stdout"
+    },
+    "find-clang": {
+      "command": [
+        "xcrun",
+        "--find",
+        "clang"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.01,
+      "exitCode": 0,
+      "stderr": "logs/find-clang.stderr",
+      "stdout": "logs/find-clang.stdout"
+    },
+    "find-swift-api-digester": {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-api-digester"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.006,
+      "exitCode": 0,
+      "stderr": "logs/find-swift-api-digester.stderr",
+      "stdout": "logs/find-swift-api-digester.stdout"
+    },
+    "find-swift-symbolgraph-extract": {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-symbolgraph-extract"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.01,
+      "exitCode": 0,
+      "stderr": "logs/find-swift-symbolgraph-extract.stderr",
+      "stdout": "logs/find-swift-symbolgraph-extract.stdout"
+    },
+    "gradle-version": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.616,
+      "exitCode": 0,
+      "stderr": "logs/gradle-version.stderr",
+      "stdout": "logs/gradle-version.stdout"
+    },
+    "hidden-export-abi-check": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export",
+        "checkKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 9.289,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-abi-check.stderr",
+      "stdout": "logs/hidden-export-abi-check.stdout"
+    },
+    "hidden-export-abi-diff": {
+      "command": [
+        "diff",
+        "-ru",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/api"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.012,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-abi-diff.stderr",
+      "stdout": "logs/hidden-export-abi-diff.stdout"
+    },
+    "hidden-export-abi-update": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export",
+        "updateKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 6.845,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-abi-update.stderr",
+      "stdout": "logs/hidden-export-abi-update.stdout"
+    },
+    "hidden-export-clang-ast": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-x",
+        "objective-c-header",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework",
+        "-fmodules",
+        "-fmodules-cache-path=<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/cache-clang",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework/Headers/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.486,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-clang-ast.stderr",
+      "stdout": "logs/hidden-export-clang-ast.stdout"
+    },
+    "hidden-export-digester": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-api-digester",
+        "-dump-sdk",
+        "-module",
+        "Shared",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/cache-digester",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/digester.json"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 25.901,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-digester.stderr",
+      "stdout": "logs/hidden-export-digester.stdout"
+    },
+    "hidden-export-digester-compare": {
+      "command": [
+        "xcrun",
+        "swift-api-digester",
+        "-diagnose-sdk",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/digester.json",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/digester.json",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/digester-diagnostics.txt"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.061,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-digester-compare.stderr",
+      "stdout": "logs/hidden-export-digester-compare.stdout"
+    },
+    "hidden-export-framework": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export",
+        "linkReleaseFrameworkIosSimulatorArm64"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 20.655,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-framework.stderr",
+      "stdout": "logs/hidden-export-framework.stdout"
+    },
+    "hidden-export-header-diff": {
+      "command": [
+        "diff",
+        "-u",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/Shared.h",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.009,
+      "exitCode": 1,
+      "stderr": "logs/hidden-export-header-diff.stderr",
+      "stdout": "logs/hidden-export-header-diff.stdout"
+    },
+    "hidden-export-swift-Consumer": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/cache-Consumer",
+        "<PROJECT>/fixtures/feasibility/swift/Consumer.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.969,
+      "exitCode": 1,
+      "stderr": "logs/hidden-export-swift-Consumer.stderr",
+      "stdout": "logs/hidden-export-swift-Consumer.stdout"
+    },
+    "hidden-export-swift-ImportOnly": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/cache-ImportOnly",
+        "<PROJECT>/fixtures/feasibility/swift/ImportOnly.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.202,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-swift-ImportOnly.stderr",
+      "stdout": "logs/hidden-export-swift-ImportOnly.stdout"
+    },
+    "hidden-export-symbolgraph": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-symbolgraph-extract",
+        "-module-name",
+        "Shared",
+        "-minimum-access-level",
+        "public",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/cache-symbolgraph",
+        "-output-dir",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/symbolgraph"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 25.781,
+      "exitCode": 0,
+      "stderr": "logs/hidden-export-symbolgraph.stderr",
+      "stdout": "logs/hidden-export-symbolgraph.stdout"
+    },
+    "java-version": {
+      "command": [
+        "/Applications/PyCharm.app/Contents/jbr/Contents/Home/bin/java",
+        "-version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.13,
+      "exitCode": 0,
+      "stderr": "logs/java-version.stderr",
+      "stdout": "logs/java-version.stdout"
+    },
+    "macos-version": {
+      "command": [
+        "sw_vers"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.015,
+      "exitCode": 0,
+      "stderr": "logs/macos-version.stderr",
+      "stdout": "logs/macos-version.stdout"
+    },
+    "name-collision-abi-check": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision",
+        "checkKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 34.295,
+      "exitCode": 1,
+      "stderr": "logs/name-collision-abi-check.stderr",
+      "stdout": "logs/name-collision-abi-check.stdout"
+    },
+    "name-collision-abi-diff": {
+      "command": [
+        "diff",
+        "-ru",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/api"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.054,
+      "exitCode": 1,
+      "stderr": "logs/name-collision-abi-diff.stderr",
+      "stdout": "logs/name-collision-abi-diff.stdout"
+    },
+    "name-collision-abi-update": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision",
+        "updateKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 7.015,
+      "exitCode": 0,
+      "stderr": "logs/name-collision-abi-update.stderr",
+      "stdout": "logs/name-collision-abi-update.stdout"
+    },
+    "name-collision-clang-ast": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-x",
+        "objective-c-header",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/bin/iosSimulatorArm64/releaseFramework",
+        "-fmodules",
+        "-fmodules-cache-path=<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/cache-clang",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework/Headers/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.17,
+      "exitCode": 0,
+      "stderr": "logs/name-collision-clang-ast.stderr",
+      "stdout": "logs/name-collision-clang-ast.stdout"
+    },
+    "name-collision-digester": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-api-digester",
+        "-dump-sdk",
+        "-module",
+        "Shared",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/cache-digester",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/digester.json"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 26.042,
+      "exitCode": 0,
+      "stderr": "logs/name-collision-digester.stderr",
+      "stdout": "logs/name-collision-digester.stdout"
+    },
+    "name-collision-digester-compare": {
+      "command": [
+        "xcrun",
+        "swift-api-digester",
+        "-diagnose-sdk",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/digester.json",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/digester.json",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/digester-diagnostics.txt"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.269,
+      "exitCode": 0,
+      "stderr": "logs/name-collision-digester-compare.stderr",
+      "stdout": "logs/name-collision-digester-compare.stdout"
+    },
+    "name-collision-framework": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision",
+        "linkReleaseFrameworkIosSimulatorArm64"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 21.285,
+      "exitCode": 0,
+      "stderr": "logs/name-collision-framework.stderr",
+      "stdout": "logs/name-collision-framework.stdout"
+    },
+    "name-collision-header-diff": {
+      "command": [
+        "diff",
+        "-u",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/Shared.h",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.03,
+      "exitCode": 1,
+      "stderr": "logs/name-collision-header-diff.stderr",
+      "stdout": "logs/name-collision-header-diff.stdout"
+    },
+    "name-collision-swift-Consumer": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/cache-Consumer",
+        "<PROJECT>/fixtures/feasibility/swift/Consumer.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.948,
+      "exitCode": 1,
+      "stderr": "logs/name-collision-swift-Consumer.stderr",
+      "stdout": "logs/name-collision-swift-Consumer.stdout"
+    },
+    "name-collision-swift-ImportOnly": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/cache-ImportOnly",
+        "<PROJECT>/fixtures/feasibility/swift/ImportOnly.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.242,
+      "exitCode": 0,
+      "stderr": "logs/name-collision-swift-ImportOnly.stderr",
+      "stdout": "logs/name-collision-swift-ImportOnly.stdout"
+    },
+    "name-collision-symbolgraph": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-symbolgraph-extract",
+        "-module-name",
+        "Shared",
+        "-minimum-access-level",
+        "public",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/cache-symbolgraph",
+        "-output-dir",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/symbolgraph"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 56.056,
+      "exitCode": 0,
+      "stderr": "logs/name-collision-symbolgraph.stderr",
+      "stdout": "logs/name-collision-symbolgraph.stdout"
+    },
+    "nullability-abi-check": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability",
+        "checkKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 10.686,
+      "exitCode": 1,
+      "stderr": "logs/nullability-abi-check.stderr",
+      "stdout": "logs/nullability-abi-check.stdout"
+    },
+    "nullability-abi-diff": {
+      "command": [
+        "diff",
+        "-ru",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/api"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.048,
+      "exitCode": 1,
+      "stderr": "logs/nullability-abi-diff.stderr",
+      "stdout": "logs/nullability-abi-diff.stdout"
+    },
+    "nullability-abi-update": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability",
+        "updateKotlinAbi"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 8.354,
+      "exitCode": 0,
+      "stderr": "logs/nullability-abi-update.stderr",
+      "stdout": "logs/nullability-abi-update.stdout"
+    },
+    "nullability-clang-ast": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-x",
+        "objective-c-header",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/bin/iosSimulatorArm64/releaseFramework",
+        "-fmodules",
+        "-fmodules-cache-path=<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/cache-clang",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework/Headers/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.626,
+      "exitCode": 0,
+      "stderr": "logs/nullability-clang-ast.stderr",
+      "stdout": "logs/nullability-clang-ast.stdout"
+    },
+    "nullability-digester": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-api-digester",
+        "-dump-sdk",
+        "-module",
+        "Shared",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/cache-digester",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/digester.json"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 25.288,
+      "exitCode": 0,
+      "stderr": "logs/nullability-digester.stderr",
+      "stdout": "logs/nullability-digester.stdout"
+    },
+    "nullability-digester-compare": {
+      "command": [
+        "xcrun",
+        "swift-api-digester",
+        "-diagnose-sdk",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/digester.json",
+        "-input-paths",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/digester.json",
+        "-o",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/digester-diagnostics.txt"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.095,
+      "exitCode": 0,
+      "stderr": "logs/nullability-digester-compare.stderr",
+      "stdout": "logs/nullability-digester-compare.stdout"
+    },
+    "nullability-framework": {
+      "command": [
+        "<PROJECT>/gradle-8.14.3/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "-p",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability",
+        "linkReleaseFrameworkIosSimulatorArm64"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 20.74,
+      "exitCode": 0,
+      "stderr": "logs/nullability-framework.stderr",
+      "stdout": "logs/nullability-framework.stdout"
+    },
+    "nullability-header-diff": {
+      "command": [
+        "diff",
+        "-u",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/Shared.h",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/Shared.h"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.005,
+      "exitCode": 1,
+      "stderr": "logs/nullability-header-diff.stderr",
+      "stdout": "logs/nullability-header-diff.stdout"
+    },
+    "nullability-swift-Consumer": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/cache-Consumer",
+        "<PROJECT>/fixtures/feasibility/swift/Consumer.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.958,
+      "exitCode": 1,
+      "stderr": "logs/nullability-swift-Consumer.stderr",
+      "stdout": "logs/nullability-swift-Consumer.stdout"
+    },
+    "nullability-swift-ImportOnly": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/cache-ImportOnly",
+        "<PROJECT>/fixtures/feasibility/swift/ImportOnly.swift"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.293,
+      "exitCode": 0,
+      "stderr": "logs/nullability-swift-ImportOnly.stderr",
+      "stdout": "logs/nullability-swift-ImportOnly.stdout"
+    },
+    "nullability-symbolgraph": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swift-symbolgraph-extract",
+        "-module-name",
+        "Shared",
+        "-minimum-access-level",
+        "public",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/bin/iosSimulatorArm64/releaseFramework",
+        "-module-cache-path",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/cache-symbolgraph",
+        "-output-dir",
+        "<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/nullability/symbolgraph"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 26.143,
+      "exitCode": 0,
+      "stderr": "logs/nullability-symbolgraph.stderr",
+      "stdout": "logs/nullability-symbolgraph.stdout"
+    },
+    "simulator-sdk": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.018,
+      "exitCode": 0,
+      "stderr": "logs/simulator-sdk.stderr",
+      "stdout": "logs/simulator-sdk.stdout"
+    },
+    "swift-version": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "--version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.501,
+      "exitCode": 0,
+      "stderr": "logs/swift-version.stderr",
+      "stdout": "logs/swift-version.stdout"
+    },
+    "uname": {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.005,
+      "exitCode": 0,
+      "stderr": "logs/uname.stderr",
+      "stdout": "logs/uname.stdout"
+    },
+    "xcode-sdks": {
+      "command": [
+        "xcodebuild",
+        "-showsdks"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 1.325,
+      "exitCode": 0,
+      "stderr": "logs/xcode-sdks.stderr",
+      "stdout": "logs/xcode-sdks.stdout"
+    },
+    "xcode-version": {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "cwd": "<PROJECT>/fixtures/feasibility",
+      "elapsedSeconds": 0.286,
+      "exitCode": 0,
+      "stderr": "logs/xcode-version.stderr",
+      "stdout": "logs/xcode-version.stdout"
+    }
+  },
+  "consumerSha256": "22296b265fa4bc0027e4750d6ec66db890158659f66c53729574572940829445",
+  "expectedGradleVersion": "8.14.3",
+  "gaps": [
+    "argument-label",
+    "hidden-export"
+  ],
+  "kotlinVersion": "2.3.21",
+  "preflight": {
+    "ready": true,
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk"
+  },
+  "scenarios": {
+    "argument-label": {
+      "abiCheckExit": 0,
+      "abiDiffExit": 0,
+      "consumerTypecheckExit": 1,
+      "description": "Change only the exported name of the id parameter.",
+      "importSucceeded": true,
+      "status": "ABI_GAP_REPRODUCED",
+      "swiftInterfaces": []
+    },
+    "baseline": {
+      "status": "VERIFIED",
+      "swiftInterfaces": []
+    },
+    "hidden-export": {
+      "abiCheckExit": 0,
+      "abiDiffExit": 0,
+      "consumerTypecheckExit": 1,
+      "description": "Hide a Kotlin-public function from Objective-C and Swift.",
+      "importSucceeded": true,
+      "status": "ABI_GAP_REPRODUCED",
+      "swiftInterfaces": []
+    },
+    "name-collision": {
+      "abiCheckExit": 1,
+      "abiDiffExit": 1,
+      "consumerTypecheckExit": 1,
+      "description": "Add a public type of the same simple name in another package to test compiler name allocation.",
+      "importSucceeded": true,
+      "status": "CONSUMER_FAILURE_AND_ABI_DIFFERENCE",
+      "swiftInterfaces": []
+    },
+    "nullability": {
+      "abiCheckExit": 1,
+      "abiDiffExit": 1,
+      "consumerTypecheckExit": 1,
+      "description": "Make the non-null return type nullable in Kotlin.",
+      "importSucceeded": true,
+      "status": "CONSUMER_FAILURE_AND_ABI_DIFFERENCE",
+      "swiftInterfaces": []
+    }
+  },
+  "status": "ABI_GAP_REPRODUCED",
+  "target": "arm64-apple-ios15.0-simulator"
+}

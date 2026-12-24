@@ -1,0 +1,30 @@
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':checkKotlinAbi'.
+> ABI check failed for project bridgeguard-feasibility
+  
+  
+  <<<ABI has changed>>>
+  --- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/api/bridgeguard-feasibility.klib.api
+  +++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/build/kotlin/abi-legacy/bridgeguard-feasibility.klib.api
+  @@ -41,7 +41,7 @@
+   
+       final fun describe(kotlin/Int): kotlin/String // bridgeguard.sample/UserService.describe|describe(kotlin.Int){}[0]
+       final fun describe(kotlin/String): kotlin/String // bridgeguard.sample/UserService.describe|describe(kotlin.String){}[0]
+  -    final fun getUser(kotlin/String): bridgeguard.sample/User // bridgeguard.sample/UserService.getUser|getUser(kotlin.String){}[0]
+  +    final fun getUser(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserService.getUser|getUser(kotlin.String){}[0]
+       final fun optionalUser(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserService.optionalUser|optionalUser(kotlin.String){}[0]
+       final fun visibleFeature(): kotlin/String // bridgeguard.sample/UserService.visibleFeature|visibleFeature(){}[0]
+   }
+  
+  You can run ':updateKotlinAbi' task to create or overwrite reference ABI declarations
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 9s

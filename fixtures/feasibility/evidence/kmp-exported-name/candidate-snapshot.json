@@ -1,0 +1,2205 @@
+{
+    "schemaVersion": 1,
+    "module": "Shared",
+    "target": {
+        "platform": "ios",
+        "variant": "simulator",
+        "architecture": "arm64"
+    },
+    "extraction": {
+        "method": "swift-symbolgraph-extract",
+        "identityScheme": "swift-symbol-graph-precise",
+        "completeKinds": [
+        ],
+        "toolchain": {
+            "deploymentTarget": "15.0.0",
+            "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+            "symbolGraphFormat": "0.6.0"
+        },
+        "limitations": [
+            "Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+            "Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+            "Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+            "Symbol graph coverage is unverified for generated KMP artifacts; absent declarations are inconclusive.",
+            "Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved."
+        ]
+    },
+    "availableTargets": null,
+    "declarations": [
+        {
+            "identity": "c:objc(cs)NSError(py)kotlinException",
+            "kind": "PROPERTY",
+            "name": "kotlinException",
+            "owner": "c:objc(cs)NSError",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "Any",
+                "nullability": "NULLABLE"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedApiKt",
+            "kind": "CLASS",
+            "name": "ApiKt",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": false,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedBase"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedApiKt(cm)currentRegion",
+            "kind": "METHOD",
+            "name": "currentRegion",
+            "owner": "c:objc(cs)SharedApiKt",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "Region",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "currentRegion",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedBase",
+            "kind": "CLASS",
+            "name": "KotlinBase",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)NSObject"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8CopyableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedBase(cm)initialize",
+            "kind": "METHOD",
+            "name": "initialize",
+            "owner": "c:objc(cs)SharedBase",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "Void",
+                "nullability": "UNKNOWN"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initialize",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedBoolean",
+            "kind": "CLASS",
+            "name": "KotlinBoolean",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedBoolean(cm)numberWithBool:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedBoolean",
+            "parameters": [
+                {
+                    "label": "bool",
+                    "type": {
+                        "spelling": "Bool",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithBool:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedBoolean(im)initWithBool:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedBoolean",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "Bool",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithBool:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedByte",
+            "kind": "CLASS",
+            "name": "KotlinByte",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedByte(cm)numberWithChar:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedByte",
+            "parameters": [
+                {
+                    "label": "char",
+                    "type": {
+                        "spelling": "CChar",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithChar:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedByte(im)initWithChar:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedByte",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "CChar",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithChar:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedDouble",
+            "kind": "CLASS",
+            "name": "KotlinDouble",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedDouble(cm)numberWithDouble:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedDouble",
+            "parameters": [
+                {
+                    "label": "double",
+                    "type": {
+                        "spelling": "Double",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithDouble:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedDouble(im)initWithDouble:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedDouble",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "Double",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithDouble:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedFloat",
+            "kind": "CLASS",
+            "name": "KotlinFloat",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedFloat(cm)numberWithFloat:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedFloat",
+            "parameters": [
+                {
+                    "label": "float",
+                    "type": {
+                        "spelling": "Float",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithFloat:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedFloat(im)initWithFloat:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedFloat",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "Float",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithFloat:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedInt",
+            "kind": "CLASS",
+            "name": "KotlinInt",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedInt(cm)numberWithInt:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedInt",
+            "parameters": [
+                {
+                    "label": "int",
+                    "type": {
+                        "spelling": "Int32",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithInt:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedInt(im)initWithInt:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedInt",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "Int32",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithInt:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinArray",
+            "kind": "CLASS",
+            "name": "KotlinArray",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": false,
+            "availability": null,
+            "selector": null,
+            "genericParameters": [
+                "T"
+            ],
+            "inheritance": [
+                "c:objc(cs)SharedBase"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinArray(cm)arrayWithSize:init:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedKotlinArray",
+            "parameters": [
+                {
+                    "label": "size",
+                    "type": {
+                        "spelling": "Int32",
+                        "nullability": "UNKNOWN"
+                    }
+                },
+                {
+                    "label": "init",
+                    "type": {
+                        "spelling": "(KotlinInt)->T?",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "arrayWithSize:init:",
+            "genericParameters": [
+                "T"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinArray(im)getIndex:",
+            "kind": "METHOD",
+            "name": "get",
+            "owner": "c:objc(cs)SharedKotlinArray",
+            "parameters": [
+                {
+                    "label": "index",
+                    "type": {
+                        "spelling": "Int32",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "T",
+                "nullability": "NULLABLE"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "getIndex:",
+            "genericParameters": [
+                "T"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinArray(im)iterator",
+            "kind": "METHOD",
+            "name": "iterator",
+            "owner": "c:objc(cs)SharedKotlinArray",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "any KotlinIterator",
+                "nullability": "UNKNOWN"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "iterator",
+            "genericParameters": [
+                "T"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinArray(im)setIndex:value:",
+            "kind": "METHOD",
+            "name": "set",
+            "owner": "c:objc(cs)SharedKotlinArray",
+            "parameters": [
+                {
+                    "label": "index",
+                    "type": {
+                        "spelling": "Int32",
+                        "nullability": "UNKNOWN"
+                    }
+                },
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "T",
+                        "nullability": "NULLABLE"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "Void",
+                "nullability": "UNKNOWN"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "setIndex:value:",
+            "genericParameters": [
+                "T"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinArray(py)size",
+            "kind": "PROPERTY",
+            "name": "size",
+            "owner": "c:objc(cs)SharedKotlinArray",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "Int32",
+                "nullability": "UNKNOWN"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum",
+            "kind": "CLASS",
+            "name": "KotlinEnum",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": [
+                "E"
+            ],
+            "inheritance": [
+                "c:objc(cs)SharedBase"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)SharedKotlinComparable",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(cpy)companion",
+            "kind": "PROPERTY",
+            "name": "companion",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "KotlinEnumCompanion",
+                "nullability": "NON_NULL"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(im)compareToOther:",
+            "kind": "METHOD",
+            "name": "compareTo",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": [
+                {
+                    "label": "other",
+                    "type": {
+                        "spelling": "E",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "Int32",
+                "nullability": "UNKNOWN"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "compareToOther:",
+            "genericParameters": [
+                "E"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(im)description",
+            "kind": "METHOD",
+            "name": "description",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "description",
+            "genericParameters": [
+                "E"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(im)hash",
+            "kind": "METHOD",
+            "name": "hash",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "UInt",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "hash",
+            "genericParameters": [
+                "E"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(im)initWithName:ordinal:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": [
+                {
+                    "label": "name",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NON_NULL"
+                    }
+                },
+                {
+                    "label": "ordinal",
+                    "type": {
+                        "spelling": "Int32",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithName:ordinal:",
+            "genericParameters": [
+                "E"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(im)isEqual:",
+            "kind": "METHOD",
+            "name": "isEqual",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": [
+                {
+                    "label": "other",
+                    "type": {
+                        "spelling": "Any",
+                        "nullability": "NULLABLE"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "Bool",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "isEqual:",
+            "genericParameters": [
+                "E"
+            ],
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(py)name",
+            "kind": "PROPERTY",
+            "name": "name",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnum(py)ordinal",
+            "kind": "PROPERTY",
+            "name": "ordinal",
+            "owner": "c:objc(cs)SharedKotlinEnum",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "Int32",
+                "nullability": "UNKNOWN"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnumCompanion",
+            "kind": "CLASS",
+            "name": "KotlinEnumCompanion",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": false,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedBase"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnumCompanion(cm)companion",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedKotlinEnumCompanion",
+            "parameters": [
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "companion",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedKotlinEnumCompanion(cpy)shared",
+            "kind": "PROPERTY",
+            "name": "shared",
+            "owner": "c:objc(cs)SharedKotlinEnumCompanion",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "KotlinEnumCompanion",
+                "nullability": "NON_NULL"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedLong",
+            "kind": "CLASS",
+            "name": "KotlinLong",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedLong(cm)numberWithLongLong:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedLong",
+            "parameters": [
+                {
+                    "label": "longLong",
+                    "type": {
+                        "spelling": "Int64",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithLongLong:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedLong(im)initWithLongLong:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedLong",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "Int64",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithLongLong:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedMutableDictionary",
+            "kind": "CLASS",
+            "name": "KotlinMutableDictionary",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": [
+                "KeyType",
+                "ObjectType"
+            ],
+            "inheritance": [
+                "c:objc(cs)NSMutableDictionary"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSFastEnumeration",
+                "c:objc(pl)NSMutableCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:ST",
+                "s:s16SendableMetatypeP",
+                "s:s17CustomReflectableP",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s30ExpressibleByDictionaryLiteralP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedMutableSet",
+            "kind": "CLASS",
+            "name": "KotlinMutableSet",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": [
+                "ObjectType"
+            ],
+            "inheritance": [
+                "c:objc(cs)NSMutableSet"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSFastEnumeration",
+                "c:objc(pl)NSMutableCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:ST",
+                "s:s16SendableMetatypeP",
+                "s:s17CustomReflectableP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByArrayLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedNumber",
+            "kind": "CLASS",
+            "name": "KotlinNumber",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)NSNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedRegion",
+            "kind": "CLASS",
+            "name": "Region",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": false,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedKotlinEnum"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)SharedKotlinComparable",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedRegion(cm)values",
+            "kind": "METHOD",
+            "name": "values",
+            "owner": "c:objc(cs)SharedRegion",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "KotlinArray<Region>",
+                "nullability": "UNKNOWN"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "values",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedRegion(cpy)entries",
+            "kind": "PROPERTY",
+            "name": "entries",
+            "owner": "c:objc(cs)SharedRegion",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "[Region]",
+                "nullability": "UNKNOWN"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedRegion(cpy)north",
+            "kind": "PROPERTY",
+            "name": "north",
+            "owner": "c:objc(cs)SharedRegion",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "Region",
+                "nullability": "NON_NULL"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedRegion(cpy)south",
+            "kind": "PROPERTY",
+            "name": "south",
+            "owner": "c:objc(cs)SharedRegion",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "Region",
+                "nullability": "NON_NULL"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedShort",
+            "kind": "CLASS",
+            "name": "KotlinShort",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedShort(cm)numberWithShort:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedShort",
+            "parameters": [
+                {
+                    "label": "short",
+                    "type": {
+                        "spelling": "Int16",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithShort:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedShort(im)initWithShort:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedShort",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "Int16",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithShort:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUByte",
+            "kind": "CLASS",
+            "name": "KotlinUByte",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedUByte(cm)numberWithUnsignedChar:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUByte",
+            "parameters": [
+                {
+                    "label": "unsignedChar",
+                    "type": {
+                        "spelling": "UInt8",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithUnsignedChar:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUByte(im)initWithUnsignedChar:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUByte",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "UInt8",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithUnsignedChar:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUInt",
+            "kind": "CLASS",
+            "name": "KotlinUInt",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedUInt(cm)numberWithUnsignedInt:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUInt",
+            "parameters": [
+                {
+                    "label": "unsignedInt",
+                    "type": {
+                        "spelling": "UInt32",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithUnsignedInt:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUInt(im)initWithUnsignedInt:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUInt",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "UInt32",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithUnsignedInt:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedULong",
+            "kind": "CLASS",
+            "name": "KotlinULong",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedULong(cm)numberWithUnsignedLongLong:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedULong",
+            "parameters": [
+                {
+                    "label": "unsignedLongLong",
+                    "type": {
+                        "spelling": "UInt64",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithUnsignedLongLong:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedULong(im)initWithUnsignedLongLong:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedULong",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "UInt64",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithUnsignedLongLong:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUShort",
+            "kind": "CLASS",
+            "name": "KotlinUShort",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedNumber"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCoding",
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "c:objc(pl)NSSecureCoding",
+                "s:SH",
+                "s:SQ",
+                "s:s16SendableMetatypeP",
+                "s:s23CustomStringConvertibleP",
+                "s:s25ExpressibleByFloatLiteralP",
+                "s:s27ExpressibleByBooleanLiteralP",
+                "s:s27ExpressibleByIntegerLiteralP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP",
+                "s:s8SendableP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedUShort(cm)numberWithUnsignedShort:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUShort",
+            "parameters": [
+                {
+                    "label": "unsignedShort",
+                    "type": {
+                        "spelling": "UInt16",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "numberWithUnsignedShort:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUShort(im)initWithUnsignedShort:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUShort",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "UInt16",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithUnsignedShort:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUser",
+            "kind": "CLASS",
+            "name": "User",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": false,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedBase"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedUser(im)initWithId:displayName:",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUser",
+            "parameters": [
+                {
+                    "label": "id",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NON_NULL"
+                    }
+                },
+                {
+                    "label": "displayName",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NULLABLE"
+                    }
+                }
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "initWithId:displayName:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUser(py)displayName",
+            "kind": "PROPERTY",
+            "name": "displayName",
+            "owner": "c:objc(cs)SharedUser",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "String",
+                "nullability": "NULLABLE"
+            },
+            "writable": true,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUser(py)id",
+            "kind": "PROPERTY",
+            "name": "id",
+            "owner": "c:objc(cs)SharedUser",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService",
+            "kind": "CLASS",
+            "name": "UserService",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": false,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)SharedBase"
+            ],
+            "conformances": [
+                "c:objc(pl)NSCopying",
+                "c:objc(pl)NSObject",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService(im)describeNumber:",
+            "kind": "METHOD",
+            "name": "describe",
+            "owner": "c:objc(cs)SharedUserService",
+            "parameters": [
+                {
+                    "label": "number",
+                    "type": {
+                        "spelling": "Int32",
+                        "nullability": "UNKNOWN"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "describeNumber:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService(im)describeValue:",
+            "kind": "METHOD",
+            "name": "describe",
+            "owner": "c:objc(cs)SharedUserService",
+            "parameters": [
+                {
+                    "label": "value",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "describeValue:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService(im)getUserId:",
+            "kind": "METHOD",
+            "name": "lookupUser",
+            "owner": "c:objc(cs)SharedUserService",
+            "parameters": [
+                {
+                    "label": "id",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "User",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "getUserId:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService(im)init",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)SharedUserService",
+            "parameters": [
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "init",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService(im)optionalUserId:",
+            "kind": "METHOD",
+            "name": "optionalUser",
+            "owner": "c:objc(cs)SharedUserService",
+            "parameters": [
+                {
+                    "label": "id",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "User",
+                "nullability": "NULLABLE"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "optionalUserId:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService(im)visibleFeature",
+            "kind": "METHOD",
+            "name": "visibleFeature",
+            "owner": "c:objc(cs)SharedUserService",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "visibleFeature",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)SharedUserService(py)active",
+            "kind": "PROPERTY",
+            "name": "active",
+            "owner": "c:objc(cs)SharedUserService",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "Bool",
+                "nullability": "NON_NULL"
+            },
+            "writable": true,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(pl)SharedKotlinComparable",
+            "kind": "PROTOCOL",
+            "name": "KotlinComparable",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(pl)SharedKotlinComparable(im)compareToOther:",
+            "kind": "METHOD",
+            "name": "compareTo",
+            "owner": "c:objc(pl)SharedKotlinComparable",
+            "parameters": [
+                {
+                    "label": "other",
+                    "type": {
+                        "spelling": "Any",
+                        "nullability": "NULLABLE"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "Int32",
+                "nullability": "UNKNOWN"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": true,
+            "open": null,
+            "availability": null,
+            "selector": "compareToOther:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(pl)SharedKotlinIterator",
+            "kind": "PROTOCOL",
+            "name": "KotlinIterator",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(pl)SharedKotlinIterator(im)hasNext",
+            "kind": "METHOD",
+            "name": "hasNext",
+            "owner": "c:objc(pl)SharedKotlinIterator",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "Bool",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": true,
+            "open": null,
+            "availability": null,
+            "selector": "hasNext",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(pl)SharedKotlinIterator(im)next",
+            "kind": "METHOD",
+            "name": "next",
+            "owner": "c:objc(pl)SharedKotlinIterator",
+            "parameters": [
+            ],
+            "returnType": {
+                "spelling": "Any",
+                "nullability": "NULLABLE"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": true,
+            "open": null,
+            "availability": null,
+            "selector": "next",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(pl)SharedUserRepository",
+            "kind": "PROTOCOL",
+            "name": "UserRepository",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(pl)SharedUserRepository(im)findId:",
+            "kind": "METHOD",
+            "name": "find",
+            "owner": "c:objc(pl)SharedUserRepository",
+            "parameters": [
+                {
+                    "label": "id",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "User",
+                "nullability": "NULLABLE"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": true,
+            "open": null,
+            "availability": null,
+            "selector": "findId:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        }
+    ]
+}

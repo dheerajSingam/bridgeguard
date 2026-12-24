@@ -1,0 +1,12 @@
+diff -ru <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api/bridgeguard-feasibility.klib.api <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/api/bridgeguard-feasibility.klib.api
+--- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api/bridgeguard-feasibility.klib.api	2026-12-24 22:27:08
++++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/nullability/api/bridgeguard-feasibility.klib.api	2026-12-24 22:31:54
+@@ -41,7 +41,7 @@
+ 
+     final fun describe(kotlin/Int): kotlin/String // bridgeguard.sample/UserService.describe|describe(kotlin.Int){}[0]
+     final fun describe(kotlin/String): kotlin/String // bridgeguard.sample/UserService.describe|describe(kotlin.String){}[0]
+-    final fun getUser(kotlin/String): bridgeguard.sample/User // bridgeguard.sample/UserService.getUser|getUser(kotlin.String){}[0]
++    final fun getUser(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserService.getUser|getUser(kotlin.String){}[0]
+     final fun optionalUser(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserService.optionalUser|optionalUser(kotlin.String){}[0]
+     final fun visibleFeature(): kotlin/String // bridgeguard.sample/UserService.visibleFeature|visibleFeature(){}[0]
+ }

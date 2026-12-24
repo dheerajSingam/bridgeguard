@@ -1,0 +1,157 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "commands": [
+    {
+      "command": [
+        "uname",
+        "-sm"
+      ],
+      "exitCode": 0,
+      "stdout": "Darwin arm64\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.5\" 2024-10-15\nOpenJDK Runtime Environment JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30)\nOpenJDK 64-Bit Server VM JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30, mixed mode, sharing)\n"
+    },
+    {
+      "command": [
+        "gradle",
+        "--version"
+      ],
+      "exitCode": 127,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'gradle'"
+    },
+    {
+      "command": [
+        "kotlinc",
+        "-version"
+      ],
+      "exitCode": 127,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'kotlinc'"
+    },
+    {
+      "command": [
+        "/Applications/PyCharm.app/Contents/jbr/Contents/Home/bin/java",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.5\" 2024-10-15\nOpenJDK Runtime Environment JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30)\nOpenJDK 64-Bit Server VM JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30, mixed mode, sharing)\n"
+    },
+    {
+      "command": [
+        "sw_vers"
+      ],
+      "exitCode": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t15.7.9\nBuildVersion:\t\t24G830\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/libexec/java_home",
+        "-V"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "The operation couldn\u2019t be completed. Unable to locate a Java Runtime.\nPlease visit http://www.java.com for information on installing Java.\n\n"
+    },
+    {
+      "command": [
+        "xcode-select",
+        "-p"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "Xcode 26.3\nBuild version 17C529\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-showsdks"
+      ],
+      "exitCode": 69,
+      "stdout": "",
+      "stderr": "2026-12-24 14:59:17.554 xcodebuild[80237:25107031]  DVTFilePathFSEvents: Failed to start fs event stream.\n2026-12-24 14:59:17.692 xcodebuild[80237:25107029] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 \"Input/output error\". Using NSCachesDirectory instead.\nYou have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.\n"
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift",
+        "--version"
+      ],
+      "exitCode": 69,
+      "stdout": "",
+      "stderr": "You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.\n"
+    },
+    {
+      "command": [
+        "xcrun",
+        "clang",
+        "--version"
+      ],
+      "exitCode": 69,
+      "stdout": "",
+      "stderr": "You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.\n"
+    },
+    {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-api-digester"
+      ],
+      "exitCode": 69,
+      "stdout": "",
+      "stderr": "You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.\n"
+    },
+    {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-symbolgraph-extract"
+      ],
+      "exitCode": 69,
+      "stdout": "",
+      "stderr": "You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.\n"
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "exitCode": 69,
+      "stdout": "",
+      "stderr": "You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.\n"
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "exitCode": 69,
+      "stdout": "",
+      "stderr": "You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.\n"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "commands": [
+    {
+      "command": [
+        "uname",
+        "-sm"
+      ],
+      "exitCode": 0,
+      "stdout": "Darwin arm64\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.5\" 2024-10-15\nOpenJDK Runtime Environment JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30)\nOpenJDK 64-Bit Server VM JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30, mixed mode, sharing)\n"
+    },
+    {
+      "command": [
+        "gradle",
+        "--version"
+      ],
+      "exitCode": 127,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'gradle'"
+    },
+    {
+      "command": [
+        "kotlinc",
+        "-version"
+      ],
+      "exitCode": 127,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'kotlinc'"
+    },
+    {
+      "command": [
+        "/Applications/PyCharm.app/Contents/jbr/Contents/Home/bin/java",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.5\" 2024-10-15\nOpenJDK Runtime Environment JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30)\nOpenJDK 64-Bit Server VM JBR-21.0.5+8-631.30-jcef (build 21.0.5+8-b631.30, mixed mode, sharing)\n"
+    },
+    {
+      "command": [
+        "sw_vers"
+      ],
+      "exitCode": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t15.7.9\nBuildVersion:\t\t24G830\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/libexec/java_home",
+        "-V"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "The operation couldn\u2019t be completed. Unable to locate a Java Runtime.\nPlease visit http://www.java.com for information on installing Java.\n\n"
+    },
+    {
+      "command": [
+        "xcode-select",
+        "-p"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "Xcode 26.3\nBuild version 17C529\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-showsdks"
+      ],
+      "exitCode": 0,
+      "stdout": "DriverKit SDKs:\n\tDriverKit 25.2                \t-sdk driverkit25.2\n\niOS SDKs:\n\tiOS 26.2                      \t-sdk iphoneos26.2\n\niOS Simulator SDKs:\n\tSimulator - iOS 26.2          \t-sdk iphonesimulator26.2\n\nmacOS SDKs:\n\tmacOS 26.2                    \t-sdk macosx26.2\n\tmacOS 26.2                    \t-sdk macosx26.2\n\ntvOS SDKs:\n\ttvOS 26.2                     \t-sdk appletvos26.2\n\ntvOS Simulator SDKs:\n\tSimulator - tvOS 26.2         \t-sdk appletvsimulator26.2\n\nvisionOS SDKs:\n\tvisionOS 26.2                 \t-sdk xros26.2\n\nvisionOS Simulator SDKs:\n\tSimulator - visionOS 26.2     \t-sdk xrsimulator26.2\n\nwatchOS SDKs:\n\twatchOS 26.2                  \t-sdk watchos26.2\n\nwatchOS Simulator SDKs:\n\tSimulator - watchOS 26.2      \t-sdk watchsimulator26.2\n\n",
+      "stderr": "2026-12-24 15:05:14.704 xcodebuild[80694:25115330]  DVTFilePathFSEvents: Failed to start fs event stream.\n2026-12-24 15:05:14.816 xcodebuild[80694:25115329] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 \"Input/output error\". Using NSCachesDirectory instead.\n"
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\n",
+      "stderr": "swift-driver version: 1.127.15 "
+    },
+    {
+      "command": [
+        "xcrun",
+        "clang",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple clang version 17.0.0 (clang-1700.6.4.2)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-api-digester"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-api-digester\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--find",
+        "swift-symbolgraph-extract"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-symbolgraph-extract\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "exitCode": 0,
+      "stdout": "26.2\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+public final class bridgeguard/sample/ApiKt {
+	public static final fun currentRegion ()Lbridgeguard/sample/Region;
+}
+
+public final class bridgeguard/sample/Region : java/lang/Enum {
+	public static final field NORTH Lbridgeguard/sample/Region;
+	public static final field SOUTH Lbridgeguard/sample/Region;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lbridgeguard/sample/Region;
+	public static fun values ()[Lbridgeguard/sample/Region;
+}
+
+public final class bridgeguard/sample/User {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun setDisplayName (Ljava/lang/String;)V
+}
+
+public abstract interface class bridgeguard/sample/UserRepository {
+	public abstract fun find (Ljava/lang/String;)Lbridgeguard/sample/User;
+}
+
+public final class bridgeguard/sample/UserService {
+	public fun <init> ()V
+	public final fun describe (I)Ljava/lang/String;
+	public final fun describe (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getActive ()Z
+	public final fun getUser (Ljava/lang/String;)Lbridgeguard/sample/User;
+	public final fun optionalUser (Ljava/lang/String;)Lbridgeguard/sample/User;
+	public final fun setActive (Z)V
+	public final fun visibleFeature ()Ljava/lang/String;
+}
+

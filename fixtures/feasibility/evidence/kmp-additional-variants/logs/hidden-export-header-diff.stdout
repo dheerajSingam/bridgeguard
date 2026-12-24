@@ -1,0 +1,10 @@
+--- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/Shared.h	2026-12-24 22:25:50
++++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/hidden-export/Shared.h	2026-12-24 22:28:59
+@@ -197,7 +197,6 @@
+ - (NSString *)describeValue:(NSString *)value __attribute__((swift_name("describe(value:)")));
+ - (SharedUser *)getUserId:(NSString *)id __attribute__((swift_name("getUser(id:)")));
+ - (SharedUser * _Nullable)optionalUserId:(NSString *)id __attribute__((swift_name("optionalUser(id:)")));
+-- (NSString *)visibleFeature __attribute__((swift_name("visibleFeature()")));
+ @property BOOL active __attribute__((swift_name("active")));
+ @end
+ 

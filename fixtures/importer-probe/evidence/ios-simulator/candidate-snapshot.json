@@ -1,0 +1,142 @@
+{
+    "schemaVersion": 1,
+    "module": "BridgeSample",
+    "target": {
+        "platform": "ios",
+        "variant": "simulator",
+        "architecture": "arm64"
+    },
+    "extraction": {
+        "method": "swift-symbolgraph-extract",
+        "identityScheme": "swift-symbol-graph-precise",
+        "completeKinds": [
+        ],
+        "toolchain": {
+            "deploymentTarget": "15.0.0",
+            "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+            "symbolGraphFormat": "0.6.0"
+        },
+        "limitations": [
+            "Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+            "Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+            "Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+            "Symbol graph coverage is unverified for generated KMP artifacts; absent declarations are inconclusive.",
+            "Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved."
+        ]
+    },
+    "availableTargets": null,
+    "declarations": [
+        {
+            "identity": "c:objc(cs)BGUserService",
+            "kind": "CLASS",
+            "name": "UserService",
+            "owner": null,
+            "parameters": null,
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": true,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": [
+                "c:objc(cs)NSObject"
+            ],
+            "conformances": [
+                "c:objc(pl)NSObject",
+                "s:SH",
+                "s:SQ",
+                "s:s23CustomStringConvertibleP",
+                "s:s28CustomDebugStringConvertibleP",
+                "s:s7CVarArgP"
+            ]
+        },
+        {
+            "identity": "c:objc(cs)BGUserService(im)init",
+            "kind": "INITIALIZER",
+            "name": "init",
+            "owner": "c:objc(cs)BGUserService",
+            "parameters": [
+            ],
+            "returnType": null,
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "init",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)BGUserService(im)lookupId:",
+            "kind": "METHOD",
+            "name": "find",
+            "owner": "c:objc(cs)BGUserService",
+            "parameters": [
+                {
+                    "label": "id",
+                    "type": {
+                        "spelling": "String",
+                        "nullability": "NON_NULL"
+                    }
+                }
+            ],
+            "returnType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "lookupId:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)BGUserService(py)name",
+            "kind": "PROPERTY",
+            "name": "name",
+            "owner": "c:objc(cs)BGUserService",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "String",
+                "nullability": "NON_NULL"
+            },
+            "writable": false,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        },
+        {
+            "identity": "c:objc(cs)BGUserService(py)nickname",
+            "kind": "PROPERTY",
+            "name": "nickname",
+            "owner": "c:objc(cs)BGUserService",
+            "parameters": null,
+            "returnType": null,
+            "propertyType": {
+                "spelling": "String",
+                "nullability": "NULLABLE"
+            },
+            "writable": true,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": null,
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+
+/* Generic Signature Changes */
+
+/* RawRepresentable Changes */
+
+/* Removed Decls */
+
+/* Moved Decls */
+
+/* Renamed Decls */
+(Shared.h): Func UserService.getUser(id:) has ObjC name change from getUserId: to getUserUserId:
+(Shared.h): Func UserService.getUser(id:) has been renamed to Func getUser(userId:)
+
+/* Type Changes */
+
+/* Decl Attribute changes */
+
+/* Fixed-layout Type Changes */
+
+/* Protocol Conformance Change */
+
+/* Protocol Requirement Change */
+
+/* Class Inheritance Change */
+
+/* Others */

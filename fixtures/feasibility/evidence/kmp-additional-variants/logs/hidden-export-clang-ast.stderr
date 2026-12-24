@@ -1,0 +1,5 @@
+<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework/Headers/Shared.h:181:1: warning: no 'assign', 'retain', or 'copy' attribute is specified - 'assign' is assumed [-Wobjc-property-no-attribute]
+  181 | @property NSString * _Nullable displayName __attribute__((swift_name("displayName")));
+      | ^
+<PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/hidden-export/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework/Headers/Shared.h:181:1: warning: default property attribute 'assign' not appropriate for object [-Wobjc-property-no-attribute]
+2 warnings generated.

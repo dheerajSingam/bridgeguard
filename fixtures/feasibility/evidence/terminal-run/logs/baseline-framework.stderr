@@ -1,0 +1,26 @@
+e: file://<PROJECT>/fixtures/feasibility/build/terminal-run/projects/baseline/build.gradle.kts:19:9: Unresolved reference: keepLocallyUnsupportedTargets
+e: file://<PROJECT>/fixtures/feasibility/build/terminal-run/projects/baseline/build.gradle.kts:20:9: Unresolved reference: referenceDumpDir
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '<PROJECT>/fixtures/feasibility/build/terminal-run/projects/baseline/build.gradle.kts' line: 19
+
+* What went wrong:
+Script compilation errors:
+
+  Line 19:         keepLocallyUnsupportedTargets.set(false)
+                   ^ Unresolved reference: keepLocallyUnsupportedTargets
+
+  Line 20:         referenceDumpDir.set(layout.projectDirectory.dir("api"))
+                   ^ Unresolved reference: referenceDumpDir
+
+2 errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 36s

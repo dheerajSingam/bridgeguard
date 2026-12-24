@@ -1,0 +1,24 @@
+<PROJECT>/fixtures/feasibility/swift/Consumer.swift:4:30: error: cannot convert value of type 'User_' to specified type 'User'
+ 2 | 
+ 3 | func checkExistingUsage(service: UserService) {
+ 4 |     let user: User = service.getUser(id: "42")
+   |                              `- error: cannot convert value of type 'User_' to specified type 'User'
+ 5 |     let _: String = user.id
+ 6 |     let _: User? = service.optionalUser(id: "missing")
+
+<PROJECT>/fixtures/feasibility/swift/Consumer.swift:5:26: error: value of type 'User' has no member 'id'
+ 3 | func checkExistingUsage(service: UserService) {
+ 4 |     let user: User = service.getUser(id: "42")
+ 5 |     let _: String = user.id
+   |                          `- error: value of type 'User' has no member 'id'
+ 6 |     let _: User? = service.optionalUser(id: "missing")
+ 7 |     let _: String = service.visibleFeature()
+
+<PROJECT>/fixtures/feasibility/swift/Consumer.swift:6:28: error: cannot assign value of type 'User_?' to type 'User?'
+ 4 |     let user: User = service.getUser(id: "42")
+ 5 |     let _: String = user.id
+ 6 |     let _: User? = service.optionalUser(id: "missing")
+   |                            |- error: cannot assign value of type 'User_?' to type 'User?'
+   |                            `- note: arguments to generic parameter 'Wrapped' ('User_' and 'User') are expected to be equal
+ 7 |     let _: String = service.visibleFeature()
+ 8 |     service.active = false

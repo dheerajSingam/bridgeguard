@@ -1,0 +1,350 @@
+{
+  "id": "0x1102a33b0",
+  "kind": "ObjCInterfaceDecl",
+  "loc": {
+    "offset": 114,
+    "file": "<PROJECT>/fixtures/importer-probe/out/ios-simulator/candidate/BridgeSample.framework/Headers/BridgeSample.h",
+    "line": 6,
+    "col": 12,
+    "tokLen": 13
+  },
+  "range": {
+    "begin": {
+      "offset": 103,
+      "col": 1,
+      "tokLen": 1
+    },
+    "end": {
+      "offset": 372,
+      "line": 11,
+      "col": 2,
+      "tokLen": 3
+    }
+  },
+  "name": "BGUserService",
+  "mangledName": "_OBJC_CLASS_$_BGUserService",
+  "super": {
+    "id": "0x11d0b9ab0",
+    "kind": "ObjCInterfaceDecl",
+    "name": "NSObject"
+  },
+  "implementation": {
+    "id": "0x0"
+  },
+  "inner": [
+    {
+      "id": "0x1102a3460",
+      "kind": "SwiftNameAttr",
+      "range": {
+        "begin": {
+          "offset": 75,
+          "line": 5,
+          "col": 16,
+          "tokLen": 10
+        },
+        "end": {
+          "offset": 99,
+          "col": 40,
+          "tokLen": 1
+        }
+      }
+    },
+    {
+      "id": "0x1102a35a8",
+      "kind": "ObjCMethodDecl",
+      "loc": {
+        "offset": 139,
+        "line": 7,
+        "col": 1,
+        "tokLen": 1
+      },
+      "range": {
+        "begin": {
+          "offset": 139,
+          "col": 1,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 197,
+          "col": 59,
+          "tokLen": 1
+        }
+      },
+      "name": "init",
+      "mangledName": "-[BGUserService init]",
+      "returnType": {
+        "desugaredQualType": "id",
+        "qualType": "instancetype _Nonnull",
+        "typeAliasDeclId": "0x12d39bc00"
+      },
+      "instance": true,
+      "inner": [
+        {
+          "id": "0x1102a3638",
+          "kind": "SwiftNameAttr",
+          "range": {
+            "begin": {
+              "offset": 175,
+              "col": 37,
+              "tokLen": 10
+            },
+            "end": {
+              "offset": 194,
+              "col": 56,
+              "tokLen": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x1102a3858",
+      "kind": "ObjCMethodDecl",
+      "loc": {
+        "offset": 199,
+        "line": 8,
+        "col": 1,
+        "tokLen": 1
+      },
+      "range": {
+        "begin": {
+          "offset": 199,
+          "col": 1,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 285,
+          "col": 87,
+          "tokLen": 1
+        }
+      },
+      "name": "lookupId:",
+      "mangledName": "-[BGUserService lookupId:]",
+      "returnType": {
+        "desugaredQualType": "NSString *",
+        "qualType": "NSString * _Nonnull"
+      },
+      "instance": true,
+      "inner": [
+        {
+          "id": "0x1102a38e0",
+          "kind": "ParmVarDecl",
+          "loc": {
+            "offset": 234,
+            "col": 36,
+            "tokLen": 10
+          },
+          "range": {
+            "begin": {
+              "offset": 223,
+              "col": 25,
+              "tokLen": 8
+            },
+            "end": {
+              "offset": 234,
+              "col": 36,
+              "tokLen": 10
+            }
+          },
+          "name": "identifier",
+          "type": {
+            "desugaredQualType": "NSString *",
+            "qualType": "NSString * _Nonnull"
+          }
+        },
+        {
+          "id": "0x1102a3950",
+          "kind": "SwiftNameAttr",
+          "range": {
+            "begin": {
+              "offset": 260,
+              "col": 62,
+              "tokLen": 10
+            },
+            "end": {
+              "offset": 282,
+              "col": 84,
+              "tokLen": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x1102a3ad8",
+      "kind": "ObjCPropertyDecl",
+      "loc": {
+        "offset": 318,
+        "line": 9,
+        "col": 32,
+        "tokLen": 4
+      },
+      "range": {
+        "begin": {
+          "offset": 287,
+          "col": 1,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 318,
+          "col": 32,
+          "tokLen": 4
+        }
+      },
+      "name": "name",
+      "type": {
+        "desugaredQualType": "NSString *",
+        "qualType": "NSString * _Nonnull"
+      },
+      "readonly": true,
+      "atomic": true
+    },
+    {
+      "id": "0x1102a3ba0",
+      "kind": "ObjCPropertyDecl",
+      "loc": {
+        "offset": 361,
+        "line": 10,
+        "col": 38,
+        "tokLen": 8
+      },
+      "range": {
+        "begin": {
+          "offset": 324,
+          "col": 1,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 361,
+          "col": 38,
+          "tokLen": 8
+        }
+      },
+      "name": "nickname",
+      "type": {
+        "desugaredQualType": "NSString *",
+        "qualType": "NSString * _Nullable"
+      },
+      "readwrite": true,
+      "copy": true,
+      "atomic": true,
+      "nullability": true
+    },
+    {
+      "id": "0x1102a3c20",
+      "kind": "ObjCMethodDecl",
+      "loc": {
+        "offset": 318,
+        "line": 9,
+        "col": 32,
+        "tokLen": 4
+      },
+      "range": {
+        "begin": {
+          "offset": 318,
+          "col": 32,
+          "tokLen": 4
+        },
+        "end": {
+          "offset": 318,
+          "col": 32,
+          "tokLen": 4
+        }
+      },
+      "isImplicit": true,
+      "name": "name",
+      "mangledName": "-[BGUserService name]",
+      "returnType": {
+        "desugaredQualType": "NSString *",
+        "qualType": "NSString * _Nonnull"
+      },
+      "instance": true
+    },
+    {
+      "id": "0x1102a3d78",
+      "kind": "ObjCMethodDecl",
+      "loc": {
+        "offset": 361,
+        "line": 10,
+        "col": 38,
+        "tokLen": 8
+      },
+      "range": {
+        "begin": {
+          "offset": 361,
+          "col": 38,
+          "tokLen": 8
+        },
+        "end": {
+          "offset": 361,
+          "col": 38,
+          "tokLen": 8
+        }
+      },
+      "isImplicit": true,
+      "name": "nickname",
+      "mangledName": "-[BGUserService nickname]",
+      "returnType": {
+        "desugaredQualType": "NSString *",
+        "qualType": "NSString * _Nullable"
+      },
+      "instance": true
+    },
+    {
+      "id": "0x1102a3ed0",
+      "kind": "ObjCMethodDecl",
+      "loc": {
+        "offset": 361,
+        "col": 38,
+        "tokLen": 8
+      },
+      "range": {
+        "begin": {
+          "offset": 361,
+          "col": 38,
+          "tokLen": 8
+        },
+        "end": {
+          "offset": 361,
+          "col": 38,
+          "tokLen": 8
+        }
+      },
+      "isImplicit": true,
+      "name": "setNickname:",
+      "mangledName": "-[BGUserService setNickname:]",
+      "returnType": {
+        "qualType": "void"
+      },
+      "instance": true,
+      "inner": [
+        {
+          "id": "0x1102a3f58",
+          "kind": "ParmVarDecl",
+          "loc": {
+            "offset": 361,
+            "col": 38,
+            "tokLen": 8
+          },
+          "range": {
+            "begin": {
+              "offset": 361,
+              "col": 38,
+              "tokLen": 8
+            },
+            "end": {
+              "offset": 361,
+              "col": 38,
+              "tokLen": 8
+            }
+          },
+          "name": "nickname",
+          "type": {
+            "desugaredQualType": "NSString *",
+            "qualType": "NSString * _Nullable"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "BridgeSample",
+    "printedName": "BridgeSample",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BridgeSample",
+        "declAttributes": [
+          "Exported"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "UserService",
+        "printedName": "UserService",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UserService",
+                "printedName": "BridgeSample.UserService",
+                "usr": "c:objc(cs)BGUserService"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)BGUserService(im)init",
+            "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:7:1",
+            "moduleName": "BridgeSample",
+            "overriding": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "find",
+            "printedName": "find(id:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)BGUserService(im)lookupId:",
+            "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:8:1",
+            "moduleName": "BridgeSample",
+            "isOpen": true,
+            "objc_name": "lookupId:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "name",
+            "printedName": "name",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)BGUserService(py)name",
+            "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:9:32",
+            "moduleName": "BridgeSample",
+            "isOpen": true,
+            "objc_name": "name",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)BGUserService(im)name",
+                "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:9:32",
+                "moduleName": "BridgeSample",
+                "isOpen": true,
+                "objc_name": "name",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "nickname",
+            "printedName": "nickname",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)BGUserService(py)nickname",
+            "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:10:38",
+            "moduleName": "BridgeSample",
+            "isOpen": true,
+            "objc_name": "nickname",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)BGUserService(im)nickname",
+                "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:10:38",
+                "moduleName": "BridgeSample",
+                "isOpen": true,
+                "objc_name": "nickname",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)BGUserService(im)setNickname:",
+                "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:10:38",
+                "moduleName": "BridgeSample",
+                "isOpen": true,
+                "objc_name": "setNickname:",
+                "declAttributes": [
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)BGUserService",
+        "location": "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/BridgeSample.framework\/Headers\/BridgeSample.h:6:12",
+        "moduleName": "BridgeSample",
+        "isOpen": true,
+        "objc_name": "BGUserService",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__NSConstantString",
+        "printedName": "__NSConstantString",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "__NSConstantString_tag",
+            "printedName": "__ObjC.__NSConstantString_tag",
+            "usr": "c:@S@__NSConstantString_tag"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__NSConstantString",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__builtin_ms_va_list",
+        "printedName": "__builtin_ms_va_list",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UnsafeMutablePointer",
+            "printedName": "Swift.UnsafeMutablePointer<Swift.CChar>",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "CChar",
+                "printedName": "Swift.CChar",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int8",
+                    "printedName": "Swift.Int8",
+                    "usr": "s:s4Int8V"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sp"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__builtin_ms_va_list",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__builtin_va_list",
+        "printedName": "__builtin_va_list",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UnsafeMutablePointer",
+            "printedName": "Swift.UnsafeMutablePointer<Swift.CChar>",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "CChar",
+                "printedName": "Swift.CChar",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int8",
+                    "printedName": "Swift.Int8",
+                    "usr": "s:s4Int8V"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sp"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__builtin_va_list",
+        "moduleName": "__ObjC"
+      }
+    ],
+    "json_format_version": 8,
+    "tool_arguments": [
+      "-dump-sdk",
+      "-abort-on-module-fail",
+      "-module",
+      "BridgeSample",
+      "-sdk",
+      "\/Library\/Developer\/CommandLineTools\/SDKs\/MacOSX.sdk",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-F",
+      "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate",
+      "-module-cache-path",
+      "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/swift-cache",
+      "-o",
+      "\/Users\/dheer\/Desktop\/Projects\/bridgeguard\/fixtures\/importer-probe\/out\/verified\/candidate\/digester.json",
+      "-sdk-version",
+      "24E241"
+    ]
+  }
+}

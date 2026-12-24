@@ -1,0 +1,29 @@
+diff -ru <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api/bridgeguard-feasibility.api <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/api/bridgeguard-feasibility.api
+--- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api/bridgeguard-feasibility.api	2026-12-24 22:27:08
++++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/api/bridgeguard-feasibility.api	2026-12-24 23:15:41
+@@ -1,3 +1,8 @@
++public final class bridgeguard/another/User {
++	public fun <init> (I)V
++	public final fun getSerial ()I
++}
++
+ public final class bridgeguard/sample/ApiKt {
+ 	public static final fun currentRegion ()Lbridgeguard/sample/Region;
+ }
+diff -ru <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api/bridgeguard-feasibility.klib.api <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/api/bridgeguard-feasibility.klib.api
+--- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/baseline/api/bridgeguard-feasibility.klib.api	2026-12-24 22:27:08
++++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/projects/name-collision/api/bridgeguard-feasibility.klib.api	2026-12-24 23:15:41
+@@ -21,6 +21,13 @@
+     abstract fun find(kotlin/String): bridgeguard.sample/User? // bridgeguard.sample/UserRepository.find|find(kotlin.String){}[0]
+ }
+ 
++final class bridgeguard.another/User { // bridgeguard.another/User|null[0]
++    constructor <init>(kotlin/Int) // bridgeguard.another/User.<init>|<init>(kotlin.Int){}[0]
++
++    final val serial // bridgeguard.another/User.serial|{}serial[0]
++        final fun <get-serial>(): kotlin/Int // bridgeguard.another/User.serial.<get-serial>|<get-serial>(){}[0]
++}
++
+ final class bridgeguard.sample/User { // bridgeguard.sample/User|null[0]
+     constructor <init>(kotlin/String, kotlin/String?) // bridgeguard.sample/User.<init>|<init>(kotlin.String;kotlin.String?){}[0]
+ 

@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "file",
+      "<PROJECT>/fixtures/importer-probe/out/real-artifact-verified/BridgeSample.framework/BridgeSample"
+    ],
+    "exitCode": 0,
+    "stdout": "<PROJECT>/fixtures/importer-probe/out/real-artifact-verified/BridgeSample.framework/BridgeSample: current ar archive random library\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "xcrun",
+      "lipo",
+      "-info",
+      "<PROJECT>/fixtures/importer-probe/out/real-artifact-verified/BridgeSample.framework/BridgeSample"
+    ],
+    "exitCode": 0,
+    "stdout": "Non-fat file: <PROJECT>/fixtures/importer-probe/out/real-artifact-verified/BridgeSample.framework/BridgeSample is architecture: arm64\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "matched": 5,
+  "removedIdentities": [],
+  "addedIdentities": [],
+  "nameChanges": [
+    {
+      "change": "EXPORTED_NAME_CHANGED",
+      "identity": "c:objc(cs)BGUserService(im)lookupId:",
+      "before": {
+        "identity": "c:objc(cs)BGUserService(im)lookupId:",
+        "kind": "swift.method",
+        "name": "lookup(id:)",
+        "declaration": "func lookup(id identifier: String) -> String"
+      },
+      "after": {
+        "identity": "c:objc(cs)BGUserService(im)lookupId:",
+        "kind": "swift.method",
+        "name": "find(id:)",
+        "declaration": "func find(id identifier: String) -> String"
+      }
+    }
+  ]
+}

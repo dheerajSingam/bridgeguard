@@ -1,0 +1,56 @@
+--- <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/baseline/Shared.h	2026-12-24 22:25:50
++++ <PROJECT>/fixtures/feasibility/build/normal-verification.gnCyid/kmp-variants/extraction/name-collision/Shared.h	2026-12-24 22:32:05
+@@ -6,7 +6,7 @@
+ #import <Foundation/NSString.h>
+ #import <Foundation/NSValue.h>
+ 
+-@class SharedKotlinArray<T>, SharedKotlinEnum<E>, SharedKotlinEnumCompanion, SharedRegion, SharedUser;
++@class SharedKotlinArray<T>, SharedKotlinEnum<E>, SharedKotlinEnumCompanion, SharedRegion, SharedUser_;
+ 
+ @protocol SharedKotlinComparable, SharedKotlinIterator;
+ 
+@@ -144,6 +144,13 @@
+ + (instancetype)numberWithBool:(BOOL)value;
+ @end
+ 
++__attribute__((objc_subclassing_restricted))
++__attribute__((swift_name("User")))
++@interface SharedUser : SharedBase
++- (instancetype)initWithSerial:(int32_t)serial __attribute__((swift_name("init(serial:)"))) __attribute__((objc_designated_initializer));
++@property (readonly) int32_t serial __attribute__((swift_name("serial")));
++@end
++
+ __attribute__((swift_name("KotlinComparable")))
+ @protocol SharedKotlinComparable
+ @required
+@@ -175,8 +182,8 @@
+ @end
+ 
+ __attribute__((objc_subclassing_restricted))
+-__attribute__((swift_name("User")))
+-@interface SharedUser : SharedBase
++__attribute__((swift_name("User_")))
++@interface SharedUser_ : SharedBase
+ - (instancetype)initWithId:(NSString *)id displayName:(NSString * _Nullable)displayName __attribute__((swift_name("init(id:displayName:)"))) __attribute__((objc_designated_initializer));
+ @property NSString * _Nullable displayName __attribute__((swift_name("displayName")));
+ @property (readonly) NSString *id __attribute__((swift_name("id")));
+@@ -185,7 +192,7 @@
+ __attribute__((swift_name("UserRepository")))
+ @protocol SharedUserRepository
+ @required
+-- (SharedUser * _Nullable)findId:(NSString *)id __attribute__((swift_name("find(id:)")));
++- (SharedUser_ * _Nullable)findId:(NSString *)id __attribute__((swift_name("find(id:)")));
+ @end
+ 
+ __attribute__((objc_subclassing_restricted))
+@@ -195,8 +202,8 @@
+ + (instancetype)new __attribute__((availability(swift, unavailable, message="use object initializers instead")));
+ - (NSString *)describeNumber:(int32_t)number __attribute__((swift_name("describe(number:)")));
+ - (NSString *)describeValue:(NSString *)value __attribute__((swift_name("describe(value:)")));
+-- (SharedUser *)getUserId:(NSString *)id __attribute__((swift_name("getUser(id:)")));
+-- (SharedUser * _Nullable)optionalUserId:(NSString *)id __attribute__((swift_name("optionalUser(id:)")));
++- (SharedUser_ *)getUserId:(NSString *)id __attribute__((swift_name("getUser(id:)")));
++- (SharedUser_ * _Nullable)optionalUserId:(NSString *)id __attribute__((swift_name("optionalUser(id:)")));
+ - (NSString *)visibleFeature __attribute__((swift_name("visibleFeature()")));
+ @property BOOL active __attribute__((swift_name("active")));
+ @end

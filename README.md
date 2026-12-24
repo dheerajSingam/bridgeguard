@@ -1,0 +1,69 @@
+# BridgeGuard — Phase 0
+
+BridgeGuard investigates and detects breaking changes in Swift-facing APIs exported by Kotlin Multiplatform libraries. This public research checkpoint contains the reproducible feasibility experiments that establish the problem, published before the production CLI and Gradle plugin release.
+
+## Verified problem
+
+Kotlin/Native 2.3.21 exported the same Kotlin method under a different Swift name after adding an annotation:
+
+```diff
++ @ObjCName(swiftName = "lookupUser")
+  fun getUser(id: String): User = User(id, null)
+```
+
+Both ARM64 iOS simulator frameworks built, Kotlin ABI validation passed, and the JVM and KLib ABI dumps were byte-identical. The unchanged Swift source compiled against the baseline and failed against the candidate:
+
+```text
+error: value of type 'UserService' has no member 'getUser'
+```
+
+The five independently executed Kotlin mutations all caused real Swift consumer regressions. Three preserved the Kotlin ABI dumps and passed Kotlin ABI validation. Swift API Digester and raw header differences detected changes in these five positive cases. The local development BridgeGuard prototype confirmed all five consumer failures; its saved JSON reports are included as evidence. Full inventory coverage and generalized accuracy remain unestablished.
+
+| Mutation | Kotlin ABI check | Unchanged Swift consumer |
+| --- | --- | --- |
+| Exported Swift name | Passed, identical dumps | Failed |
+| Argument label | Passed, identical dumps | Failed |
+| HiddenFromObjC | Passed, identical dumps | Failed |
+| Return type nullability | ABI difference | Failed |
+| Added conflicting public class name | ABI difference | Failed |
+
+## Reproduce
+
+Requires an ARM64 Mac, JDK 21, Gradle 8.14.3, Python 3, Xcode with its simulator SDK, and dependency download access. The measured tuple was Kotlin/Native 2.3.21, Xcode 26.3, Swift 6.2.4 and iOS simulator SDK 26.2. The CI configuration selects Xcode 26.0.1, consistent with Kotlin's documented matrix; remote CI execution is pending.
+
+```sh
+python3 fixtures/feasibility/run.py --gradle /path/to/gradle-8.14.3/bin/gradle --scenario exported-name
+```
+
+Omit `--scenario` to run all five mutations. The runner creates a fresh timestamped evidence directory. A first native compiler run can download LLVM and dependencies; progress is shown live. Building the frameworks and type-checking fixtures does not establish binary, runtime or behavioral compatibility.
+
+Compare the independent Objective-C importer probe:
+
+```sh
+python3 fixtures/importer-probe/run.py --platform ios-simulator --output fixtures/importer-probe/out/reproduction
+python3 fixtures/importer-probe/analyze.py fixtures/importer-probe/out/reproduction/baseline/graphs fixtures/importer-probe/out/reproduction/candidate/graphs
+```
+
+Portable checks (JDK 17+ for artifact resolution):
+
+```sh
+./artifact-resolver/test.sh
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
+python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
+python3 -m unittest discover -s fixtures/importer-probe -p 'test_*.py' -v
+```
+
+## Evidence and design
+
+- [Feasibility report](docs/feasibility-report.md)
+- [Reference research](docs/research-notes.md)
+- [KMP experiment fixtures and instructions](fixtures/feasibility/README.md)
+- [Actual five-case KMP evaluation](benchmarks/results/kmp-real-variants.json)
+- [Actual exported-name experiment](fixtures/feasibility/evidence/kmp-exported-name/results.json)
+- [Actual additional KMP experiments](fixtures/feasibility/evidence/kmp-additional-variants/results.json)
+
+Raw evidence is preserved with local home paths, temporary directory paths and the host name redacted for public sharing. Commands, compiler diagnostics, API dumps and actual exit codes are otherwise retained. The Phase 0 repository is an open-source research checkpoint; the production CLI and plugin are being developed and qualified separately.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

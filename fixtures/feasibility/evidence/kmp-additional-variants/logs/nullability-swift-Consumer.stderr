@@ -1,0 +1,9 @@
+<PROJECT>/fixtures/feasibility/swift/Consumer.swift:4:30: error: value of optional type 'User?' must be unwrapped to a value of type 'User'
+ 2 | 
+ 3 | func checkExistingUsage(service: UserService) {
+ 4 |     let user: User = service.getUser(id: "42")
+   |                              |- error: value of optional type 'User?' must be unwrapped to a value of type 'User'
+   |                              |- note: coalesce using '??' to provide a default when the optional value contains 'nil'
+   |                              `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'
+ 5 |     let _: String = user.id
+ 6 |     let _: User? = service.optionalUser(id: "missing")

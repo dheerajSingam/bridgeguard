@@ -1,0 +1,32 @@
+{
+  "exported-name": {
+    "description": "Change only the Swift name of getUser.",
+    "replacements": [
+      ["    fun getUser(id: String): User = User(id, null)", "    @ObjCName(swiftName = \"lookupUser\")\n    fun getUser(id: String): User = User(id, null)"]
+    ]
+  },
+  "argument-label": {
+    "description": "Change only the exported name of the id parameter.",
+    "replacements": [
+      ["    fun getUser(id: String): User = User(id, null)", "    fun getUser(@ObjCName(\"userId\") id: String): User = User(id, null)"]
+    ]
+  },
+  "hidden-export": {
+    "description": "Hide a Kotlin-public function from Objective-C and Swift.",
+    "replacements": [
+      ["    fun visibleFeature(): String = \"available\"", "    @HiddenFromObjC\n    fun visibleFeature(): String = \"available\""]
+    ]
+  },
+  "nullability": {
+    "description": "Make the non-null return type nullable in Kotlin.",
+    "replacements": [
+      ["    fun getUser(id: String): User = User(id, null)", "    fun getUser(id: String): User? = User(id, null)"]
+    ]
+  },
+  "name-collision": {
+    "description": "Add a public type of the same simple name in another package to test compiler name allocation.",
+    "additionalFiles": {
+      "src/commonMain/kotlin/bridgeguard/another/User.kt": "package bridgeguard.another\n\nclass User(val serial: Int)\n"
+    }
+  }
+}
