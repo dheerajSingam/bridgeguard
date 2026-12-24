@@ -1,0 +1,240 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :artifact-resolver:compileJava UP-TO-DATE
+> Task :artifact-resolver:processResources NO-SOURCE
+> Task :artifact-resolver:classes UP-TO-DATE
+> Task :artifact-resolver:jar UP-TO-DATE
+> Task :artifact-resolver:compileTestJava UP-TO-DATE
+> Task :artifact-resolver:processTestResources NO-SOURCE
+> Task :artifact-resolver:testClasses UP-TO-DATE
+> Task :artifact-resolver:test UP-TO-DATE
+
+> Task :artifact-resolver:verifyBridgeGuard
+PASS standalone framework with unknown target evidence
+PASS simulator platform metadata
+PASS device standalone rejected
+PASS select simulator ARM64 slice from metadata
+PASS missing simulator slice
+PASS missing ARM64 architecture
+PASS ambiguous matching slices
+PASS duplicate slice identifiers
+PASS selected slice directory missing
+PASS unsupported static library slice
+PASS malformed plist
+PASS duplicate plist dictionary key
+PASS external entity attempt rejected
+PASS traversal path rejected
+PASS out-of-bundle symlink rejected
+PASS framework without module map
+PASS module map referencing missing header
+PASS multiple top-level modules explicitly unsupported
+PASS unclosed module map
+PASS declared module name, comments, public and private headers, spaces
+PASS quoted Kotlin/Native module name and Foundation use directive
+PASS invalid quoted Swift module identifier rejected
+PASS invalid directory, unsupported extension and unsupported target
+PASS actual binary plist converted by macOS plutil
+24 artifact resolver scenarios passed
+
+> Task :artifact-resolver:check
+> Task :consumer-testing:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :consumer-testing:compileKotlin UP-TO-DATE
+> Task :consumer-testing:compileJava NO-SOURCE
+> Task :consumer-testing:processResources NO-SOURCE
+> Task :consumer-testing:classes UP-TO-DATE
+> Task :consumer-testing:jar UP-TO-DATE
+> Task :consumer-testing:processTestResources NO-SOURCE
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:compileTestKotlin UP-TO-DATE
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test UP-TO-DATE
+
+> Task :core:verifyBridgeGuard
+PASS deterministic snapshot, declaration order and type formatting
+PASS unknown fields survive round trip
+PASS unsupported schema rejected
+PASS duplicate IDs rejected
+PASS removed declaration
+PASS unproven absence inconclusive
+PASS rename matched by stable identity
+PASS no inferred rename from disjoint IDs
+PASS argument label changes
+PASS return type changes
+PASS parameter type changes
+PASS nullable type changes
+PASS unknown nullability inconclusive
+PASS unchanged unknown fields cannot certify compatibility
+PASS property becomes read-only
+PASS new required protocol member
+PASS initializer removal
+PASS class becomes final
+PASS overload addition
+PASS enum changes
+PASS availability increases numerically
+PASS module mismatch
+PASS known target removed
+PASS target mismatch without complete inventory is inconclusive
+PASS compatible addition
+PASS identity schemes mismatch is inconclusive
+PASS stable SemVer breaking recommendation
+PASS zero-major and prerelease policy
+PASS compatible and inconclusive SemVer recommendations
+PASS different ordering doesn't affect findings
+30 core checks passed
+
+> Task :core:check
+> Task :cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :extractors:compiler:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :extractors:compiler:compileKotlin UP-TO-DATE
+> Task :extractors:compiler:compileJava NO-SOURCE
+> Task :extractors:compiler:processResources NO-SOURCE
+> Task :extractors:compiler:classes UP-TO-DATE
+> Task :extractors:compiler:jar UP-TO-DATE
+> Task :extractors:swift:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :extractors:swift:compileKotlin UP-TO-DATE
+> Task :extractors:swift:compileJava NO-SOURCE
+> Task :extractors:swift:processResources NO-SOURCE
+> Task :extractors:swift:classes UP-TO-DATE
+> Task :extractors:swift:jar UP-TO-DATE
+> Task :cli:compileKotlin UP-TO-DATE
+> Task :cli:compileJava NO-SOURCE
+> Task :cli:processResources NO-SOURCE
+> Task :cli:classes UP-TO-DATE
+> Task :cli:jar UP-TO-DATE
+
+> Task :consumer-testing:compileTestKotlin
+w: file://<PROJECT>/consumer-testing/src/test/kotlin/io/bridgeguard/consumer/ConsumerContractTest.kt:43:42 Unnecessary safe call on a non-null receiver of type 'CompilerEvidence'.
+
+> Task :gradle-plugin:compileJava
+> Task :consumer-testing:compileTestJava NO-SOURCE
+> Task :consumer-testing:testClasses UP-TO-DATE
+> Task :consumer-testing:test
+
+> Task :consumer-testing:verifyBridgeGuard
+PASS invalid configuration and deployment target
+PASS real Swift baseline success / candidate exported-name regression (paths with spaces)
+PASS unchanged Swift API against both artifacts
+PASS missing dependencies are not classified as regression
+PASS baseline compilation failure stops candidate comparison
+PASS real Swift compilation against captured Kotlin/Native generated headers and quoted module maps
+
+> Task :consumer-testing:check
+> Task :gradle-plugin:pluginDescriptors UP-TO-DATE
+> Task :gradle-plugin:processResources UP-TO-DATE
+> Task :gradle-plugin:classes
+> Task :gradle-plugin:compileTestJava
+> Task :gradle-plugin:pluginUnderTestMetadata
+> Task :gradle-plugin:processTestResources NO-SOURCE
+> Task :gradle-plugin:testClasses
+> Task :gradle-plugin:test
+> Task :gradle-plugin:validatePlugins
+> Task :gradle-plugin:check
+> Task :extractors:compiler:compileTestKotlin UP-TO-DATE
+> Task :extractors:compiler:compileTestJava NO-SOURCE
+> Task :extractors:compiler:processTestResources NO-SOURCE
+> Task :extractors:compiler:testClasses UP-TO-DATE
+> Task :extractors:compiler:test UP-TO-DATE
+
+> Task :extractors:compiler:verifyBridgeGuard
+PASS actual Swift symbol graph extraction with spaces in artifact path
+PASS actual missing/invalid Objective-C module yields extraction failure
+
+> Task :extractors:compiler:check
+> Task :extractors:swift:processTestResources NO-SOURCE
+> Task :benchmarks:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :benchmarks:processResources NO-SOURCE
+> Task :benchmarks:processTestResources NO-SOURCE
+> Task :cli:compileTestKotlin NO-SOURCE
+> Task :cli:compileTestJava NO-SOURCE
+> Task :cli:processTestResources NO-SOURCE
+> Task :cli:testClasses UP-TO-DATE
+> Task :cli:test NO-SOURCE
+> Task :cli:check UP-TO-DATE
+> Task :cli:startScripts
+> Task :cli:installDist
+> Task :cli:distZip
+> Task :extractors:swift:compileTestKotlin
+> Task :extractors:swift:compileTestJava NO-SOURCE
+> Task :extractors:swift:testClasses UP-TO-DATE
+> Task :extractors:swift:test
+> Task :benchmarks:compileKotlin
+
+> Task :extractors:swift:verifyBridgeGuard
+PASS real Kotlin/Native 2.3.21 symbol graphs, 83 supported symbols and exact BG002 rename
+PASS real KMP argument label, hidden export, nullable return, and compiler name collision classifications
+PASS real iOS and macOS Swift symbol graphs, stable rename identity, typed signatures and properties, deterministic serialization
+PASS ordering, duplicate reconciliation and conflicts, validation of format/module/target/empty/malformed graphs, unknown property metadata
+
+> Task :extractors:swift:check
+> Task :check
+> Task :benchmarks:compileJava NO-SOURCE
+> Task :benchmarks:classes UP-TO-DATE
+> Task :benchmarks:jar
+> Task :benchmarks:compileTestKotlin NO-SOURCE
+> Task :benchmarks:compileTestJava NO-SOURCE
+> Task :benchmarks:testClasses UP-TO-DATE
+> Task :benchmarks:test NO-SOURCE
+> Task :benchmarks:check UP-TO-DATE
+
+> Task :benchmarks:runBenchmark
+PASS removed-class expected=BREAKING actual=BREAKING
+PASS removed-method expected=BREAKING actual=BREAKING
+PASS removed-property expected=BREAKING actual=BREAKING
+PASS stable-id-rename expected=BREAKING actual=BREAKING
+PASS argument-label expected=BREAKING actual=BREAKING
+PASS argument-unlabeled expected=BREAKING actual=BREAKING
+PASS return-type expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS parameter-type expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS parameter-count expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS nullable-result expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS nonnull-result expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS unknown-nullability expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS read-only expected=BREAKING actual=BREAKING
+PASS setter-added expected=COMPATIBLE actual=COMPATIBLE
+PASS required-protocol expected=BREAKING actual=BREAKING
+PASS optional-protocol expected=COMPATIBLE actual=COMPATIBLE
+PASS unknown-protocol expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS initializer-removed expected=BREAKING actual=BREAKING
+PASS class-final expected=BREAKING actual=BREAKING
+PASS class-open expected=COMPATIBLE actual=COMPATIBLE
+PASS overload-added expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS enum-case-removed expected=BREAKING actual=BREAKING
+PASS enum-case-added expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS higher-minimum-ios expected=POTENTIAL_BREAKING actual=POTENTIAL_BREAKING
+PASS unavailable expected=BREAKING actual=BREAKING
+PASS lower-minimum-ios expected=COMPATIBLE actual=COMPATIBLE
+PASS module-rename expected=BREAKING actual=BREAKING
+PASS slice-removed expected=BREAKING actual=BREAKING
+PASS target-uncertain expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS new-class expected=COMPATIBLE actual=COMPATIBLE
+PASS new-method expected=COMPATIBLE actual=COMPATIBLE
+PASS same-declarations expected=COMPATIBLE actual=COMPATIBLE
+PASS reordered expected=COMPATIBLE actual=COMPATIBLE
+PASS formatting expected=COMPATIBLE actual=COMPATIBLE
+PASS disjoint-ids expected=BREAKING actual=BREAKING
+PASS incomplete-removal expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS unknown-inheritance expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS compiler-identity-change expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS dependency-type-unknown expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS unknown-availability expected=INCONCLUSIVE actual=INCONCLUSIVE
+PASS compiler-imported-rename expected=BREAKING actual=BREAKING
+PASS kmp-exported-name expected=BREAKING actual=BREAKING
+42/42 label agreements; 8 inconclusive, 8 potential; report <PROJECT>/benchmarks/build/reports/model-benchmark.json
+
+[Incubating] Problems report is available at: file://<PROJECT>/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 48s
+40 actionable tasks: 20 executed, 20 up-to-date

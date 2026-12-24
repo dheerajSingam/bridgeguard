@@ -27,3 +27,7 @@ The development CLI, Gradle plugin and broader benchmark qualification remain se
 ## Phase 3 — standalone CLI
 
 Implemented snapshot, compare, check and doctor, with JSON, Markdown and console reports, SemVer recommendations and exit codes 0–3. Offline compilation and live Swift importer verification passed. A development distribution is available through the packaging script. Conventional Gradle distribution execution is pending normal-host verification.
+
+## Phase 4 — Gradle plugin and CI
+
+Verified conventional Gradle check, distribution and benchmark on macOS; all three TestKit tests passed, including configuration-cache reuse, stale producer rejection and baseline protection. The included KMP example linked its real simulator framework, extracted 83 declarations and explicitly updated the baseline. Both host commands returned 0. CI configured for Linux and macOS; remote runs remain unverified. See fixtures/feasibility/evidence/gradle-plugin-verification.

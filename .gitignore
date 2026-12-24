@@ -6,5 +6,10 @@
 .gradle-local/
 .konan-local/
 .kotlin/
-gradle-*/
+gradle-[0-9]*/
 fixtures/importer-probe/out/
+
+/dist/
+.kotlin/
+examples/kmp/api/baseline.json
+examples/kmp/approved/

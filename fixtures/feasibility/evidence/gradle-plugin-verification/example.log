@@ -1,0 +1,55 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :bridgeguard:artifact-resolver:compileJava UP-TO-DATE
+> Task :bridgeguard:cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bridgeguard:consumer-testing:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bridgeguard:consumer-testing:compileKotlin UP-TO-DATE
+> Task :bridgeguard:consumer-testing:compileJava NO-SOURCE
+> Task :bridgeguard:consumer-testing:processResources NO-SOURCE
+> Task :bridgeguard:consumer-testing:classes UP-TO-DATE
+> Task :bridgeguard:consumer-testing:jar UP-TO-DATE
+> Task :bridgeguard:core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bridgeguard:core:compileKotlin UP-TO-DATE
+> Task :bridgeguard:core:compileJava NO-SOURCE
+> Task :bridgeguard:core:processResources NO-SOURCE
+> Task :bridgeguard:core:classes UP-TO-DATE
+> Task :bridgeguard:core:jar UP-TO-DATE
+> Task :bridgeguard:extractors:compiler:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bridgeguard:extractors:compiler:compileKotlin UP-TO-DATE
+> Task :bridgeguard:extractors:compiler:compileJava NO-SOURCE
+> Task :bridgeguard:extractors:compiler:processResources NO-SOURCE
+> Task :bridgeguard:extractors:compiler:classes UP-TO-DATE
+> Task :bridgeguard:extractors:compiler:jar UP-TO-DATE
+> Task :bridgeguard:extractors:swift:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bridgeguard:extractors:swift:compileKotlin UP-TO-DATE
+> Task :bridgeguard:extractors:swift:compileJava NO-SOURCE
+> Task :bridgeguard:extractors:swift:processResources NO-SOURCE
+> Task :bridgeguard:extractors:swift:classes UP-TO-DATE
+> Task :bridgeguard:extractors:swift:jar UP-TO-DATE
+> Task :bridgeguard:cli:compileKotlin UP-TO-DATE
+> Task :bridgeguard:cli:compileJava NO-SOURCE
+> Task :bridgeguard:cli:processResources NO-SOURCE
+> Task :bridgeguard:cli:classes UP-TO-DATE
+> Task :bridgeguard:cli:jar UP-TO-DATE
+> Task :bridgeguard:gradle-plugin:compileJava UP-TO-DATE
+> Task :bridgeguard:gradle-plugin:pluginDescriptors UP-TO-DATE
+> Task :bridgeguard:gradle-plugin:processResources UP-TO-DATE
+> Task :bridgeguard:gradle-plugin:classes UP-TO-DATE
+> Task :bridgeguard:gradle-plugin:jar
+> Task :bridgeguard:artifact-resolver:processResources NO-SOURCE
+> Task :bridgeguard:artifact-resolver:classes UP-TO-DATE
+> Task :bridgeguard:artifact-resolver:jar UP-TO-DATE
+> Task :kmpPartiallyResolvedDependenciesChecker
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :downloadKotlinNativeDistribution
+> Task :compileKotlinIosSimulatorArm64
+> Task :linkReleaseFrameworkIosSimulatorArm64
+
+> Task :bridgeGuardDump
+Snapshot saved (83 supported declarations; coverage is provisional)
+
+> Task :bridgeGuardUpdateBaseline
+Updated BridgeGuard baseline: <PROJECT>/examples/kmp/api/baseline.json
+
+BUILD SUCCESSFUL in 1m 12s
+22 actionable tasks: 7 executed, 15 up-to-date

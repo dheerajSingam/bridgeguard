@@ -54,4 +54,5 @@ executableTests.forEach { (path, configuration) ->
 
 tasks.named("check") {
     dependsOn(executableTests.keys.map { "$it:check" })
+    dependsOn(":gradle-plugin:check")
 }

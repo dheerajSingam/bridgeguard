@@ -45,6 +45,10 @@ bridgeguard check --old ./old/Shared.xcframework --new ./new/Shared.xcframework 
 
 Exit 1 means a detected break, 2 an execution error, and 3 potential or inconclusive analysis. Live extraction requires macOS and an ARM64 iOS simulator SDK.
 
+## Gradle integration
+
+Use the local included build to apply `io.bridgeguard` and configure the framework module and baseline. The real KMP example and three TestKit tests passed on macOS. See the [Gradle plugin guide](docs/gradle-plugin.md) and [KMP example](examples/kmp/README.md).
+
 ## Reproduce
 
 Requires an ARM64 Mac, JDK 21, Gradle 8.14.3, Python 3, Xcode with its simulator SDK, and dependency download access. The measured tuple was Kotlin/Native 2.3.21, Xcode 26.3, Swift 6.2.4 and iOS simulator SDK 26.2. The CI configuration selects Xcode 26.0.1, consistent with Kotlin's documented matrix; remote CI execution is pending.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.bridgeguard.gradle.BridgeGuardPluginTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T21:57:43.676Z" hostname="redacted" time="107.243">
+  <properties/>
+  <testcase name="missingProducerRejectsExistingArtifact" classname="io.bridgeguard.gradle.BridgeGuardPluginTest" time="5.285"/>
+  <testcase name="registersTasksWithoutRunningAppleTools" classname="io.bridgeguard.gradle.BridgeGuardPluginTest" time="0.737"/>
+  <testcase name="producerRunsAndOnlyExplicitUpdateWritesBaseline" classname="io.bridgeguard.gradle.BridgeGuardPluginTest" time="101.221"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
