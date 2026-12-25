@@ -4,4 +4,6 @@ The core recognizes BG001–BG015 as documented in [the core module](../core/REA
 
 Confirmed consumer failures are reported independently of structural findings. If a baseline fixture fails, BridgeGuard cannot establish a new regression. If an imported module or dependency is missing, the result reports dependency or execution failure. Only attributable source API diagnostics after a passing baseline and candidate import confirm an incompatibility.
 
+The CLI accepts exact, nonempty normalized observations by default when any requested consumer contracts pass. This execution-policy decision leaves the structural classification and coverage warnings intact. Use strict coverage to require complete structural evidence.
+
 See the [CLI reference](cli-reference.md) for meanings and exit codes. The current release scope is under validation.

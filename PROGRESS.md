@@ -42,3 +42,7 @@ Verified conventional Gradle check, distribution and benchmark on macOS; all thr
 - Remaining research: full symbol inventory, independent compiler and dependency upgrade matrices, and additional third-party tool evaluations. Package registry publication remains pending coordinate ownership and authorization.
 
 Reproduce: `./gradlew check :cli:installDist :cli:distZip :benchmarks:runBenchmark`, `./cli/test.sh`, `./scripts/package-dev.sh` and the [benchmark instructions](benchmarks/README.md). See the [feasibility report](docs/feasibility-report.md).
+
+## Release qualification follow-up
+
+The [nine-item checklist](docs/release-checklist.md) records the current release status. The CLI unchanged-observation policy is verified with real frameworks; strict mode and changed provenance still exit 3. Clean standalone packaging passes with isolated HOME, and repeated packaging from the same source produced identical checksums. Four additional actual KMP compiler scenarios and a workaround were measured; all four hardening outcomes matched the direct compiler evidence. There are 31 core checks, 42 labeled model/importer benchmark cases, the original eight actual KMP usage cases and four report-derived pairs. The public plugin ID is now `io.github.dheerajsingam.bridgeguard`; packaged marker and Portal configuration are prepared, pending actual fresh Gradle-host checks and review. The six external dependency scenarios attempted real link tasks and were blocked by the sandbox. Remote verification and publication are pending.

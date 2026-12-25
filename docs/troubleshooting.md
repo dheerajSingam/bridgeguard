@@ -20,7 +20,7 @@ Supply existing framework and module search directories using the CLI's repeatab
 
 ## No changes but exit code 3
 
-The current extractor has not established complete KMP declaration coverage. This is expected when neither side has a confirmed break and the observations are incomplete. Inspect the coverage limitations and compiler diagnostics in the report. Avoid substituting a passing consumer fixture for proof that all exported APIs are compatible.
+The default observed-coverage policy accepts an identical nonempty normalized snapshot with matching extraction metadata. An exit 3 can still indicate a changed or uncertain observation, toolchain mismatch, baseline consumer failure, or strict coverage mode. A report with `acceptedUnchangedObservations: true` records a successful observed-coverage check. Inspect the coverage limitations and compiler diagnostics in the report. Avoid substituting a passing consumer fixture for proof that all exported APIs are compatible.
 
 ## Baseline fixture compilation failure
 

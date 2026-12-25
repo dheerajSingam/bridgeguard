@@ -17,10 +17,9 @@ public class BridgeGuardPluginTest {
         Path project = temp.newFolder("fixture").toPath();
         Files.writeString(project.resolve("settings.gradle"), "rootProject.name = 'Sample'\n");
         Files.writeString(project.resolve("build.gradle"), """
-                plugins { id 'io.bridgeguard' }
+                plugins { id 'io.github.dheerajsingam.bridgeguard' }
                 bridgeGuard {
                     moduleName.set('Sample')
-                    failOnInconclusive.set(false)
                 }
                 abstract class SampleFramework extends DefaultTask {
                     @OutputDirectory
@@ -70,6 +69,13 @@ public class BridgeGuardPluginTest {
         assertTrue(Files.exists(project.resolve("build/reports/bridgeguard/check.json")));
         var repeat = runner(project, "bridgeGuardCheck", "--configuration-cache").build();
         assertTrue(repeat.getOutput().contains("Reusing configuration cache"));
+        assertArrayEquals(approved, Files.readAllBytes(baseline));
+        var report = Files.readString(project.resolve("build/reports/bridgeguard/check.json"));
+        assertTrue(report.contains("\"acceptedUnchangedObservations\": true"));
+        Files.writeString(project.resolve("build.gradle"), "\nbridgeGuard.strictCoverage.set(true)\n",
+                java.nio.file.StandardOpenOption.APPEND);
+        var strict = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+        assertTrue(strict.getOutput().contains("inconclusive coverage"));
         assertArrayEquals(approved, Files.readAllBytes(baseline));
     }
 

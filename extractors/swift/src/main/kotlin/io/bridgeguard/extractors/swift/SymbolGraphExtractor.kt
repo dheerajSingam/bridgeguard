@@ -49,13 +49,19 @@ class SymbolGraphExtractor {
             val identity = symbol.obj("identifier").text("precise")
             if (identity.isBlank()) throw SymbolGraphException("Blank precise identifier in $kindIdentifier")
             val declaration = try {
-                declaration(symbol, identity, kind, relationships[identity].orEmpty(), expectedTarget).normalized()
+                val imported = declaration(symbol, identity, kind, relationships[identity].orEmpty(), expectedTarget)
+                // Swift's Clang importer emits the completion-handler method and its async projection
+                // with the same Objective-C precise identifier. Preserve the original owner and selector,
+                // and distinguish the explicit async projection even if only one projection was emitted.
+                val asyncProjection = kind == DeclarationKind.METHOD && identity.startsWith("c:objc(") &&
+                    hasMethodAsyncKeyword(fragments(symbol.arrayOrNull("declarationFragments")))
+                (if (asyncProjection) imported.copy(identity = "$identity#swift-projection:async") else imported).normalized()
             } catch (error: IllegalArgumentException) {
                 throw SymbolGraphException("Invalid symbol $identity: ${error.message}", error)
             }
-            val previous = declarations.putIfAbsent(identity, declaration)
+            val previous = declarations.putIfAbsent(declaration.identity, declaration)
             if (previous != null && previous != declaration) {
-                throw SymbolGraphException("Conflicting declarations for precise identifier $identity")
+                throw SymbolGraphException("Conflicting declarations for precise identifier ${declaration.identity}")
             }
         }
         if (declarations.isEmpty()) throw SymbolGraphException("No supported public symbols found; extraction is inconclusive")
@@ -198,6 +204,29 @@ class SymbolGraphExtractor {
         val item = it as? JsonObject ?: throw SymbolGraphException("Invalid declaration fragment")
         Fragment(item.text("kind"), item.text("spelling"), item.textOrNull("preciseIdentifier"))
     }.orEmpty()
+
+    /** Only the callable's own async keyword is evidence of an async projection.
+     * An async closure nested in a parameter or returned by the callable is a different type.
+     */
+    private fun hasMethodAsyncKeyword(fragments: List<Fragment>): Boolean {
+        var method = false
+        var parameters = false
+        var depth = 0
+        for (fragment in fragments) {
+            if (fragment.kind == "keyword" && fragment.spelling == "func") method = true
+            if (!method) continue
+            if (fragment.kind == "keyword" && fragment.spelling == "async" && parameters && depth == 0) return true
+            if (fragment.kind != "text") continue
+            for ((index, character) in fragment.spelling.withIndex()) {
+                when (character) {
+                    '(' -> { parameters = true; depth++ }
+                    ')' -> depth--
+                    '-' -> if (parameters && depth == 0 && fragment.spelling.getOrNull(index + 1) == '>') return false
+                }
+            }
+        }
+        return false
+    }
 
     private fun afterColon(fragments: List<Fragment>): List<Fragment> {
         val index = fragments.indexOfFirst { it.kind == "text" && it.spelling.trimStart().startsWith(":") }

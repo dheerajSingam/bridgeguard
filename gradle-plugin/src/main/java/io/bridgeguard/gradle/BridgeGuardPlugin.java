@@ -18,6 +18,7 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
         extension.getDeploymentTarget().convention("15.0");
         extension.getFailOnBreakingChanges().convention(true);
         extension.getFailOnInconclusive().convention(true);
+        extension.getStrictCoverage().convention(false);
         extension.getReport().convention(layout.getBuildDirectory().file("reports/bridgeguard/check.json"));
 
         TaskProvider<SnapshotTask> dump = project.getTasks().register("bridgeGuardDump", SnapshotTask.class, task -> {
@@ -34,6 +35,7 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             task.getCandidate().set(dump.flatMap(SnapshotTask::getSnapshot));
             task.getFailOnBreakingChanges().set(extension.getFailOnBreakingChanges());
             task.getFailOnInconclusive().set(extension.getFailOnInconclusive());
+            task.getStrictCoverage().set(extension.getStrictCoverage());
             task.getFormat().set("json");
             task.getReport().set(extension.getReport());
         });
@@ -44,6 +46,7 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             task.getCandidate().set(dump.flatMap(SnapshotTask::getSnapshot));
             task.getFailOnBreakingChanges().set(false);
             task.getFailOnInconclusive().set(false);
+            task.getStrictCoverage().set(extension.getStrictCoverage());
             task.getFormat().set("json");
             task.getReport().set(layout.getBuildDirectory().file("reports/bridgeguard/report.json"));
         });
@@ -56,6 +59,7 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             task.getProtectedBaseline().set(extension.getBaseline());
             task.getFailOnBreakingChanges().set(extension.getFailOnBreakingChanges());
             task.getFailOnInconclusive().set(extension.getFailOnInconclusive());
+            task.getStrictCoverage().set(extension.getStrictCoverage());
             task.getReport().set(layout.getBuildDirectory().file("reports/bridgeguard/consumer.json"));
         });
         project.getTasks().register("bridgeGuardUpdateBaseline", UpdateBaselineTask.class, task -> {

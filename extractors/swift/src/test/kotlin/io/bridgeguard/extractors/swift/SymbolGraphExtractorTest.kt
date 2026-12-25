@@ -93,6 +93,24 @@ fun main(args: Array<String>) {
     check(collisionReport.findings.any { it.ruleId == "BG004" && it.severity == Severity.POTENTIAL_BREAKING })
     check(collisionReport.findings.none { it.ruleId == "BG002" && it.severity == Severity.BREAKING })
     println("PASS real KMP argument label, hidden export, nullable return, and compiler name collision classifications")
+    val suspendGraphs = root.resolve("benchmarks/real-world/evidence/suspend-projection")
+    val suspendBaseline = extractor.extract(suspendGraphs.resolve("baseline"), "Shared", ios)
+    val suspendCandidate = extractor.extract(suspendGraphs.resolve("candidate"), "Shared", ios)
+    val selectorId = "c:objc(cs)SharedTransaction(im)commitCommand:completionHandler:"
+    val asyncId = "$selectorId#swift-projection:async"
+    val callback = suspendBaseline.declarations.single { it.identity == selectorId }
+    val async = suspendBaseline.declarations.single { it.identity == asyncId }
+    check(callback.owner == "c:objc(cs)SharedTransaction" && async.owner == callback.owner)
+    check(callback.selector == "commitCommand:completionHandler:" && async.selector == callback.selector)
+    check(callback.parameters?.map { it.label } == listOf("command", "completionHandler"))
+    check(async.parameters?.map { it.label } == listOf("command"))
+    check(async.returnType == ApiType("String", Nullability.NON_NULL))
+    check(suspendCandidate.declarations.single { it.name == "commit" }.identity == "c:objc(cs)SharedTransaction(im)commitCommand:")
+    val suspendReport = CompatibilityEngine.compare(suspendBaseline, suspendCandidate)
+    check(suspendReport.findings.any { it.identity == selectorId && it.ruleId == "BG001" })
+    check(suspendReport.findings.any { it.identity == asyncId && it.ruleId == "BG001" })
+    check(SnapshotJson.decode(SnapshotJson.encode(suspendBaseline)) == suspendBaseline)
+    println("PASS real Swift async and completion projections sharing an Objective-C precise identity")
     val macBaseline = extractor.extract(evidence.resolve("macos-clt/baseline/graphs"), "BridgeSample", mac)
     val macCandidate = extractor.extract(evidence.resolve("macos-clt/candidate/graphs"), "BridgeSample", mac)
     check(macBaseline.declarations.size == 5 && macCandidate.declarations.size == 5)
@@ -131,6 +149,38 @@ fun main(args: Array<String>) {
         }
         val unknown = write("unknown.symbols.json", original.replacing("symbols", JsonArray(unknownProperty)))
         val unknownSnapshot = extractor.extractFiles(listOf(unknown), "BridgeSample", ios)
+        val suspendFile = suspendGraphs.resolve("baseline/Shared.symbols.json")
+        val suspendGraph = Json.parseToJsonElement(Files.readString(suspendFile)).jsonObject
+        val suspendSymbols = suspendGraph.getValue("symbols").jsonArray
+        val asyncOnly = suspendSymbols.filterNot { item ->
+            val symbol = item.jsonObject
+            symbol.getValue("identifier").jsonObject.getValue("precise").jsonPrimitive.content == selectorId &&
+                symbol.getValue("pathComponents").jsonArray.last().jsonPrimitive.content == "commit(command:completionHandler:)"
+        }
+        val asyncOnlyFile = write("async-only.symbols.json", suspendGraph.replacing("symbols", JsonArray(asyncOnly)))
+        val asyncOnlySnapshot = extractor.extractFiles(listOf(asyncOnlyFile), "Shared", ios)
+        check(asyncOnlySnapshot.declarations.single { it.identity == asyncId } == async)
+        check(asyncOnlySnapshot.declarations.none { it.identity == selectorId })
+        // A keyword inside a nested closure type is not the callable's own async modifier.
+        val nestedSymbols = suspendSymbols.map { item ->
+            val symbol = item.jsonObject
+            if (symbol.getValue("identifier").jsonObject.getValue("precise").jsonPrimitive.content == selectorId &&
+                symbol.getValue("pathComponents").jsonArray.last().jsonPrimitive.content == "commit(command:completionHandler:)") {
+                val originalFragments = symbol.getValue("declarationFragments").jsonArray
+                val closureArrow = originalFragments.indexOfFirst { it.jsonObject["spelling"]?.jsonPrimitive?.content == ")?) -> " }
+                check(closureArrow >= 0)
+                val prefix = JsonObject(mapOf("kind" to JsonPrimitive("text"), "spelling" to JsonPrimitive(")?) ")))
+                val keyword = JsonObject(mapOf("kind" to JsonPrimitive("keyword"), "spelling" to JsonPrimitive("async")))
+                val arrow = JsonObject(mapOf("kind" to JsonPrimitive("text"), "spelling" to JsonPrimitive(" -> ")))
+                symbol.replacing("declarationFragments", JsonArray(originalFragments.take(closureArrow) +
+                    listOf(prefix, keyword, arrow) + originalFragments.drop(closureArrow + 1)))
+            } else item
+        }
+        val nestedFile = write("nested-async.symbols.json", suspendGraph.replacing("symbols", JsonArray(nestedSymbols)))
+        val nestedSnapshot = extractor.extractFiles(listOf(nestedFile), "Shared", ios)
+        check(nestedSnapshot.declarations.single { it.identity == selectorId } == callback)
+        check(nestedSnapshot.declarations.single { it.identity == asyncId } == async)
+
         val unknownNickname = unknownSnapshot.declarations.single { it.name == "nickname" }
         check(unknownNickname.writable == null && unknownNickname.propertyType == null)
         println("PASS ordering, duplicate reconciliation and conflicts, validation of format/module/target/empty/malformed graphs, unknown property metadata")

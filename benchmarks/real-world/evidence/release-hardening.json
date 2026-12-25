@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fresh BridgeGuard 0.1.0 source build including release-hardening changes; reran the same actual generated KMP framework pairs from initial-0.1.0.json. Kotlin/Native / Swift toolchain and fixture inputs unchanged.",
+  "redactionNote": "Local paths normalized; one compiler available-module inventory omitted.",
+  "scenarios": [
+    {
+      "scenario": "kt-55770-protocol-selector",
+      "command": [
+        "<REPO>/build/real-world.GZugI2/current-source/bridgeguard",
+        "check",
+        "--old",
+        "<REPO>/build/real-world.GZugI2/results/kt-55770-protocol-selector/baseline/Shared.framework",
+        "--new",
+        "<REPO>/build/real-world.GZugI2/results/kt-55770-protocol-selector/candidate/Shared.framework",
+        "--fixtures",
+        "<REPO>/benchmarks/real-world/kt-55770-protocol-selector/swift",
+        "--format",
+        "json",
+        "--report",
+        "<REPO>/build/real-world.GZugI2/fixed-cli/kt-55770-protocol-selector.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 51.14,
+      "stderr": "",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG007",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "kt-83736-value-class-block",
+      "command": [
+        "<REPO>/build/real-world.GZugI2/current-source/bridgeguard",
+        "check",
+        "--old",
+        "<REPO>/build/real-world.GZugI2/results/kt-83736-value-class-block/baseline/Shared.framework",
+        "--new",
+        "<REPO>/build/real-world.GZugI2/results/kt-83736-value-class-block/candidate/Shared.framework",
+        "--fixtures",
+        "<REPO>/benchmarks/real-world/kt-83736-value-class-block/swift",
+        "--format",
+        "json",
+        "--report",
+        "<REPO>/build/real-world.GZugI2/fixed-cli/kt-83736-value-class-block.json"
+      ],
+      "exitCode": 2,
+      "elapsedSeconds": 28.127,
+      "stderr": "",
+      "structuralStatus": null,
+      "contractStatus": "MODULE_IMPORT_FAILED",
+      "extractionError": "Compiler command failed: <module-includes>:1:9: note: in file included from <module-includes>:1:\n#import \"Headers/Shared.h\"\n        ^\n<REPO>/build/real-world.GZugI2/results/kt-83736-value-class-block/candidate/Shared.framework/Headers/Shared.h:148:46: error: unknown type name 'id'\n- (void)applyMapper:(id (^)(id _Nullable id, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));\n                                             ^\n<module-includes>:1:9: note: in file included from <module-includes>:1:\n#import \"Headers/Shared.h\"\n        ^\n<REPO>/build/real-world.GZugI2/results/kt-83736-value-class-block/candidate/Shared.framework/Headers/Shared.h:148:49: error: nullability specifier '_Nullable' cannot be applied to non-pointer type 'int'\n- (void)applyMapper:(id (^)(id _Nullable id, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));\n                                                ^\n<unknown>:0: error: could not build Objective-C module 'Shared'\nCouldn't load module 'Shared' in the current SDK and search paths.",
+      "rules": [],
+      "pass": true
+    },
+    {
+      "scenario": "powersync-suspend-to-sync",
+      "command": [
+        "<REPO>/build/real-world.GZugI2/current-source/bridgeguard",
+        "check",
+        "--old",
+        "<REPO>/build/real-world.GZugI2/results/powersync-suspend-to-sync/baseline/Shared.framework",
+        "--new",
+        "<REPO>/build/real-world.GZugI2/results/powersync-suspend-to-sync/candidate/Shared.framework",
+        "--fixtures",
+        "<REPO>/benchmarks/real-world/powersync-suspend-to-sync/swift",
+        "--format",
+        "json",
+        "--report",
+        "<REPO>/build/real-world.GZugI2/fixed-cli/powersync-suspend-to-sync.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 55.027,
+      "stderr": "",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG008",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG010",
+          "severity": "UNKNOWN"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "powersync-throws",
+      "command": [
+        "<REPO>/build/real-world.GZugI2/current-source/bridgeguard",
+        "check",
+        "--old",
+        "<REPO>/build/real-world.GZugI2/results/powersync-throws/baseline/Shared.framework",
+        "--new",
+        "<REPO>/build/real-world.GZugI2/results/powersync-throws/candidate/Shared.framework",
+        "--fixtures",
+        "<REPO>/benchmarks/real-world/powersync-throws/swift",
+        "--format",
+        "json",
+        "--report",
+        "<REPO>/build/real-world.GZugI2/fixed-cli/powersync-throws.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 51.053,
+      "stderr": "",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG010",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        },
+        {
+          "id": "BG015",
+          "severity": "UNKNOWN"
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "finalProjectionRecheck": {
+    "scenario": "powersync-suspend-to-sync",
+    "exitCode": 1,
+    "structuralStatus": "INCONCLUSIVE",
+    "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+    "extractionError": null,
+    "projectionFindings": [
+      {
+        "identity": "c:objc(cs)SharedTransaction(im)commitCommand:completionHandler:",
+        "ruleId": "BG001",
+        "severity": "UNKNOWN"
+      },
+      {
+        "identity": "c:objc(cs)SharedTransaction(im)commitCommand:completionHandler:#swift-projection:async",
+        "ruleId": "BG001",
+        "severity": "UNKNOWN"
+      },
+      {
+        "identity": "c:objc(cs)SharedTransaction(im)commitCommand:",
+        "ruleId": "BG010",
+        "severity": "UNKNOWN"
+      }
+    ],
+    "scope": "Rebuilt and reran the actual native artifact pair after refining async detection to require a method-level keyword outside the parameter list, before the return arrow."
+  }
+}

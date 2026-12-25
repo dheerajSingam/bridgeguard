@@ -15,5 +15,6 @@ public abstract class BridgeGuardExtension {
     public abstract Property<String> getDeploymentTarget();
     public abstract Property<Boolean> getFailOnBreakingChanges();
     public abstract Property<Boolean> getFailOnInconclusive();
+    public abstract Property<Boolean> getStrictCoverage();
     public abstract RegularFileProperty getReport();
 }

@@ -21,13 +21,16 @@ private fun typeName(type: ApiType?): String = if (type == null) "unknown" else 
 
 internal data class ArtifactFinding(val ruleId: String, val severity: Severity, val message: String, val evidence: String, val baselineTargetEvidence: String)
 
-internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean): String = buildString {
+internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false): String = buildString {
     val heading = if (markdown) "# " else ""
     appendLine("${heading}BridgeGuard — Compatibility Check")
     if (comparison != null) {
         appendLine("Module: ${comparison.baseline.module}")
         appendLine("Target: ${comparison.baseline.target}")
         appendLine("Structural result: ${comparison.status}")
+        if (acceptedUnchanged) {
+            appendLine("Decision: PASS — normalized observations unchanged; incomplete coverage remains.")
+        }
         for (finding in comparison.findings) {
             appendLine()
             appendLine("${if (markdown) "## " else ""}${finding.ruleId} [${finding.severity}] ${finding.message}")
@@ -70,7 +73,7 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
     }
 }
 
-internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?): String {
+internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, acceptedUnchanged: Boolean = false): String {
     val json = Json { prettyPrint = true }
     val baseline = comparison?.let { Json.parseToJsonElement(SnapshotJson.encode(it.baseline)).jsonObject }
     val candidate = comparison?.let { Json.parseToJsonElement(SnapshotJson.encode(it.candidate)).jsonObject }
@@ -81,6 +84,8 @@ internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult
         put("structuralStatus", (comparison?.status?.name ?: artifactFinding?.let {
             if (it.severity == Severity.BREAKING) "BREAKING" else "INCONCLUSIVE"
         })?.let(::JsonPrimitive) ?: JsonNull)
+        put("observationsUnchanged", comparison?.observationsUnchanged?.let(::JsonPrimitive) ?: JsonNull)
+        put("acceptedUnchangedObservations", acceptedUnchanged)
         put("baseline", baseline ?: JsonNull)
         put("candidate", candidate ?: JsonNull)
         val findings = comparison?.findings.orEmpty().map { finding -> buildJsonObject {

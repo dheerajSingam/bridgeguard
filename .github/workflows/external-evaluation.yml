@@ -1,0 +1,59 @@
+name: External KMP evaluation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  external:
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [datetime-day-rename, serialization-patch, okio-patch, kermit-patch, koin-minor, okio-native-base64-regression]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Verify toolchain
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-path
+      - name: Build BridgeGuard
+        run: ./gradlew --no-daemon --console=plain :cli:installDist
+      - name: Build and check published external Kotlin dependency
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          result=0
+          python3 benchmarks/external-projects/run.py \
+            --gradle ./gradlew --cli cli/build/install/bridgeguard/bin/bridgeguard \
+            --case "$CASE" --output "benchmarks/external-projects/build/ci-$CASE" || result=$?
+          # A hypothesis mismatch is a measured research result; an unobserved or disagreeing compiler case fails.
+          if [[ "$result" == 1 ]]; then
+            echo 'A predeclared usage hypothesis differed from the independently verified compiler result.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$result" != 0 ]]; then
+            exit "$result"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-evaluation-${{ matrix.case }}
+          path: |
+            benchmarks/external-projects/build/ci-${{ matrix.case }}/results.json
+            benchmarks/external-projects/build/ci-${{ matrix.case }}/**/*.stdout
+            benchmarks/external-projects/build/ci-${{ matrix.case }}/**/*.stderr
+            benchmarks/external-projects/build/ci-${{ matrix.case }}/**/*report.json
+          if-no-files-found: warn

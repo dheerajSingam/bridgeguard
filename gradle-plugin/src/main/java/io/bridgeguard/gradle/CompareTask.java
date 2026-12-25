@@ -30,6 +30,9 @@ public abstract class CompareTask extends DefaultTask {
     public abstract Property<Boolean> getFailOnInconclusive();
 
     @Input
+    public abstract Property<Boolean> getStrictCoverage();
+
+    @Input
     public abstract Property<String> getFormat();
 
     @OutputFile
@@ -42,6 +45,7 @@ public abstract class CompareTask extends DefaultTask {
         Path report = getReport().get().getAsFile().toPath();
         TaskSupport.safeOutput(report, baseline, candidate);
         TaskSupport.invoke(List.of("compare", "--baseline", baseline.toString(), "--candidate", candidate.toString(),
+                "--coverage", getStrictCoverage().get() ? "strict" : "observed",
                 "--format", getFormat().get(), "--report", report.toString()), report,
                 getFailOnBreakingChanges().get(), getFailOnInconclusive().get(), getLogger());
     }

@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "formatVersion": {
+      "major": 0,
+      "minor": 6,
+      "patch": 0
+    },
+    "generator": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)"
+  },
+  "module": {
+    "name": "Shared",
+    "platform": {
+      "architecture": "arm64",
+      "environment": "simulator",
+      "vendor": "apple",
+      "operatingSystem": {
+        "name": "ios",
+        "minimumVersion": {
+          "major": 15,
+          "minor": 0
+        }
+      }
+    }
+  },
+  "symbols": [
+    {
+      "kind": {
+        "identifier": "swift.property",
+        "displayName": "Instance Property"
+      },
+      "identifier": {
+        "precise": "c:objc(cs)NSError(py)kotlinException",
+        "interfaceLanguage": "swift"
+      },
+      "pathComponents": [
+        "NSError",
+        "kotlinException"
+      ],
+      "names": {
+        "title": "kotlinException",
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "kotlinException"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "Any"
+          },
+          {
+            "kind": "text",
+            "spelling": "?"
+          }
+        ]
+      },
+      "swiftExtension": {
+        "extendedModule": "Foundation",
+        "typeKind": "swift.class"
+      },
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "kotlinException"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "Any"
+        },
+        {
+          "kind": "text",
+          "spelling": "? { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "accessLevel": "open"
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)NSError(py)kotlinException",
+      "target": "c:objc(cs)NSError",
+      "targetFallback": "Foundation.NSError"
+    }
+  ]
+}

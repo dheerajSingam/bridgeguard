@@ -1,6 +1,8 @@
 name: Phase 0 feasibility
 
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -30,7 +32,7 @@ jobs:
 
   kmp-ios:
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
     steps:
@@ -57,6 +59,14 @@ jobs:
           python3 fixtures/importer-probe/analyze.py fixtures/importer-probe/out/ci/baseline/graphs fixtures/importer-probe/out/ci/candidate/graphs
       - name: Build and compare actual Kotlin frameworks
         run: python3 fixtures/feasibility/run.py --output fixtures/feasibility/build/ci
+      - name: Reproduce documented Swift export regressions
+        shell: bash
+        run: |
+          ./gradlew --no-daemon --console=plain :cli:installDist
+          konanc="$(find "${KONAN_DATA_DIR:-$HOME/.konan}" -type f -path '*/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc' -print -quit)"
+          test -x "$konanc"
+          python3 benchmarks/real-world/run.py --konanc "$konanc" \
+            --cli cli/build/install/bridgeguard/bin/bridgeguard --output benchmarks/build/ci-real-world --jobs 1
       - name: Resolve compiler-built XCFramework
         if: ${{ !cancelled() }}
         run: |
@@ -78,4 +88,8 @@ jobs:
             fixtures/feasibility/build/ci/extraction/**/digester.json
             fixtures/feasibility/build/ci/extraction/**/symbolgraph/*.json
             fixtures/feasibility/build/ci/projects/**/api/**
+            benchmarks/build/ci-real-world/results.json
+            benchmarks/build/ci-real-world/**/*.stdout
+            benchmarks/build/ci-real-world/**/*.stderr
+            benchmarks/build/ci-real-world/**/bridgeguard.json
           if-no-files-found: warn

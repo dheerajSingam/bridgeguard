@@ -26,17 +26,12 @@ jobs:
           java-version: '21'
       - name: Build distribution
         run: ./gradlew --no-daemon :cli:installDist :cli:distZip
-      - name: Exercise installed CLI
-        shell: bash
-        run: |
-          cli=cli/build/install/bridgeguard/bin/bridgeguard
-          graphs=fixtures/importer-probe/evidence/ios-simulator
-          "$cli" snapshot --graphs "$graphs/baseline/graphs" --module BridgeSample --output "$RUNNER_TEMP/baseline.json"
-          "$cli" snapshot --graphs "$graphs/candidate/graphs" --module BridgeSample --output "$RUNNER_TEMP/candidate.json"
-          result=0
-          "$cli" compare --baseline "$RUNNER_TEMP/baseline.json" --candidate "$RUNNER_TEMP/candidate.json" --format markdown --report "$RUNNER_TEMP/report.md" || result=$?
-          test "$result" = 1
-          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Exercise distribution in a clean JDK 17 environment
+        run: scripts/verify-clean-install.sh cli/build/distributions/bridgeguard-0.1.0.zip
       - uses: actions/upload-artifact@v4
         with:
           name: bridgeguard-cli-${{ matrix.os }}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kt-55770-protocol-selector",
+    "source": "https://youtrack.jetbrains.com/issue/KT-55770",
+    "description": "Historical global selector disambiguation with unrelated interfaces. Add a distinct protocol with an identical method label and incompatible return type.",
+    "expectedConsumer": "probe",
+    "frameworkArgs": []
+  },
+  {
+    "id": "kt-83736-value-class-block",
+    "source": "https://youtrack.jetbrains.com/projects/KT/issues/KT-83736/Objective-C-Export-Block-Explicit-Parameter-Names-causes-iOS-build-issues-in-certain-situations-when-first-parameter-of-a-lambda",
+    "description": "Fixed historical malformed exported block declaration when a value-class lambda argument is named id. Recheck renamed argument with compiler option explicitly enabled.",
+    "expectedConsumer": "probe",
+    "frameworkArgs": [
+      "-Xbinary=objcExportBlockExplicitParameterNames=true"
+    ],
+    "initialHypothesis": "Expected a pass because KT-83736 was marked fixed; a 2.3.21 import failure was subsequently observed.",
+    "controls": [
+      {
+        "id": "flag-disabled",
+        "sourceVersion": "candidate",
+        "frameworkArgs": [
+          "-Xbinary=objcExportBlockExplicitParameterNames=false"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "powersync-throws",
+    "source": "https://github.com/powersync-ja/powersync-kotlin/blob/main/CHANGELOG.md#100-beta21",
+    "description": "PowerSync Kotlin BETA21 documents improved Swift error handling through @Throws. Independently model adding a throws surface to a previously nonthrowing operation.",
+    "expectedConsumer": "break",
+    "frameworkArgs": []
+  },
+  {
+    "id": "powersync-suspend-to-sync",
+    "source": "https://github.com/powersync-ja/powersync-swift/blob/main/CHANGELOG.md#100-beta3",
+    "description": "PowerSync Swift Beta.3 documents changed transaction callback behavior after the Kotlin BETA18 update. Independently model a formerly asynchronous operation becoming synchronous and retain an old completion-handler consumer.",
+    "expectedConsumer": "break",
+    "frameworkArgs": []
+  }
+]

@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independently authored minimal analogues of public Kotlin/Swift issue reports and release notes; not reruns of the historical releases.",
+  "target": "arm64-apple-ios15.0-simulator",
+  "kotlinNative": "info: kotlinc-native 2.3.21 (JRE 21.0.5+8-b631.30)",
+  "xcode": "Xcode 26.3\nBuild version 17C529",
+  "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+  "sdk": "26.2",
+  "bridgeguard": "BridgeGuard 0.1.0",
+  "scenarios": [
+    {
+      "id": "kt-55770-protocol-selector",
+      "source": "https://youtrack.jetbrains.com/issue/KT-55770",
+      "expectedConsumer": "probe",
+      "status": "CONSUMER_FAILED",
+      "versions": {
+        "baseline": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/baseline/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/baseline/SharedKlib",
+              "<SCENARIO>/baseline/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.311,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/baseline/SharedKlib.klib",
+              "-o",
+              "<SCENARIO>/baseline/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 10.748,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<SCENARIO>/baseline/Import.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 1.234,
+            "stderr": []
+          },
+          "consumer": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<FIXTURES>/kt-55770-protocol-selector/swift/Consumer.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 0.152,
+            "stderr": []
+          }
+        },
+        "candidate": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/candidate/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/candidate/SharedKlib",
+              "<SCENARIO>/candidate/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.115,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/candidate/SharedKlib.klib",
+              "-o",
+              "<SCENARIO>/candidate/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 10.635,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/candidate",
+              "-module-cache-path",
+              "<SCENARIO>/candidate/cache",
+              "<SCENARIO>/candidate/Import.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 0.931,
+            "stderr": []
+          },
+          "consumer": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/candidate",
+              "-module-cache-path",
+              "<SCENARIO>/candidate/cache",
+              "<FIXTURES>/kt-55770-protocol-selector/swift/Consumer.swift"
+            ],
+            "exitCode": 1,
+            "elapsedSeconds": 0.129,
+            "stderr": [
+              "<FIXTURES>/kt-55770-protocol-selector/swift/Consumer.swift:3:36: error: incorrect argument label in call (have 'identifier:', expected 'identifier_:')",
+              "1 | import Shared",
+              "2 | func exercise(_ resolver: ExistingResolver) {",
+              "3 |     let _: Int32 = resolver.resolve(identifier: \"known\")",
+              "  |                                    `- error: incorrect argument label in call (have 'identifier:', expected 'identifier_:')",
+              "4 | }",
+              "5 | "
+            ]
+          }
+        }
+      },
+      "headerChanged": true,
+      "bridgeguard": {
+        "command": [
+          "<BRIDGEGUARD>",
+          "check",
+          "--old",
+          "<SCENARIO>/baseline/Shared.framework",
+          "--new",
+          "<SCENARIO>/candidate/Shared.framework",
+          "--fixtures",
+          "<FIXTURES>/kt-55770-protocol-selector/swift",
+          "--format",
+          "json",
+          "--report",
+          "<SCENARIO>/report.json"
+        ],
+        "exitCode": 1,
+        "elapsedSeconds": 52.332,
+        "stderr": [],
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "extractionError": null,
+        "rules": [
+          {
+            "id": "BG001",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG007",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          }
+        ]
+      },
+      "headerDiff": [
+        "--- baseline/Shared.h",
+        "+++ candidate/Shared.h",
+        "@@ -140,10 +140,16 @@",
+        " + (instancetype)numberWithBool:(BOOL)value;",
+        " @end",
+        " ",
+        "+__attribute__((swift_name(\"AddedResolver\")))",
+        "+@protocol SharedAddedResolver",
+        "+@required",
+        "+- (NSString *)resolveIdentifier:(NSString *)identifier __attribute__((swift_name(\"resolve(identifier:)\")));",
+        "+@end",
+        "+",
+        " __attribute__((swift_name(\"ExistingResolver\")))",
+        " @protocol SharedExistingResolver",
+        " @required",
+        "-- (int32_t)resolveIdentifier:(NSString *)identifier __attribute__((swift_name(\"resolve(identifier:)\")));",
+        "+- (int32_t)resolveIdentifier_:(NSString *)identifier __attribute__((swift_name(\"resolve(identifier_:)\")));",
+        " @end",
+        " ",
+        " #pragma pop_macro(\"_Nullable_result\")"
+      ]
+    },
+    {
+      "id": "kt-83736-value-class-block",
+      "source": "https://youtrack.jetbrains.com/projects/KT/issues/KT-83736/Objective-C-Export-Block-Explicit-Parameter-Names-causes-iOS-build-issues-in-certain-situations-when-first-parameter-of-a-lambda",
+      "expectedConsumer": "pass",
+      "status": "CANDIDATE_IMPORT_FAILED",
+      "versions": {
+        "baseline": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/baseline/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/baseline/SharedKlib",
+              "<SCENARIO>/baseline/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.446,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/baseline/SharedKlib.klib",
+              "-Xbinary=objcExportBlockExplicitParameterNames=true",
+              "-o",
+              "<SCENARIO>/baseline/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 10.711,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<SCENARIO>/baseline/Import.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 1.137,
+            "stderr": []
+          },
+          "consumer": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<FIXTURES>/kt-83736-value-class-block/swift/Consumer.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 0.152,
+            "stderr": []
+          }
+        },
+        "candidate": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/candidate/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/candidate/SharedKlib",
+              "<SCENARIO>/candidate/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.281,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/candidate/SharedKlib.klib",
+              "-Xbinary=objcExportBlockExplicitParameterNames=true",
+              "-o",
+              "<SCENARIO>/candidate/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 10.153,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/candidate",
+              "-module-cache-path",
+              "<SCENARIO>/candidate/cache",
+              "<SCENARIO>/candidate/Import.swift"
+            ],
+            "exitCode": 1,
+            "elapsedSeconds": 1.06,
+            "stderr": [
+              "<module-includes>:1:9: note: in file included from <module-includes>:1:",
+              "1 | #import \"Headers/Shared.h\"",
+              "  |         `- note: in file included from <module-includes>:1:",
+              "2 | ",
+              "",
+              "<SCENARIO>/candidate/Shared.framework/Headers/Shared.h:148:46: error: unknown type name 'id'",
+              "146 | - (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+              "147 | + (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+              "148 | - (void)applyMapper:(id (^)(id _Nullable id, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));",
+              "    |                                              `- error: unknown type name 'id'",
+              "149 | @end",
+              "150 | ",
+              "",
+              "<module-includes>:1:9: note: in file included from <module-includes>:1:",
+              "1 | #import \"Headers/Shared.h\"",
+              "  |         `- note: in file included from <module-includes>:1:",
+              "2 | ",
+              "",
+              "<SCENARIO>/candidate/Shared.framework/Headers/Shared.h:148:49: error: nullability specifier '_Nullable' cannot be applied to non-pointer type 'int'",
+              "146 | - (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+              "147 | + (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+              "148 | - (void)applyMapper:(id (^)(id _Nullable id, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));",
+              "    |                                                 `- error: nullability specifier '_Nullable' cannot be applied to non-pointer type 'int'",
+              "149 | @end",
+              "150 | ",
+              "",
+              "<SCENARIO>/candidate/Import.swift:1:8: error: could not build Objective-C module 'Shared'",
+              "1 | import Shared",
+              "  |        `- error: could not build Objective-C module 'Shared'",
+              "2 | "
+            ]
+          }
+        }
+      },
+      "headerChanged": true,
+      "bridgeguard": {
+        "command": [
+          "<BRIDGEGUARD>",
+          "check",
+          "--old",
+          "<SCENARIO>/baseline/Shared.framework",
+          "--new",
+          "<SCENARIO>/candidate/Shared.framework",
+          "--fixtures",
+          "<FIXTURES>/kt-83736-value-class-block/swift",
+          "--format",
+          "json",
+          "--report",
+          "<SCENARIO>/report.json"
+        ],
+        "exitCode": 2,
+        "elapsedSeconds": 28.321,
+        "stderr": [],
+        "structuralStatus": null,
+        "contractStatus": "MISSING_DEPENDENCIES",
+        "extractionError": "Compiler command failed: <module-includes>:1:9: note: in file included from <module-includes>:1:\n#import \"Headers/Shared.h\"\n        ^\n<REPO>/build/real-world.GZugI2/results/kt-83736-value-class-block/candidate/Shared.framework/Headers/Shared.h:148:46: error: unknown type name 'id'\n- (void)applyMapper:(id (^)(id _Nullable id, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));\n                                             ^\n<module-includes>:1:9: note: in file included from <module-includes>:1:\n#import \"Headers/Shared.h\"\n        ^\n<REPO>/build/real-world.GZugI2/results/kt-83736-value-class-block/candidate/Shared.framework/Headers/Shared.h:148:49: error: nullability specifier '_Nullable' cannot be applied to non-pointer type 'int'\n- (void)applyMapper:(id (^)(id _Nullable id, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));\n                                                ^\n<unknown>:0: error: could not build Objective-C module 'Shared'\nCouldn't load module 'Shared' in the current SDK and search paths.",
+        "rules": []
+      },
+      "headerDiff": [
+        "--- baseline/Shared.h",
+        "+++ candidate/Shared.h",
+        "@@ -145,7 +145,7 @@",
+        " @interface SharedLookup : SharedBase",
+        " - (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        " + (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-- (void)applyMapper:(id (^)(id _Nullable recordKey, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));",
+        "+- (void)applyMapper:(id (^)(id _Nullable id, id _Nullable batchKey))mapper __attribute__((swift_name(\"apply(mapper:)\")));",
+        " @end",
+        " ",
+        " #pragma pop_macro(\"_Nullable_result\")"
+      ],
+      "secondRun": {
+        "consumerStatus": "CANDIDATE_IMPORT_FAILED",
+        "bridgeguardExitCode": 2,
+        "controls": {
+          "flag-disabled": {
+            "framework": {
+              "command": [
+                "<KONANC>",
+                "-p",
+                "framework",
+                "-target",
+                "ios_simulator_arm64",
+                "-Xstatic-framework",
+                "-opt",
+                "-Xinclude=<SCENARIO>/candidate/SharedKlib.klib",
+                "-Xbinary=objcExportBlockExplicitParameterNames=false",
+                "-o",
+                "<SCENARIO>/flag-disabled/Shared"
+              ],
+              "exitCode": 0,
+              "elapsedSeconds": 10.985,
+              "stderr": []
+            },
+            "consumer": {
+              "command": [
+                "xcrun",
+                "swiftc",
+                "-typecheck",
+                "-target",
+                "arm64-apple-ios15.0-simulator",
+                "-sdk",
+                "<SDK>",
+                "-F",
+                "<SCENARIO>/flag-disabled",
+                "-module-cache-path",
+                "<SCENARIO>/flag-disabled/cache",
+                "<FIXTURES>/kt-83736-value-class-block/swift/Consumer.swift"
+              ],
+              "exitCode": 0,
+              "elapsedSeconds": 0.891,
+              "stderr": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "powersync-suspend-to-sync",
+      "source": "https://github.com/powersync-ja/powersync-swift/blob/main/CHANGELOG.md#100-beta3",
+      "expectedConsumer": "break",
+      "status": "CONSUMER_FAILED",
+      "versions": {
+        "baseline": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/baseline/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/baseline/SharedKlib",
+              "<SCENARIO>/baseline/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.281,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/baseline/SharedKlib.klib",
+              "-o",
+              "<SCENARIO>/baseline/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 12.136,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<SCENARIO>/baseline/Import.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 0.954,
+            "stderr": []
+          },
+          "consumer": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<FIXTURES>/powersync-suspend-to-sync/swift/Consumer.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 0.128,
+            "stderr": []
+          }
+        },
+        "candidate": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/candidate/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/candidate/SharedKlib",
+              "<SCENARIO>/candidate/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.239,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/candidate/SharedKlib.klib",
+              "-o",
+              "<SCENARIO>/candidate/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 10.95,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/candidate",
+              "-module-cache-path",
+              "<SCENARIO>/candidate/cache",
+              "<SCENARIO>/candidate/Import.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 1.122,
+            "stderr": []
+          },
+          "consumer": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/candidate",
+              "-module-cache-path",
+              "<SCENARIO>/candidate/cache",
+              "<FIXTURES>/powersync-suspend-to-sync/swift/Consumer.swift"
+            ],
+            "exitCode": 1,
+            "elapsedSeconds": 0.155,
+            "stderr": [
+              "<FIXTURES>/powersync-suspend-to-sync/swift/Consumer.swift:3:42: error: extra trailing closure passed in call",
+              "1 | import Shared",
+              "2 | func exercise(_ transaction: Transaction) {",
+              "3 |     transaction.commit(command: \"write\") { value, error in",
+              "  |                                          `- error: extra trailing closure passed in call",
+              "4 |         _ = value",
+              "5 |         _ = error"
+            ]
+          }
+        }
+      },
+      "headerChanged": true,
+      "bridgeguard": {
+        "command": [
+          "<BRIDGEGUARD>",
+          "check",
+          "--old",
+          "<SCENARIO>/baseline/Shared.framework",
+          "--new",
+          "<SCENARIO>/candidate/Shared.framework",
+          "--fixtures",
+          "<FIXTURES>/powersync-suspend-to-sync/swift",
+          "--format",
+          "json",
+          "--report",
+          "<SCENARIO>/report.json"
+        ],
+        "exitCode": 2,
+        "elapsedSeconds": 28.567,
+        "stderr": [],
+        "structuralStatus": null,
+        "contractStatus": "INCONCLUSIVE",
+        "extractionError": "Conflicting declarations for precise identifier c:objc(cs)SharedTransaction(im)commitCommand:completionHandler:",
+        "rules": []
+      },
+      "headerDiff": [
+        "--- baseline/Shared.h",
+        "+++ candidate/Shared.h",
+        "@@ -5,10 +5,6 @@",
+        " #import <Foundation/NSSet.h>",
+        " #import <Foundation/NSString.h>",
+        " #import <Foundation/NSValue.h>",
+        "-",
+        "-@class SharedKotlinArray<T>, SharedKotlinException, SharedKotlinIllegalStateException, SharedKotlinRuntimeException, SharedKotlinThrowable;",
+        "-",
+        "-@protocol SharedKotlinIterator;",
+        " ",
+        " NS_ASSUME_NONNULL_BEGIN",
+        " #pragma clang diagnostic push",
+        "@@ -149,92 +145,7 @@",
+        " @interface SharedTransaction : SharedBase",
+        " - (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        " + (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-",
+        "-/**",
+        "- * @note This method converts instances of CancellationException to errors.",
+        "- * Other uncaught Kotlin exceptions are fatal.",
+        "-*/",
+        "-- (void)commitCommand:(NSString *)command completionHandler:(void (^)(NSString * _Nullable, NSError * _Nullable))completionHandler __attribute__((swift_name(\"commit(command:completionHandler:)\")));",
+        "-@end",
+        "-",
+        "-__attribute__((swift_name(\"KotlinThrowable\")))",
+        "-@interface SharedKotlinThrowable : SharedBase",
+        "-- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "-+ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-",
+        "-/**",
+        "- * @note annotations",
+        "- *   kotlin.experimental.ExperimentalNativeApi",
+        "-*/",
+        "-- (SharedKotlinArray<NSString *> *)getStackTrace __attribute__((swift_name(\"getStackTrace()\")));",
+        "-- (void)printStackTrace __attribute__((swift_name(\"printStackTrace()\")));",
+        "-- (NSString *)description __attribute__((swift_name(\"description()\")));",
+        "-@property (readonly) SharedKotlinThrowable * _Nullable cause __attribute__((swift_name(\"cause\")));",
+        "-@property (readonly) NSString * _Nullable message __attribute__((swift_name(\"message\")));",
+        "-- (NSError *)asError __attribute__((swift_name(\"asError()\")));",
+        "-@end",
+        "-",
+        "-__attribute__((swift_name(\"KotlinException\")))",
+        "-@interface SharedKotlinException : SharedKotlinThrowable",
+        "-- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "-+ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-@end",
+        "-",
+        "-__attribute__((swift_name(\"KotlinRuntimeException\")))",
+        "-@interface SharedKotlinRuntimeException : SharedKotlinException",
+        "-- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "-+ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-@end",
+        "-",
+        "-__attribute__((swift_name(\"KotlinIllegalStateException\")))",
+        "-@interface SharedKotlinIllegalStateException : SharedKotlinRuntimeException",
+        "-- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "-+ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-@end",
+        "-",
+        "-",
+        "-/**",
+        "- * @note annotations",
+        "- *   kotlin.SinceKotlin(version=\"1.4\")",
+        "-*/",
+        "-__attribute__((swift_name(\"KotlinCancellationException\")))",
+        "-@interface SharedKotlinCancellationException : SharedKotlinIllegalStateException",
+        "-- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "-+ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "-@end",
+        "-",
+        "-__attribute__((objc_subclassing_restricted))",
+        "-__attribute__((swift_name(\"KotlinArray\")))",
+        "-@interface SharedKotlinArray<T> : SharedBase",
+        "-+ (instancetype)arrayWithSize:(int32_t)size init:(T _Nullable (^)(SharedInt *))init __attribute__((swift_name(\"init(size:init:)\")));",
+        "-+ (instancetype)alloc __attribute__((unavailable));",
+        "-+ (instancetype)allocWithZone:(struct _NSZone *)zone __attribute__((unavailable));",
+        "-- (T _Nullable)getIndex:(int32_t)index __attribute__((swift_name(\"get(index:)\")));",
+        "-- (id<SharedKotlinIterator>)iterator __attribute__((swift_name(\"iterator()\")));",
+        "-- (void)setIndex:(int32_t)index value:(T _Nullable)value __attribute__((swift_name(\"set(index:value:)\")));",
+        "-@property (readonly) int32_t size __attribute__((swift_name(\"size\")));",
+        "-@end",
+        "-",
+        "-__attribute__((swift_name(\"KotlinIterator\")))",
+        "-@protocol SharedKotlinIterator",
+        "-@required",
+        "-- (BOOL)hasNext __attribute__((swift_name(\"hasNext()\")));",
+        "-- (id _Nullable)next __attribute__((swift_name(\"next()\")));",
+        "+- (NSString *)commitCommand:(NSString *)command __attribute__((swift_name(\"commit(command:)\")));",
+        " @end",
+        " ",
+        " #pragma pop_macro(\"_Nullable_result\")"
+      ]
+    },
+    {
+      "id": "powersync-throws",
+      "source": "https://github.com/powersync-ja/powersync-kotlin/blob/main/CHANGELOG.md#100-beta21",
+      "expectedConsumer": "break",
+      "status": "CONSUMER_FAILED",
+      "versions": {
+        "baseline": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/baseline/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/baseline/SharedKlib",
+              "<SCENARIO>/baseline/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.407,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/baseline/SharedKlib.klib",
+              "-o",
+              "<SCENARIO>/baseline/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 11.397,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<SCENARIO>/baseline/Import.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 1.174,
+            "stderr": []
+          },
+          "consumer": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/baseline",
+              "-module-cache-path",
+              "<SCENARIO>/baseline/cache",
+              "<FIXTURES>/powersync-throws/swift/Consumer.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 0.146,
+            "stderr": []
+          }
+        },
+        "candidate": {
+          "klib": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "library",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xmulti-platform",
+              "-Xcommon-sources=<SCENARIO>/candidate/Api.kt",
+              "-module-name",
+              "Shared",
+              "-o",
+              "<SCENARIO>/candidate/SharedKlib",
+              "<SCENARIO>/candidate/Api.kt"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 2.886,
+            "stderr": []
+          },
+          "framework": {
+            "command": [
+              "<KONANC>",
+              "-p",
+              "framework",
+              "-target",
+              "ios_simulator_arm64",
+              "-Xstatic-framework",
+              "-opt",
+              "-Xinclude=<SCENARIO>/candidate/SharedKlib.klib",
+              "-o",
+              "<SCENARIO>/candidate/Shared"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 12.897,
+            "stderr": []
+          },
+          "import": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/candidate",
+              "-module-cache-path",
+              "<SCENARIO>/candidate/cache",
+              "<SCENARIO>/candidate/Import.swift"
+            ],
+            "exitCode": 0,
+            "elapsedSeconds": 0.926,
+            "stderr": []
+          },
+          "consumer": {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-typecheck",
+              "-target",
+              "arm64-apple-ios15.0-simulator",
+              "-sdk",
+              "<SDK>",
+              "-F",
+              "<SCENARIO>/candidate",
+              "-module-cache-path",
+              "<SCENARIO>/candidate/cache",
+              "<FIXTURES>/powersync-throws/swift/Consumer.swift"
+            ],
+            "exitCode": 1,
+            "elapsedSeconds": 0.139,
+            "stderr": [
+              "<FIXTURES>/powersync-throws/swift/Consumer.swift:3:21: error: call can throw, but it is not marked with 'try' and the error is not handled",
+              "1 | import Shared",
+              "2 | func exercise(_ runner: QueryRunner) {",
+              "3 |     let _: String = runner.execute(statement: \"query\")",
+              "  |                     `- error: call can throw, but it is not marked with 'try' and the error is not handled",
+              "4 | }",
+              "5 | "
+            ]
+          }
+        }
+      },
+      "headerChanged": true,
+      "bridgeguard": {
+        "command": [
+          "<BRIDGEGUARD>",
+          "check",
+          "--old",
+          "<SCENARIO>/baseline/Shared.framework",
+          "--new",
+          "<SCENARIO>/candidate/Shared.framework",
+          "--fixtures",
+          "<FIXTURES>/powersync-throws/swift",
+          "--format",
+          "json",
+          "--report",
+          "<SCENARIO>/report.json"
+        ],
+        "exitCode": 3,
+        "elapsedSeconds": 54.791,
+        "stderr": [],
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "INCONCLUSIVE",
+        "extractionError": null,
+        "rules": [
+          {
+            "id": "BG001",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG010",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          },
+          {
+            "id": "BG015",
+            "severity": "UNKNOWN"
+          }
+        ]
+      },
+      "headerDiff": [
+        "--- baseline/Shared.h",
+        "+++ candidate/Shared.h",
+        "@@ -5,6 +5,10 @@",
+        " #import <Foundation/NSSet.h>",
+        " #import <Foundation/NSString.h>",
+        " #import <Foundation/NSValue.h>",
+        "+",
+        "+@class SharedKotlinArray<T>, SharedKotlinException, SharedKotlinRuntimeException, SharedKotlinThrowable;",
+        "+",
+        "+@protocol SharedKotlinIterator;",
+        " ",
+        " NS_ASSUME_NONNULL_BEGIN",
+        " #pragma clang diagnostic push",
+        "@@ -145,7 +149,78 @@",
+        " @interface SharedQueryRunner : SharedBase",
+        " - (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        " + (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "-- (NSString *)executeStatement:(NSString *)statement __attribute__((swift_name(\"execute(statement:)\")));",
+        "+",
+        "+/**",
+        "+ * @note This method converts instances of IllegalArgumentException to errors.",
+        "+ * Other uncaught Kotlin exceptions are fatal.",
+        "+*/",
+        "+- (NSString * _Nullable)executeStatement:(NSString *)statement error:(NSError * _Nullable * _Nullable)error __attribute__((swift_name(\"execute(statement:)\")));",
+        "+@end",
+        "+",
+        "+__attribute__((swift_name(\"KotlinThrowable\")))",
+        "+@interface SharedKotlinThrowable : SharedBase",
+        "+- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "++ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+",
+        "+/**",
+        "+ * @note annotations",
+        "+ *   kotlin.experimental.ExperimentalNativeApi",
+        "+*/",
+        "+- (SharedKotlinArray<NSString *> *)getStackTrace __attribute__((swift_name(\"getStackTrace()\")));",
+        "+- (void)printStackTrace __attribute__((swift_name(\"printStackTrace()\")));",
+        "+- (NSString *)description __attribute__((swift_name(\"description()\")));",
+        "+@property (readonly) SharedKotlinThrowable * _Nullable cause __attribute__((swift_name(\"cause\")));",
+        "+@property (readonly) NSString * _Nullable message __attribute__((swift_name(\"message\")));",
+        "+- (NSError *)asError __attribute__((swift_name(\"asError()\")));",
+        "+@end",
+        "+",
+        "+__attribute__((swift_name(\"KotlinException\")))",
+        "+@interface SharedKotlinException : SharedKotlinThrowable",
+        "+- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "++ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+@end",
+        "+",
+        "+__attribute__((swift_name(\"KotlinRuntimeException\")))",
+        "+@interface SharedKotlinRuntimeException : SharedKotlinException",
+        "+- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "++ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+@end",
+        "+",
+        "+__attribute__((swift_name(\"KotlinIllegalArgumentException\")))",
+        "+@interface SharedKotlinIllegalArgumentException : SharedKotlinRuntimeException",
+        "+- (instancetype)init __attribute__((swift_name(\"init()\"))) __attribute__((objc_designated_initializer));",
+        "++ (instancetype)new __attribute__((availability(swift, unavailable, message=\"use object initializers instead\")));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message __attribute__((swift_name(\"init(message:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithCause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+- (instancetype)initWithMessage:(NSString * _Nullable)message cause:(SharedKotlinThrowable * _Nullable)cause __attribute__((swift_name(\"init(message:cause:)\"))) __attribute__((objc_designated_initializer));",
+        "+@end",
+        "+",
+        "+__attribute__((objc_subclassing_restricted))",
+        "+__attribute__((swift_name(\"KotlinArray\")))",
+        "+@interface SharedKotlinArray<T> : SharedBase",
+        "++ (instancetype)arrayWithSize:(int32_t)size init:(T _Nullable (^)(SharedInt *))init __attribute__((swift_name(\"init(size:init:)\")));",
+        "++ (instancetype)alloc __attribute__((unavailable));",
+        "++ (instancetype)allocWithZone:(struct _NSZone *)zone __attribute__((unavailable));",
+        "+- (T _Nullable)getIndex:(int32_t)index __attribute__((swift_name(\"get(index:)\")));",
+        "+- (id<SharedKotlinIterator>)iterator __attribute__((swift_name(\"iterator()\")));",
+        "+- (void)setIndex:(int32_t)index value:(T _Nullable)value __attribute__((swift_name(\"set(index:value:)\")));",
+        "+@property (readonly) int32_t size __attribute__((swift_name(\"size\")));",
+        "+@end",
+        "+",
+        "+__attribute__((swift_name(\"KotlinIterator\")))",
+        "+@protocol SharedKotlinIterator",
+        "+@required",
+        "+- (BOOL)hasNext __attribute__((swift_name(\"hasNext()\")));",
+        "+- (id _Nullable)next __attribute__((swift_name(\"next()\")));",
+        " @end",
+        " ",
+        " #pragma pop_macro(\"_Nullable_result\")"
+      ]
+    }
+  ],
+  "redactionNote": "Local repository and temporary compiler paths normalized. Compiler visible-module inventory omitted from one failure diagnostic."
+}

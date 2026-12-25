@@ -21,7 +21,7 @@ BridgeGuard's full check returned exit 1 with `BG002 BREAKING` (`getUser` → `l
 
 [Full actual compatibility report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-full-report.json) · [Technical feasibility evidence](docs/feasibility-report.md).
 
-The initial functionality is verified against five real KMP Swift-regressing changes, with three changes invisible to Kotlin ABI validation. The full CLI confirmed all five consumer failures. The Gradle plugin and conventional CLI distribution have been tested. The benchmark contains 42 independently labeled model/importer cases, plus eight actual KMP usage scenarios (five regressions and three compatible-use controls). The 0.1.0 release preparation includes source, tests, CLI distributions, and CI workflows. Remote CI and broader compiler matrices remain unverified.
+The initial functionality is verified against five real KMP Swift-regressing changes, with three changes invisible to Kotlin ABI validation. The full CLI confirmed all five consumer failures. The Gradle plugin and conventional CLI distribution have been tested. The benchmark contains 42 independently labeled model/importer cases, plus eight actual KMP usage scenarios (five regressions and three compatible-use controls). The 0.1.0 release preparation includes source, tests, CLI distributions, and CI workflows. Additional report-derived tests exposed three confirmed Swift source regressions and a malformed module; the hardened CLI identified all four. Remote CI and the external-library evaluation remain pending. See the [release checklist](docs/release-checklist.md).
 
 ## Reproduce the experiments
 
@@ -38,7 +38,7 @@ For the KMP experiment, install JDK 21, Gradle 8.14.3 and Xcode 26.0 with the si
 python3 fixtures/feasibility/run.py --gradle ./gradle-8.14.3/bin/gradle --scenario exported-name
 ```
 
-The runner compares Native/JVM Kotlin ABI dumps, invokes the Kotlin ABI validator, type-checks unchanged Swift source and probes four extraction methods. It records all actual command outcomes and returns a distinct inconclusive exit code when setup or analysis fails. An omitted `--output` creates a unique directory automatically. To run remaining real changes and the Gradle verification together, use `./scripts/verify-normal-host.sh`.
+The runner compares Native/JVM Kotlin ABI dumps, invokes the Kotlin ABI validator, type-checks unchanged Swift source and probes four extraction methods. It records all actual command outcomes and returns a distinct inconclusive exit code when setup or analysis fails. An omitted `--output` creates a unique directory automatically. Run all fixture variants with the command above, omitting `--scenario`.
 
 ## Install and try the CLI
 
@@ -60,11 +60,11 @@ For an offline build with the extracted Gradle 8.14.3 distribution, use the foll
 ./bridgeguard compare --baseline /tmp/bridgeguard-baseline.json --candidate /tmp/bridgeguard-candidate.json
 ```
 
-The actual result is `BG002 BREAKING` and exit 1. On a configured ARM64 Mac, `snapshot --framework ARTIFACT --output FILE` extracts live Swift symbol graphs; `check --old ARTIFACT --new ARTIFACT --fixtures DIRECTORY` adds real Swift consumer compilation. Unsupported/unknown coverage yields an inconclusive exit status. See the [CLI reference](docs/cli-reference.md) for formats and exit codes, and the [actual comparison report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-compare.json).
+The actual result is `BG002 BREAKING` and exit 1. On a configured ARM64 Mac, `snapshot --framework ARTIFACT --output FILE` extracts live Swift symbol graphs; `check --old ARTIFACT --new ARTIFACT --fixtures DIRECTORY` adds real Swift consumer compilation. Incomplete changed observations yield an inconclusive exit status. Equal nonempty normalized observations with matching extraction provenance pass the default policy while keeping coverage warnings; use `--coverage strict` to require complete coverage. See the [CLI reference](docs/cli-reference.md) for formats and exit codes, and the [actual comparison report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-compare.json).
 
 ## Gradle plugin
 
-Apply the plugin through a local included build as described in the [Gradle plugin guide](docs/gradle-plugin.md). The default link task is `linkReleaseFrameworkIosSimulatorArm64`.
+Apply `io.github.dheerajsingam.bridgeguard` through a local included build as described in the [Gradle plugin guide](docs/gradle-plugin.md). The default link task is `linkReleaseFrameworkIosSimulatorArm64`.
 
 ```kotlin
 bridgeGuard {
@@ -74,7 +74,7 @@ bridgeGuard {
 }
 ```
 
-Run `bridgeGuardDump` to extract a candidate, `bridgeGuardUpdateBaseline` to explicitly approve it, and `bridgeGuardCheck` for later checks. The default policy fails on confirmed breaks and inconclusive coverage. The local KMP example linked a real framework and generated 83 declarations. All three Gradle TestKit tests passed, including configuration-cache reuse. See [actual verification evidence](fixtures/feasibility/evidence/gradle-plugin-verification/README.md).
+Run `bridgeGuardDump` to extract a candidate, `bridgeGuardUpdateBaseline` to explicitly approve it, and `bridgeGuardCheck` for later checks. The default policy fails on confirmed breaks, potential changes, and other inconclusive results. Equal nonempty normalized observations pass with coverage warnings; set `strictCoverage.set(true)` to require complete coverage. The local KMP example linked a real framework and generated 83 declarations. All three Gradle TestKit tests passed, including configuration-cache reuse. See [actual verification evidence](fixtures/feasibility/evidence/gradle-plugin-verification/README.md).
 
 ## Benchmark and tool scope
 
@@ -86,12 +86,14 @@ Run `bridgeGuardDump` to extract a candidate, `bridgeGuardUpdateBaseline` to exp
 | Kotlin ABI validation on five regressions | 2/5 changed ABI, 3 identical dumps |
 | Swift API Digester | Changes on five regressions, no change diagnostics on three controls |
 | Raw header comparison | Changes on five regressions and one compatible addition |
+| Report-derived KMP export cases | Three confirmed incompatibilities and one invalid module import; all four correctly classified after hardening |
+| Five external library projects | Pinned evaluation prepared; actual upstream dependency builds pending |
 
 These are the measured finite cases. Kotlin ABI validation covers Kotlin public ABI, Digester diagnoses the imported Swift API, and BridgeGuard provides stable snapshots, explicit rule findings and downstream source contracts. See [benchmark results](benchmarks/README.md) for exact scope, timing and reproduction.
 
 ## Known limitations
 
-Only ARM64 iOS simulator artifacts are supported for live extraction. Swift-only interfaces, direct Swift export, SKIE wrappers, complete declaration inventory, binary/link/runtime validation, and compiler/dependency upgrade matrices are outside the verified scope. For unchanged live snapshots the default check exits 3 because inventory completeness remains unknown. Source contract successes establish only the selected usage sites. Registry publication is pending namespace verification and authorization.
+Only ARM64 iOS simulator artifacts are supported for live extraction. Swift-only interfaces, direct Swift export, SKIE wrappers, complete declaration inventory, binary/link/runtime validation, and compiler/dependency upgrade matrices are outside the verified scope. For unchanged live snapshots the default check exits 0 only when observations and extraction provenance are identical. Its structural result and coverage warnings still describe unknown inventory completeness. Source contract successes establish only the selected usage sites. Registry publication is pending namespace verification and successful release qualification.
 
 ## Tested foundation
 
@@ -110,7 +112,7 @@ python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
 
 - [Getting started](docs/getting-started.md), [CLI](docs/cli-reference.md), [Gradle plugin](docs/gradle-plugin.md) and [troubleshooting](docs/troubleshooting.md).
 - [Architecture](docs/architecture.md), [extractor design](docs/extractor-design.md) and [compatibility rules](docs/compatibility-rules.md).
-- [Benchmark methodology and measured model results](docs/benchmark-methodology.md) and [roadmap](docs/roadmap.md).
+- [Benchmark methodology and measured model results](docs/benchmark-methodology.md), [real-world regression fixtures](benchmarks/real-world/README.md), [external project evaluation](benchmarks/external-projects/README.md) and [roadmap](docs/roadmap.md).
 - [Technical feasibility report](docs/feasibility-report.md), including actual commands, diagnostics, measured extraction outputs and outstanding limitations.
 - [Reference and tool research](docs/research-notes.md), including the existing Kotlin/Swift tools and historical issue hypotheses.
 - [KMP experiment](fixtures/feasibility/README.md) and [Swift importer experiment](fixtures/importer-probe/README.md), with reproducible fixtures.

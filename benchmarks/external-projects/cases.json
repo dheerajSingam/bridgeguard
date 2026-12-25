@@ -1,0 +1,91 @@
+{
+  "kotlinVersion": "2.3.21",
+  "target": "ios-simulator-arm64",
+  "cases": [
+    {
+      "id": "datetime-day-rename",
+      "project": "Kotlin/kotlinx-datetime",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-datetime",
+      "baseline": "0.6.2",
+      "candidate": "0.7.0",
+      "upstream": "https://github.com/Kotlin/kotlinx-datetime/blob/master/CHANGELOG.md#070",
+      "evidence": "Upstream API change: dayOfMonth and monthNumber renamed. Instant and Clock moved into the Kotlin standard library.",
+      "kotlinType": "kotlinx.datetime.LocalDate",
+      "swiftType": "LocalDate",
+      "swiftUsage": "_ = value.dayOfMonth",
+      "expectedContract": "CONFIRMED_INCOMPATIBILITY",
+      "labelRationale": "A hypothesis derived from upstream release notes; the old Swift property may remain available through compatibility declarations. Requires baseline compiler evidence."
+    },
+    {
+      "id": "serialization-patch",
+      "project": "Kotlin/kotlinx.serialization",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "baseline": "1.8.0",
+      "candidate": "1.8.1",
+      "upstream": "https://github.com/Kotlin/kotlinx.serialization/releases/tag/v1.8.1",
+      "evidence": "Patch release with changes to serializers, nullability and bug fixes.",
+      "kotlinType": "kotlinx.serialization.json.Json",
+      "swiftType": "Json",
+      "swiftUsage": "_ = value.configuration",
+      "expectedContract": "PASSED",
+      "labelRationale": "The public Json.configuration property is expected to survive this patch. This is a selected usage contract."
+    },
+    {
+      "id": "okio-patch",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.9.0",
+      "candidate": "3.9.1",
+      "upstream": "https://github.com/square/okio/blob/master/CHANGELOG.md#version-391",
+      "evidence": "Patch release addressing path handling and reading from a source.",
+      "kotlinType": "okio.ByteString",
+      "swiftType": "ByteString",
+      "swiftUsage": "_ = value.base64()",
+      "expectedContract": "PASSED",
+      "labelRationale": "Existing ByteString base64 usage is expected to remain available after unrelated patches."
+    },
+    {
+      "id": "kermit-patch",
+      "project": "touchlab/Kermit",
+      "coordinate": "co.touchlab:kermit",
+      "baseline": "2.0.4",
+      "candidate": "2.0.6",
+      "upstream": "https://github.com/touchlab/Kermit/releases/tag/2.0.6",
+      "evidence": "Real published logging library releases; investigate public Objective-C export stability.",
+      "kotlinType": "co.touchlab.kermit.Logger",
+      "swiftType": "Logger",
+      "swiftUsage": "_ = value.tag",
+      "expectedContract": "PASSED",
+      "labelRationale": "Selected stable Logger.tag property usage across releases is a compatibility hypothesis."
+    },
+    {
+      "id": "koin-minor",
+      "project": "InsertKoinIO/koin",
+      "coordinate": "io.insert-koin:koin-core",
+      "baseline": "4.0.0",
+      "candidate": "4.1.0",
+      "upstream": "https://github.com/InsertKoinIO/koin/releases/tag/4.1.0",
+      "evidence": "Real dependency injection library release with major internal resolver and configuration changes.",
+      "kotlinType": "org.koin.core.KoinApplication",
+      "swiftType": "KoinApplication",
+      "swiftUsage": "value.close()",
+      "expectedContract": "PASSED",
+      "labelRationale": "KoinApplication.close() is documented in both release lines; usage is type-checked only, never executed."
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.17.0",
+      "candidate": "3.18.0",
+      "upstream": "https://github.com/square/okio/blob/master/CHANGELOG.md#version-3181",
+      "evidence": "Upstream 3.18.1 release notes acknowledge an accidental Kotlin/Native binary signature change in 3.18.0 after adding Base64 padding support.",
+      "kotlinType": "okio.ByteString",
+      "swiftType": "ByteString",
+      "swiftUsage": "_ = value.base64()",
+      "expectedContract": null,
+      "labelRationale": "Known Kotlin/Native binary regression. Swift source compatibility is unverified and is deliberately not inferred from the upstream binary result.",
+      "optionalRegression": true
+    }
+  ]
+}

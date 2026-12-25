@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pinned published external KMP libraries exported through independent local Kotlin/Native umbrella frameworks",
+  "host": "Darwin arm64",
+  "kotlinVersion": "2.3.21",
+  "target": "ios-simulator-arm64",
+  "summary": {
+    "caseCount": 6,
+    "observedCases": 0,
+    "observedExternalProjects": 0,
+    "inconclusiveCases": 6,
+    "hypothesisMismatches": 0
+  },
+  "toolchain": {
+    "xcode": {
+      "exitCode": 0,
+      "version": [
+        "Xcode 26.3",
+        "Build version 17C529"
+      ]
+    },
+    "swift": {
+      "exitCode": 0,
+      "version": [
+        "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+        "Target: arm64-apple-macosx15.0"
+      ]
+    },
+    "gradle": {
+      "exitCode": 0,
+      "version": [
+        "------------------------------------------------------------",
+        "Gradle 8.14.3",
+        "------------------------------------------------------------",
+        "",
+        "Build time:    2025-07-04 13:15:44 UTC",
+        "Revision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db",
+        "",
+        "Kotlin:        2.0.21",
+        "Groovy:        3.0.24",
+        "Ant:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024",
+        "Launcher JVM:  21.0.5 (JetBrains s.r.o. 21.0.5+8-b631.30)",
+        "Daemon JVM:    /Applications/PyCharm.app/Contents/jbr/Contents/Home (no JDK specified, using current Java home)",
+        "OS:            Mac OS X 15.7.9 aarch64"
+      ]
+    },
+    "bridgeguard": {
+      "exitCode": 0,
+      "version": [
+        "BridgeGuard 0.1.0"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "datetime-day-rename",
+      "project": "Kotlin/kotlinx-datetime",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-datetime",
+      "baseline": "0.6.2",
+      "candidate": "0.7.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.839,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        },
+        "candidate": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.691,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        }
+      }
+    },
+    {
+      "id": "serialization-patch",
+      "project": "Kotlin/kotlinx.serialization",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "baseline": "1.8.0",
+      "candidate": "1.8.1",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.622,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        },
+        "candidate": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.573,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        }
+      }
+    },
+    {
+      "id": "okio-patch",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.9.0",
+      "candidate": "3.9.1",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.632,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        },
+        "candidate": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.523,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        }
+      }
+    },
+    {
+      "id": "kermit-patch",
+      "project": "touchlab/Kermit",
+      "coordinate": "co.touchlab:kermit",
+      "baseline": "2.0.4",
+      "candidate": "2.0.6",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.525,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        },
+        "candidate": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.509,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        }
+      }
+    },
+    {
+      "id": "koin-minor",
+      "project": "InsertKoinIO/koin",
+      "coordinate": "io.insert-koin:koin-core",
+      "baseline": "4.0.0",
+      "candidate": "4.1.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.521,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        },
+        "candidate": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.525,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        }
+      }
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.17.0",
+      "candidate": "3.18.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.568,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        },
+        "candidate": {
+          "exitCode": 1,
+          "frameworkPresent": false,
+          "elapsedSeconds": 0.619,
+          "diagnostic": "Could not create service of type FileLockContentionHandler ... java.net.SocketException: Operation not permitted"
+        }
+      }
+    }
+  ],
+  "runnerExitCode": 2,
+  "networkProbes": {
+    "mavenCentral": "curl: (6) Could not resolve host: repo.maven.apache.org",
+    "github": "git ls-remote: Could not resolve host: github.com"
+  }
+}

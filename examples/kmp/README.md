@@ -9,6 +9,6 @@ cd examples/kmp
 ../../gradle-8.14.3/bin/gradle bridgeGuardReport
 ```
 
-`bridgeGuardUpdateBaseline` explicitly creates the approved baseline. Retain the approved framework at `approved/Shared.framework` to run `bridgeGuardConsumerCheck`. The development extractor has incomplete inventory coverage by design, so a no-change check may be inconclusive; `bridgeGuardCheck` fails on inconclusive results by default. Generate your approved baseline from the actual linked framework.
+`bridgeGuardUpdateBaseline` explicitly creates the approved baseline. Retain the approved framework at `approved/Shared.framework` to run `bridgeGuardConsumerCheck`. Identical nonempty normalized observations from the same extractor and toolchain pass the default check, with incomplete coverage retained in the report. Set `strictCoverage.set(true)` to require complete coverage. Other inconclusive comparisons fail by default. Generate your approved baseline from the actual linked framework.
 
 The example was built on macOS ARM64 with Gradle 8.14.3, Kotlin 2.3.21, JDK 21 and Xcode 26.3. The actual framework yielded 83 declarations; dump and explicit baseline update both succeeded. Three TestKit tests passed.

@@ -33,6 +33,9 @@ public abstract class ConsumerCheckTask extends ArtifactTask {
     @Input
     public abstract Property<Boolean> getFailOnInconclusive();
 
+    @Input
+    public abstract Property<Boolean> getStrictCoverage();
+
     @OutputFile
     public abstract RegularFileProperty getReport();
 
@@ -45,6 +48,7 @@ public abstract class ConsumerCheckTask extends ArtifactTask {
         TaskSupport.safeOutput(report, framework, baseline, fixtures, getProtectedBaseline().get().getAsFile().toPath());
         TaskSupport.invoke(List.of("check", "--old", baseline.toString(), "--new", framework.toString(),
                 "--fixtures", fixtures.toString(), "--target", getTarget().get(),
+                "--coverage", getStrictCoverage().get() ? "strict" : "observed",
                 "--deployment-target", getDeploymentTarget().get(), "--format", "json", "--report", report.toString()),
                 report, getFailOnBreakingChanges().get(), getFailOnInconclusive().get(), getLogger());
     }

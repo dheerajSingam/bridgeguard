@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "Rebuilt release 0.1.0 checks of the three previously compiled native controls with unchanged Swift source and observed coverage policy",
+  "toolchain": {
+    "kotlin": "2.3.21",
+    "swift": "6.2.4",
+    "xcode": "26.3",
+    "sdk": "iOS Simulator 26.2",
+    "target": "ios-simulator-arm64"
+  },
+  "scenarios": [
+    {
+      "scenario": "body-only",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "observationsUnchanged": true,
+      "acceptedUnchangedObservations": true,
+      "elapsedSeconds": 53.58
+    },
+    {
+      "scenario": "formatting",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "observationsUnchanged": true,
+      "acceptedUnchangedObservations": true,
+      "elapsedSeconds": 53.33
+    },
+    {
+      "scenario": "add-unrelated-class",
+      "exitCode": 3,
+      "expectedExitCode": 3,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "observationsUnchanged": false,
+      "acceptedUnchangedObservations": false,
+      "elapsedSeconds": 54.3
+    }
+  ]
+}

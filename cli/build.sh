@@ -22,12 +22,28 @@ sources=()
 while IFS= read -r source; do sources+=("$source"); done < <(find "$root/core/src/main/kotlin" "$root/extractors/swift/src/main/kotlin" "$root/extractors/compiler/src/main/kotlin" "$root/consumer-testing/src/main/kotlin" "$root/cli/src/main/kotlin" -name '*.kt' | sort)
 "$java" -cp "$lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -jvm-target 17 -classpath "$work:$classpath" -d "$work" "${sources[@]}"
 mkdir -p "$output/lib"
-jar_cmd="${JAVA_HOME:+$JAVA_HOME/bin/}jar"
-if command -v "$jar_cmd" >/dev/null 2>&1; then
-    "$jar_cmd" --create --file "$work/bridgeguard.jar" -C "$work" io -C "$work" META-INF
-else
-    (cd "$work" && zip -qr bridgeguard.jar io META-INF)
-fi
+# Python's standard ZIP writer gives both the compiler classes and the manifest stable
+# entry order and timestamps, including on JDK distributions without the jar executable.
+python3 - "$work" <<'PYJAR'
+from pathlib import Path
+import sys
+import zipfile
+
+work = Path(sys.argv[1])
+with zipfile.ZipFile(work / "bridgeguard.jar", "w", compression=zipfile.ZIP_DEFLATED) as archive:
+    def write(relative, data):
+        entry = zipfile.ZipInfo(relative, date_time=(1980, 1, 1, 0, 0, 0))
+        entry.create_system = 3
+        entry.external_attr = 0o100644 << 16
+        entry.compress_type = zipfile.ZIP_DEFLATED
+        archive.writestr(entry, data)
+    write("META-INF/MANIFEST.MF", b"Manifest-Version: 1.0\r\n\r\n")
+    files = [path for directory in ("io", "META-INF") for path in (work / directory).rglob("*") if path.is_file()]
+    for path in sorted(files):
+        relative = path.relative_to(work).as_posix()
+        if relative != "META-INF/MANIFEST.MF":
+            write(relative, path.read_bytes())
+PYJAR
 mv "$work/bridgeguard.jar" "$output/bridgeguard.jar"
 for name in kotlin-stdlib-2.0.21.jar kotlinx-serialization-core-jvm-1.6.2.jar kotlinx-serialization-json-jvm-1.6.2.jar; do
     cp "$lib/$name" "$output/lib/$name"

@@ -37,3 +37,10 @@ Direct compilation with Kotlin/Native 2.3.21 (KLib followed by framework, same S
 python3 benchmarks/run-native-controls.py --konanc /path/to/konanc --output benchmarks/build/native-controls
 python3 benchmarks/compare-control-digests.py --run benchmarks/build/native-controls
 ```
+
+
+## Release-hardening evaluation
+
+The [report-derived KMP export benchmark](real-world/README.md) adds four independently authored framework pairs informed by upstream issue reports and release notes. Actual Swift compiler observations revealed three source regressions and one malformed module import. After fixes to async projection identities, error diagnostics, and import classification, BridgeGuard correctly reported each result. Earlier benchmark files preserve the initial measured behavior. The [release-control recheck](results/release-controls.json) confirms that body-only and formatting-only changes now exit 0 while retaining inconclusive structural status and passing Swift contracts. An unrelated public class addition still exits 3 because the observed inventory changed.
+
+The [external dependency evaluation](external-projects/README.md) uses five upstream KMP library projects with six pinned release-pair scenarios. Local sandbox attempts failed at Gradle initialization, so the external reports record zero observed project results pending real host/CI execution.

@@ -33,8 +33,8 @@ class BridgeGuardCli {
         return try {
             when (arguments.first()) {
                 "snapshot" -> snapshot(Options(arguments.drop(1), setOf("framework", "header", "graphs", "module", "output", "target", "deployment-target", "framework-search-path", "module-search-path"), setOf("framework-search-path", "module-search-path")))
-                "compare" -> compare(Options(arguments.drop(1), setOf("baseline", "candidate", "format", "report", "color", "current-version", "proposed-version", "zero-major-policy")))
-                "check" -> check(Options(arguments.drop(1), setOf("old", "new", "target", "fixtures", "deployment-target", "format", "report", "color", "current-version", "proposed-version", "zero-major-policy", "old-framework-path", "new-framework-path", "old-module-path", "new-module-path"), setOf("old-framework-path", "new-framework-path", "old-module-path", "new-module-path")))
+                "compare" -> compare(Options(arguments.drop(1), setOf("baseline", "candidate", "format", "report", "color", "coverage", "current-version", "proposed-version", "zero-major-policy")))
+                "check" -> check(Options(arguments.drop(1), setOf("old", "new", "target", "fixtures", "deployment-target", "format", "report", "color", "coverage", "current-version", "proposed-version", "zero-major-policy", "old-framework-path", "new-framework-path", "old-module-path", "new-module-path"), setOf("old-framework-path", "new-framework-path", "old-module-path", "new-module-path")))
                 "doctor" -> {
                     require(arguments.size == 1) { "doctor does not accept options" }
                     doctor()
@@ -71,6 +71,7 @@ class BridgeGuardCli {
     }
 
     private fun compare(options: Options): Int {
+        strictCoverage(options)
         versionOptions(options)
         val baseline = SnapshotJson.decode(Files.readString(Path.of(options.required("baseline"))))
         val candidate = SnapshotJson.decode(Files.readString(Path.of(options.required("candidate"))))
@@ -78,6 +79,7 @@ class BridgeGuardCli {
     }
 
     private fun check(options: Options): Int {
+        strictCoverage(options)
         versionOptions(options)
         validateTarget(options.optional("target"))
         val baseline = resolve(options.required("old"))
@@ -116,16 +118,26 @@ class BridgeGuardCli {
         val recommendation = versions?.let { (current, proposed, policy) ->
             SemVerPolicy.recommend(comparison, current, proposed, policy, contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY)
         }
-        emit(comparison, contracts, options, recommendation = recommendation)
+        val contractsSatisfied = contracts == null || contracts.status == ContractStatus.PASSED
+        val acceptUnchanged = !strictCoverage(options) && comparison.status == ComparisonStatus.INCONCLUSIVE &&
+            comparison.observationsUnchanged && comparison.findings.isEmpty() && contractsSatisfied
+        emit(comparison, contracts, options, recommendation = recommendation, acceptedUnchanged = acceptUnchanged)
         return when {
             comparison.status == ComparisonStatus.BREAKING || contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY -> 1
-            contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE, ContractStatus.MISSING_DEPENDENCIES) -> 2
-            comparison.status != ComparisonStatus.COMPATIBLE || (contracts != null && contracts.status != ContractStatus.PASSED) -> 3
+            contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE, ContractStatus.MISSING_DEPENDENCIES, ContractStatus.MODULE_IMPORT_FAILED) -> 2
+            acceptUnchanged -> 0
+            comparison.status != ComparisonStatus.COMPATIBLE || !contractsSatisfied -> 3
             else -> 0
         }
     }
 
-    private fun emit(comparison: ComparisonReport?, contracts: ContractResult?, options: Options, extractionError: String? = null, artifactFinding: ArtifactFinding? = null, recommendation: VersionRecommendation? = null) {
+    private fun strictCoverage(options: Options): Boolean = when (options.optional("coverage") ?: "observed") {
+        "observed" -> false
+        "strict" -> true
+        else -> throw IllegalArgumentException("Invalid --coverage: expected observed or strict")
+    }
+
+    private fun emit(comparison: ComparisonReport?, contracts: ContractResult?, options: Options, extractionError: String? = null, artifactFinding: ArtifactFinding? = null, recommendation: VersionRecommendation? = null, acceptedUnchanged: Boolean = false) {
         val format = options.optional("format") ?: "console"
         val color = when (options.optional("color") ?: "never") {
             "never" -> false
@@ -134,9 +146,9 @@ class BridgeGuardCli {
             else -> throw IllegalArgumentException("Invalid --color: expected never, always or auto")
         }
         val output = when (format) {
-            "console" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false)
-            "markdown" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = true)
-            "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation)
+            "console" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false, acceptedUnchanged = acceptedUnchanged)
+            "markdown" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = true, acceptedUnchanged = acceptedUnchanged)
+            "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation, acceptedUnchanged)
             else -> throw IllegalArgumentException("Unknown report format: $format")
         }
         options.optional("report")?.let { write(Path.of(it), output) }
@@ -259,12 +271,13 @@ class BridgeGuardCli {
         check --old-framework-path PATH --new-framework-path PATH --old-module-path PATH --new-module-path PATH
         Search path options may be repeated.
         compare/check --color never|auto|always (console only)
+        compare/check --coverage observed|strict (default observed)
         compare/check --current-version 1.4.0 --proposed-version 1.5.0 [--zero-major-policy minor|major]
         doctor
         --version
         --help
 
-        Exit codes for comparison: 0 compatible within declared coverage, 1 breaking change,
+        Exit codes for comparison: 0 compatible or unchanged observations accepted, 1 breaking change,
         2 execution/configuration failure, 3 potential or inconclusive analysis.
         Apple artifact extraction currently supports ios-simulator-arm64. Graph coverage remains provisional.
     """.trimIndent()

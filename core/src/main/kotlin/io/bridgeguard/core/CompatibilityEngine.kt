@@ -22,7 +22,14 @@ data class ComparisonReport(
     val candidate: ApiSnapshot,
     val findings: List<Finding>,
     val coverageWarnings: List<String>,
-)
+) {
+    /**
+     * Equality of the normalized, nonempty observations, including extractor provenance.
+     * This is deliberately independent of whether the inventory is complete.
+     */
+    val observationsUnchanged: Boolean
+        get() = baseline.declarations.isNotEmpty() && baseline == candidate
+}
 
 /** Compares structured source API observations. It never assumes unrelated IDs are a rename. */
 object CompatibilityEngine {

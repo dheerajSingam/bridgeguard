@@ -36,11 +36,44 @@ assert b'\x1b[31m' in Path(sys.argv[1]).read_bytes()
 assert b'\x1b[' not in Path(sys.argv[2]).read_bytes()
 PYTEST
 printf 'PASS optional console color; saved report has no escape sequences\n'
+# The default practical policy accepts equal supported observations without asserting full coverage.
+"$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --format json > "$work/unchanged.json"
 status=0
-"$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --format markdown > "$work/inconclusive.md" || status=$?
+"$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --coverage strict --format json > "$work/strict.json" || status=$?
 test "$status" = 3
-grep -q INCONCLUSIVE "$work/inconclusive.md"
-printf 'PASS intentionally incomplete coverage exits 3\n'
+python3 - "$work" <<'PYTEST'
+import json,sys
+from pathlib import Path
+work=Path(sys.argv[1])
+observed=json.loads((work/'unchanged.json').read_text())
+strict=json.loads((work/'strict.json').read_text())
+for r in (observed,strict):
+    assert r['structuralStatus']=='INCONCLUSIVE'
+    assert r['observationsUnchanged'] is True and r['coverageWarnings']
+assert observed['acceptedUnchangedObservations'] is True
+assert strict['acceptedUnchangedObservations'] is False
+changed=json.loads((work/'baseline.json').read_text())
+changed['extraction']['toolchain']['testCompiler']='different'
+(work/'different-toolchain.json').write_text(json.dumps(changed))
+changed=json.loads((work/'baseline.json').read_text())
+changed['declarations']=[]
+(work/'empty.json').write_text(json.dumps(changed))
+PYTEST
+status=0
+"$cli" compare --baseline "$work/baseline.json" --candidate "$work/different-toolchain.json" --format json > "$work/toolchain.json" || status=$?
+test "$status" = 3
+status=0
+"$cli" compare --baseline "$work/empty.json" --candidate "$work/empty.json" --format json > "$work/empty-report.json" || status=$?
+test "$status" = 3
+python3 - "$work" <<'PYTEST'
+import json,sys
+from pathlib import Path
+for name in ('toolchain','empty-report'):
+    r=json.loads((Path(sys.argv[1])/(name+'.json')).read_text())
+    assert r['observationsUnchanged'] is False
+    assert r['acceptedUnchangedObservations'] is False
+PYTEST
+printf 'PASS identical observations exit 0, strict/changed provenance/empty inventory exit 3\n'
 status=0
 "$cli" snapshot --framework "$work/missing.framework" --output "$work/invalid.json" > "$work/invalid.stdout" 2> "$work/invalid.stderr" || status=$?
 test "$status" = 2
@@ -99,6 +132,16 @@ assert report['contracts']['candidateCompile']['exitCode']==1
 assert "has no member 'lookup'" in report['contracts']['candidateCompile']['stderr']
 PY
     printf 'PASS live Swift extraction, path spaces, confirmed consumer regression and JSON report\n'
+    "$cli" check --old "$work/baseline path/BridgeSample.framework" --new "$work/baseline path/BridgeSample.framework" \
+        --fixtures "$probe/swift" --format json > "$work/unchanged-contract.json"
+    python3 - "$work/unchanged-contract.json" <<'PYTEST'
+import json,sys
+r=json.load(open(sys.argv[1]))
+assert r['structuralStatus']=='INCONCLUSIVE'
+assert r['acceptedUnchangedObservations'] is True
+assert r['contracts']['status']=='PASSED'
+PYTEST
+    printf 'PASS unchanged real framework and consumer check with exit 0\n'
 else
     printf 'Apple-only CLI checks skipped on non-macOS host\n'
 fi

@@ -52,6 +52,20 @@ fun main(args: Array<String>) {
         check(missing.status == ContractStatus.MISSING_DEPENDENCIES) { missing.toString() }
         check(missing.candidateCompile == null)
         println("PASS missing dependencies are not classified as regression")
+        // A malformed generated header may produce the generic "could not build Objective-C module"
+        // diagnostic even when every dependency exists. Preserve that distinction.
+        val brokenHeader = work.resolve("malformed/BridgeSample.framework/Headers/BridgeSample.h")
+        Files.createDirectories(brokenHeader.parent)
+        brokenHeader.writeText("#import <Foundation/Foundation.h>\n#error Malformed generated declaration\n")
+        val brokenMap = brokenHeader.parent.parent.resolve("Modules/module.modulemap")
+        Files.createDirectories(brokenMap.parent)
+        brokenMap.writeText("framework module BridgeSample { umbrella header \"BridgeSample.h\" export * }\n")
+        val brokenModule = resolver.resolve(brokenHeader.parent.parent, target)
+        val malformed = runner.check(config.copy(candidate = brokenModule))
+        check(malformed.status == ContractStatus.MODULE_IMPORT_FAILED) { malformed.toString() }
+        check(malformed.candidateImport?.exitCode == 1 && malformed.candidateCompile == null)
+        println("PASS malformed candidate module is distinguished from missing dependencies")
+
         missingImport.resolve("Bad.swift").writeText("import BridgeSample\nfunc example(_ service: UserService) { service.notInBaseline() }\n")
         val invalidBaseline = runner.check(config.copy(fixtures = missingImport))
         check(invalidBaseline.status == ContractStatus.BASELINE_COMPILATION_FAILED) { invalidBaseline.toString() }

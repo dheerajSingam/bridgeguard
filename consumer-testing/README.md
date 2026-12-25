@@ -15,3 +15,5 @@ For the local offline compilation harness, extract Gradle 8.14.3 into the reposi
 ```
 
 Use `BRIDGEGUARD_KOTLIN_LIB` to point at a different location of the matching Gradle `lib` directory. This is a local verification harness while the full Gradle project is being prepared.
+
+A failed import with explicit missing-module or missing-header diagnostics produces `MISSING_DEPENDENCIES`. A generic or malformed-module compiler failure produces `MODULE_IMPORT_FAILED`; both fail validation and preserve the actual diagnostics.

@@ -1,0 +1,50 @@
+name: Publish Gradle plugin
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit 0.1.0 to the Gradle Plugin Portal after validation
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  portal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Verify public plugin staging
+        run: gradle-plugin/verify-publication.sh
+      - name: Validate Plugin Portal submission
+        env:
+          GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
+          GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
+        run: |
+          test -n "$GRADLE_PUBLISH_KEY" && test -n "$GRADLE_PUBLISH_SECRET"
+          ./gradlew --no-daemon --console=plain -PbridgeguardPublishPortal=true :gradle-plugin:publishPlugins --validate-only
+      - name: Confirm matching published GitHub release
+        if: inputs.submit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v0.1.0" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
+      - name: Submit plugin for Portal review
+        if: inputs.submit
+        env:
+          GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
+          GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
+        run: ./gradlew --no-daemon --console=plain -PbridgeguardPublishPortal=true :gradle-plugin:publishPlugins

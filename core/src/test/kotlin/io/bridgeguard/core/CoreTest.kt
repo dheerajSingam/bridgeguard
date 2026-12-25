@@ -25,13 +25,23 @@ fun main() {
             val second = snapshot(method.copy(returnType = ApiType("Array<String>", Nullability.NON_NULL)), service)
             check(SnapshotJson.encode(first) == SnapshotJson.encode(second))
             check(SnapshotJson.decode(SnapshotJson.encode(first)) == first.normalized())
-            check(CompatibilityEngine.compare(first, second).status == ComparisonStatus.COMPATIBLE)
+            val comparison = CompatibilityEngine.compare(first, second)
+            check(comparison.status == ComparisonStatus.COMPATIBLE && comparison.observationsUnchanged)
         },
         "unknown fields survive round trip" to {
             val original = snapshot(Declaration("a", DeclarationKind.PROPERTY, "name"))
                 .copy(availableTargets = null, extraction = extraction.copy(completeKinds = emptySet(), limitations = listOf("unknown coverage")))
             check(SnapshotJson.decode(SnapshotJson.encode(original)) == original)
-            check(CompatibilityEngine.compare(original, original).status == ComparisonStatus.INCONCLUSIVE)
+            val comparison = CompatibilityEngine.compare(original, original)
+            check(comparison.status == ComparisonStatus.INCONCLUSIVE && comparison.observationsUnchanged)
+        },
+        "unchanged observations require a nonempty inventory and equal provenance" to {
+            val old = snapshot(service)
+            check(!CompatibilityEngine.compare(snapshot(), snapshot()).observationsUnchanged)
+            check(!CompatibilityEngine.compare(old, old.copy(extraction = extraction.copy(toolchain = mapOf("swift" to "6.3")))).observationsUnchanged)
+            check(!CompatibilityEngine.compare(old, old.copy(extraction = extraction.copy(completeKinds = emptySet()))).observationsUnchanged)
+            check(!CompatibilityEngine.compare(old, old.copy(availableTargets = null)).observationsUnchanged)
+            check(!CompatibilityEngine.compare(old, snapshot(service.copy(name = "Renamed"))).observationsUnchanged)
         },
         "unsupported schema rejected" to {
             expectFailure { SnapshotJson.decode(SnapshotJson.encode(snapshot()).replace("\"schemaVersion\": 1", "\"schemaVersion\": 99")) }

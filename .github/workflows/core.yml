@@ -2,7 +2,6 @@ name: Core verification
 on:
   push:
     branches: [main]
-    paths: ['core/**', 'artifact-resolver/**', 'gradle/**', 'gradlew*', '*.gradle.kts', '.github/workflows/core.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -22,4 +21,4 @@ jobs:
         with:
           cache-disabled: true
       - name: Verify JVM core and artifact resolver
-        run: ./gradlew --no-daemon --console=plain check
+        run: ./gradlew --no-daemon --console=plain :core:check :artifact-resolver:check

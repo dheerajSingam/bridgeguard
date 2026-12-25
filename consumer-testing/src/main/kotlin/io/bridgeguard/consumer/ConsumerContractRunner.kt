@@ -17,6 +17,7 @@ enum class ContractStatus {
     CONFIRMED_INCOMPATIBILITY,
     BASELINE_COMPILATION_FAILED,
     MISSING_DEPENDENCIES,
+    MODULE_IMPORT_FAILED,
     TOOLCHAIN_FAILURE,
     INVALID_CONFIGURATION,
     INCONCLUSIVE
@@ -132,7 +133,8 @@ class ConsumerContractRunner {
         val explanation = when (status) {
             ContractStatus.PASSED -> "The same Swift fixtures type-checked against both frameworks"
             ContractStatus.CONFIRMED_INCOMPATIBILITY -> "The unchanged Swift fixtures compiled against the baseline and failed with a source API diagnostic against the candidate"
-            ContractStatus.MISSING_DEPENDENCIES -> "Candidate import or dependency resolution failed"
+            ContractStatus.MISSING_DEPENDENCIES -> "Candidate dependency resolution failed"
+            ContractStatus.MODULE_IMPORT_FAILED -> "Candidate module import failed; inspect compiler diagnostics"
             ContractStatus.TOOLCHAIN_FAILURE -> "Candidate compiler execution failed"
             else -> "Candidate compilation failed without a supported, attributable source API diagnostic"
         }
@@ -166,12 +168,13 @@ class ConsumerContractRunner {
         if (imported.executionError != null || imported.exitCode !in listOf(0, 1)) return ContractStatus.TOOLCHAIN_FAILURE
         if (imported.exitCode == 1) {
             if (toolchainDiagnostic(imported.stderr)) return ContractStatus.TOOLCHAIN_FAILURE
-            return if (dependencyError(imported.stderr)) ContractStatus.MISSING_DEPENDENCIES else ContractStatus.INCONCLUSIVE
+            return if (dependencyError(imported.stderr)) ContractStatus.MISSING_DEPENDENCIES else ContractStatus.MODULE_IMPORT_FAILED
         }
         if (compiled == null || compiled.executionError != null || compiled.exitCode !in listOf(0, 1)) return ContractStatus.TOOLCHAIN_FAILURE
         if (compiled.exitCode == 0) return null
         if (toolchainDiagnostic(compiled.stderr)) return ContractStatus.TOOLCHAIN_FAILURE
         if (dependencyError(compiled.stderr)) return ContractStatus.MISSING_DEPENDENCIES
+        if (moduleImportError(compiled.stderr)) return ContractStatus.MODULE_IMPORT_FAILED
         if (baseline) return ContractStatus.BASELINE_COMPILATION_FAILED
         val sourceDiagnostics = compiled.stderr.lineSequence().filter { line ->
             sources.any { source -> line.startsWith("$source:") } && line.contains(": error:")
@@ -180,8 +183,11 @@ class ConsumerContractRunner {
     }
 
     private fun dependencyError(diagnostics: String): Boolean = listOf(
-        "no such module", "could not build objective-c module", "missing required module", "failed to build module",
-        "cannot load module", "could not find module"
+        "no such module", "missing required module", "could not find module", "file not found", "module not found"
+    ).any { diagnostics.lowercase().contains(it) }
+
+    private fun moduleImportError(diagnostics: String): Boolean = listOf(
+        "could not build objective-c module", "failed to build module", "cannot load module"
     ).any { diagnostics.lowercase().contains(it) }
 
     private fun toolchainDiagnostic(diagnostics: String): Boolean = listOf(
@@ -191,6 +197,7 @@ class ConsumerContractRunner {
 
     private fun sourceApiError(diagnostic: String): Boolean = listOf(
         "has no member", "incorrect argument label", "missing argument for parameter", "extra argument",
+        "extra trailing closure passed in call", "call can throw, but it is not marked with 'try'",
         "cannot convert value of type", "cannot assign value of type", "get-only property", "is inaccessible due to",
         "ambiguous use of", "does not conform to protocol", "cannot find type", "cannot find '", "is unavailable",
         "value of optional type", "cannot use optional chaining", "requires that"

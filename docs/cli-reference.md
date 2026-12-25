@@ -4,7 +4,7 @@ BridgeGuard's CLI can build deterministic snapshots from saved Swift symbol grap
 
 ## Build locally
 
-Use JDK 17 or newer and extract Gradle 8.14.3 into the repository root. The offline verification build invokes only the distribution's embedded Kotlin compiler and copies its pinned runtime dependencies. It does not start Gradle services.
+Use JDK 17 or newer, Python 3, and extract Gradle 8.14.3 into the repository root. The offline verification build invokes only the distribution's embedded Kotlin compiler and copies its pinned runtime dependencies. It does not start Gradle services.
 
 ```sh
 ./cli/build.sh
@@ -38,12 +38,12 @@ Pass `--current-version` and `--proposed-version` to `compare` or `check` to inc
 
 | Code | Meaning |
 | ---- | ------- |
-| 0 | Successful command or a compatible comparison within established coverage |
+| 0 | Successful command, compatible comparison within established coverage, or unchanged observations accepted under the default policy |
 | 1 | Confirmed structural breaking change or confirmed consumer incompatibility |
 | 2 | Execution/configuration failure, including failed artifact resolution or extraction |
 | 3 | Potential breaking changes or inconclusive analysis |
 
-Currently the symbol graph extractor marks inventory completeness unknown, so a comparison of identical extracted snapshots remains inconclusive unless a breaking change is explicitly observed. A matched compiler identity can establish a rename even with incomplete coverage. If extraction fails during a full check, the CLI still includes consumer contract findings where available and reports the extraction failure.
+The default `--coverage observed` policy returns exit 0 when nonempty normalized observations, target inventory and extraction metadata are identical, no findings are present, and any requested consumer fixtures pass. Structural status remains `INCONCLUSIVE` when inventory coverage is incomplete. JSON then contains `observationsUnchanged: true` and `acceptedUnchangedObservations: true`, and retains the coverage warnings. A changed toolchain, incomplete changed inventory, missing dependency or baseline fixture failure cannot pass this shortcut. Use `--coverage strict` to keep exit 3 for identical snapshots with incomplete coverage. A matched compiler identity can establish a rename even with incomplete coverage. If extraction fails during a full check, the CLI still includes consumer contract findings where available and reports the extraction failure.
 
 ## Limitations
 

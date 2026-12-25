@@ -1,6 +1,6 @@
 plugins {
     kotlin("multiplatform") version "2.3.21"
-    id("io.bridgeguard")
+    id("io.github.dheerajsingam.bridgeguard")
 }
 
 kotlin {
