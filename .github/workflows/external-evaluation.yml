@@ -3,27 +3,30 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Hosted Apple Silicon runner image
+        type: choice
+        options: [macos-26, macos-15]
+        default: macos-26
 permissions:
   contents: read
 jobs:
   external:
-    runs-on: macos-15
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [datetime-day-rename, serialization-patch, okio-patch, kermit-patch, koin-minor, okio-native-base64-regression]
+    # Reuse one SDK and Kotlin/Native cache for all six release-pair evaluations.
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 120
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         with:
           cache-disabled: true
       - name: Verify toolchain
@@ -33,27 +36,25 @@ jobs:
           xcrun --sdk iphonesimulator --show-sdk-path
       - name: Build BridgeGuard
         run: ./gradlew --no-daemon --console=plain :cli:installDist
-      - name: Build and check published external Kotlin dependency
-        env:
-          CASE: ${{ matrix.case }}
+      - name: Build and check all five published external Kotlin libraries
         run: |
           result=0
           python3 benchmarks/external-projects/run.py \
             --gradle ./gradlew --cli cli/build/install/bridgeguard/bin/bridgeguard \
-            --case "$CASE" --output "benchmarks/external-projects/build/ci-$CASE" || result=$?
+            --include-regressions --output benchmarks/external-projects/build/ci || result=$?
           # A hypothesis mismatch is a measured research result; an unobserved or disagreeing compiler case fails.
           if [[ "$result" == 1 ]]; then
             echo 'A predeclared usage hypothesis differed from the independently verified compiler result.' >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$result" != 0 ]]; then
             exit "$result"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: external-evaluation-${{ matrix.case }}
+          name: external-evaluation
           path: |
-            benchmarks/external-projects/build/ci-${{ matrix.case }}/results.json
-            benchmarks/external-projects/build/ci-${{ matrix.case }}/**/*.stdout
-            benchmarks/external-projects/build/ci-${{ matrix.case }}/**/*.stderr
-            benchmarks/external-projects/build/ci-${{ matrix.case }}/**/*report.json
+            benchmarks/external-projects/build/ci/results.json
+            benchmarks/external-projects/build/ci/**/*.stdout
+            benchmarks/external-projects/build/ci/**/*.stderr
+            benchmarks/external-projects/build/ci/**/*report.json
           if-no-files-found: warn

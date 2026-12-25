@@ -4,7 +4,7 @@ This checklist tracks release qualification separately from implementation. A lo
 
 | Item | Status | Evidence or remaining condition |
 | --- | --- | --- |
-| All GitHub Actions verification workflows pass | Pending | Workflows now run on the same main commit, verify JDK 17 distributions, real KMP fixtures, local plugin publication, and six external dependency scenarios. Actual remote results must be checked. |
+| All GitHub Actions verification workflows pass | Pending | Workflows now run on the same main commit, verify JDK 17 distributions, real KMP fixtures, local plugin publication, and six external dependency scenarios. Commit `fc4cfd6` failed from a diagnosed Gradle DSL compile error and hosted macOS runner acquisition failures. The DSL fix passes static compilation; the external evaluation now reuses a single runner. Actual successful replacement runs are pending. |
 | Practical unchanged framework comparison | Verified | Identical nonempty normalized observations with matching extraction provenance pass exit 0 by default; incomplete structural coverage stays in the report. Strict mode still exits 3. Actual body-only and formatting controls now exit 0; a changed public inventory exits 3. |
 | Clean standalone CLI installation | Verified locally | A newly built ZIP was extracted into a clean home and directory; deterministic snapshots, observed/strict policy, real KMP rename, malformed input, and reproducible archive checksum passed on JDK 21. CI exercises JDK 17. |
 | Clean Gradle plugin installation | Pending | Local Maven marker and self-contained plugin JAR configuration are prepared. Java/TestKit compilation passed; normal-host publication and fresh-consumer smoke must execute. |

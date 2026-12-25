@@ -67,7 +67,7 @@ tasks.named<Jar>("jar") {
     from({ embeddedBridgeGuard.map { zipTree(it) } }) {
         exclude("META-INF/MANIFEST.MF")
     }
-    from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md")) {
+    from(listOf(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"))) {
         into("META-INF")
     }
     duplicatesStrategy = DuplicatesStrategy.FAIL
@@ -78,7 +78,7 @@ tasks.named<Jar>("sourcesJar") {
         from(project(module).file("src/main/kotlin"))
         from(project(module).file("src/main/java"))
     }
-    from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md")) {
+    from(listOf(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"))) {
         into("META-INF")
     }
     duplicatesStrategy = DuplicatesStrategy.FAIL

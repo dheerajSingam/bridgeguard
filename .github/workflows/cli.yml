@@ -12,27 +12,28 @@ permissions:
 jobs:
   cli:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15]
+        os: [ubuntu-latest, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
       - name: Build distribution
         run: ./gradlew --no-daemon :cli:installDist :cli:distZip
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
       - name: Exercise distribution in a clean JDK 17 environment
         run: scripts/verify-clean-install.sh cli/build/distributions/bridgeguard-0.1.0.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: bridgeguard-cli-${{ matrix.os }}
           path: cli/build/distributions/*.zip

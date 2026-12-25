@@ -15,19 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         with:
           cache-disabled: true
       - name: Verify benchmark and package CLI
         run: ./gradlew --no-daemon --console=plain :core:check :benchmarks:runBenchmark :cli:distZip
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -39,12 +39,12 @@ jobs:
           cd "$RUNNER_TEMP/release-package"
           sha256sum bridgeguard-0.1.0.zip > SHA256SUMS
           sha256sum --check SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: bridgeguard-release-preparation
           path: ${{ runner.temp }}/release-package/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: bridgeguard-model-benchmark
           path: benchmarks/build/reports/model-benchmark.json
@@ -69,7 +69,7 @@ jobs:
             printf '%s: %s\n' "$workflow" "$conclusion"
             test "$conclusion" = success
           done
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: bridgeguard-release-preparation
           path: release-assets
