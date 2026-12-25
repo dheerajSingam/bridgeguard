@@ -4,14 +4,14 @@ This checklist tracks release qualification separately from implementation. A lo
 
 | Item | Status | Evidence or remaining condition |
 | --- | --- | --- |
-| All GitHub Actions verification workflows pass | Pending | Workflows now run on the same main commit, verify JDK 17 distributions, real KMP fixtures, local plugin publication, and six external dependency scenarios. Commit `fc4cfd6` failed from a diagnosed Gradle DSL compile error and hosted macOS runner acquisition failures. The DSL fix passes static compilation; the external evaluation now reuses a single runner. Actual successful replacement runs are pending. |
+| All GitHub Actions verification workflows pass | Pending | Six of seven workflows passed on `bc85cad`. Gradle plugin TestKit and fresh installation passed on both OSes; the macOS KMP example failed resolving the included build. The example now consumes the verified staged Maven publication and requires a new successful CI run. |
 | Practical unchanged framework comparison | Verified | Identical nonempty normalized observations with matching extraction provenance pass exit 0 by default; incomplete structural coverage stays in the report. Strict mode still exits 3. Actual body-only and formatting controls now exit 0; a changed public inventory exits 3. |
-| Clean standalone CLI installation | Verified locally | A newly built ZIP was extracted into a clean home and directory; deterministic snapshots, observed/strict policy, real KMP rename, malformed input, and reproducible archive checksum passed on JDK 21. CI exercises JDK 17. |
-| Clean Gradle plugin installation | Pending | Local Maven marker and self-contained plugin JAR configuration are prepared. Java/TestKit compilation passed; normal-host publication and fresh-consumer smoke must execute. |
+| Clean standalone CLI installation | Verified | Local clean installation passed, as did GitHub Actions JDK 17 clean-install checks on Linux and macOS (`bc85cad`). |
+| Clean Gradle plugin installation | Verified | Both OS jobs on `bc85cad` verified the staged marker, Maven metadata, JAR, sources and fresh consumer Gradle home. macOS also extracted real Kotlin export headers and checked identical observations. |
 | Publish v0.1.0 on GitHub Releases | Pending | The dispatchable release workflow builds a checked ZIP and SHA256SUMS and checks successful workflows for the exact main commit before publishing. |
 | Verify Gradle Plugin Portal namespace | Pending | Proposed public ID `io.github.dheerajsingam.bridgeguard` follows the author's GitHub namespace. Availability and ownership require a live registry check and Portal approval. |
 | Publish the Gradle plugin | Pending | Official Portal client and manual validation/submission workflow are configured. Maintainer-linked Portal credentials and approval are required. |
-| Test five external KMP projects | Pending execution | Six real pinned dependency scenarios are configured for five published upstream libraries. Twelve Gradle link attempts failed before build initialization in the sandbox; zero external projects have verified outcomes there. |
+| Test five external KMP projects | Verified | Twelve independent framework builds, six observed pairs across five upstream libraries, all six unchanged controls passed, and all six contract statuses agreed with the independent Swift compiler. One confirmed Okio regression. [Measured results](../benchmarks/external-projects/ci-results.json). |
 | Expand benchmark using report-derived real-world regressions | Verified | Four independent real framework pairs, one compiler-option workaround, three confirmed Swift regressions, and one malformed import diagnosed correctly by the hardened release. |
 
 ## Release verification

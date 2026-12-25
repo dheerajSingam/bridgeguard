@@ -21,7 +21,7 @@ BridgeGuard's full check returned exit 1 with `BG002 BREAKING` (`getUser` → `l
 
 [Full actual compatibility report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-full-report.json) · [Technical feasibility evidence](docs/feasibility-report.md).
 
-The initial functionality is verified against five real KMP Swift-regressing changes, with three changes invisible to Kotlin ABI validation. The full CLI confirmed all five consumer failures. The Gradle plugin and conventional CLI distribution have been tested. The benchmark contains 42 independently labeled model/importer cases, plus eight actual KMP usage scenarios (five regressions and three compatible-use controls). The 0.1.0 release preparation includes source, tests, CLI distributions, and CI workflows. Additional report-derived tests exposed three confirmed Swift source regressions and a malformed module; the hardened CLI identified all four. Remote CI and the external-library evaluation remain pending. See the [release checklist](docs/release-checklist.md).
+The initial functionality is verified against five real KMP Swift-regressing changes, with three changes invisible to Kotlin ABI validation. The full CLI confirmed all five consumer failures. The Gradle plugin and conventional CLI distribution have been tested. The benchmark contains 42 independently labeled model/importer cases, plus eight actual KMP usage scenarios (five regressions and three compatible-use controls). The 0.1.0 release preparation includes source, tests, CLI distributions, and CI workflows. Additional report-derived tests exposed three confirmed Swift source regressions and a malformed module; the hardened CLI identified all four. Six CI verification workflows passed on commit `bc85cad`. Five external library projects were evaluated successfully on macOS across six version pairs, including one compiler-confirmed Swift regression. The final KMP plugin integration workflow and public publication remain pending. See the [release checklist](docs/release-checklist.md).
 
 ## Reproduce the experiments
 
@@ -64,7 +64,7 @@ The actual result is `BG002 BREAKING` and exit 1. On a configured ARM64 Mac, `sn
 
 ## Gradle plugin
 
-Apply `io.github.dheerajsingam.bridgeguard` through a local included build as described in the [Gradle plugin guide](docs/gradle-plugin.md). The default link task is `linkReleaseFrameworkIosSimulatorArm64`.
+Apply `io.github.dheerajsingam.bridgeguard` from a staged Maven publication as described in the [Gradle plugin guide](docs/gradle-plugin.md). The default link task is `linkReleaseFrameworkIosSimulatorArm64`.
 
 ```kotlin
 bridgeGuard {
@@ -87,13 +87,13 @@ Run `bridgeGuardDump` to extract a candidate, `bridgeGuardUpdateBaseline` to exp
 | Swift API Digester | Changes on five regressions, no change diagnostics on three controls |
 | Raw header comparison | Changes on five regressions and one compatible addition |
 | Report-derived KMP export cases | Three confirmed incompatibilities and one invalid module import; all four correctly classified after hardening |
-| Five external library projects | Pinned evaluation prepared; actual upstream dependency builds pending |
+| Five external library projects | Six independently built version pairs observed; six compiler agreements, one confirmed Swift regression |
 
 These are the measured finite cases. Kotlin ABI validation covers Kotlin public ABI, Digester diagnoses the imported Swift API, and BridgeGuard provides stable snapshots, explicit rule findings and downstream source contracts. See [benchmark results](benchmarks/README.md) for exact scope, timing and reproduction.
 
 ## Known limitations
 
-Only ARM64 iOS simulator artifacts are supported for live extraction. Swift-only interfaces, direct Swift export, SKIE wrappers, complete declaration inventory, binary/link/runtime validation, and compiler/dependency upgrade matrices are outside the verified scope. For unchanged live snapshots the default check exits 0 only when observations and extraction provenance are identical. Its structural result and coverage warnings still describe unknown inventory completeness. Source contract successes establish only the selected usage sites. Registry publication is pending namespace verification and successful release qualification.
+Only ARM64 iOS simulator artifacts are supported for live extraction. Swift-only interfaces, direct Swift export, SKIE wrappers, complete declaration inventory, binary/link/runtime validation, and comprehensive compiler/dependency upgrade matrices are outside the verified scope. For unchanged live snapshots the default check exits 0 only when observations and extraction provenance are identical. Its structural result and coverage warnings still describe unknown inventory completeness. Source contract successes establish only the selected usage sites. Registry publication is pending namespace verification and successful release qualification.
 
 ## Tested foundation
 

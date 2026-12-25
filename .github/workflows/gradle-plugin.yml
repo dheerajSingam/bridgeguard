@@ -34,9 +34,13 @@ jobs:
       - name: Test Gradle integration
         run: ./gradlew --no-daemon --console=plain :gradle-plugin:check
       - name: Verify local publication and fresh consumer
+        env:
+          BRIDGEGUARD_LOCAL_REPOSITORY: ${{ runner.temp }}/bridgeguard-plugin-maven
         run: gradle-plugin/verify-publication.sh
       - name: Build actual KMP framework and verify all plugin tasks
         if: runner.os == 'macOS'
+        env:
+          BRIDGEGUARD_LOCAL_REPOSITORY: ${{ runner.temp }}/bridgeguard-plugin-maven
         shell: bash
         run: |
           ./gradlew --no-daemon --console=plain -p examples/kmp bridgeGuardDump bridgeGuardUpdateBaseline

@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": "https://github.com/dheerajSingam/bridgeguard/actions/runs/51811194144",
+  "commit": "bc85cad1cac2de6efffa03bad5ce8124e9f65e0b",
+  "artifactSha256": "40e1154d241cca05e411545f66264c8f6f82cbf995aa2dcb03162ec189974540",
+  "scope": "Pinned published external KMP libraries exported through independent local Kotlin/Native umbrella frameworks",
+  "toolchain": {
+    "host": "Darwin arm64",
+    "kotlin": "2.3.21",
+    "target": "ios-simulator-arm64",
+    "xcode": "Xcode 26.0.1\nBuild version 17A400",
+    "swift": "Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0",
+    "gradle": "8.14.3",
+    "java": "21.0.13.1 Temurin",
+    "bridgeguard": "BridgeGuard 0.1.0"
+  },
+  "summary": {
+    "caseCount": 6,
+    "observedCases": 6,
+    "observedExternalProjects": 5,
+    "inconclusiveCases": 0,
+    "hypothesisMismatches": 1
+  },
+  "scenarios": [
+    {
+      "id": "datetime-day-rename",
+      "project": "Kotlin/kotlinx-datetime",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-datetime",
+      "baseline": "0.6.2",
+      "candidate": "0.7.0",
+      "upstream": "https://github.com/Kotlin/kotlinx-datetime/blob/master/CHANGELOG.md#070",
+      "expectedContract": "CONFIRMED_INCOMPATIBILITY",
+      "observation": "OBSERVED",
+      "matchesHypothesis": false,
+      "matchesIndependentCompiler": true,
+      "independentCompiler": {
+        "baseline": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        },
+        "candidate": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        }
+      },
+      "unchangedControlExitCode": 0,
+      "bridgeguard": {
+        "exitCode": 3,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "PASSED",
+        "supportedDeclarations": {
+          "baseline": 865,
+          "candidate": 1095
+        },
+        "extractionError": null,
+        "ruleCounts": {
+          "BG001:UNKNOWN": 81,
+          "BG004:POTENTIAL_BREAKING": 10,
+          "BG004:UNKNOWN": 3,
+          "BG007:UNKNOWN": 1,
+          "BG008:UNKNOWN": 9,
+          "BG010:UNKNOWN": 15,
+          "BG012:UNKNOWN": 6,
+          "BG015:UNKNOWN": 304
+        },
+        "elapsedSeconds": 86.214
+      },
+      "frameworkBuilds": {
+        "baseline": {
+          "exitCode": 0,
+          "elapsedSeconds": 118.648,
+          "headerSha256": "fb6537b897779cae0cd6f7a539ba3a43b9aa38906e25ff2e7f96778b8237f024"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "elapsedSeconds": 94.55,
+          "headerSha256": "34201fa9251ff89314207e454d38673f3ebac9be79821f5e0b0ceaaa55a6c996"
+        }
+      }
+    },
+    {
+      "id": "serialization-patch",
+      "project": "Kotlin/kotlinx.serialization",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "baseline": "1.8.0",
+      "candidate": "1.8.1",
+      "upstream": "https://github.com/Kotlin/kotlinx.serialization/releases/tag/v1.8.1",
+      "expectedContract": "PASSED",
+      "observation": "OBSERVED",
+      "matchesHypothesis": true,
+      "matchesIndependentCompiler": true,
+      "independentCompiler": {
+        "baseline": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        },
+        "candidate": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        }
+      },
+      "unchangedControlExitCode": 0,
+      "bridgeguard": {
+        "exitCode": 3,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "supportedDeclarations": {
+          "baseline": 391,
+          "candidate": 391
+        },
+        "extractionError": null,
+        "ruleCounts": {
+          "BG005:UNKNOWN": 2
+        },
+        "elapsedSeconds": 72.606
+      },
+      "frameworkBuilds": {
+        "baseline": {
+          "exitCode": 0,
+          "elapsedSeconds": 69.505,
+          "headerSha256": "48c420329553d14c41cd5a6cec7f97dd9295434e001df2ff4ff14f100205b94b"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "elapsedSeconds": 70.419,
+          "headerSha256": "54545178f8ed537016af5fa614684c80cdfff8dafe2ba32a07d580ee9be43130"
+        }
+      }
+    },
+    {
+      "id": "okio-patch",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.9.0",
+      "candidate": "3.9.1",
+      "upstream": "https://github.com/square/okio/blob/master/CHANGELOG.md#version-391",
+      "expectedContract": "PASSED",
+      "observation": "OBSERVED",
+      "matchesHypothesis": true,
+      "matchesIndependentCompiler": true,
+      "independentCompiler": {
+        "baseline": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        },
+        "candidate": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        }
+      },
+      "unchangedControlExitCode": 0,
+      "bridgeguard": {
+        "exitCode": 0,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "supportedDeclarations": {
+          "baseline": 560,
+          "candidate": 560
+        },
+        "extractionError": null,
+        "ruleCounts": {},
+        "elapsedSeconds": 72.006
+      },
+      "frameworkBuilds": {
+        "baseline": {
+          "exitCode": 0,
+          "elapsedSeconds": 54.174,
+          "headerSha256": "d2fb661afb2a7e1fe934feef3c6467ae6fc2543cf59890552fb114d624df2bed"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "elapsedSeconds": 49.771,
+          "headerSha256": "d2fb661afb2a7e1fe934feef3c6467ae6fc2543cf59890552fb114d624df2bed"
+        }
+      }
+    },
+    {
+      "id": "kermit-patch",
+      "project": "touchlab/Kermit",
+      "coordinate": "co.touchlab:kermit",
+      "baseline": "2.0.4",
+      "candidate": "2.0.6",
+      "upstream": "https://github.com/touchlab/Kermit/releases/tag/2.0.6",
+      "expectedContract": "PASSED",
+      "observation": "OBSERVED",
+      "matchesHypothesis": true,
+      "matchesIndependentCompiler": true,
+      "independentCompiler": {
+        "baseline": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        },
+        "candidate": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        }
+      },
+      "unchangedControlExitCode": 0,
+      "bridgeguard": {
+        "exitCode": 0,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "supportedDeclarations": {
+          "baseline": 133,
+          "candidate": 133
+        },
+        "extractionError": null,
+        "ruleCounts": {},
+        "elapsedSeconds": 71.487
+      },
+      "frameworkBuilds": {
+        "baseline": {
+          "exitCode": 0,
+          "elapsedSeconds": 42.188,
+          "headerSha256": "739555cf67b2bc1b87165cbdb86760010b4d18fdf900572e05dff44cfe002301"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "elapsedSeconds": 38.852,
+          "headerSha256": "739555cf67b2bc1b87165cbdb86760010b4d18fdf900572e05dff44cfe002301"
+        }
+      }
+    },
+    {
+      "id": "koin-minor",
+      "project": "InsertKoinIO/koin",
+      "coordinate": "io.insert-koin:koin-core",
+      "baseline": "4.0.0",
+      "candidate": "4.1.0",
+      "upstream": "https://github.com/InsertKoinIO/koin/releases/tag/4.1.0",
+      "expectedContract": "PASSED",
+      "observation": "OBSERVED",
+      "matchesHypothesis": true,
+      "matchesIndependentCompiler": true,
+      "independentCompiler": {
+        "baseline": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        },
+        "candidate": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        }
+      },
+      "unchangedControlExitCode": 0,
+      "bridgeguard": {
+        "exitCode": 3,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "supportedDeclarations": {
+          "baseline": 612,
+          "candidate": 666
+        },
+        "extractionError": null,
+        "ruleCounts": {
+          "BG001:UNKNOWN": 4,
+          "BG008:UNKNOWN": 1,
+          "BG010:UNKNOWN": 7,
+          "BG015:UNKNOWN": 52
+        },
+        "elapsedSeconds": 87.204
+      },
+      "frameworkBuilds": {
+        "baseline": {
+          "exitCode": 0,
+          "elapsedSeconds": 55.221,
+          "headerSha256": "db7887a5e1982cdce574d0a2aaea3bd867bb645420dae9363d02e42ff1f74089"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "elapsedSeconds": 63.33,
+          "headerSha256": "0d56b0c24cdc0fb8659d1992e69836db005858d2f0987466421b49a0184f693f"
+        }
+      }
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.17.0",
+      "candidate": "3.18.0",
+      "upstream": "https://github.com/square/okio/blob/master/CHANGELOG.md#version-3181",
+      "expectedContract": null,
+      "observation": "OBSERVED",
+      "matchesHypothesis": null,
+      "matchesIndependentCompiler": true,
+      "independentCompiler": {
+        "baseline": {
+          "importExitCode": 0,
+          "compileExitCode": 0,
+          "status": "PASSED"
+        },
+        "candidate": {
+          "importExitCode": 0,
+          "compileExitCode": 1,
+          "status": "FAILED"
+        }
+      },
+      "unchangedControlExitCode": 0,
+      "bridgeguard": {
+        "exitCode": 1,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "supportedDeclarations": {
+          "baseline": 568,
+          "candidate": 586
+        },
+        "extractionError": null,
+        "ruleCounts": {
+          "BG001:UNKNOWN": 2,
+          "BG010:UNKNOWN": 3,
+          "BG015:UNKNOWN": 17
+        },
+        "elapsedSeconds": 91.972
+      },
+      "frameworkBuilds": {
+        "baseline": {
+          "exitCode": 0,
+          "elapsedSeconds": 58.031,
+          "headerSha256": "ccd8a2e10679f8b6b90a88527b0dbc07a5fbbf546de7919a32dd7ff14de6e551"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "elapsedSeconds": 57.773,
+          "headerSha256": "c45109545d3238d67af267e4d247c1c19d6dbb7956150ad0c17bccf91fa2ed22"
+        }
+      },
+      "candidateCompilerDiagnostic": "<CHECKOUT>/benchmarks/external-projects/build/ci/okio-native-base64-regression/swift-fixtures/ExternalContract.swift:4:22: error: missing argument for parameter 'includePadding' in call\n2 | \n3 | func existingUsage(_ value: ByteString) {\n4 |     _ = value.base64()\n  |                      `- error: missing argument for parameter 'includePadding' in call\n5 | }\n6 | \n\nExternalProbe.ByteString.base64:2:11: note: 'base64(includePadding:)' declared here\n1 | class ByteString {\n2 | open func base64(includePadding: Bool) -> String}\n  |           `- note: 'base64(includePadding:)' declared here\n3 | \n"
+    }
+  ]
+}

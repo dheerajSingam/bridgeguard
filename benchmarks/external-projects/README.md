@@ -33,3 +33,18 @@ The sample exports the named published dependency, and the observed API is the g
 ## Actual initial attempt
 
 The [measured sandbox attempt](sandbox-attempt.json) includes all six cases. Twelve real Gradle framework tasks failed at service initialization because the sandbox denied a required Gradle local socket. Independent Maven Central and GitHub probes also failed to resolve their hosts. The cache available during this evaluation contains no required external-project iOS KLibs. Zero external projects were successfully evaluated, so there are no observed upgrade or Swift compatibility labels in this attempt. Run the above commands on the ordinary macOS host or a macOS CI runner to obtain real results.
+
+## Measured macOS CI results
+
+The [external KMP evaluation run](https://github.com/dheerajSingam/bridgeguard/actions/runs/51811194144) completed on commit `bc85cad1cac2de6efffa03bad5ce8124e9f65e0b` using Xcode 26.0.1, Swift 6.2, Kotlin 2.3.21, Gradle 8.14.3 and Temurin 21.0.13.1. All twelve frameworks built successfully, and all six independent baseline Swift imports and type-checks passed. BridgeGuard agreed with the independent Swift compiler in every case. The [machine-readable results](ci-results.json) include observed declaration counts, build times, diagnostic evidence and the originating artifact checksum.
+
+| Version pair | Swift contract | BridgeGuard exit |
+| --- | --- | --- |
+| kotlinx-datetime 0.6.2 → 0.7.0 | Passed | 3 |
+| kotlinx.serialization 1.8.0 → 1.8.1 | Passed | 3 |
+| Okio 3.9.0 → 3.9.1 | Passed | 0 |
+| Kermit 2.0.4 → 2.0.6 | Passed | 0 |
+| Koin 4.0.0 → 4.1.0 | Passed | 3 |
+| Okio 3.17.0 → 3.18.0 | Confirmed incompatibility | 1 |
+
+All six baseline-versus-itself controls exited 0. The datetime rename hypothesis was disproved for the tested usage (the old Swift property remained usable). The Okio regression was measured independently: an unchanged `ByteString.base64()` call failed because the generated API requires an `includePadding` argument. The three exit-3 observations retain structural uncertainty or potential changes despite passing the selected source contracts. These measurements cover selected Swift use sites across five published libraries.

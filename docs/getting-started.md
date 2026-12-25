@@ -39,4 +39,4 @@ bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework \
   --fixtures swift-contract-tests --format markdown --report bridgeguard-report.md
 ```
 
-See [CLI options](cli-reference.md), the [local included-build example](../examples/kmp/README.md), and [known feasibility limits](feasibility-report.md). Real KMP extraction and consumer regression detection have been verified. The ordinary Gradle build and KMP plugin example also passed on the measured macOS host. Public publication and remote CI verification are pending.
+See [CLI options](cli-reference.md), the [local staged-publication example](../examples/kmp/README.md), and [known feasibility limits](feasibility-report.md). Real KMP extraction and consumer regression detection have been verified. The ordinary Gradle build and KMP plugin example also passed on the measured macOS host. Six verification workflows passed on commit `bc85cad`; final packaged-plugin KMP integration and public publication remain pending.

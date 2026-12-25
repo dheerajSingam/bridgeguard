@@ -48,7 +48,7 @@ val embeddedBridgeGuard by configurations.creating {
 
 dependencies {
     internalModules.forEach { add(embeddedBridgeGuard.name, project(it)) }
-    // File dependencies support TestKit/included builds; the artifact JAR below
+    // File dependencies support TestKit; the artifact JAR below
     // contains these classes, so no unpublished project dependency enters its POM.
     implementation(files(embeddedBridgeGuard))
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")

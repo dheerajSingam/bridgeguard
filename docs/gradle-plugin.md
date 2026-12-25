@@ -2,19 +2,40 @@
 
 The plugin id is `io.github.dheerajsingam.bridgeguard`. The Java 17 implementation and TestKit tests compile and pass against Gradle 8.14.3. The implementation calls BridgeGuard's Kotlin CLI API from task actions. No external compiler is invoked during configuration.
 
-The [sample KMP project](../examples/kmp/README.md) uses a local included build. The public plugin ID follows the GitHub author's namespace, as required by the Portal's [plugin approval guidelines](https://plugins.gradle.org/docs/publish-plugin). Public installation remains pending publication and review.
+The [sample KMP project](../examples/kmp/README.md) uses a local staged Maven publication before the public release. The public plugin ID follows the GitHub author's namespace, as required by the Portal's [plugin approval guidelines](https://plugins.gradle.org/docs/publish-plugin). Public installation remains pending publication and review.
 
 A preliminary search found no indexed occurrence of this ID or implementation coordinate. Direct registry lookups were unavailable, and Portal approval remains unverified.
 
+Before public publication, build a staged Maven repository from the BridgeGuard checkout:
+
+```sh
+export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repository"
+./gradlew :gradle-plugin:publishAllPublicationsToLocalVerificationRepository
+```
+
+Configure the consuming project's settings to resolve BridgeGuard from that repository:
+
 ```kotlin
-// settings.gradle.kts (adjust the local path)
-pluginManagement { includeBuild("/path/to/bridgeguard") }
+// settings.gradle.kts
+pluginManagement {
+    repositories {
+        val localRepository = providers.environmentVariable("BRIDGEGUARD_LOCAL_REPOSITORY").orNull
+        if (localRepository != null) {
+            exclusiveContent {
+                forRepository { maven { url = uri(localRepository) } }
+                filter { includeGroup("io.github.dheerajsingam.bridgeguard") }
+            }
+        }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
 ```
 
 ```kotlin
 plugins {
     kotlin("multiplatform") version "2.3.21"
-    id("io.github.dheerajsingam.bridgeguard")
+    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
 }
 
 bridgeGuard {
@@ -44,7 +65,7 @@ The default build dependency is `linkReleaseFrameworkIosSimulatorArm64`, and the
 ./gradle-8.14.3/bin/gradle :gradle-plugin:test
 ```
 
-Both commands succeeded on the normal macOS host during the development checkpoint, before publication hardening. Three TestKit tests passed with no failures or skips, including configuration-cache reuse, lazy task registration, producer wiring, stale-artifact rejection, explicit baseline update and baseline protection. The included KMP example linked an actual ARM64 simulator framework and dumped 83 supported declarations, then updated the baseline explicitly. See the [verification evidence](../fixtures/feasibility/evidence/gradle-plugin-verification/README.md). The current publication and strict coverage changes compile against Gradle APIs; normal-host TestKit and fresh publication execution remain pending. Remote CI execution has not been verified.
+Both commands succeeded on the normal macOS host during the development checkpoint, before publication hardening. Three TestKit tests passed with no failures or skips, including configuration-cache reuse, lazy task registration, producer wiring, stale-artifact rejection, explicit baseline update and baseline protection. The included KMP example linked an actual ARM64 simulator framework and dumped 83 supported declarations, then updated the baseline explicitly. See the [verification evidence](../fixtures/feasibility/evidence/gradle-plugin-verification/README.md). On commit `bc85cad`, TestKit and fresh staged publication passed on Ubuntu and macOS, including real extraction from captured Kotlin-generated headers on macOS. The included-build KMP example failed during project configuration with a Gradle project state-lock error. The example now resolves the staged published plugin; its full KMP task run is pending CI verification. See the [integration run](https://github.com/dheerajSingam/bridgeguard/actions/runs/51811194160).
 
 Plugin tasks support the provisional snapshot/contract scope. The default accepts identical, nonempty normalized observations with matching provenance when requested consumer contracts pass, even when structural coverage remains incomplete. Set `strictCoverage.set(true)` to preserve strict incomplete-coverage failure. Changed or otherwise inconclusive comparisons still fail by default. Gradle plugin dependency-search extension configuration and automated semantic version policy remain future work.
 
@@ -79,7 +100,7 @@ The separate publication build loads the official Portal client only when reques
 
 The initial submission is manually reviewed by Gradle. The release becomes publicly installable only after acceptance. See the [Gradle publishing guide](https://docs.gradle.org/current/userguide/publishing_gradle_plugins.html).
 
-When the Portal lists version 0.1.0, remove the local included build and apply the published plugin:
+When the Portal lists version 0.1.0, unset `BRIDGEGUARD_LOCAL_REPOSITORY` and use the published plugin:
 
 ```kotlin
 // settings.gradle.kts
