@@ -1,8 +1,47 @@
 # BridgeGuard
 
+[![Core CI](https://github.com/dheerajSingam/bridgeguard/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/dheerajSingam/bridgeguard/actions/workflows/core.yml)
+[![KMP integration](https://github.com/dheerajSingam/bridgeguard/actions/workflows/gradle-plugin.yml/badge.svg?branch=main)](https://github.com/dheerajSingam/bridgeguard/actions/workflows/gradle-plugin.yml)
+[![Release](https://img.shields.io/github/v/release/dheerajSingam/bridgeguard)](https://github.com/dheerajSingam/bridgeguard/releases/latest)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Gradle 8.14.3](https://img.shields.io/badge/Gradle-8.14.3-02303A?logo=gradle)](gradle/wrapper/gradle-wrapper.properties)
+
 BridgeGuard is a local-first developer tool for detecting breaking changes in the Swift-facing public API of Kotlin Multiplatform libraries.
 
+## Quick start
+
+Download the [v0.1.0 CLI](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0). With JDK 17 or newer, extract the verified ZIP and run:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+unzip bridgeguard-0.1.0.zip
+export PATH="$PWD/bridgeguard-0.1.0/bin:$PATH"
+bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework \
+  --fixtures swift-contract-tests
+```
+
+Live Apple framework validation requires an ARM64 Mac with Xcode and its iOS simulator SDK. Saved snapshots can be compared on any supported JDK host.
+
+**Gradle plugin.** Version 0.1.0 has been submitted successfully to the Gradle Plugin Portal. Once the [public listing](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0) is available, add the versioned plugin to your KMP module:
+
+```kotlin
+plugins {
+    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
+}
+
+bridgeGuard {
+    moduleName.set("Shared")
+    baseline.set(layout.projectDirectory.file("api/baseline.json"))
+}
+```
+
+Create the initial approved snapshot with `./gradlew bridgeGuardUpdateBaseline`, then run `./gradlew bridgeGuardCheck` in CI. Until public approval, follow the [staged Maven installation guide](docs/gradle-plugin.md).
+
 ## Real demonstration: Kotlin ABI passes, Swift API breaks
+
+![Terminal recording of BridgeGuard detecting an exported Kotlin method rename and an unchanged Swift consumer compilation failure](docs/media/bridgeguard-demo.gif)
+
+[Replay the terminal recording](docs/media/bridgeguard-demo.cast) · [Demo reproduction](docs/media/README.md). The terminal recording uses a real check against two Kotlin/Native frameworks. Compiler waiting time is condensed for readability.
 
 On Kotlin/Native 2.3.21, changing only the exported name of an existing Kotlin method produced a real Swift compatibility regression in an ARM64 iOS simulator framework:
 
@@ -21,7 +60,7 @@ BridgeGuard's full check returned exit 1 with `BG002 BREAKING` (`getUser` → `l
 
 [Full actual compatibility report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-full-report.json) · [Technical feasibility evidence](docs/feasibility-report.md).
 
-The initial functionality is verified against five real KMP Swift-regressing changes, with three changes invisible to Kotlin ABI validation. The full CLI confirmed all five consumer failures. The Gradle plugin and conventional CLI distribution have been tested. The benchmark contains 42 independently labeled model/importer cases, plus eight actual KMP usage scenarios (five regressions and three compatible-use controls). The 0.1.0 release preparation includes source, tests, CLI distributions, and CI workflows. Additional report-derived tests exposed three confirmed Swift source regressions and a malformed module; the hardened CLI identified all four. All seven CI verification workflows passed on the release commit `4039331`. Five external library projects were evaluated successfully on macOS across six version pairs, including one compiler-confirmed Swift regression. The GitHub v0.1.0 release is published and the Gradle Plugin Portal submission succeeded; public plugin availability remains subject to registry review. See the [release checklist](docs/release-checklist.md).
+The initial functionality is verified against five real KMP Swift-regressing changes, with three changes invisible to Kotlin ABI validation. The full CLI confirmed all five consumer failures. The Gradle plugin and conventional CLI distribution have been tested. The benchmark contains 42 independently labeled model/importer cases, plus eight actual KMP usage scenarios (five regressions and three compatible-use controls). The 0.1.0 release includes source, tests, CLI distributions and CI workflows. Additional report-derived tests exposed three confirmed Swift source regressions and a malformed module; the hardened CLI identified all four. All seven CI verification workflows passed on the release commit `4039331`. Five external library projects were evaluated successfully on macOS across six version pairs, including one compiler-confirmed Swift regression. The GitHub v0.1.0 release is published and the Gradle Plugin Portal submission succeeded; public plugin availability remains subject to registry review. See the [release checklist](docs/release-checklist.md).
 
 ## Reproduce the experiments
 
@@ -42,15 +81,7 @@ The runner compares Native/JVM Kotlin ABI dumps, invokes the Kotlin ABI validato
 
 ## Install and try the CLI
 
-Install the [v0.1.0 release distribution](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) with JDK 17 or newer. Download the ZIP and SHA256SUMS, verify the checksum, and extract the archive. On macOS live extraction requires Xcode and the simulator SDK.
-
-```sh
-shasum -a 256 -c SHA256SUMS
-unzip bridgeguard-0.1.0.zip
-./bridgeguard-0.1.0/bin/bridgeguard --version
-```
-
-To build and install from source using the included Gradle 8.14.3 wrapper:
+For installation from the published archive, see the quick start above. To build and install from source using the included Gradle 8.14.3 wrapper:
 
 ```sh
 ./gradlew :cli:installDist

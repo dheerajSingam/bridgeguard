@@ -67,3 +67,9 @@ The external evaluation built all twelve KMP frameworks for six pairs across fiv
 - The official Gradle Plugin Portal submission succeeded for `io.github.dheerajsingam.bridgeguard:0.1.0`. Public listing, marker availability and fresh installation from the public registry remain pending approval. [Submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52083788480).
 
 See the [release checklist](docs/release-checklist.md) for the evidence and remaining registry conditions.
+
+## Pre-publicity improvements
+
+- Added release, CI, license and pinned Gradle badges and moved the installation quick start to the top of the README. The Gradle Portal installation snippet is conditional on public registry approval.
+- Recorded a 47-second terminal replay from a real BridgeGuard 0.1.0 comparison of two Kotlin/Native XCFrameworks. The live check returned exit 1 after 55.275 seconds, found BG002, confirmed the Swift consumer regression and recommended 2.0.0. The GIF and replay are in [docs/media](docs/media/README.md).
+- Prepared the [v0.1.0 release notes](docs/releases/v0.1.0.md) for the published GitHub release.
