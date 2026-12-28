@@ -27,3 +27,16 @@ When all required checks for the current main commit are successful, run the **R
 ## Gradle Plugin Portal
 
 Follow the [publication instructions](gradle-plugin.md). The maintainer creates the Portal account, links the owning GitHub identity, and generates the Portal API key and secret. Store them in GitHub Actions secrets `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` if using the manual **Publish Gradle plugin** workflow. Run validation first, then enable `submit` after the matching GitHub release exists. The first Portal submission may require manual approval.
+
+## Pre-launch verification
+
+| Check | Evidence and reproduction |
+| --- | --- |
+| Feasibility CI rerun | [December 27 run and annotations](https://github.com/dheerajSingam/bridgeguard/actions/runs/52088680435). Its failed macOS job could not acquire a hosted runner. Check the latest attempt. |
+| Public Gradle Plugin Portal availability | [Versioned listing](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0). The submission succeeded and public approval remains pending as of the latest recorded registry check. |
+| Clean installation of published CLI | Run the [Published CLI quick start](https://github.com/dheerajSingam/bridgeguard/actions/workflows/prelaunch.yml) workflow. It installs downloaded release assets in a new Ubuntu runner with JDK 17. |
+| README-only quick start | The same workflow extracts and executes the README's command block. Its logs verify the unchanged exit-0 comparison and BG002 exit-1 regression. |
+| Downloadable demonstration | [Five-minute sample](../examples/quick-start/README.md) with reproducible ZIP and checksum. |
+| GitHub issue templates | [Bug report form](../.github/ISSUE_TEMPLATE/bug_report.yml) and [feature request form](../.github/ISSUE_TEMPLATE/feature_request.yml). |
+| Contributor starter issues | [Good first issues](https://github.com/dheerajSingam/bridgeguard/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). |
+| Compatibility matrix | [Supported platforms and toolchains](supported-platforms.md). |

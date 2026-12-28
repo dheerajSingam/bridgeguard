@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an improvement to BridgeGuard's workflow, extraction, or reporting.
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        BridgeGuard focuses on exported Swift source compatibility for Kotlin Multiplatform libraries. Check the [roadmap](https://github.com/dheerajSingam/bridgeguard/blob/main/docs/roadmap.md) and existing issues before opening a new proposal.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to achieve? Explain why the existing workflow does not meet that need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+      description: Describe how the feature would work from a user's perspective. An example CLI command, configuration, or report is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility expectations
+      description: If this concerns API extraction or a compatibility rule, include an example before/after API, expected Swift behavior, or the compiler evidence that would justify the finding.
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Relevant platform and toolchain
+      description: Include the target platform and relevant Kotlin/Native, Swift, Xcode, Gradle, or JDK versions if the proposal depends on them.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround or alternatives
+      description: What do you use today? Include any trade-offs or additional context.
+    validations:
+      required: false

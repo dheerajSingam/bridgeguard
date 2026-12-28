@@ -73,3 +73,11 @@ See the [release checklist](docs/release-checklist.md) for the evidence and rema
 - Added release, CI, license and pinned Gradle badges and moved the installation quick start to the top of the README. The Gradle Portal installation snippet is conditional on public registry approval.
 - Recorded a 47-second terminal replay from a real BridgeGuard 0.1.0 comparison of two Kotlin/Native XCFrameworks. The live check returned exit 1 after 55.275 seconds, found BG002, confirmed the Swift consumer regression and recommended 2.0.0. The GIF and replay are in [docs/media](docs/media/README.md).
 - Prepared the [v0.1.0 release notes](docs/releases/v0.1.0.md) for the published GitHub release.
+
+## Pre-launch qualification — December 28, 2026
+
+- The docs-only commit `0ba11ee` had a feasibility workflow failure because GitHub Actions could not acquire a hosted ARM64 macOS runner; no KMP compiler step ran in that job. The previous release commit had passed all seven workflows. [Failed run and annotations](https://github.com/dheerajSingam/bridgeguard/actions/runs/52088680435).
+- Added a five-minute portable sample with the real exported-name baseline/candidate snapshots, saved Swift symbol graphs, Kotlin ABI evidence and Swift source. Its checksum and regenerated ZIP matched. The README's exact post-download commands ran successfully against a local packaged CLI in an isolated home, returning exit 0 for the unchanged comparison and exit 1 for BG002.
+- Added the manual [published CLI quick-start workflow](.github/workflows/prelaunch.yml). It downloads the README and published assets on a fresh Ubuntu JDK 17 runner and executes the documented commands without building or checking out BridgeGuard source. Actual public-download verification follows sample publication.
+- Added [supported platforms and toolchains](docs/supported-platforms.md), bug and feature issue forms, and prepared three scoped, independently reproduced good-first-issue proposals.
+- Gradle Portal submission was accepted for review on December 27. The public marker's last verified access returned HTTP 404; registry approval and clean public plugin installation remain pending.
