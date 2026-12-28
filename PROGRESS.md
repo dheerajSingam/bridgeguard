@@ -81,3 +81,9 @@ See the [release checklist](docs/release-checklist.md) for the evidence and rema
 - Added the manual [published CLI quick-start workflow](.github/workflows/prelaunch.yml). It downloads the README and published assets on a fresh Ubuntu JDK 17 runner and executes the documented commands without building or checking out BridgeGuard source. Actual public-download verification follows sample publication.
 - Added [supported platforms and toolchains](docs/supported-platforms.md), bug and feature issue forms, and prepared three scoped, independently reproduced good-first-issue proposals.
 - Gradle Portal submission was accepted for review on December 27. The public marker's last verified access returned HTTP 404; registry approval and clean public plugin installation remain pending.
+
+## Pre-launch hardening — Phase 0 (28 December 2026)
+
+- Audited release commit lineage, extraction, core, CLI, Gradle, resolver, benchmark and CI. See [current-state audit](docs/hardening/phase-0-audit.md).
+- 31 existing offline core checks passed using the existing cached Gradle compiler libraries and JBR 21.0.5. Full Gradle startup and clean Portal installation are blocked by local socket restrictions; direct Portal DNS also failed. User reports approval of 0.1.0. Public installation remains unverified.
+- Historical real compiler and external evaluation measurements are retained. New measurements will be recorded separately by phase.
