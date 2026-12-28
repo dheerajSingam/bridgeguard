@@ -2,6 +2,7 @@ package io.bridgeguard.cli
 
 import io.bridgeguard.consumer.CompilerEvidence
 import io.bridgeguard.consumer.ContractResult
+import io.bridgeguard.consumer.ContractStatus
 import io.bridgeguard.core.*
 import kotlinx.serialization.json.*
 
@@ -21,15 +22,29 @@ private fun typeName(type: ApiType?): String = if (type == null) "unknown" else 
 
 internal data class ArtifactFinding(val ruleId: String, val severity: Severity, val message: String, val evidence: String, val baselineTargetEvidence: String)
 
-internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false): String = buildString {
+internal fun overallStatus(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?): String = when {
+    comparison?.status == ComparisonStatus.BREAKING || contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY ||
+        artifactFinding?.severity == Severity.BREAKING -> "BREAKING"
+    error != null || contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE,
+        ContractStatus.MISSING_DEPENDENCIES, ContractStatus.MODULE_IMPORT_FAILED) -> "EXECUTION_ERROR"
+    comparison?.status == ComparisonStatus.POTENTIAL_BREAKING -> "POTENTIAL_BREAKING"
+    comparison?.status == ComparisonStatus.COMPATIBLE && (contracts == null || contracts.status == ContractStatus.PASSED) -> "COMPATIBLE"
+    else -> "INCONCLUSIVE"
+}
+
+internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false): String = buildString {
     val heading = if (markdown) "# " else ""
     appendLine("${heading}BridgeGuard — Compatibility Check")
+    appendLine("Overall result: ${overallStatus(comparison, contracts, error, artifactFinding)}")
     if (comparison != null) {
         appendLine("Module: ${comparison.baseline.module}")
         appendLine("Target: ${comparison.baseline.target}")
         appendLine("Structural result: ${comparison.status}")
         if (acceptedUnchanged) {
             appendLine("Decision: PASS — normalized observations unchanged; incomplete coverage remains.")
+        }
+        if (acceptedAdditions) {
+            appendLine("Decision: PASS — corroborated compatible additions with previous observations preserved; incomplete coverage remains.")
         }
         for (finding in comparison.findings) {
             appendLine()
@@ -73,7 +88,7 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
     }
 }
 
-internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, acceptedUnchanged: Boolean = false): String {
+internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false): String {
     val json = Json { prettyPrint = true }
     val baseline = comparison?.let { Json.parseToJsonElement(SnapshotJson.encode(it.baseline)).jsonObject }
     val candidate = comparison?.let { Json.parseToJsonElement(SnapshotJson.encode(it.candidate)).jsonObject }
@@ -81,11 +96,13 @@ internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult
     val after = candidate?.get("declarations")?.jsonArray?.associateBy { it.jsonObject.getValue("identity").jsonPrimitive.content }.orEmpty()
     val data = buildJsonObject {
         put("schemaVersion", 1)
+        put("overallStatus", overallStatus(comparison, contracts, error, artifactFinding))
         put("structuralStatus", (comparison?.status?.name ?: artifactFinding?.let {
             if (it.severity == Severity.BREAKING) "BREAKING" else "INCONCLUSIVE"
         })?.let(::JsonPrimitive) ?: JsonNull)
         put("observationsUnchanged", comparison?.observationsUnchanged?.let(::JsonPrimitive) ?: JsonNull)
         put("acceptedUnchangedObservations", acceptedUnchanged)
+        put("acceptedConfirmedAdditions", acceptedAdditions)
         put("baseline", baseline ?: JsonNull)
         put("candidate", candidate ?: JsonNull)
         val findings = comparison?.findings.orEmpty().map { finding -> buildJsonObject {

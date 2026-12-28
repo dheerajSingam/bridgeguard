@@ -29,6 +29,13 @@ data class ComparisonReport(
      */
     val observationsUnchanged: Boolean
         get() = baseline.declarations.isNotEmpty() && baseline == candidate
+
+    /** Only corroborated additions, with all previous observations preserved. */
+    val onlyConfirmedAdditions: Boolean
+        get() = baseline.declarations.isNotEmpty() && baseline.extraction.completeKinds.isNotEmpty() &&
+            baseline.extraction == candidate.extraction && baseline.availableTargets == candidate.availableTargets &&
+            findings.isNotEmpty() && findings.all { it.ruleId == "BG015" && it.severity == Severity.COMPATIBLE } &&
+            candidate.declarations.toSet().containsAll(baseline.declarations)
 }
 
 /** Compares structured source API observations. It never assumes unrelated IDs are a rename. */
@@ -68,6 +75,28 @@ object CompatibilityEngine {
             warnings += "Declaration identity schemes differ; matching would be unreliable."
             return result()
         }
+        val provenance = setOf("swift", "swiftVersion", "xcodeVersion", "sdkVersion", "kotlinVersion",
+            "kotlinCompilerVersion", "deploymentTarget", "symbolGraphFormat", "symbolGraphParserVersion")
+        val mismatches = provenance.sorted().mapNotNull { key ->
+            val oldValue = old.extraction.toolchain[key]
+            val newValue = new.extraction.toolchain[key]
+            if (oldValue == newValue) null else "$key: baseline=${oldValue ?: "unrecorded"}; candidate=${newValue ?: "unrecorded"}"
+        }.toMutableList()
+        if (old.extraction.method != new.extraction.method) {
+            mismatches += "extraction method: baseline=${old.extraction.method}; candidate=${new.extraction.method}"
+        }
+        if (mismatches.isNotEmpty()) {
+            warnings += mismatches.map { "Extraction provenance mismatch ($it)." }
+            warnings += "Imported names, identities and signatures may differ across extraction environments. Re-extract the approved artifact using the candidate toolchain, review the differences, and explicitly approve a migrated baseline."
+            return result()
+        }
+        for (key in listOf("inventoryMechanism", "digesterFormat")) {
+            val oldValue = old.extraction.toolchain[key]
+            val newValue = new.extraction.toolchain[key]
+            if (oldValue != newValue) {
+                warnings += "Inventory corroboration differs ($key: baseline=${oldValue ?: "unrecorded"}; candidate=${newValue ?: "unrecorded"}). Coverage may differ."
+            }
+        }
         val completeKinds = old.extraction.completeKinds intersect new.extraction.completeKinds
         val missingKinds = DeclarationKind.entries.toSet() - completeKinds
         if (missingKinds.isNotEmpty()) {
@@ -77,6 +106,21 @@ object CompatibilityEngine {
         warnings += new.extraction.limitations.map { "Candidate: $it" }
         val before = old.declarations.associateBy { it.identity }
         val after = new.declarations.associateBy { it.identity }
+        // A changed Objective-C identity can still expose the same Swift source signature.
+        // An exact alternate signature is evidence against declaring the old Swift entry point removed.
+        fun swiftShape(declaration: Declaration, inventory: Map<String, Declaration>): SwiftShape {
+            val owners = mutableListOf<String>()
+            val visited = mutableSetOf(declaration.identity)
+            var owner = declaration.owner
+            while (owner != null && visited.add(owner)) {
+                val parent = inventory[owner]
+                owners += parent?.let { "${it.kind}:${it.name}" } ?: owner
+                owner = parent?.owner
+            }
+            return SwiftShape(owners, declaration.copy(identity = "swift-shape", owner = null, selector = null))
+        }
+        val removedShapes = before.values.filter { it.identity !in after }.map { swiftShape(it, before) }.toSet()
+        val addedShapes = after.values.filter { it.identity !in before }.map { swiftShape(it, after) }.toSet()
         val unobservedFields = mutableSetOf<String>()
         for ((identity, declaration) in before) {
             val replacement = after[identity]
@@ -86,10 +130,16 @@ object CompatibilityEngine {
                     DeclarationKind.ENUM_CASE -> "BG011"
                     else -> "BG001"
                 }
+                val equivalent = swiftShape(declaration, before) in addedShapes
+                val confirmed = declaration.kind in new.extraction.completeKinds && !equivalent
                 findings += Finding(rule,
-                    if (declaration.kind in completeKinds) Severity.BREAKING else Severity.UNKNOWN,
+                    if (confirmed) Severity.BREAKING else Severity.UNKNOWN,
                     identity, declaration, null,
-                    if (declaration.kind in completeKinds) "Public declaration removed" else "Declaration absent from a potentially incomplete candidate inventory",
+                    when {
+                        equivalent -> "Previous compiler identity absent, but an added declaration exposes the same observed Swift signature; verify source compatibility."
+                        confirmed -> "Public declaration removed"
+                        else -> "Declaration absent from a potentially incomplete candidate inventory"
+                    },
                     remediation = "Preserve the previous exported declaration or provide an equivalent compatible entry point.")
             } else {
                 findings += compareDeclaration(declaration, replacement)
@@ -103,6 +153,11 @@ object CompatibilityEngine {
         }
         for ((identity, declaration) in after) {
             if (identity in before) continue
+            val equivalent = swiftShape(declaration, after) in removedShapes
+            val owner = declaration.owner?.let(after::get)
+            val newOwner = owner != null && owner.identity !in before && owner.kind in old.extraction.completeKinds &&
+                swiftShape(owner, after) !in removedShapes
+            val established = declaration.kind in old.extraction.completeKinds || newOwner
             val protocolMember = declaration.owner?.let { before[it]?.kind } == DeclarationKind.PROTOCOL
             val overload = declaration.kind in setOf(DeclarationKind.FUNCTION, DeclarationKind.METHOD, DeclarationKind.INITIALIZER) &&
                 before.values.any { it.owner == declaration.owner && it.kind == declaration.kind && it.name == declaration.name }
@@ -113,14 +168,15 @@ object CompatibilityEngine {
                 else -> "BG015"
             }
             val severity = when {
-                declaration.kind !in completeKinds -> Severity.UNKNOWN
+                equivalent || !established -> Severity.UNKNOWN
                 protocolMember && declaration.required == true -> Severity.BREAKING
                 protocolMember && declaration.required == null -> Severity.UNKNOWN
                 declaration.kind == DeclarationKind.ENUM_CASE || overload -> Severity.POTENTIAL_BREAKING
                 else -> Severity.COMPATIBLE
             }
             val message = when {
-                declaration.kind !in completeKinds -> "Newly observed declaration; baseline inventory may be incomplete"
+                equivalent -> "New compiler identity exposes the same observed Swift signature as an absent declaration; verify source compatibility."
+                !established -> "Newly observed declaration; baseline inventory may be incomplete"
                 rule == "BG007" -> if (declaration.required == true) "New required protocol member" else "New protocol member has unknown requirement status"
                 rule == "BG010" -> "Additional overload may affect resolution of existing calls"
                 rule == "BG011" -> "Additional enum case may affect exhaustive switches"
@@ -137,7 +193,7 @@ object CompatibilityEngine {
             findings += Finding(rule, severity, before.identity, before, after, message, evidence.toList())
         }
         fun uncertainty(rule: String, field: String) = finding(rule, Severity.UNKNOWN, "$field cannot be compared because one observation is unknown")
-        fun typeChange(field: String, old: ApiType?, new: ApiType?) {
+        fun typeChange(field: String, old: ApiType?, new: ApiType?, input: Boolean = false, writable: Boolean = false) {
             if (old == new) return
             if (old == null || new == null) {
                 uncertainty("BG004", field)
@@ -146,7 +202,20 @@ object CompatibilityEngine {
             if (old.spelling != new.spelling) finding("BG004", Severity.POTENTIAL_BREAKING, "$field spelling changed; compiler evidence is needed for type equivalence or conversion", old.spelling, new.spelling)
             if (old.nullability != new.nullability) {
                 if (old.nullability == Nullability.UNKNOWN || new.nullability == Nullability.UNKNOWN) uncertainty("BG005", "$field nullability")
-                else finding("BG005", Severity.POTENTIAL_BREAKING, "$field nullability changed", old.nullability.name, new.nullability.name)
+                else {
+                    val widened = new.nullability == Nullability.NULLABLE
+                    val (severity, consequence) = when {
+                        before.required == true -> Severity.BREAKING to "Existing Swift conformers may no longer satisfy the required signature"
+                        input && widened -> Severity.POTENTIAL_BREAKING to "Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+                        input -> Severity.BREAKING to "Existing calls passing nil or an optional value no longer compile"
+                        widened -> Severity.BREAKING to "Existing consumers expecting a non-optional value now require unwrapping"
+                        writable -> Severity.BREAKING to "Existing assignments of nil or an optional value no longer compile"
+                        else -> Severity.POTENTIAL_BREAKING to "Direct reads can use the non-optional result; optional binding and other optional-specific usages may no longer compile"
+                    }
+                    // If the underlying type also changed, type equivalence remains unproven.
+                    val classified = if (old.spelling == new.spelling) severity else Severity.POTENTIAL_BREAKING
+                    finding("BG005", classified, "$field nullability changed. $consequence", old.nullability.name, new.nullability.name)
+                }
             }
         }
         if (before.kind != after.kind) {
@@ -169,12 +238,12 @@ object CompatibilityEngine {
                         if (old.label == null || new.label == null) uncertainty("BG003", "Parameter ${index + 1} label")
                         else finding("BG003", Severity.BREAKING, "Parameter ${index + 1} label changed", old.label, new.label)
                     }
-                    typeChange("Parameter ${index + 1} type", old.type, new.type)
+                    typeChange("Parameter ${index + 1} type", old.type, new.type, input = true)
                 }
             }
         }
         typeChange("Return type", before.returnType, after.returnType)
-        typeChange("Property type", before.propertyType, after.propertyType)
+        typeChange("Property type", before.propertyType, after.propertyType, writable = before.writable == true)
         if (before.writable == true && after.writable == false) finding("BG006", Severity.BREAKING, "Writable property became read-only")
         else if (before.writable != after.writable && (before.writable == null || after.writable == null)) uncertainty("BG006", "Property mutability")
         if (before.required == false && after.required == true) finding("BG007", Severity.BREAKING, "Protocol member became required")
@@ -208,6 +277,8 @@ object CompatibilityEngine {
         }
         return findings
     }
+
+    private data class SwiftShape(val owners: List<String>, val declaration: Declaration)
 
     private fun unknownFields(value: Declaration, isProtocolMember: Boolean): Set<String> = buildSet {
         fun unknownType(type: ApiType?): Boolean = type == null || type.nullability == Nullability.UNKNOWN

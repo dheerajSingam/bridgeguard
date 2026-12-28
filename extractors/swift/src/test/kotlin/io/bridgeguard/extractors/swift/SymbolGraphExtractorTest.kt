@@ -72,6 +72,8 @@ fun main(args: Array<String>) {
     check(declarations.getValue("c:objc(pl)SharedUserRepository(im)findId:").required == true)
     check(declarations.getValue("c:objc(cs)SharedRegion").kind == DeclarationKind.CLASS)
     check(kmpBaseline.declarations.count { it.owner == "c:objc(cs)SharedUserService" && it.name == "describe" } == 2)
+    check(declarations.getValue("c:objc(cs)SharedKotlinEnum(im)isEqual:").parameters?.single()?.label == "_")
+    check(declarations.getValue("c:objc(cs)SharedUserService(im)describeNumber:").parameters?.single()?.type == ApiType("Int32", Nullability.NON_NULL))
     println("PASS real Kotlin/Native 2.3.21 symbol graphs, 83 supported symbols and exact BG002 rename")
     val additional = root.resolve("fixtures/feasibility/evidence/kmp-additional-variants/extraction")
     val additionalBaseline = extractor.extract(additional.resolve("baseline/symbolgraph"), "Shared", ios)
@@ -86,7 +88,7 @@ fun main(args: Array<String>) {
     check(hiddenReport.findings.single().identity == "c:objc(cs)SharedUserService(im)visibleFeature")
     check(hiddenReport.findings.single().severity == Severity.UNKNOWN)
     val nullableReport = comparison("nullability")
-    check(nullableReport.status == ComparisonStatus.POTENTIAL_BREAKING)
+    check(nullableReport.status == ComparisonStatus.BREAKING)
     check(nullableReport.findings.single().ruleId == "BG005")
     val collisionReport = comparison("name-collision")
     check(collisionReport.status == ComparisonStatus.POTENTIAL_BREAKING)
@@ -122,6 +124,26 @@ fun main(args: Array<String>) {
     val original = Json.parseToJsonElement(Files.readString(source)).jsonObject
     val temp = Files.createTempDirectory("bridgeguard-graph-tests")
     try {
+        // Reuse genuine Kotlin/Native compiler outputs. Remap captured absolute header locations
+        // to the checked-in public header so the test can run from any checkout.
+        val header = kmp.resolve("baseline/Shared.h").toRealPath()
+        val capturedDigester = Json.parseToJsonElement(Files.readString(kmp.resolve("baseline/digester.json"))).toString()
+        val remapped = Regex("[^\"\n]+/Shared\\.framework/Headers/Shared\\.h(?=:[0-9]+:[0-9]+\")")
+            .replace(capturedDigester) { header.toString() }
+        val digestFile = temp.resolve("digester.json").also { Files.writeString(it, remapped) }
+        val corroborated = extractor.corroborateLiveInventory(kmpBaseline, digestFile, listOf(header))
+        val verifiedKinds = setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL, DeclarationKind.METHOD, DeclarationKind.INITIALIZER, DeclarationKind.PROPERTY)
+        check(corroborated.extraction.completeKinds == verifiedKinds) { "Corroborated kinds: ${corroborated.extraction.completeKinds}; ${corroborated.extraction.limitations}" }
+        check(corroborated.extraction.toolchain["digesterFormat"] == "8")
+        val incompleteGraph = kmpBaseline.copy(declarations = kmpBaseline.declarations.filterNot { it.identity == "c:objc(cs)SharedUserService(im)visibleFeature" })
+        val incomplete = extractor.corroborateLiveInventory(incompleteGraph, digestFile, listOf(header))
+        check(incomplete.extraction.completeKinds == verifiedKinds - DeclarationKind.METHOD)
+        val malformedDigest = temp.resolve("malformed-digester.json").also { Files.writeString(it, "{}") }
+        check(extractor.corroborateLiveInventory(kmpBaseline, malformedDigest, listOf(header)).extraction.completeKinds.isEmpty())
+        val emptyDigest = temp.resolve("empty-digester.json").also { Files.writeString(it, """{"ABIRoot":{"json_format_version":8,"children":[]}}""") }
+        check(extractor.corroborateLiveInventory(kmpBaseline, emptyDigest, listOf(header)).extraction.completeKinds.isEmpty())
+        check(extractor.corroborateLiveInventory(kmpBaseline, digestFile, listOf(source)).extraction.completeKinds.isEmpty())
+        println("PASS captured Kotlin/Native digester corroboration; missing method and malformed digest retain incomplete coverage")
         fun write(name: String, graph: JsonObject) = temp.resolve(name).also { Files.writeString(it, graph.toString()) }
         val reordered = original.replacing("symbols", JsonArray(original.getValue("symbols").jsonArray.reversed()))
             .replacing("relationships", JsonArray(original.getValue("relationships").jsonArray.reversed()))

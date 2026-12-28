@@ -89,4 +89,28 @@ public class BridgeGuardPluginTest {
         assertTrue(result.getOutput().contains("is missing or declares no outputs"));
         assertFalse(Files.exists(project.resolve("build/bridgeguard/candidate.json")));
     }
+
+    @Test public void breakingCheckCannotBeDisabledButReportRemainsAvailable() throws Exception {
+        Path project = setup();
+        Files.createDirectories(project.resolve("api"));
+        Files.writeString(project.resolve("api/baseline.json"),
+                TaskSupportTest.snapshot("", TaskSupportTest.declaration("1", "Before")));
+        Files.writeString(project.resolve("candidate.json"),
+                TaskSupportTest.snapshot("", TaskSupportTest.declaration("1", "After")));
+        Files.writeString(project.resolve("build.gradle"), """
+                bridgeGuard {
+                    failOnBreakingChanges.set(false)
+                    failOnInconclusive.set(false)
+                }
+                tasks.named('bridgeGuardCheck') { candidate.set(layout.projectDirectory.file('candidate.json')) }
+                tasks.named('bridgeGuardReport') { candidate.set(layout.projectDirectory.file('candidate.json')) }
+                """, java.nio.file.StandardOpenOption.APPEND);
+        var failed = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+        assertTrue(failed.getOutput().contains("confirmed breaking changes always fail") ||
+                failed.getOutput().contains("Confirmed breaking changes always fail"));
+        assertTrue(failed.getOutput().contains("reported breaking changes"));
+        assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/check.json")).contains("\"structuralStatus\": \"BREAKING\""));
+        runner(project, "bridgeGuardReport", "--configuration-cache").build();
+        assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/report.json")).contains("\"structuralStatus\": \"BREAKING\""));
+    }
 }

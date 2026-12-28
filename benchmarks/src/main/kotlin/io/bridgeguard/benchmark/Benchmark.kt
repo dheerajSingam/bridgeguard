@@ -46,7 +46,7 @@ private fun scenarios(root: Path): List<Scenario> {
     case("return-type", "Change String result to Int", potential, "BG004", "Type conversion and consumer context require compiler evidence", api(method), api(method.copy(returnType = number)))
     case("parameter-type", "Change String parameter to Int", potential, "BG004", "Type aliases and overload resolution require compiler evidence", api(method), api(method.copy(parameters = listOf(Parameter("id", number)))))
     case("parameter-count", "Add parameter", potential, "BG004", "Default arguments may preserve previous calls", api(method), api(method.copy(parameters = method.parameters!! + Parameter("region", text))))
-    case("nullable-result", "Return becomes nullable", potential, "BG005", "Some optional-aware consumers still compile", api(method), api(method.copy(returnType = text.copy(nullability = Nullability.NULLABLE))))
+    case("nullable-result", "Return becomes nullable", breaking, "BG005", "Existing explicitly non-optional consumers require unwrapping", api(method), api(method.copy(returnType = text.copy(nullability = Nullability.NULLABLE))))
     case("nonnull-result", "Return becomes non-null", potential, "BG005", "Optional-aware syntax may become invalid", api(method.copy(returnType = text.copy(nullability = Nullability.NULLABLE))), api(method))
     case("unknown-nullability", "Nullability evidence unavailable", unknown, "BG005", "Missing optionality cannot establish compatibility", api(method), api(method.copy(returnType = text.copy(nullability = Nullability.UNKNOWN))))
     case("read-only", "Writable property becomes read-only", breaking, "BG006", "Existing assignment loses setter", api(property), api(property.copy(writable = false)))

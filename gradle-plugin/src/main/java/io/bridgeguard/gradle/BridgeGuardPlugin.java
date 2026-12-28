@@ -39,12 +39,12 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             task.getFormat().set("json");
             task.getReport().set(extension.getReport());
         });
-        project.getTasks().register("bridgeGuardReport", CompareTask.class, task -> {
+        project.getTasks().register("bridgeGuardReport", ReportTask.class, task -> {
             task.setGroup("verification");
             task.setDescription("Generate a report without failing on breaking or inconclusive findings.");
             task.getBaseline().set(extension.getBaseline());
             task.getCandidate().set(dump.flatMap(SnapshotTask::getSnapshot));
-            task.getFailOnBreakingChanges().set(false);
+            task.getFailOnBreakingChanges().set(true);
             task.getFailOnInconclusive().set(false);
             task.getStrictCoverage().set(extension.getStrictCoverage());
             task.getFormat().set("json");

@@ -23,6 +23,8 @@ public abstract class CompareTask extends DefaultTask {
     @InputFile @PathSensitive(PathSensitivity.NONE)
     public abstract RegularFileProperty getCandidate();
 
+    /** Retained for compatibility with existing builds. Verification always rejects confirmed breaks. */
+    @Deprecated
     @Input
     public abstract Property<Boolean> getFailOnBreakingChanges();
 
@@ -38,15 +40,20 @@ public abstract class CompareTask extends DefaultTask {
     @OutputFile
     public abstract RegularFileProperty getReport();
 
+    protected TaskSupport.Mode mode() { return TaskSupport.Mode.CHECK; }
+
     @TaskAction
     public void compare() throws IOException {
         Path baseline = getBaseline().get().getAsFile().toPath();
         Path candidate = getCandidate().get().getAsFile().toPath();
         Path report = getReport().get().getAsFile().toPath();
         TaskSupport.safeOutput(report, baseline, candidate);
+        if (mode() == TaskSupport.Mode.CHECK) {
+            TaskSupport.warnLegacyPolicy(getFailOnBreakingChanges().get(), getLogger());
+        }
         TaskSupport.invoke(List.of("compare", "--baseline", baseline.toString(), "--candidate", candidate.toString(),
                 "--coverage", getStrictCoverage().get() ? "strict" : "observed",
                 "--format", getFormat().get(), "--report", report.toString()), report,
-                getFailOnBreakingChanges().get(), getFailOnInconclusive().get(), getLogger());
+                mode(), getFailOnInconclusive().get(), getLogger());
     }
 }

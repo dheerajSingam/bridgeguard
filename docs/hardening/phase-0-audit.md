@@ -26,7 +26,7 @@ Audited checkout: `5929326` on `main`. The original Build BridgeGuard API valida
 
 ## Tests and environment
 
-- macOS 15.7, ARM64; Xcode 26.3 (17C529); Apple Swift 6.2.4. JBR 21.0.5 from PyCharm; Gradle 8.14.3 distribution and Kotlin/Native 2.3.21 cached in earlier checkout. The default `java` shim alone is unavailable.
+- macOS 15.7.9, ARM64; Xcode 26.3 (17C529); Apple Swift 6.2.4. JBR 21.0.5 from PyCharm; Gradle 8.14.3 distribution and Kotlin/Native 2.3.21 cached in earlier checkout. The default `java` shim alone is unavailable.
 - Executed `JAVA_HOME=/Applications/PyCharm.app/Contents/jbr/Contents/Home BRIDGEGUARD_GRADLE_LIB=../bridgeguard/gradle-8.14.3/lib bash core/test.sh` (using an absolute library path). **31 core checks passed**.
 - Executed conventional offline Gradle `check :cli:installDist :benchmarks:runBenchmark` with the cached Gradle user home; startup failed before task execution with `FileLockContentionHandler` / `java.net.SocketException: Operation not permitted`. Direct Gradle TestKit and staged installation are subject to this restriction.
 - Public registry check: an isolated temporary project used solely `gradlePluginPortal()` with `io.github.dheerajsingam.bridgeguard` version `0.1.0` and a new Gradle user home. Gradle `--no-daemon --console=plain --stacktrace tasks --all` failed before plugin resolution due to a forbidden datagram socket bind. Direct marker HTTP request failed DNS (curl exit 6). The user reports approval; clean public installation is **blocked** in this environment and remains a release gate.

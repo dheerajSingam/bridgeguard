@@ -74,6 +74,38 @@ for name in ('toolchain','empty-report'):
     assert r['acceptedUnchangedObservations'] is False
 PYTEST
 printf 'PASS identical observations exit 0, strict/changed provenance/empty inventory exit 3\n'
+python3 - "$work" <<'PYTEST'
+import json,sys
+from pathlib import Path
+work=Path(sys.argv[1])
+base=json.loads((work/'baseline.json').read_text())
+base['extraction']['completeKinds']=['CLASS']
+candidate=json.loads(json.dumps(base))
+added=next(d.copy() for d in base['declarations'] if d['kind']=='CLASS')
+added.update(identity='authored-new-class',name='AddedClass')
+candidate['declarations'].append(added)
+(work/'scoped-base.json').write_text(json.dumps(base))
+(work/'scoped-addition.json').write_text(json.dumps(candidate))
+PYTEST
+"$cli" compare --baseline "$work/scoped-base.json" --candidate "$work/scoped-addition.json" --format json > "$work/confirmed-addition.json"
+status=0
+"$cli" compare --baseline "$work/scoped-base.json" --candidate "$work/scoped-addition.json" --coverage strict --format json > "$work/strict-addition.json" || status=$?
+test "$status" = 3
+status=0
+"$cli" compare --baseline "$work/scoped-addition.json" --candidate "$work/scoped-base.json" --format json > "$work/confirmed-removal.json" || status=$?
+test "$status" = 1
+python3 - "$work" <<'PYTEST'
+import json,sys
+from pathlib import Path
+work=Path(sys.argv[1])
+addition=json.loads((work/'confirmed-addition.json').read_text())
+strict=json.loads((work/'strict-addition.json').read_text())
+removal=json.loads((work/'confirmed-removal.json').read_text())
+assert addition['structuralStatus']=='INCONCLUSIVE' and addition['acceptedConfirmedAdditions'] is True
+assert strict['structuralStatus']=='INCONCLUSIVE' and strict['acceptedConfirmedAdditions'] is False
+assert removal['structuralStatus']=='BREAKING' and not removal['acceptedConfirmedAdditions']
+PYTEST
+printf 'PASS confirmed addition observed/strict policies and removal exit 1\n'
 status=0
 "$cli" snapshot --framework "$work/missing.framework" --output "$work/invalid.json" > "$work/invalid.stdout" 2> "$work/invalid.stderr" || status=$?
 test "$status" = 2

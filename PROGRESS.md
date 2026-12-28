@@ -87,3 +87,10 @@ See the [release checklist](docs/release-checklist.md) for the evidence and rema
 - Audited release commit lineage, extraction, core, CLI, Gradle, resolver, benchmark and CI. See [current-state audit](docs/hardening/phase-0-audit.md).
 - 31 existing offline core checks passed using the existing cached Gradle compiler libraries and JBR 21.0.5. Full Gradle startup and clean Portal installation are blocked by local socket restrictions; direct Portal DNS also failed. User reports approval of 0.1.0. Public installation remains unverified.
 - Historical real compiler and external evaluation measurements are retained. New measurements will be recorded separately by phase.
+
+## Pre-launch hardening — Phase 1
+
+- Added per-kind live Swift API Digester corroboration while retaining conservative saved-graph coverage, precise identities and explicit unknown findings. Added extraction provenance and reviewed-baseline migration diagnostics; see [detection decision and measurements](docs/hardening/phase-1-detection.md).
+- Confirmed on actual Kotlin/Native frameworks: 66-symbol baseline, 67-symbol method addition (BG015 COMPATIBLE / observed exit 0 / strict exit 3), 65-symbol removal (BG001 BREAKING / exit 1). Five direct declaration kinds were corroborated on each. Unchanged observed exit 0 and strict exit 3.
+- Added directional nullability rules, preserved potential type changes until compiler evidence, and guarded against false removal conclusions when a different compiler ID exposes the same observed Swift signature. Confirmed policy checks now always fail exit 1; explicit report-only task keeps its behavior.
+- Executed core suite (38 checks), Swift extractor suite (six groups), compiler extractor suite (two groups) and direct JUnit policy suite (four tests). Actual direct-native matrix build and Swift compilation completed; full replay and additional integration testing follow. Full Gradle startup/TestKit remains blocked on sandbox sockets.

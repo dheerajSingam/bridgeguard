@@ -21,7 +21,10 @@ class SwiftSymbolGraphCommand {
         val swiftVersion: String,
         val sdk: String,
         val sdkVersion: String,
-        val evidence: Evidence
+        val xcodeVersion: String,
+        val evidence: Evidence,
+        val digesterFile: Path?,
+        val inventoryDiagnostic: String?
     ) : AutoCloseable {
         override fun close() {
             deleteDirectory(directory)
@@ -48,6 +51,7 @@ class SwiftSymbolGraphCommand {
             if (sdk.isEmpty() || !Path.of(sdk).isDirectory()) throw ExtractionException("iOS simulator SDK path is invalid: $sdk")
             val sdkVersion = successful(listOf("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"), temporary, "sdk-version", timeoutSeconds).stdout.trim()
             val version = successful(listOf("xcrun", "swiftc", "--version"), temporary, "swift-version", timeoutSeconds)
+            val xcode = successful(listOf("xcodebuild", "-version"), temporary, "xcode-version", timeoutSeconds).stdout.trim()
             val cache = Files.createDirectory(temporary.resolve("cache"))
             val graphs = Files.createDirectory(temporary.resolve("graphs"))
             val frameworkArgs = (listOf(framework.frameworkSearchPath()) + frameworkSearchPaths).flatMap { listOf("-F", it.toAbsolutePath().toString()) }
@@ -58,7 +62,27 @@ class SwiftSymbolGraphCommand {
             val result = successful(cmd, temporary, "extract", timeoutSeconds)
             val outputs = Files.list(graphs).use { files -> files.filter { it.isRegularFile() && it.fileName.toString().endsWith(".symbols.json") }.sorted().toList() }
             if (outputs.isEmpty()) throw ExtractionException("Symbol graph extraction returned no graph files", result)
-            return Output(temporary, outputs, (version.stdout + version.stderr).trim(), sdk, sdkVersion, result)
+            val digest = temporary.resolve("digester.json")
+            var digesterFile: Path? = null
+            val inventoryDiagnostic = if (!Files.isRegularFile(framework.framework().resolve(framework.moduleName()))) {
+                "Framework binary unavailable; declaration inventory was not corroborated."
+            } else if (result.stderr.isNotBlank()) {
+                "Symbol graph extraction emitted diagnostics; declaration inventory was not corroborated."
+            } else {
+                val digester = listOf("xcrun", "swift-api-digester", "-dump-sdk", "-abort-on-module-fail", "-module", framework.moduleName(),
+                    "-target", "arm64-apple-ios$deploymentTarget-simulator", "-sdk", sdk,
+                    "-module-cache-path", cache.toString(), "-o", digest.toString()) + frameworkArgs + moduleArgs
+                try {
+                    val dump = successful(digester, temporary, "digester", timeoutSeconds)
+                    if (dump.stderr.isBlank() && digest.isRegularFile()) {
+                        digesterFile = digest
+                        null
+                    } else "Swift API Digester emitted diagnostics or did not produce an inventory."
+                } catch (_: ExtractionException) {
+                    "Swift API Digester could not corroborate the declaration inventory."
+                }
+            }
+            return Output(temporary, outputs, (version.stdout + version.stderr).trim(), sdk, sdkVersion, xcode, result, digesterFile, inventoryDiagnostic)
         } catch (error: Exception) {
             deleteDirectory(temporary)
             throw error

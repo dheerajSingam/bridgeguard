@@ -13,6 +13,8 @@ public abstract class BridgeGuardExtension {
     public abstract DirectoryProperty getBaselineFramework();
     public abstract DirectoryProperty getConsumerFixtures();
     public abstract Property<String> getDeploymentTarget();
+    /** Retained for compatibility with existing builds. Verification always rejects confirmed breaks. */
+    @Deprecated
     public abstract Property<Boolean> getFailOnBreakingChanges();
     public abstract Property<Boolean> getFailOnInconclusive();
     public abstract Property<Boolean> getStrictCoverage();

@@ -25,6 +25,6 @@ public abstract class SnapshotTask extends ArtifactTask {
         TaskSupport.safeOutput(snapshot, framework, getProtectedBaseline().get().getAsFile().toPath());
         TaskSupport.invoke(List.of("snapshot", "--framework", framework.toString(),
                 "--target", getTarget().get(), "--deployment-target", getDeploymentTarget().get(),
-                "--output", snapshot.toString()), snapshot, true, true, getLogger());
+                "--output", snapshot.toString()), snapshot, TaskSupport.Mode.CHECK, true, getLogger());
     }
 }

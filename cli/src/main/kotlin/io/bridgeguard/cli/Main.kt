@@ -121,11 +121,14 @@ class BridgeGuardCli {
         val contractsSatisfied = contracts == null || contracts.status == ContractStatus.PASSED
         val acceptUnchanged = !strictCoverage(options) && comparison.status == ComparisonStatus.INCONCLUSIVE &&
             comparison.observationsUnchanged && comparison.findings.isEmpty() && contractsSatisfied
-        emit(comparison, contracts, options, recommendation = recommendation, acceptedUnchanged = acceptUnchanged)
+        val acceptAdditions = !strictCoverage(options) && comparison.status == ComparisonStatus.INCONCLUSIVE &&
+            comparison.onlyConfirmedAdditions && contractsSatisfied
+        emit(comparison, contracts, options, recommendation = recommendation, acceptedUnchanged = acceptUnchanged,
+            acceptedAdditions = acceptAdditions)
         return when {
             comparison.status == ComparisonStatus.BREAKING || contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY -> 1
             contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE, ContractStatus.MISSING_DEPENDENCIES, ContractStatus.MODULE_IMPORT_FAILED) -> 2
-            acceptUnchanged -> 0
+            acceptUnchanged || acceptAdditions -> 0
             comparison.status != ComparisonStatus.COMPATIBLE || !contractsSatisfied -> 3
             else -> 0
         }
@@ -137,7 +140,7 @@ class BridgeGuardCli {
         else -> throw IllegalArgumentException("Invalid --coverage: expected observed or strict")
     }
 
-    private fun emit(comparison: ComparisonReport?, contracts: ContractResult?, options: Options, extractionError: String? = null, artifactFinding: ArtifactFinding? = null, recommendation: VersionRecommendation? = null, acceptedUnchanged: Boolean = false) {
+    private fun emit(comparison: ComparisonReport?, contracts: ContractResult?, options: Options, extractionError: String? = null, artifactFinding: ArtifactFinding? = null, recommendation: VersionRecommendation? = null, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false) {
         val format = options.optional("format") ?: "console"
         val color = when (options.optional("color") ?: "never") {
             "never" -> false
@@ -146,9 +149,9 @@ class BridgeGuardCli {
             else -> throw IllegalArgumentException("Invalid --color: expected never, always or auto")
         }
         val output = when (format) {
-            "console" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false, acceptedUnchanged = acceptedUnchanged)
-            "markdown" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = true, acceptedUnchanged = acceptedUnchanged)
-            "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation, acceptedUnchanged)
+            "console" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false, acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions)
+            "markdown" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = true, acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions)
+            "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation, acceptedUnchanged, acceptedAdditions)
             else -> throw IllegalArgumentException("Unknown report format: $format")
         }
         options.optional("report")?.let { write(Path.of(it), output) }
@@ -157,6 +160,7 @@ class BridgeGuardCli {
 
     private fun colorReport(report: String): String = report.lineSequence().joinToString("\n") { line ->
         val status = when {
+            line.startsWith("Overall result: ") -> line.removePrefix("Overall result: ")
             line.startsWith("Structural result: ") -> line.removePrefix("Structural result: ")
             line.startsWith("BG") -> line.substringAfter('[', "").substringBefore(']')
             line.startsWith("CONFIRMED_INCOMPATIBILITY:") -> "BREAKING"
@@ -190,11 +194,13 @@ class BridgeGuardCli {
 
     private fun extract(framework: ArtifactResolver.ResolvedFramework, deployment: String, frameworkPaths: List<Path>, modulePaths: List<Path>): ApiSnapshot =
         SwiftSymbolGraphCommand().extract(framework, deployment, frameworkPaths, modulePaths).use { generated ->
-            val snapshot = SymbolGraphExtractor().extractFiles(generated.graphFiles, framework.moduleName(), initialTarget)
+            val extractor = SymbolGraphExtractor()
+            val graph = extractor.extractFiles(generated.graphFiles, framework.moduleName(), initialTarget)
+            val snapshot = generated.digesterFile?.let { extractor.corroborateLiveInventory(graph, it, framework.publicHeaders()) } ?: graph
             val metadata = snapshot.extraction.copy(toolchain = snapshot.extraction.toolchain + mapOf(
                 "swiftVersion" to generated.swiftVersion, "sdkVersion" to generated.sdkVersion,
-                "targetEvidence" to framework.targetEvidence().name
-            ))
+                "xcodeVersion" to generated.xcodeVersion, "targetEvidence" to framework.targetEvidence().name
+            ), limitations = snapshot.extraction.limitations + listOfNotNull(generated.inventoryDiagnostic))
             snapshot.copy(extraction = metadata)
         }
 
@@ -277,7 +283,7 @@ class BridgeGuardCli {
         --version
         --help
 
-        Exit codes for comparison: 0 compatible or unchanged observations accepted, 1 breaking change,
+        Exit codes for comparison: 0 compatible or observed coverage accepted, 1 breaking change,
         2 execution/configuration failure, 3 potential or inconclusive analysis.
         Apple artifact extraction currently supports ios-simulator-arm64. Graph coverage remains provisional.
     """.trimIndent()

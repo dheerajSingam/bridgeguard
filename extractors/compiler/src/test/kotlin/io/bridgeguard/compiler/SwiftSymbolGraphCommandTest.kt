@@ -29,6 +29,8 @@ fun main(args: Array<String>) {
             check(output.evidence.exitCode == 0)
             check(output.graphFiles.size == 1)
             check(Files.readString(output.graphFiles.single()).contains("lookup(id:)"))
+            check(output.xcodeVersion.isNotBlank())
+            check(output.digesterFile == null && output.inventoryDiagnostic != null)
             println("PASS actual Swift symbol graph extraction with spaces in artifact path")
         }
         header.writeText("#error Invalid header\n")

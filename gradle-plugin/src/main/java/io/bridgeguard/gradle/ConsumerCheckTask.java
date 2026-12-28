@@ -27,6 +27,8 @@ public abstract class ConsumerCheckTask extends ArtifactTask {
     @Internal
     public abstract RegularFileProperty getProtectedBaseline();
 
+    /** Retained for compatibility with existing builds. Verification always rejects confirmed breaks. */
+    @Deprecated
     @Input
     public abstract Property<Boolean> getFailOnBreakingChanges();
 
@@ -46,10 +48,11 @@ public abstract class ConsumerCheckTask extends ArtifactTask {
         Path fixtures = getFixtures().get().getAsFile().toPath();
         Path report = getReport().get().getAsFile().toPath();
         TaskSupport.safeOutput(report, framework, baseline, fixtures, getProtectedBaseline().get().getAsFile().toPath());
+        TaskSupport.warnLegacyPolicy(getFailOnBreakingChanges().get(), getLogger());
         TaskSupport.invoke(List.of("check", "--old", baseline.toString(), "--new", framework.toString(),
                 "--fixtures", fixtures.toString(), "--target", getTarget().get(),
                 "--coverage", getStrictCoverage().get() ? "strict" : "observed",
                 "--deployment-target", getDeploymentTarget().get(), "--format", "json", "--report", report.toString()),
-                report, getFailOnBreakingChanges().get(), getFailOnInconclusive().get(), getLogger());
+                report, TaskSupport.Mode.CHECK, getFailOnInconclusive().get(), getLogger());
     }
 }

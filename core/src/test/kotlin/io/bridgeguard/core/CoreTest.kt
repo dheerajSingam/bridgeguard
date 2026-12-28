@@ -66,7 +66,41 @@ fun main() {
         "argument label changes" to { assertRule(report(method, method.copy(parameters = listOf(Parameter("userId", string)))), "BG003", Severity.BREAKING) },
         "return type changes" to { assertRule(report(method, method.copy(returnType = ApiType("Int", Nullability.NON_NULL))), "BG004", Severity.POTENTIAL_BREAKING) },
         "parameter type changes" to { assertRule(report(method, method.copy(parameters = listOf(Parameter("id", ApiType("Int", Nullability.NON_NULL))))), "BG004", Severity.POTENTIAL_BREAKING) },
-        "nullable type changes" to { assertRule(report(method, method.copy(returnType = string.copy(nullability = Nullability.NULLABLE))), "BG005", Severity.POTENTIAL_BREAKING) },
+        "nullable return breaks nonoptional consumers" to { assertRule(report(method, method.copy(returnType = string.copy(nullability = Nullability.NULLABLE))), "BG005", Severity.BREAKING) },
+        "nonnullable result may break optional binding" to { assertRule(report(method.copy(returnType = string.copy(nullability = Nullability.NULLABLE)), method), "BG005", Severity.POTENTIAL_BREAKING) },
+        "narrowing parameter nullability breaks nil arguments" to {
+            val nullable = method.copy(parameters = listOf(Parameter("id", string.copy(nullability = Nullability.NULLABLE))))
+            assertRule(report(nullable, method), "BG005", Severity.BREAKING)
+            assertRule(report(method, nullable), "BG005", Severity.POTENTIAL_BREAKING)
+        },
+        "writable property nullability changes affect reads and writes" to {
+            val property = Declaration("property", DeclarationKind.PROPERTY, "value", writable = true, propertyType = string)
+            val nullable = property.copy(propertyType = string.copy(nullability = Nullability.NULLABLE))
+            assertRule(report(property, nullable), "BG005", Severity.BREAKING)
+            assertRule(report(nullable, property), "BG005", Severity.BREAKING)
+        },
+        "identity changes with same observed Swift signature remain unresolved" to {
+            val comparison = CompatibilityEngine.compare(snapshot(method), snapshot(method.copy(identity = "other")))
+            check(comparison.status == ComparisonStatus.INCONCLUSIVE)
+            check(comparison.findings.all { it.severity == Severity.UNKNOWN })
+        },
+        "corroborated ordinary addition supports observed policy with partial inventory" to {
+            val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS, DeclarationKind.METHOD))
+            val old = snapshot(service).copy(extraction = scoped)
+            val new = snapshot(service, method).copy(extraction = scoped)
+            val comparison = CompatibilityEngine.compare(old, new)
+            check(comparison.status == ComparisonStatus.INCONCLUSIVE && comparison.onlyConfirmedAdditions)
+            val overload = method.copy(identity = "overload", parameters = listOf(Parameter("id", ApiType("Int"))))
+            val ambiguous = CompatibilityEngine.compare(new, snapshot(service, method, overload).copy(extraction = scoped))
+            check(!ambiguous.onlyConfirmedAdditions && ambiguous.status == ComparisonStatus.POTENTIAL_BREAKING)
+        },
+        "absence requires candidate inventory; addition requires baseline inventory" to {
+            val partial = extraction.copy(completeKinds = setOf(DeclarationKind.METHOD))
+            val old = snapshot(service, method).copy(extraction = extraction.copy(completeKinds = emptySet()))
+            val new = snapshot(service).copy(extraction = partial)
+            assertRule(CompatibilityEngine.compare(old, new), "BG001", Severity.BREAKING)
+            assertRule(CompatibilityEngine.compare(new, old), "BG015", Severity.COMPATIBLE)
+        },
         "unknown nullability inconclusive" to { assertRule(report(method, method.copy(returnType = string.copy(nullability = Nullability.UNKNOWN))), "BG005", Severity.UNKNOWN) },
         "unchanged unknown fields cannot certify compatibility" to {
             val unknown = method.copy(returnType = null)
@@ -121,6 +155,14 @@ fun main() {
             val old = snapshot(service)
             val newer = old.copy(extraction = extraction.copy(identityScheme = "other"))
             check(CompatibilityEngine.compare(old, newer).status == ComparisonStatus.INCONCLUSIVE)
+        },
+        "toolchain mismatch supplies migration guidance and avoids unreliable findings" to {
+            val old = snapshot(method)
+            val newer = snapshot(method.copy(name = "changed")).copy(extraction = extraction.copy(toolchain = mapOf("swift" to "6.3")))
+            val comparison = CompatibilityEngine.compare(old, newer)
+            check(comparison.status == ComparisonStatus.INCONCLUSIVE && comparison.findings.isEmpty())
+            check(comparison.coverageWarnings.any { "swift: baseline=6.2.4; candidate=6.3" in it })
+            check(comparison.coverageWarnings.any { "migrated baseline" in it })
         },
         "stable SemVer breaking recommendation" to {
             val recommendation = SemVerPolicy.recommend(report(method, method.copy(name = "lookup")), SemVer.parse("1.4.0"), SemVer.parse("1.5.0"))
