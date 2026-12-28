@@ -101,8 +101,29 @@ import json,sys
 report=json.load(open(sys.argv[1]))
 assert report['structuralStatus']=='BREAKING'
 assert report['findings'][0]['ruleId']=='BG014'
+assert report['findings'][0]['severity']=='BREAKING'
+assert 'Baseline target evidence: XCFRAMEWORK_METADATA' in report['findings'][0]['evidence']
 PYTHON
 printf 'PASS authoritative missing simulator slice exits 1 with BG014\n'
+# The same baseline framework without its enclosing XCFramework metadata has
+# an unverified target. A missing candidate slice is therefore inconclusive.
+mkdir "$work/unverified"
+cp -R "$work/old.xcframework/ios-arm64-simulator/BridgeSample.framework" "$work/unverified/"
+status=0
+"$cli" check --old "$work/unverified/BridgeSample.framework" --new "$work/new.xcframework" --format json > "$work/unverified-slice.json" || status=$?
+test "$status" = 3
+python3 - "$work/unverified-slice.json" <<'PYTHON'
+import json,sys
+report=json.load(open(sys.argv[1]))
+assert report['structuralStatus']=='INCONCLUSIVE'
+assert len(report['findings'])==1
+finding=report['findings'][0]
+assert finding['ruleId']=='BG014'
+assert finding['severity']=='UNKNOWN'
+assert 'Baseline target evidence: UNVERIFIED' in finding['evidence']
+assert report['extractionError'] is None and report['contracts'] is None
+PYTHON
+printf 'PASS unverified baseline with missing simulator slice exits 3 with unknown BG014\n'
 if [[ "$(uname -s)" == Darwin ]]; then
     "$cli" snapshot --header "$probe/baseline/BridgeSample.h" --module BridgeSample --output "$work/header.json"
     python3 - "$work/header.json" <<'PYTHON'
