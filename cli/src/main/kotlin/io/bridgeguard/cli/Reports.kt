@@ -19,6 +19,14 @@ private fun description(declaration: Declaration): String = buildString {
 private fun typeName(type: ApiType?): String = if (type == null) "unknown" else type.spelling +
     if (type.nullability == Nullability.NULLABLE) "?" else ""
 
+private fun inlineCode(value: String, markdown: Boolean): String {
+    if (!markdown) return value
+    val longestBacktickRun = Regex("`+").findAll(value).maxOfOrNull { it.value.length } ?: 0
+    val fence = "`".repeat(longestBacktickRun + 1)
+    val padding = if (longestBacktickRun > 0 || value.startsWith(' ') || value.endsWith(' ')) " " else ""
+    return "$fence$padding$value$padding$fence"
+}
+
 internal data class ArtifactFinding(val ruleId: String, val severity: Severity, val message: String, val evidence: String, val baselineTargetEvidence: String)
 
 internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false): String = buildString {
@@ -34,9 +42,9 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
         for (finding in comparison.findings) {
             appendLine()
             appendLine("${if (markdown) "## " else ""}${finding.ruleId} [${finding.severity}] ${finding.message}")
-            finding.identity?.let { appendLine("Identity: $it") }
-            finding.before?.let { appendLine("Before: ${description(it)}") }
-            finding.after?.let { appendLine("After: ${description(it)}") }
+            finding.identity?.let { appendLine("Identity: ${inlineCode(it, markdown)}") }
+            finding.before?.let { appendLine("Before: ${inlineCode(description(it), markdown)}") }
+            finding.after?.let { appendLine("After: ${inlineCode(description(it), markdown)}") }
             finding.evidence.forEach { appendLine("Evidence: $it") }
             finding.remediation?.let { appendLine("Remediation: $it") }
         }
