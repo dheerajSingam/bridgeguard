@@ -1,0 +1,397 @@
+[
+  {
+    "id": "unchanged",
+    "replacement": {
+      "old": "fun removeMe(): String = \"present\"",
+      "new": "fun removeMe(): String = \"present\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.removeMe() }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "method-added",
+    "replacement": {
+      "old": "fun removeMe(): String = \"present\"",
+      "new": "fun removeMe(): String = \"present\"\n    fun added(): String = \"new\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.removeMe() }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "method-removed",
+    "replacement": {
+      "old": "    fun removeMe(): String = \"present\"\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.removeMe() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "class-removed",
+    "replacement": {
+      "old": "class Obsolete(val value: String)\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage() { let _: Obsolete = Obsolete(value: \"old\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "property-removed",
+    "replacement": {
+      "old": "    var enabled: Boolean = true\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { service.enabled = false; let _: Bool = service.enabled }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "ordinary-rename",
+    "replacement": {
+      "old": "fun read(): String",
+      "new": "fun lookup(): String"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.read() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "objcname-rename",
+    "replacement": {
+      "old": "fun explicit(): String",
+      "new": "@ObjCName(swiftName = \"revised\")\n    fun explicit(): String"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.explicit() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "return-type",
+    "replacement": {
+      "old": "fun returnType(): String = \"one\"",
+      "new": "fun returnType(): Int = 1"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.returnType() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "parameter-type",
+    "replacement": {
+      "old": "fun parameterType(value: String): String = value",
+      "new": "fun parameterType(value: Int): String = value.toString()"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.parameterType(value: \"one\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "property-type",
+    "replacement": {
+      "old": "val label: String = \"label\"",
+      "new": "val label: Int = 1"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.label }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "return-nonnull-to-nullable",
+    "replacement": {
+      "old": "fun nonNullResult(): Record = Record(\"result\")",
+      "new": "fun nonNullResult(): Record? = null"
+    },
+    "fixtures": [
+      {
+        "name": "direct-member",
+        "source": "func usage(_ service: Service) { let _: String = service.nonNullResult().name }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "optional-assignment",
+        "source": "func usage(_ service: Service) { let _: Record? = service.nonNullResult() }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "return-nullable-to-nonnull",
+    "replacement": {
+      "old": "fun nullableResult(): Record? = null",
+      "new": "fun nullableResult(): Record = Record(\"result\")"
+    },
+    "fixtures": [
+      {
+        "name": "optional-chaining",
+        "source": "func usage(_ service: Service) { let _: String? = service.nullableResult()?.name }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "optional-assignment",
+        "source": "func usage(_ service: Service) { let _: Record? = service.nullableResult() }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "parameter-nullable-to-nonnull",
+    "replacement": {
+      "old": "fun nullableParameter(value: String?): String = value ?: \"\"",
+      "new": "fun nullableParameter(value: String): String = value"
+    },
+    "fixtures": [
+      {
+        "name": "nil-argument",
+        "source": "func usage(_ service: Service) { let _: String = service.nullableParameter(value: nil) }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "non-null-argument",
+        "source": "func usage(_ service: Service) { let _: String = service.nullableParameter(value: \"one\") }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "parameter-nonnull-to-nullable",
+    "replacement": {
+      "old": "fun nonNullParameter(value: String): String = value",
+      "new": "fun nonNullParameter(value: String?): String = value ?: \"\""
+    },
+    "fixtures": [
+      {
+        "name": "non-null-argument",
+        "source": "func usage(_ service: Service) { let _: String = service.nonNullParameter(value: \"one\") }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "protocol-required",
+    "replacement": {
+      "old": "fun find(id: String): Record\n",
+      "new": "fun find(id: String): Record\n    fun put(record: Record)\n"
+    },
+    "fixtures": [
+      {
+        "name": "conformer",
+        "source": "class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "caller",
+        "source": "func usage(_ repository: Repository) { let _: Record = repository.find(id: \"one\") }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "protocol-default",
+    "replacement": {
+      "old": "fun find(id: String): Record\n",
+      "new": "fun find(id: String): Record\n    fun put(record: Record) {}\n"
+    },
+    "fixtures": [
+      {
+        "name": "conformer",
+        "source": "class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "caller",
+        "source": "func usage(_ repository: Repository) { let _: Record = repository.find(id: \"one\") }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "protocol-extension",
+    "replacement": {
+      "old": "interface Repository {",
+      "new": "fun Repository.count(): Int = 1\n\ninterface Repository {"
+    },
+    "fixtures": [
+      {
+        "name": "conformer",
+        "source": "class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }",
+        "expectedCandidateExit": 0
+      },
+      {
+        "name": "caller",
+        "source": "func usage(_ repository: Repository) { let _: Record = repository.find(id: \"one\") }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "overload-added",
+    "replacement": {
+      "old": "fun choose(value: String?): String = value ?: \"\"",
+      "new": "fun choose(value: String?): String = value ?: \"\"\n    fun choose(value: Int?): String = value?.toString() ?: \"\""
+    },
+    "fixtures": [
+      {
+        "name": "nil-argument",
+        "source": "func usage(_ service: Service) { let _: String = service.choose(value: nil) }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "typed-argument",
+        "source": "func usage(_ service: Service) { let _: String = service.choose(value: \"one\") }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "generic-type",
+    "replacement": {
+      "old": "fun boxed(): Box<String> = Box(\"value\")",
+      "new": "fun boxed(): Box<Record> = Box(Record(\"value\"))"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: Box<NSString> = service.boxed() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "collection-element-type",
+    "replacement": {
+      "old": "fun collection(): List<String> = listOf(\"value\")",
+      "new": "fun collection(): List<Record> = listOf(Record(\"value\"))"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: [String] = service.collection() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "overload-explicit-name",
+    "replacement": {
+      "old": "fun choose(value: String?): String = value ?: \"\"",
+      "new": "fun choose(value: String?): String = value ?: \"\"\n    @ObjCName(name = \"chooseNumber\", swiftName = \"choose\")\n    fun chooseNumber(value: Int?): String = value?.toString() ?: \"\""
+    },
+    "fixtures": [
+      {
+        "name": "nil-argument",
+        "source": "func usage(_ service: Service) { let _: String = service.choose(value: nil) }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "typed-argument",
+        "source": "func usage(_ service: Service) { let _: String = service.choose(value: \"one\") }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "class-rename",
+    "replacement": {
+      "old": "class Obsolete(val value: String)",
+      "new": "class Replacement(val value: String)"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage() { let _: Obsolete = Obsolete(value: \"old\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "property-rename",
+    "replacement": {
+      "old": "val label: String = \"label\"",
+      "new": "val caption: String = \"label\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.label }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "protocol-requirement-removed",
+    "replacement": {
+      "old": "    fun find(id: String): Record\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "caller",
+        "source": "func usage(_ repository: Repository) { let _: Record = repository.find(id: \"one\") }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "conformer",
+        "source": "class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "kotlin-rename-swift-stable",
+    "replacement": {
+      "old": "fun read(): String",
+      "new": "@ObjCName(name = \"read\", swiftName = \"read\")\n    fun renamedInKotlin(): String"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.read() }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  }
+]

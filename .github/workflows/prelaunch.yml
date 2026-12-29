@@ -1,4 +1,4 @@
-name: Published CLI quick start
+name: Published CLI and Gradle plugin installation
 
 on:
   workflow_dispatch:

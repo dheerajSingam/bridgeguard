@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "scope": "Authored Kotlin/Native framework experiment using unchanged Swift consumer source",
+  "target": "arm64-apple-ios15.0-simulator",
+  "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.5+8-b631.30)",
+  "xcode": "Xcode 26.3\nBuild version 17C529",
+  "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+  "sdk": "26.2",
+  "baseline": {
+    "klib": {
+      "exitCode": 0,
+      "elapsedSeconds": 2.54
+    },
+    "klibAbi": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.195
+    },
+    "framework": {
+      "exitCode": 0,
+      "elapsedSeconds": 11.304
+    },
+    "headerSha256": "9b3cfc1f2157ad16054afc2b037dcb45617183640c3255f8d9c97926c664b739",
+    "import": {
+      "exitCode": 0,
+      "elapsedSeconds": 1.024
+    },
+    "digester": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.115
+    },
+    "symbolgraph": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.107
+    }
+  },
+  "scenarios": [
+    {
+      "id": "class-rename",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.06
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.233
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.282
+        },
+        "headerSha256": "c5b76b5cac7022c1810b86e537012e68ef59c0feb09f594165ba3ee93bcaf225",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.119
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.108
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.103
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.157,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.13,
+            "diagnostics": [
+              "<MATRIX>/class-rename/fixtures/usage.swift:4:23: error: cannot find type 'Obsolete' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { let _: Obsolete = Obsolete(value: \"old\") }",
+              "  |                       `- error: cannot find type 'Obsolete' in scope",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.035
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class Obsolete has been removed"
+      ]
+    },
+    {
+      "id": "kotlin-rename-swift-stable",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.714
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.247
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 16.014
+        },
+        "headerSha256": "ecfd4e844ab2aab01cbfde32b375a565a1e8b744df2bfcef9246985d21ff8031",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.27
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.114
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.106
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.184,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.137,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.037
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "property-rename",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.927
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.23
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.249
+        },
+        "headerSha256": "09eeed91b76c273c2815aa836a6191eab731626e4da42d39d8fe7cb11db00c1e",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.245
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.128
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.104
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.178,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.13,
+            "diagnostics": [
+              "<MATRIX>/property-rename/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'label'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: String = service.label }",
+              "  |                                                          `- error: value of type 'Service' has no member 'label'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.034
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Var Service.label has been removed"
+      ]
+    },
+    {
+      "id": "protocol-requirement-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.869
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.218
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 15.896
+        },
+        "headerSha256": "f5e1d68879ff5f89d60fb0266116b15b7989e80f4fc109a5e5568707f676d824",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.285
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.102
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.099
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "caller",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.181,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.164,
+            "diagnostics": [
+              "<MATRIX>/protocol-requirement-removed/fixtures/caller.swift:4:67: error: value of type 'any Repository' has no member 'find'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ repository: Repository) { let _: Record = repository.find(id: \"one\") }",
+              "  |                                                                   `- error: value of type 'any Repository' has no member 'find'",
+              "5 | "
+            ]
+          }
+        },
+        {
+          "name": "conformer",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.13,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.126,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Repository.find(id:) has been removed"
+      ]
+    }
+  ]
+}

@@ -48,3 +48,24 @@ The [external KMP evaluation run](https://github.com/dheerajSingam/bridgeguard/a
 | Okio 3.17.0 → 3.18.0 | Confirmed incompatibility | 1 |
 
 All six baseline-versus-itself controls exited 0. The datetime rename hypothesis was disproved for the tested usage (the old Swift property remained usable). The Okio regression was measured independently: an unchanged `ByteString.base64()` call failed because the generated API requires an `includePadding` argument. The three exit-3 observations retain structural uncertainty or potential changes despite passing the selected source contracts. These measurements cover selected Swift use sites across five published libraries.
+
+## Hardening expansion
+
+The initial six version-pair measurements above tested a single unchanged Swift usage for each pair. The expanded runner preserves these primary hypotheses and can independently compile additional usage patterns against the same two artifacts. A baseline source that cannot be compiled is recorded as inconclusive. Only patterns that passed the baseline and produced a normal candidate compiler result are collected into one additional BridgeGuard contract check. The combined result must agree with the direct compiler observations. Build, dependency and toolchain failures remain explicit, even if another pattern in the same library can be measured.
+
+A further optional case investigates Ktor client core, `io.ktor:ktor-client-core:3.1.2 → 3.1.3`. Ktor is an Apache 2.0-licensed KMP framework with a Native HTTP client. The experiment pins two documented patch releases and proposes a Swift `HttpClient.close()` call, engine-property access and request-pipeline access as type-check-only probes. The generated umbrella framework exports client core and does not execute a real network request. These Swift spellings and their usability remain hypotheses until the actual baseline compiler accepts them. See the [Ktor project](https://github.com/ktorio/ktor), [release 3.1.2](https://github.com/ktorio/ktor/releases/tag/3.1.2), [release 3.1.3](https://github.com/ktorio/ktor/releases/tag/3.1.3) and [Native client support](https://ktor.io/docs/client-engines.html).
+
+Additional proposed patterns include date year and old month-number access, JSON parsing and serializers-module access, ByteString UTF-8 and hexadecimal conversion, logger tag cloning, and Koin application property access. These are recorded in [cases.json](cases.json) and are unverified until real artifacts and a passing baseline fixture are available.
+
+```sh
+python3 benchmarks/external-projects/run.py \
+  --cli cli/build/install/bridgeguard/bin/bridgeguard \
+  --include-regressions --include-large-library --extended-usage \
+  --output benchmarks/external-projects/build/expanded
+```
+
+Use `--case ktor-client-patch --extended-usage` to run only the new Ktor experiment. `--extended-usage` enables additional probes; omission retains the original single-use methodology. The runner exits 2 if any requested extended case aggregate lacks conclusive compiler agreement. Primary observations and individual extended outcomes are retained even if another usage is inconclusive.
+
+The [fresh measured attempt](hardening-attempt.json) on December 29, 2026 used Gradle 8.14.3 and the available local cache, JBR 21.0.5, Kotlin 2.3.21 project settings, Xcode 26.3 and Swift 6.2.4. All fourteen actual Gradle framework link commands returned 1 before project configuration because the sandbox denied the `FileLockContentionHandler` socket. Maven Central and the Plugin Portal HTTP probes independently failed DNS resolution. Zero of seven pairs and zero of twelve proposed additional usages could be observed. The optional Ktor candidate is therefore unverified. The earlier six real CI observations remain the only actual third-party compatibility evidence in this repository.
+
+A separate authored runner smoke check used two locally generated KMP frameworks with one retained usage, one removed method and one deliberately invalid baseline spelling. The two valid usage observations matched the combined BridgeGuard contract (confirmed incompatibility, exit 1), and the invalid baseline usage remained inconclusive. This verified the new probe aggregation behavior independently of external library availability.

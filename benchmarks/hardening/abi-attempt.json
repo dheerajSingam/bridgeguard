@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual Kotlin Gradle ABI validator on authored source changes; Kotlin ABI is distinct from Swift import compatibility.",
+  "kotlinVersion": "2.3.21",
+  "scenarios": [
+    {
+      "id": "unchanged",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "method-added",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "method-removed",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "class-removed",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "property-removed",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ordinary-rename",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "objcname-rename",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "return-type",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "parameter-type",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "property-type",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "return-nonnull-to-nullable",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "return-nullable-to-nonnull",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "parameter-nullable-to-nonnull",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "parameter-nonnull-to-nullable",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "protocol-required",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "protocol-default",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "protocol-extension",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "overload-added",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "generic-type",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "collection-element-type",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "overload-explicit-name",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "class-rename",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "property-rename",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "protocol-requirement-removed",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "kotlin-rename-swift-stable",
+      "status": "NOT_RUN"
+    }
+  ],
+  "baselineUpdate": {
+    "command": [
+      "Gradle 8.14.3",
+      "-p",
+      "<OUTPUT>/project",
+      "--no-daemon",
+      "--console=plain",
+      "--offline",
+      "updateKotlinAbi"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.458
+  },
+  "blockedReason": "Baseline Gradle ABI update failed; no candidate ABI verdict can be established. Inspect baseline-update logs.",
+  "baselineError": "\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n",
+  "environment": {
+    "os": "macOS 15.7.9 arm64",
+    "jdk": "JBR 21.0.5",
+    "gradle": "8.14.3",
+    "date": "2026-12-29"
+  }
+}

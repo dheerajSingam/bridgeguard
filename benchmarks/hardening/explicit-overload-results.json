@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scope": "Authored Kotlin/Native framework experiment using unchanged Swift consumer source",
+  "target": "arm64-apple-ios15.0-simulator",
+  "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.5+8-b631.30)",
+  "xcode": "Xcode 26.3\nBuild version 17C529",
+  "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+  "sdk": "26.2",
+  "baseline": {
+    "klib": {
+      "exitCode": 0,
+      "elapsedSeconds": 3.072
+    },
+    "framework": {
+      "exitCode": 0,
+      "elapsedSeconds": 18.009
+    },
+    "headerSha256": "9b3cfc1f2157ad16054afc2b037dcb45617183640c3255f8d9c97926c664b739",
+    "import": {
+      "exitCode": 0,
+      "elapsedSeconds": 1.099
+    },
+    "digester": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.114
+    },
+    "symbolgraph": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.214
+    },
+    "klibAbi": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.2
+    }
+  },
+  "scenarios": [
+    {
+      "id": "overload-explicit-name",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": false,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.685
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 10.5
+        },
+        "headerSha256": "45a7804aa2f73e54ea2a0e7c5d4a9ea71df29d46f8a726386e3b320b8e4a6193",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.884
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.095
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.096
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.183
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "nil-argument",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.149,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.123,
+            "diagnostics": []
+          }
+        },
+        {
+          "name": "typed-argument",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.125,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.124,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.034
+      },
+      "digesterDiagnostics": []
+    }
+  ]
+}

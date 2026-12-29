@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "bridgeguard": "BridgeGuard 0.2.0-dev",
+  "scope": "Actual compiler-derived KMP graphs; explicit incomplete-coverage and provenance comparison experiments",
+  "incompleteRemoval": {
+    "command": [
+      "<CHECKOUT>/build/hardening-cli-phase2/bridgeguard",
+      "compare",
+      "--baseline",
+      "<OUTPUT>/graph-baseline.json",
+      "--candidate",
+      "<OUTPUT>/graph-removed.json",
+      "--format",
+      "json",
+      "--report",
+      "<OUTPUT>/incomplete-removal.json"
+    ],
+    "exitCode": 3,
+    "elapsedSeconds": 0.246,
+    "structuralStatus": "INCONCLUSIVE",
+    "coverageWarnings": [
+      "Baseline: Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+      "Baseline: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+      "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+      "Baseline: Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+      "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+      "Candidate: Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+      "Candidate: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+      "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+      "Candidate: Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+      "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+      "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+      "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+    ],
+    "acceptedUnchangedObservations": false,
+    "findings": [
+      {
+        "ruleId": "BG001",
+        "severity": "UNKNOWN",
+        "message": "Declaration absent from a potentially incomplete candidate inventory"
+      }
+    ]
+  },
+  "controlledGraphOmission": {
+    "command": [
+      "<CHECKOUT>/build/hardening-cli-phase2/bridgeguard",
+      "compare",
+      "--baseline",
+      "<OUTPUT>/graph-baseline.json",
+      "--candidate",
+      "<OUTPUT>/graph-partial.json",
+      "--format",
+      "json",
+      "--report",
+      "<OUTPUT>/controlled-graph-omission.json"
+    ],
+    "exitCode": 3,
+    "elapsedSeconds": 0.377,
+    "structuralStatus": "INCONCLUSIVE",
+    "coverageWarnings": [
+      "Baseline: Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+      "Baseline: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+      "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+      "Baseline: Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+      "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+      "Candidate: Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+      "Candidate: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+      "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+      "Candidate: Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled.",
+      "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+      "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+      "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+    ],
+    "acceptedUnchangedObservations": false,
+    "findings": [
+      {
+        "ruleId": "BG001",
+        "severity": "UNKNOWN",
+        "message": "Declaration absent from a potentially incomplete candidate inventory"
+      }
+    ]
+  },
+  "actualDeploymentMismatch": {
+    "command": [
+      "<CHECKOUT>/build/hardening-cli-phase2/bridgeguard",
+      "compare",
+      "--baseline",
+      "<OUTPUT>/deployment15.json",
+      "--candidate",
+      "<OUTPUT>/deployment16.json",
+      "--format",
+      "json",
+      "--report",
+      "<OUTPUT>/deployment-mismatch.json"
+    ],
+    "exitCode": 3,
+    "elapsedSeconds": 0.375,
+    "structuralStatus": "INCONCLUSIVE",
+    "coverageWarnings": [
+      "Extraction provenance mismatch (deploymentTarget: baseline=15.0.0; candidate=16.0.0).",
+      "Imported names, identities and signatures may differ across extraction environments. Re-extract the approved artifact using the candidate toolchain, review the differences, and explicitly approve a migrated baseline."
+    ],
+    "acceptedUnchangedObservations": false,
+    "findings": []
+  },
+  "legacyToolchainExtraction": {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/swift-symbolgraph-extract",
+      "-module-name",
+      "Shared",
+      "-target",
+      "arm64-apple-ios15.0-simulator",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+      "-F",
+      "<CHECKOUT>/build/hardening-matrix/baseline",
+      "-module-cache-path",
+      "<OUTPUT>/legacy-cache",
+      "-minimum-access-level",
+      "public",
+      "-output-dir",
+      "<OUTPUT>/old-toolchain-graphs"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.094,
+    "version": "Apple Swift version 6.1 (swiftlang-6.1.0.110.21 clang-1700.0.13.3)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.120.5",
+    "diagnostics": [
+      "<CHECKOUT>/build/hardening-matrix/baseline/Shared.framework/Headers/Shared.h:1:9: note: while building module 'Foundation' imported from <CHECKOUT>/build/hardening-matrix/baseline/Shared.framework/Headers/Shared.h:1:",
+      "#import <Foundation/NSArray.h>",
+      "        ^",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:6:10: note: while building module 'CoreFoundation' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:6:",
+      "#include <CoreFoundation/CoreFoundation.h>",
+      "         ^",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h:23:10: note: while building module '_Builtin_float' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h:23:",
+      "#include <float.h>",
+      "         ^",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/usr/include/module.modulemap:81:1: note: in file included from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/usr/include/module.modulemap:81:",
+      "extern module os_availability \"DarwinFoundation1.modulemap\"",
+      "^",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/usr/include/DarwinFoundation1.modulemap:303:8: error: module '_c_standard_library_obsolete' requires feature 'found_incompatible_headers__check_search_paths'",
+      "module _c_standard_library_obsolete [system] {",
+      "       ^",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/usr/include/DarwinFoundation1.modulemap:303:8: error: module '_c_standard_library_obsolete' requires feature 'found_incompatible_headers__check_search_paths'",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h:23:10: error: could not build module '_Builtin_float'",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:6:10: error: could not build module 'CoreFoundation'",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/Security.framework/Headers/SecBase.h:28:10: error: could not build module 'CoreFoundation'",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/CFNetwork.framework/Headers/CFNetwork.h:18:10: error: could not build module 'CoreFoundation'",
+      "<CHECKOUT>/build/hardening-matrix/baseline/Shared.framework/Headers/Shared.h:1:9: error: could not build module 'Foundation'",
+      "<unknown>:0: error: could not build Objective-C module 'Shared'"
+    ]
+  },
+  "controlledSwiftVersionMismatch": {
+    "command": [
+      "<CHECKOUT>/build/hardening-cli-phase2/bridgeguard",
+      "compare",
+      "--baseline",
+      "<OUTPUT>/controlled-legacy-metadata.json",
+      "--candidate",
+      "<OUTPUT>/graph-baseline.json",
+      "--format",
+      "json",
+      "--report",
+      "<OUTPUT>/controlled-version-mismatch.json"
+    ],
+    "exitCode": 3,
+    "elapsedSeconds": 0.397,
+    "structuralStatus": "INCONCLUSIVE",
+    "coverageWarnings": [
+      "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.1 (swiftlang-6.1.0.110.21 clang-1700.0.13.3); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+      "Imported names, identities and signatures may differ across extraction environments. Re-extract the approved artifact using the candidate toolchain, review the differences, and explicitly approve a migrated baseline."
+    ],
+    "acceptedUnchangedObservations": false,
+    "findings": []
+  },
+  "cliJarSha256": "b27f8f476b8e99dd971af2917da85f98b20d943f56ea2a9f0f4cf4acce610835",
+  "notes": {
+    "actualDeploymentMismatch": "Two live snapshots of same genuine KMP framework at iOS deployment targets 15.0 and 16.0, same installed Swift compiler and SDK",
+    "controlledSwiftVersionMismatch": "Legacy Swift 6.1 cannot extract the actual iOS 26.2 SDK; candidate metadata explicitly controlled using observed 6.1 version and current actual declarations, no historical extraction claimed",
+    "controlledGraphOmission": "One exported removeMe() symbol and its relationships deleted from a copy of actual graph of the unchanged framework; deliberate incomplete capture, not a compiler failure"
+  },
+  "strictAssertionsExitCode": 0
+}

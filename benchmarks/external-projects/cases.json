@@ -14,7 +14,17 @@
       "swiftType": "LocalDate",
       "swiftUsage": "_ = value.dayOfMonth",
       "expectedContract": "CONFIRMED_INCOMPATIBILITY",
-      "labelRationale": "A hypothesis derived from upstream release notes; the old Swift property may remain available through compatibility declarations. Requires baseline compiler evidence."
+      "labelRationale": "A hypothesis derived from upstream release notes; the old Swift property may remain available through compatibility declarations. Requires baseline compiler evidence.",
+      "extendedSwiftUsages": [
+        {
+          "id": "year",
+          "swiftUsage": "_ = value.year"
+        },
+        {
+          "id": "old-month-number",
+          "swiftUsage": "_ = value.monthNumber"
+        }
+      ]
     },
     {
       "id": "serialization-patch",
@@ -28,7 +38,17 @@
       "swiftType": "Json",
       "swiftUsage": "_ = value.configuration",
       "expectedContract": "PASSED",
-      "labelRationale": "The public Json.configuration property is expected to survive this patch. This is a selected usage contract."
+      "labelRationale": "The public Json.configuration property is expected to survive this patch. This is a selected usage contract.",
+      "extendedSwiftUsages": [
+        {
+          "id": "parse-json-element",
+          "swiftUsage": "_ = value.parseToJsonElement(string: \"null\")"
+        },
+        {
+          "id": "serializers-module",
+          "swiftUsage": "_ = value.serializersModule"
+        }
+      ]
     },
     {
       "id": "okio-patch",
@@ -42,7 +62,17 @@
       "swiftType": "ByteString",
       "swiftUsage": "_ = value.base64()",
       "expectedContract": "PASSED",
-      "labelRationale": "Existing ByteString base64 usage is expected to remain available after unrelated patches."
+      "labelRationale": "Existing ByteString base64 usage is expected to remain available after unrelated patches.",
+      "extendedSwiftUsages": [
+        {
+          "id": "utf8",
+          "swiftUsage": "_ = value.utf8()"
+        },
+        {
+          "id": "hex",
+          "swiftUsage": "_ = value.hex()"
+        }
+      ]
     },
     {
       "id": "kermit-patch",
@@ -56,7 +86,13 @@
       "swiftType": "Logger",
       "swiftUsage": "_ = value.tag",
       "expectedContract": "PASSED",
-      "labelRationale": "Selected stable Logger.tag property usage across releases is a compatibility hypothesis."
+      "labelRationale": "Selected stable Logger.tag property usage across releases is a compatibility hypothesis.",
+      "extendedSwiftUsages": [
+        {
+          "id": "tagged-logger",
+          "swiftUsage": "_ = value.withTag(tag: \"probe\")"
+        }
+      ]
     },
     {
       "id": "koin-minor",
@@ -70,7 +106,13 @@
       "swiftType": "KoinApplication",
       "swiftUsage": "value.close()",
       "expectedContract": "PASSED",
-      "labelRationale": "KoinApplication.close() is documented in both release lines; usage is type-checked only, never executed."
+      "labelRationale": "KoinApplication.close() is documented in both release lines; usage is type-checked only, never executed.",
+      "extendedSwiftUsages": [
+        {
+          "id": "contained-koin",
+          "swiftUsage": "_ = value.koin"
+        }
+      ]
     },
     {
       "id": "okio-native-base64-regression",
@@ -85,7 +127,43 @@
       "swiftUsage": "_ = value.base64()",
       "expectedContract": null,
       "labelRationale": "Known Kotlin/Native binary regression. Swift source compatibility is unverified and is deliberately not inferred from the upstream binary result.",
-      "optionalRegression": true
+      "optionalRegression": true,
+      "extendedSwiftUsages": [
+        {
+          "id": "utf8",
+          "swiftUsage": "_ = value.utf8()"
+        },
+        {
+          "id": "hex",
+          "swiftUsage": "_ = value.hex()"
+        }
+      ]
+    },
+    {
+      "id": "ktor-client-patch",
+      "project": "ktorio/ktor",
+      "coordinate": "io.ktor:ktor-client-core",
+      "baseline": "3.1.2",
+      "candidate": "3.1.3",
+      "upstream": "https://github.com/ktorio/ktor/releases/tag/3.1.3",
+      "evidence": "Ktor client core is a substantial KMP HTTP-client module with native support. Evaluate its generated umbrella-framework API for a pinned patch-release pair.",
+      "kotlinType": "io.ktor.client.HttpClient",
+      "swiftType": "HttpClient",
+      "swiftUsage": "value.close()",
+      "expectedContract": null,
+      "labelRationale": "Published Kotlin HttpClient.close is documented; imported Swift spelling and behavior across both versions must first be verified by the compiler. This is a type-check probe, never a network request or executed client.",
+      "optionalLargeLibrary": true,
+      "licenseSource": "https://github.com/ktorio/ktor",
+      "extendedSwiftUsages": [
+        {
+          "id": "engine-property",
+          "swiftUsage": "_ = value.engine"
+        },
+        {
+          "id": "request-pipeline",
+          "swiftUsage": "_ = value.requestPipeline"
+        }
+      ]
     }
   ]
 }

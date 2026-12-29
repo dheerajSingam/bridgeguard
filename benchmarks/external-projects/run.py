@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import time
 
@@ -104,6 +105,7 @@ def compare(folder, cli, name, old, new, fixtures, timeout):
         not report.get("extractionError")
         and result["exitCode"] in (0, 1, 3)
         and contract in ("PASSED", "CONFIRMED_INCOMPATIBILITY")
+        and (contract != "CONFIRMED_INCOMPATIBILITY" or result["exitCode"] == 1)
     )
     return {
         "commandResult": result,
@@ -120,6 +122,50 @@ def compare(folder, cli, name, old, new, fixtures, timeout):
     }
 
 
+def extended_usage_probes(folder, case, cli, baseline, candidate, timeout):
+    """Compile alternate usage patterns separately and validate their aggregate with BridgeGuard."""
+    root = folder / "extended-usage"
+    aggregate = root / "validated-fixtures"
+    aggregate.mkdir(parents=True)
+    result = {"probes": [], "observation": "INCONCLUSIVE"}
+    candidate_statuses = []
+    for index, probe in enumerate(case.get("extendedSwiftUsages", [])):
+        probe_folder = root / probe["id"]
+        fixtures = probe_folder / "swift-fixtures"
+        fixtures.mkdir(parents=True)
+        source = fixtures / f"Probe{index}.swift"
+        source.write_text(
+            "import ExternalProbe\n\n"
+            f"func existingUsage{index}(_ value: {case['swiftType']}) {{\n"
+            f"    {probe['swiftUsage']}\n"
+            "}\n"
+        )
+        direct = {
+            "baseline": independent_swift_check(probe_folder, "baseline-direct", baseline, fixtures, timeout),
+            "candidate": independent_swift_check(probe_folder, "candidate-direct", candidate, fixtures, timeout),
+        }
+        observation = dict(probe, independentSwift=direct, observation="INCONCLUSIVE")
+        if direct["baseline"]["status"] != "PASSED":
+            observation["reason"] = "Baseline Swift usage did not compile; imported spelling or environment unverified"
+        elif direct["candidate"]["status"] == "INCONCLUSIVE":
+            observation["reason"] = "Candidate import or compilation could not be established"
+        else:
+            observation["observation"] = "OBSERVED"
+            candidate_statuses.append(direct["candidate"]["status"])
+            shutil.copyfile(source, aggregate / source.name)
+        result["probes"].append(observation)
+    if candidate_statuses:
+        expected = "CONFIRMED_INCOMPATIBILITY" if "FAILED" in candidate_statuses else "PASSED"
+        comparison = compare(root, cli, "aggregate", baseline, candidate, aggregate, timeout)
+        result["comparison"] = comparison
+        result["matchesIndependentCompiler"] = (
+            comparison["observation"] == "OBSERVED" and comparison["contractStatus"] == expected
+        )
+        if result["matchesIndependentCompiler"] and len(candidate_statuses) == len(result["probes"]):
+            result["observation"] = "OBSERVED"
+    return result
+
+
 def main():
     config = json.loads((HERE / "cases.json").read_text())
     parser = argparse.ArgumentParser(description=__doc__)
@@ -128,6 +174,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="Must not already exist")
     parser.add_argument("--case", action="append", choices=[c["id"] for c in config["cases"]])
     parser.add_argument("--include-regressions", action="store_true", help="Include additional documented upstream regression cases")
+    parser.add_argument("--extended-usage", action="store_true", help="Compile additional unchanged Swift usage patterns")
+    parser.add_argument("--include-large-library", action="store_true", help="Include the unverified Ktor client-core probe")
     parser.add_argument("--timeout", type=int, default=1200, help="Per-process timeout in seconds")
     parser.add_argument("--offline", action="store_true", help="Use locally cached Gradle dependencies")
     args = parser.parse_args()
@@ -139,7 +187,9 @@ def main():
             parser.error(f"Not an executable file: {command}")
     cases = [
         c for c in config["cases"]
-        if (c["id"] in args.case if args.case else args.include_regressions or not c.get("optionalRegression"))
+        if (c["id"] in args.case if args.case else
+            (args.include_regressions or not c.get("optionalRegression")) and
+            (args.include_large_library or not c.get("optionalLargeLibrary")))
     ]
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -149,6 +199,7 @@ def main():
         "host": f"{platform.system()} {platform.machine()}",
         "kotlinVersion": config["kotlinVersion"],
         "target": config["target"],
+        "extendedUsageRequested": args.extended_usage,
         "cases": [],
     }
 
@@ -224,6 +275,8 @@ def main():
                         record["observation"] = "OBSERVED"
                         expected = record["expectedContract"]
                         record["matchesHypothesis"] = None if expected is None else expected == upgrade["contractStatus"]
+            if args.extended_usage:
+                record["extendedUsage"] = extended_usage_probes(folder, case, cli, baseline, candidate, args.timeout)
         finally:
             save()
     observed = sum(c["observation"] == "OBSERVED" for c in evidence["cases"])
@@ -236,10 +289,24 @@ def main():
         "inconclusiveCases": len(cases) - observed,
         "hypothesisMismatches": mismatches,
     }
+    extended_inconclusive = 0
+    if args.extended_usage:
+        planned = sum(len(c.get("extendedSwiftUsages", [])) for c in cases)
+        extended_observed = sum(
+            p["observation"] == "OBSERVED"
+            for c in evidence["cases"] for p in c.get("extendedUsage", {}).get("probes", [])
+        )
+        extended_inconclusive = sum(c.get("extendedUsage", {}).get("observation") != "OBSERVED" for c in evidence["cases"])
+        evidence["summary"].update({
+            "extendedUsagePlanned": planned,
+            "extendedUsageObserved": extended_observed,
+            "extendedUsageInconclusive": planned - extended_observed,
+            "extendedCaseAggregatesInconclusive": extended_inconclusive,
+        })
     save()
     print(json.dumps(evidence["summary"], indent=2), flush=True)
     print(f"Evidence: {out / 'results.json'}", flush=True)
-    return 2 if observed != len(cases) else 1 if mismatches else 0
+    return 2 if observed != len(cases) or extended_inconclusive else 1 if mismatches else 0
 
 
 if __name__ == "__main__":

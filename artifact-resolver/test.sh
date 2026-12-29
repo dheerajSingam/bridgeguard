@@ -18,9 +18,9 @@ fi
     "$root"/src/test/java/io/bridgeguard/artifact/*.java
 "$java" -cp "$classes" io.bridgeguard.artifact.ArtifactResolverTest
 
-if [[ $# == 1 ]]; then
-    "$java" -cp "$classes" io.bridgeguard.artifact.RealArtifactSmoke "$1"
+if [[ $# == 1 || $# == 2 ]]; then
+    "$java" -cp "$classes" io.bridgeguard.artifact.RealArtifactSmoke "$@"
 elif [[ $# != 0 ]]; then
-    echo "Usage: $0 [compiler-built probe artifact]" >&2
+    echo "Usage: $0 [compiler-built probe artifact [expected module]]" >&2
     exit 2
 fi

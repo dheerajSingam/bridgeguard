@@ -1,10 +1,15 @@
-name: Phase 0 feasibility
+name: Real framework compatibility and feasibility
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full_abi:
+        description: Run Kotlin Gradle ABI validation for every authored native matrix case
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -27,12 +32,14 @@ jobs:
         run: python3 -m unittest discover -s fixtures/importer-probe -p 'test_*.py' -v
       - name: Test KMP experiment preparation
         run: python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
+      - name: Test external evaluation preparation and classification
+        run: python3 -m unittest discover -s benchmarks/external-projects -p 'test_*.py' -v
       - name: Test JVM artifact resolution
         run: artifact-resolver/test.sh
 
   kmp-ios:
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
     steps:
@@ -59,14 +66,80 @@ jobs:
           python3 fixtures/importer-probe/analyze.py fixtures/importer-probe/out/ci/baseline/graphs fixtures/importer-probe/out/ci/candidate/graphs
       - name: Build and compare actual Kotlin frameworks
         run: python3 fixtures/feasibility/run.py --output fixtures/feasibility/build/ci
-      - name: Reproduce documented Swift export regressions
+      - name: Build BridgeGuard and locate the downloaded Kotlin/Native compiler
+        id: native
         shell: bash
         run: |
           ./gradlew --no-daemon --console=plain :cli:installDist
           konanc="$(find "${KONAN_DATA_DIR:-$HOME/.konan}" -type f -path '*/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc' -print -quit)"
           test -x "$konanc"
-          python3 benchmarks/real-world/run.py --konanc "$konanc" \
+          echo "BRIDGEGUARD_KONANC=$konanc" >> "$GITHUB_ENV"
+      - name: Reproduce documented Swift export regressions
+        run: |
+          python3 benchmarks/real-world/run.py --konanc "$BRIDGEGUARD_KONANC" \
             --cli cli/build/install/bridgeguard/bin/bridgeguard --output benchmarks/build/ci-real-world --jobs 1
+      - name: Build actual frameworks and measure unchanged Swift consumer patterns
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        run: |
+          result=0
+          python3 benchmarks/hardening/run.py --konanc "$BRIDGEGUARD_KONANC" \
+            --output benchmarks/build/ci-hardening-matrix --jobs 2 || result=$?
+          if [[ "$result" == 1 ]]; then
+            echo 'One or more authored hypotheses differed from measured Swift compiler behavior. See hardening matrix results.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$result" != 0 ]]; then
+            exit "$result"
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          matrix = json.loads(Path('benchmarks/build/ci-hardening-matrix/results.json').read_text())
+          required = ('klib', 'klibAbi', 'framework', 'import', 'digester', 'symbolgraph')
+          for label, build in [('baseline', matrix['baseline'])] + [(row['id'], row['build']) for row in matrix['scenarios']]:
+              for command in required:
+                  assert build.get(command, {}).get('exitCode') == 0, (label, command)
+          for row in matrix['scenarios']:
+              assert row.get('digesterCompare', {}).get('exitCode') == 0, row['id']
+          PY
+      - name: Verify BridgeGuard against measured real framework cases
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        run: |
+          python3 benchmarks/hardening/compare.py --matrix benchmarks/build/ci-hardening-matrix \
+            --cli cli/build/install/bridgeguard/bin/bridgeguard --output benchmarks/build/ci-hardening-replay --jobs 2
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          cases = json.loads(Path('benchmarks/hardening/cases.json').read_text())
+          results = json.loads(Path('benchmarks/build/ci-hardening-replay/results.json').read_text())['scenarios']
+          assert {case['id'] for case in cases} == {case['id'] for case in results}
+          compatible_controls = {'unchanged', 'method-added', 'protocol-extension', 'kotlin-rename-swift-stable'}
+          for case in results:
+              assert case['matchesCompiler']
+              if case['compilerStatus'] == 'BREAKING_USAGE':
+                  assert case['command']['exitCode'] == 1
+              if case['id'] in compatible_controls and case['compilerStatus'] == 'PASSING_USAGE':
+                  assert case['command']['exitCode'] == 0
+          PY
+      - name: Measure Gradle Kotlin ABI validator on authored native cases
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        shell: bash
+        run: |
+          cases=()
+          if [[ '${{ inputs.full_abi }}' != true ]]; then
+            cases=(--case unchanged --case method-added --case method-removed --case ordinary-rename --case objcname-rename --case protocol-required --case return-nonnull-to-nullable)
+          fi
+          python3 benchmarks/hardening/abi.py --gradle ./gradlew --output benchmarks/build/ci-hardening-abi "${cases[@]}"
+      - name: Build and check actual XCFrameworks and cinterop dependency
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        run: |
+          python3 fixtures/hardening-artifacts/build.py --konanc "$BRIDGEGUARD_KONANC" \
+            --source examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt --output benchmarks/build/ci-hardening-artifacts
+          scripts/verify-hardening-artifacts.sh cli/build/install/bridgeguard/bin/bridgeguard \
+            benchmarks/build/ci-hardening-artifacts benchmarks/build/ci-hardening-matrix
+      - name: Measure Objective-C importer overload ambiguity control
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.native.outcome == 'success' }}
+        run: |
+          python3 benchmarks/hardening/objc-overload.py --cli cli/build/install/bridgeguard/bin/bridgeguard \
+            --output benchmarks/build/ci-objc-overload
       - name: Resolve compiler-built XCFramework
         if: ${{ !cancelled() }}
         run: |
@@ -92,4 +165,46 @@ jobs:
             benchmarks/build/ci-real-world/**/*.stdout
             benchmarks/build/ci-real-world/**/*.stderr
             benchmarks/build/ci-real-world/**/bridgeguard.json
+            benchmarks/build/ci-hardening-matrix/results.json
+            benchmarks/build/ci-hardening-matrix/observations.json
+            benchmarks/build/ci-hardening-matrix/**/*.stdout
+            benchmarks/build/ci-hardening-matrix/**/*.stderr
+            benchmarks/build/ci-hardening-matrix/**/Api.kt
+            benchmarks/build/ci-hardening-matrix/**/fixtures/*.swift
+            benchmarks/build/ci-hardening-matrix/**/digest*.json
+            benchmarks/build/ci-hardening-matrix/**/digest-diagnostics.txt
+            benchmarks/build/ci-hardening-matrix/**/graphs/*.json
+            benchmarks/build/ci-hardening-replay/results.json
+            benchmarks/build/ci-hardening-replay/**/bridgeguard.json
+            benchmarks/build/ci-hardening-replay/**/*.stderr
+            benchmarks/build/ci-hardening-abi/results.json
+            benchmarks/build/ci-hardening-abi/**/*.stdout
+            benchmarks/build/ci-hardening-abi/**/*.stderr
+            benchmarks/build/ci-hardening-abi/approved-api/**
+            benchmarks/build/ci-hardening-abi/*.kt
+            benchmarks/build/ci-hardening-artifacts/results.json
+            benchmarks/build/ci-hardening-artifacts/*.stdout
+            benchmarks/build/ci-hardening-artifacts/*.stderr
+            benchmarks/build/ci-hardening-artifacts/verification/*.json
+            benchmarks/build/ci-hardening-artifacts/verification/*.exit
+            benchmarks/build/ci-hardening-artifacts/verification/*.log
+            benchmarks/build/ci-hardening-artifacts/verification/*.stderr
+            benchmarks/build/ci-objc-overload/results.json
+            benchmarks/build/ci-objc-overload/bridgeguard-*.json
+            benchmarks/build/ci-objc-overload/*.stderr
+            benchmarks/build/ci-objc-overload/digester-diagnostics.txt
+          if-no-files-found: warn
+      - name: Upload generated native framework artifacts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: hardening-native-frameworks
+          path: |
+            benchmarks/build/ci-hardening-matrix/**/Shared.framework/**
+            benchmarks/build/ci-hardening-matrix/**/*.klib
+            benchmarks/build/ci-hardening-artifacts/static/Shared.xcframework/**
+            benchmarks/build/ci-hardening-artifacts/dynamic/Shared.xcframework/**
+            benchmarks/build/ci-hardening-artifacts/dependent/Shared.framework/**
+            benchmarks/build/ci-hardening-artifacts/dependencies/DependencyKit.framework/**
+          retention-days: 14
           if-no-files-found: warn

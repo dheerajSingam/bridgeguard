@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual live BridgeGuard checks against the genuine Kotlin/Native framework matrix and one independently measured Swift fixture per case. Phase 1 source build before Phase 2 contract diagnostic changes.",
+  "cliVersion": "BridgeGuard 0.1.0 (development build, not published artifact)",
+  "cliJarSha256": "cb17e911baf1ae2b8bc26092f8c1fa97840e6d202ec27d0a7249e96bb36fde40",
+  "summary": {
+    "caseCount": 25,
+    "compilerContractAgreements": 23,
+    "structuralStatuses": {
+      "BREAKING": 12,
+      "POTENTIAL_BREAKING": 9,
+      "INCONCLUSIVE": 4
+    },
+    "contractStatuses": {
+      "CONFIRMED_INCOMPATIBILITY": 17,
+      "PASSED": 6,
+      "INCONCLUSIVE": 2
+    },
+    "exitCodes": {
+      "1": 19,
+      "0": 4,
+      "3": 2
+    },
+    "minSeconds": 50.536,
+    "maxSeconds": 64.383
+  },
+  "scenarios": [
+    {
+      "id": "class-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG008",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 58.411,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:23: error: cannot find type 'Obsolete' in scope\n2 | import Shared\n3 | \n4 | func usage() { let _: Obsolete = Obsolete(value: \"old\") }\n  |                       `- error: cannot find type 'Obsolete' in scope\n5 | \n"
+    },
+    {
+      "id": "class-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG008",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 51.498,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:23: error: cannot find type 'Obsolete' in scope\n2 | import Shared\n3 | \n4 | func usage() { let _: Obsolete = Obsolete(value: \"old\") }\n  |                       `- error: cannot find type 'Obsolete' in scope\n5 | \n"
+    },
+    {
+      "id": "collection-element-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 58.412,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:60: error: cannot assign value of type '[Record]' to type '[String]'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: [String] = service.collection() }\n  |                                                            |- error: cannot assign value of type '[Record]' to type '[String]'\n  |                                                            `- note: arguments to generic parameter 'Element' ('Record' and 'String') are expected to be equal\n5 | \n"
+    },
+    {
+      "id": "generic-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 50.848,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:65: error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: Box<NSString> = service.boxed() }\n  |                                                                 `- error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'\n5 | \n\n/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/hardening-matrix/generic-type/Shared.framework/Headers/Shared.h:147:22: note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal\n145 | __attribute__((objc_subclassing_restricted))\n146 | __attribute__((swift_name(\"Box\")))\n147 | @interface SharedBox<T> : SharedBase\n    |                      `- note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal\n148 | - (instancetype)initWithValue:(T)value __attribute__((swift_name(\"init(value:)\"))) __attribute__((objc_designated_initializer));\n149 | @property (readonly) T value __attribute__((swift_name(\"value\")));\n"
+    },
+    {
+      "id": "kotlin-rename-swift-stable",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "rules": [],
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "elapsedSeconds": 51.664,
+      "acceptedUnchangedObservations": true,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": ""
+    },
+    {
+      "id": "method-added",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "elapsedSeconds": 50.846,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": true,
+      "candidateCompilerDiagnostic": ""
+    },
+    {
+      "id": "method-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 50.537,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'removeMe'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.removeMe() }\n  |                                                          `- error: value of type 'Service' has no member 'removeMe'\n5 | \n"
+    },
+    {
+      "id": "objcname-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "INCONCLUSIVE",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING",
+          "message": "Exported name changed for the same stable identity"
+        }
+      ],
+      "matchesCompiler": false,
+      "exitCode": 1,
+      "elapsedSeconds": 50.536,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:58: error: 'explicit()' has been renamed to 'revised()'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.explicit() }\n  |                                                          `- error: 'explicit()' has been renamed to 'revised()'\n5 | \n\nShared.Service.explicit:3:13: note: 'explicit()' was obsoleted in Swift 3\n1 | class Service {\n2 | @available(swift, obsoleted: 3, renamed: \"revised()\")\n3 |   open func explicit() -> String}\n  |             `- note: 'explicit()' was obsoleted in Swift 3\n4 | \n"
+    },
+    {
+      "id": "ordinary-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 55.326,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'read'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.read() }\n  |                                                          `- error: value of type 'Service' has no member 'read'\n5 | \n"
+    },
+    {
+      "id": "overload-added",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "typed-argument",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG010",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Additional overload may affect resolution of existing calls"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 55.336,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/typed-argument.swift:4:72: error: cannot convert value of type 'String' to expected argument type 'KotlinInt'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.choose(value: \"one\") }\n  |                                                                        `- error: cannot convert value of type 'String' to expected argument type 'KotlinInt'\n5 | \n"
+    },
+    {
+      "id": "overload-explicit-name",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "nil-argument",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG010",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Additional overload may affect resolution of existing calls"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 3,
+      "elapsedSeconds": 63.22,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": ""
+    },
+    {
+      "id": "parameter-nonnull-to-nullable",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "non-null-argument",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 3,
+      "elapsedSeconds": 55.333,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": ""
+    },
+    {
+      "id": "parameter-nullable-to-nonnull",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "nil-argument",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "INCONCLUSIVE",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "BREAKING",
+          "message": "Parameter 1 type nullability changed. Existing calls passing nil or an optional value no longer compile"
+        }
+      ],
+      "matchesCompiler": false,
+      "exitCode": 1,
+      "elapsedSeconds": 61.621,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/nil-argument.swift:4:83: error: 'nil' is not compatible with expected argument type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.nullableParameter(value: nil) }\n  |                                                                                   `- error: 'nil' is not compatible with expected argument type 'String'\n5 | \n"
+    },
+    {
+      "id": "parameter-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 61.476,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:79: error: cannot convert value of type 'String' to expected argument type 'Int32'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.parameterType(value: \"one\") }\n  |                                                                               `- error: cannot convert value of type 'String' to expected argument type 'Int32'\n5 | \n"
+    },
+    {
+      "id": "property-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 61.46,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:42: error: value of type 'Service' has no member 'enabled'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { service.enabled = false; let _: Bool = service.enabled }\n  |                                          `- error: value of type 'Service' has no member 'enabled'\n5 | \n\n<CONTRACT>/fixtures/usage.swift:4:81: error: value of type 'Service' has no member 'enabled'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { service.enabled = false; let _: Bool = service.enabled }\n  |                                                                                 `- error: value of type 'Service' has no member 'enabled'\n5 | \n"
+    },
+    {
+      "id": "property-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 64.383,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'label'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.label }\n  |                                                          `- error: value of type 'Service' has no member 'label'\n5 | \n"
+    },
+    {
+      "id": "property-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Property type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 52.125,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:58: error: cannot convert value of type 'Int32' to specified type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.label }\n  |                                                          `- error: cannot convert value of type 'Int32' to specified type 'String'\n5 | \n"
+    },
+    {
+      "id": "protocol-default",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "conformer",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG007",
+          "severity": "BREAKING",
+          "message": "New required protocol member"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 52.283,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/conformer.swift:4:7: error: type 'Client' does not conform to protocol 'Repository'\n2 | import Shared\n3 | \n4 | class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }\n  |       |- error: type 'Client' does not conform to protocol 'Repository'\n  |       `- note: add stubs for conformance\n5 | \n\nShared.Repository.put:2:6: note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n1 | protocol Repository {\n2 | func put(record: Record)}\n  |      `- note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n3 | \n"
+    },
+    {
+      "id": "protocol-extension",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "conformer",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "elapsedSeconds": 52.03,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": true,
+      "candidateCompilerDiagnostic": ""
+    },
+    {
+      "id": "protocol-required",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "conformer",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG007",
+          "severity": "BREAKING",
+          "message": "New required protocol member"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 51.872,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/conformer.swift:4:7: error: type 'Client' does not conform to protocol 'Repository'\n2 | import Shared\n3 | \n4 | class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }\n  |       |- error: type 'Client' does not conform to protocol 'Repository'\n  |       `- note: add stubs for conformance\n5 | \n\nShared.Repository.put:2:6: note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n1 | protocol Repository {\n2 | func put(record: Record)}\n  |      `- note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n3 | \n"
+    },
+    {
+      "id": "protocol-requirement-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "caller",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 51.798,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/caller.swift:4:67: error: value of type 'any Repository' has no member 'find'\n2 | import Shared\n3 | \n4 | func usage(_ repository: Repository) { let _: Record = repository.find(id: \"one\") }\n  |                                                                   `- error: value of type 'any Repository' has no member 'find'\n5 | \n"
+    },
+    {
+      "id": "return-nonnull-to-nullable",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "direct-member",
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "BREAKING",
+          "message": "Return type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 51.866,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/direct-member.swift:4:72: error: value of optional type 'Record?' must be unwrapped to refer to member 'name' of wrapped base type 'Record'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.nonNullResult().name }\n  |                                                                        |- error: value of optional type 'Record?' must be unwrapped to refer to member 'name' of wrapped base type 'Record'\n  |                                                                        |- note: chain the optional using '?' to access member 'name' only for non-'nil' base values\n  |                                                                        `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'\n5 | \n"
+    },
+    {
+      "id": "return-nullable-to-nonnull",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "optional-chaining",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type nullability changed. Direct reads can use the non-optional result; optional binding and other optional-specific usages may no longer compile"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 51.633,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/optional-chaining.swift:4:75: error: cannot use optional chaining on non-optional value of type 'Record'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String? = service.nullableResult()?.name }\n  |                                                                           `- error: cannot use optional chaining on non-optional value of type 'Record'\n5 | \n"
+    },
+    {
+      "id": "return-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": null,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "elapsedSeconds": 64.148,
+      "acceptedUnchangedObservations": false,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:58: error: cannot convert value of type 'Int32' to specified type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.returnType() }\n  |                                                          `- error: cannot convert value of type 'Int32' to specified type 'String'\n5 | \n"
+    },
+    {
+      "id": "unchanged",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "usage",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "rules": [],
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "elapsedSeconds": 63.895,
+      "acceptedUnchangedObservations": true,
+      "acceptedConfirmedAdditions": false,
+      "candidateCompilerDiagnostic": ""
+    }
+  ],
+  "targetedRechecks": {
+    "cliVersion": "BridgeGuard 0.2.0-dev",
+    "cliJarSha256": "b27f8f476b8e99dd971af2917da85f98b20d943f56ea2a9f0f4cf4acce610835",
+    "scope": "Retest only the two unsupported Swift diagnostics after updating consumer runner diagnostic attribution",
+    "scenarios": [
+      {
+        "id": "objcname-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "extractionError": null,
+        "rules": [
+          {
+            "id": "BG002",
+            "severity": "BREAKING",
+            "message": "Exported name changed for the same stable identity"
+          }
+        ],
+        "matchesCompiler": true,
+        "exitCode": 1,
+        "elapsedSeconds": 62.695,
+        "acceptedUnchangedObservations": false,
+        "acceptedConfirmedAdditions": false,
+        "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/usage.swift:4:58: error: 'explicit()' has been renamed to 'revised()'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.explicit() }\n  |                                                          `- error: 'explicit()' has been renamed to 'revised()'\n5 | \n\nShared.Service.explicit:3:13: note: 'explicit()' was obsoleted in Swift 3\n1 | class Service {\n2 | @available(swift, obsoleted: 3, renamed: \"revised()\")\n3 |   open func explicit() -> String}\n  |             `- note: 'explicit()' was obsoleted in Swift 3\n4 | \n"
+      },
+      {
+        "id": "parameter-nullable-to-nonnull",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "nil-argument",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "extractionError": null,
+        "rules": [
+          {
+            "id": "BG005",
+            "severity": "BREAKING",
+            "message": "Parameter 1 type nullability changed. Existing calls passing nil or an optional value no longer compile"
+          }
+        ],
+        "matchesCompiler": true,
+        "exitCode": 1,
+        "elapsedSeconds": 62.985,
+        "acceptedUnchangedObservations": false,
+        "acceptedConfirmedAdditions": false,
+        "candidateCompilerDiagnostic": "<CONTRACT>/fixtures/nil-argument.swift:4:83: error: 'nil' is not compatible with expected argument type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.nullableParameter(value: nil) }\n  |                                                                                   `- error: 'nil' is not compatible with expected argument type 'String'\n5 | \n"
+      }
+    ]
+  }
+}

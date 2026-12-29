@@ -3,9 +3,12 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d "${TMPDIR:-/tmp}/bridgeguard-cli.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
-cli="$root/bridgeguard"
+cli="${BRIDGEGUARD_CLI:-$root/bridgeguard}"
 probe="$root/fixtures/importer-probe"
-"$root/cli/build.sh"
+if [[ -z "${BRIDGEGUARD_CLI:-}" ]]; then
+    "$root/cli/build.sh"
+fi
+test -x "$cli"
 "$cli" --version
 "$cli" --help > "$work/help.txt"
 for variant in baseline candidate; do

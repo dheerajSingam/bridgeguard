@@ -9,6 +9,14 @@ on:
         type: choice
         options: [macos-26, macos-15]
         default: macos-26
+      extended_usage:
+        description: Compile additional unchanged Swift usage patterns for the selected release pairs
+        type: boolean
+        default: true
+      include_large_library:
+        description: Include experimental Ktor client-core framework export
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -36,12 +44,14 @@ jobs:
           xcrun --sdk iphonesimulator --show-sdk-path
       - name: Build BridgeGuard
         run: ./gradlew --no-daemon --console=plain :cli:installDist
-      - name: Build and check all five published external Kotlin libraries
+      - name: Build and check selected published external Kotlin libraries
         run: |
           result=0
+          args=(--include-regressions --output benchmarks/external-projects/build/ci)
+          if [[ '${{ inputs.extended_usage }}' == true ]]; then args+=(--extended-usage); fi
+          if [[ '${{ inputs.include_large_library }}' == true ]]; then args+=(--include-large-library); fi
           python3 benchmarks/external-projects/run.py \
-            --gradle ./gradlew --cli cli/build/install/bridgeguard/bin/bridgeguard \
-            --include-regressions --output benchmarks/external-projects/build/ci || result=$?
+            --gradle ./gradlew --cli cli/build/install/bridgeguard/bin/bridgeguard "${args[@]}" || result=$?
           # A hypothesis mismatch is a measured research result; an unobserved or disagreeing compiler case fails.
           if [[ "$result" == 1 ]]; then
             echo 'A predeclared usage hypothesis differed from the independently verified compiler result.' >> "$GITHUB_STEP_SUMMARY"
@@ -57,4 +67,5 @@ jobs:
             benchmarks/external-projects/build/ci/**/*.stdout
             benchmarks/external-projects/build/ci/**/*.stderr
             benchmarks/external-projects/build/ci/**/*report.json
+            benchmarks/external-projects/build/ci/**/extended-usage/**/*.swift
           if-no-files-found: warn

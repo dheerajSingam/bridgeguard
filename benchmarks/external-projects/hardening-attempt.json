@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fresh external KMP hardening attempt using the available local Gradle distribution and cache; no external framework was built or checked",
+  "host": "Darwin arm64",
+  "toolchain": {
+    "kotlin": "2.3.21",
+    "target": "ios-simulator-arm64",
+    "xcode": "Xcode 26.3\nBuild version 17C529",
+    "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+    "gradle": "------------------------------------------------------------\nGradle 8.14.3\n------------------------------------------------------------\n\nBuild time:    2025-07-04 13:15:44 UTC\nRevision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db\n\nKotlin:        2.0.21\nGroovy:        3.0.24\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.5 (JetBrains s.r.o. 21.0.5+8-b631.30)\nDaemon JVM:    /Applications/PyCharm.app/Contents/jbr/Contents/Home (no JDK specified, using current Java home)\nOS:            Mac OS X 15.7.9 aarch64",
+    "bridgeguard": "BridgeGuard 0.2.0-dev",
+    "cliJarSha256": "b27f8f476b8e99dd971af2917da85f98b20d943f56ea2a9f0f4cf4acce610835"
+  },
+  "invocation": {
+    "env": {
+      "JAVA_HOME": "/Applications/PyCharm.app/Contents/jbr/Contents/Home",
+      "GRADLE_USER_HOME": "<LOCAL_TOOLCHAIN_CACHE>/.gradle-local",
+      "KONAN_DATA_DIR": "<LOCAL_TOOLCHAIN_CACHE>/.konan-local"
+    },
+    "command": [
+      "python3",
+      "benchmarks/external-projects/run.py",
+      "--gradle",
+      "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+      "--cli",
+      "<CHECKOUT>/build/hardening-cli-phase2/bridgeguard",
+      "--include-regressions",
+      "--include-large-library",
+      "--extended-usage",
+      "--output",
+      "<CHECKOUT>/build/hardening-external-attempt",
+      "--timeout",
+      "60"
+    ],
+    "exitCode": 2
+  },
+  "summary": {
+    "caseCount": 7,
+    "observedCases": 0,
+    "observedExternalProjects": 0,
+    "inconclusiveCases": 7,
+    "hypothesisMismatches": 0,
+    "extendedUsagePlanned": 12,
+    "extendedUsageObserved": 0,
+    "extendedUsageInconclusive": 12,
+    "extendedCaseAggregatesInconclusive": 7
+  },
+  "commonBuildError": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.",
+  "networkProbes": [
+    {
+      "command": [
+        "curl",
+        "-IL",
+        "--connect-timeout",
+        "5",
+        "--max-time",
+        "10",
+        "https://repo.maven.apache.org/maven2/io/ktor/ktor-client-core/3.1.3/ktor-client-core-3.1.3.module"
+      ],
+      "exitCode": 6,
+      "error": "Could not resolve host: repo.maven.apache.org"
+    },
+    {
+      "command": [
+        "curl",
+        "-IL",
+        "--connect-timeout",
+        "5",
+        "--max-time",
+        "10",
+        "https://plugins.gradle.org/m2/"
+      ],
+      "exitCode": 6,
+      "error": "Could not resolve host: plugins.gradle.org"
+    }
+  ],
+  "cases": [
+    {
+      "id": "datetime-day-rename",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-datetime",
+      "baseline": "0.6.2",
+      "candidate": "0.7.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.408,
+          "frameworkPresent": false
+        },
+        "candidate": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.406,
+          "frameworkPresent": false
+        }
+      },
+      "plannedAdditionalPatterns": 2
+    },
+    {
+      "id": "serialization-patch",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "baseline": "1.8.0",
+      "candidate": "1.8.1",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.402,
+          "frameworkPresent": false
+        },
+        "candidate": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.396,
+          "frameworkPresent": false
+        }
+      },
+      "plannedAdditionalPatterns": 2
+    },
+    {
+      "id": "okio-patch",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.9.0",
+      "candidate": "3.9.1",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.405,
+          "frameworkPresent": false
+        },
+        "candidate": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.408,
+          "frameworkPresent": false
+        }
+      },
+      "plannedAdditionalPatterns": 2
+    },
+    {
+      "id": "kermit-patch",
+      "coordinate": "co.touchlab:kermit",
+      "baseline": "2.0.4",
+      "candidate": "2.0.6",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.408,
+          "frameworkPresent": false
+        },
+        "candidate": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.404,
+          "frameworkPresent": false
+        }
+      },
+      "plannedAdditionalPatterns": 1
+    },
+    {
+      "id": "koin-minor",
+      "coordinate": "io.insert-koin:koin-core",
+      "baseline": "4.0.0",
+      "candidate": "4.1.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.404,
+          "frameworkPresent": false
+        },
+        "candidate": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.456,
+          "frameworkPresent": false
+        }
+      },
+      "plannedAdditionalPatterns": 1
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.17.0",
+      "candidate": "3.18.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.405,
+          "frameworkPresent": false
+        },
+        "candidate": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.405,
+          "frameworkPresent": false
+        }
+      },
+      "plannedAdditionalPatterns": 2
+    },
+    {
+      "id": "ktor-client-patch",
+      "coordinate": "io.ktor:ktor-client-core",
+      "baseline": "3.1.2",
+      "candidate": "3.1.3",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.403,
+          "frameworkPresent": false
+        },
+        "candidate": {
+          "command": [
+            "<LOCAL_TOOLCHAIN_CACHE>/gradle-8.14.3/bin/gradle",
+            "--no-daemon",
+            "--console=plain",
+            "linkReleaseFrameworkIosSimulatorArm64"
+          ],
+          "exitCode": 1,
+          "elapsedSeconds": 0.399,
+          "frameworkPresent": false
+        }
+      },
+      "plannedAdditionalPatterns": 2
+    }
+  ],
+  "authoredRunnerSmoke": {
+    "scope": "Separate controlled check of expanded usage runner against actual locally authored KMP frameworks created from benchmarks/hardening/Baseline.kt and method-removed candidate, exported as ExternalProbe; no third-party library evaluation",
+    "probes": [
+      {
+        "id": "known-pass",
+        "usage": "_ = value.returnType()",
+        "baseline": "PASSED",
+        "candidate": "PASSED",
+        "observation": "OBSERVED"
+      },
+      {
+        "id": "known-removal",
+        "usage": "_ = value.removeMe()",
+        "baseline": "PASSED",
+        "candidate": "FAILED",
+        "observation": "OBSERVED"
+      },
+      {
+        "id": "invalid-baseline",
+        "usage": "_ = value.missingFunction()",
+        "baseline": "FAILED",
+        "candidate": "FAILED",
+        "observation": "INCONCLUSIVE"
+      }
+    ],
+    "aggregate": {
+      "exitCode": 1,
+      "elapsedSeconds": 46.173,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesIndependentCompiler": true,
+      "observation": "INCONCLUSIVE"
+    }
+  }
+}

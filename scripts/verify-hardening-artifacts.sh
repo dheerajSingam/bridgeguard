@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Qualify compiler-produced XCFrameworks and external dependencies with the selected CLI.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cli="${1:?Usage: verify-hardening-artifacts.sh CLI ARTIFACT_OUTPUT MATRIX_OUTPUT}"
+cli="$(cd "$(dirname "$cli")" && pwd)/$(basename "$cli")"
+artifacts="$(cd "${2:?Missing artifact output directory}" && pwd)"
+matrix="$(cd "${3:?Missing matrix output directory}" && pwd)"
+reports="$artifacts/verification"
+mkdir "$reports"
+
+for mode in static dynamic; do
+    "$root/artifact-resolver/test.sh" "$artifacts/$mode/Shared.xcframework" Shared > "$reports/$mode-resolver.log"
+    grep -F 'ios-arm64-simulator' "$reports/$mode-resolver.log"
+    grep -F 'XCFRAMEWORK_METADATA' "$reports/$mode-resolver.log"
+done
+
+xcodebuild -create-xcframework -framework "$matrix/baseline/Shared.framework" \
+    -output "$reports/baseline.xcframework" > "$reports/baseline-xcframework.log" 2>&1
+xcodebuild -create-xcframework -framework "$matrix/method-removed/Shared.framework" \
+    -output "$reports/removed.xcframework" > "$reports/removed-xcframework.log" 2>&1
+xcodebuild -create-xcframework -framework "$artifacts/device/static/Shared.framework" \
+    -output "$reports/device-only.xcframework" > "$reports/device-xcframework.log" 2>&1
+
+check() {
+    local label="$1" expected="$2" result=0
+    shift 2
+    "$cli" check "$@" --format json --report "$reports/$label.json" \
+        > "$reports/$label.stdout" 2> "$reports/$label.stderr" || result=$?
+    printf '%s\n' "$result" > "$reports/$label.exit"
+    printf '%s exit=%s (expected %s)\n' "$label" "$result" "$expected"
+    test "$result" = "$expected"
+}
+
+check static-to-dynamic 0 --old "$artifacts/static/Shared.xcframework" \
+    --new "$artifacts/dynamic/Shared.xcframework" --fixtures "$root/examples/kmp/swift-contract-tests"
+check removed-version 1 --old "$reports/baseline.xcframework" --new "$reports/removed.xcframework" \
+    --fixtures "$matrix/method-removed/fixtures"
+check missing-slice 1 --old "$artifacts/static/Shared.xcframework" --new "$reports/device-only.xcframework"
+
+dependency="$artifacts/dependencies/DependencyKit.framework"
+dependent="$artifacts/dependent/Shared.framework"
+fixtures="$artifacts/dependent/fixtures"
+check configured-dependency 0 --old "$dependent" --new "$dependent" --fixtures "$fixtures" \
+    --old-dependency-artifact "$dependency" --new-dependency-artifact "$dependency"
+check missing-dependency 2 --old "$dependent" --new "$dependent" --fixtures "$fixtures" \
+    --old-dependency-artifact "$dependency"
+
+# A malformed metadata copy must fail resolution before any verdict is issued.
+mkdir "$reports/malformed.xcframework"
+printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict/></plist>' \
+    > "$reports/malformed.xcframework/Info.plist"
+check malformed-metadata 2 --old "$artifacts/static/Shared.xcframework" --new "$reports/malformed.xcframework"
+test ! -f "$reports/malformed-metadata.json"
+
+python3 - "$reports" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+def report(name):
+    return json.loads((root / (name + '.json')).read_text())
+for name in ('static-to-dynamic', 'configured-dependency'):
+    data = report(name)
+    assert data['acceptedUnchangedObservations'] or data['structuralStatus'] == 'COMPATIBLE'
+    assert data['contracts']['status'] == 'PASSED'
+removed = report('removed-version')
+assert removed['overallStatus'] == 'BREAKING'
+assert removed['contracts']['status'] == 'CONFIRMED_INCOMPATIBILITY'
+assert removed['contracts']['baselineCompile']['exitCode'] == 0
+assert removed['contracts']['candidateCompile']['exitCode'] == 1
+assert any(f['ruleId'] == 'BG001' and f['severity'] == 'BREAKING' for f in removed['findings'])
+assert any(f['ruleId'] == 'BG014' and f['severity'] == 'BREAKING' for f in report('missing-slice')['findings'])
+missing = report('missing-dependency')
+assert missing['overallStatus'] == 'EXECUTION_ERROR'
+assert missing['contracts']['status'] in ('MISSING_DEPENDENCIES', 'MODULE_IMPORT_FAILED')
+assert 'DependencyKit' in json.dumps(missing['contracts'])
+assert 'AvailableLibraries' in (root / 'malformed-metadata.stderr').read_text()
+PY
+printf 'PASS actual XCFramework slices, linkage modes, removal and external dependency verification\n'
