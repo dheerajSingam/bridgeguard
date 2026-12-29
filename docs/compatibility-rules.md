@@ -1,9 +1,38 @@
-# Compatibility rules (development)
+# Compatibility rules
 
-The core recognizes BG001–BG015 as documented in [the core module](../core/README.md). Rules operate on normalized snapshots. A precise matching identifier establishes identity; absent declaration findings require established completeness for that kind. Unknown fields and coverage limitations result in an inconclusive report where appropriate. The core accepts authoritative abstract snapshots for unit tests. The current Swift symbol graph extractor conservatively leaves `completeKinds` empty until actual KMP coverage is measured.
+The [core module](../core/README.md) lists rules BG001–BG015. The development behavior described here applies to `0.2.0-dev`. [Published 0.1.0](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) uses provisional symbol graph inventories and classifies known nullability changes as potential breaking.
 
-Confirmed consumer failures are reported independently of structural findings. If a baseline fixture fails, BridgeGuard cannot establish a new regression. If an imported module or dependency is missing, the result reports dependency or execution failure. Only attributable source API diagnostics after a passing baseline and candidate import confirm an incompatibility.
+## Evidence and verdicts
 
-The CLI accepts exact, nonempty normalized observations by default when any requested consumer contracts pass. This execution-policy decision leaves the structural classification and coverage warnings intact. Use strict coverage to require complete structural evidence.
+The comparison operates on normalized snapshots. An exact precise identity permits field comparisons. For declarations that disappear, the candidate's relevant inventory must be corroborated before the engine confirms removal. An addition needs corroborated baseline coverage or a newly established owning declaration. Otherwise the finding remains `UNKNOWN`. Ordinary compatible additions use BG015. Overload additions and new enum cases are potential breaks, while required additions to existing exported protocols are breaking when the requirement and prior inventory are established.
 
-See the [CLI reference](cli-reference.md) for meanings and exit codes. The current release scope is under validation.
+An exported name change on the same stable identity is BG002. A rename with changed identity is reported as removal/addition with the relevant coverage. If an added declaration exposes the same observed Swift signature in the same observed owner context as an absent one, the engine retains uncertainty and recommends compiler verification. This avoids classifying a Kotlin source rename as a Swift source break when the imported API remains equivalent.
+
+### Type and nullability changes
+
+Type spelling, generic parameter and collection element changes remain `POTENTIAL_BREAKING` unless a stronger rule applies. A known change in outer nullability with the same type spelling is classified directionally.
+
+| Change | Structural severity | Rationale |
+| --- | --- | --- |
+| Non-null return/read becomes nullable | BREAKING | Existing consumers expecting a non-optional value require unwrapping. |
+| Nullable return/read becomes non-null | POTENTIAL_BREAKING | Direct reads can use the non-optional value, while existing optional chaining, optional binding or other optional-specific usage may fail. |
+| Nullable argument becomes non-null | BREAKING | Existing calls with `nil` or optional values can fail. |
+| Non-null argument becomes nullable | POTENTIAL_BREAKING | Existing direct non-null arguments remain valid, while function references, overrides and overload resolution may change. |
+| Nullable writable property becomes non-null | BREAKING | Existing assignments of `nil` or optional values can fail. |
+| Required protocol signature changes nullability | BREAKING | Existing conformers may fail to satisfy the changed requirement. |
+| Different underlying type plus changed nullability | POTENTIAL_BREAKING | Swift type equivalence and conversion still require evidence. |
+| Unknown outer optionality | UNKNOWN | The extractor lacks the evidence for a directional verdict. |
+
+A method with a default Kotlin body may still appear as a required Swift protocol member. The [measured matrix](../benchmarks/hardening/README.md) includes unchanged Swift conformers, direct callers, optional chaining and overload calls. A compatible protocol extension and an optional requirement are governed by their actually exported declaration and coverage. General availability of usable Swift default implementations remains outside the supported structural model.
+
+## Consumer contracts
+
+A passing baseline, successful candidate module import and an attributable source API diagnostic from the same unchanged Swift fixture establish a confirmed compiler-backed incompatibility. Type changes and overload issues can therefore produce a confirmed overall break with a potential structural finding. A failing baseline or an unavailable historical framework leaves regression attribution inconclusive. Missing dependencies, invalid configurations and compiler execution failures are reported separately and preserve diagnostics. Successful contracts establish source type-checking for the provided usages.
+
+## Policy and migration
+
+Structural and contract verdicts remain visible in the report. A confirmed break always fails. Default observed coverage can allow identical nonempty normalized observations or corroborated BG015 additions when all previous observations and extraction metadata are preserved and any configured contracts pass. This policy retains the inconclusive structural verdict and coverage warnings where coverage is incomplete. Strict coverage keeps such comparisons inconclusive and returns exit 3.
+
+A changed or missing relevant compiler, SDK, Xcode, deployment target, extraction mechanism or parser provenance can make identity and signature comparison unreliable. Re-extract the exact historical artifact with the intended candidate toolchain where possible, inspect the differences and explicitly approve a migrated baseline. Preserve the prior baseline for review. A missing historical artifact limits what can be confirmed about regression origin.
+
+See the [CLI reference](cli-reference.md), [extractor design](extractor-design.md) and [supported platforms](supported-platforms.md) for configuration and scope.

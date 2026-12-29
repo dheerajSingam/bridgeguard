@@ -1,21 +1,65 @@
 # Getting started
 
-BridgeGuard's CLI requires a JDK 17 or newer. For live iOS artifact extraction, use macOS with Xcode and its iOS simulator SDK configured.
+BridgeGuard helps maintainers of Kotlin Multiplatform libraries identify Swift-facing API regressions before releasing an Apple framework. Use it alongside Kotlin ABI validation and unchanged Swift consumer fixtures.
 
-## Install the release
+## 1. Try the published CLI
 
-Download `bridgeguard-0.1.0.zip` and `SHA256SUMS` from the [GitHub release](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0). In the download directory:
+Use JDK 17 or newer. Follow the [README quick start](../README.md#quick-start) for the released `0.1.0` CLI and a compiler-derived sample. You can compare the snapshots on Linux or macOS without Xcode. The sample demonstrates a real Swift-facing rename that passed Kotlin ABI checking and returns BridgeGuard exit 1. The released CLI archive passed clean-install CI on JDK 17, and the historical [public quick-start workflow](https://github.com/dheerajSingam/bridgeguard/actions/runs/52276820412) successfully exercised installation from published assets.
+
+To extract your own frameworks, use an Apple silicon Mac with Xcode and the ARM64 iOS simulator SDK. Check your environment:
 
 ```sh
-shasum -a 256 -c SHA256SUMS
-unzip bridgeguard-0.1.0.zip
-export PATH="$PWD/bridgeguard-0.1.0/bin:$PATH"
 bridgeguard --version
+bridgeguard doctor
 ```
 
-The published distribution passed clean-install CI using JDK 17.
+## 2. Compare two frameworks
 
-## Install from source
+Build your previously approved and candidate framework using equivalent compiler settings and keep them in separate directories. Supply existing Swift usage fixtures that should continue to compile.
+
+```sh
+bridgeguard check --old approved/Shared.xcframework --new candidate/Shared.xcframework \
+  --fixtures swift-contract-tests --format json --report compatibility.json
+```
+
+The report includes structural findings, coverage limitations and actual compiler diagnostics. A fixture that fails against the baseline cannot verify a newly introduced break.
+
+## 3. Approve a structural snapshot
+
+```sh
+bridgeguard snapshot --framework approved/Shared.xcframework --output api/baseline.json
+bridgeguard snapshot --framework candidate/Shared.xcframework --output candidate.json
+bridgeguard compare --baseline api/baseline.json --candidate candidate.json
+```
+
+Review and commit `api/baseline.json` for the approved release. Preserve the exact approved framework if you intend to verify unchanged consumer code in future checks. When toolchain provenance differs, re-extract the approved historical artifact with the current Apple toolchain to a separate file, review imported API changes, and explicitly approve the migrated reference. A Kotlin compiler upgrade may require rebuilding the approved release's source with the intended Kotlin compiler version. The [migration steps](troubleshooting.md#toolchain-or-extraction-provenance-mismatch) explain how to preserve the existing reference during review.
+
+## 4. Integrate Gradle
+
+Install the approved [0.1.0 Gradle Plugin Portal release](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0) in the project producing your KMP framework:
+
+```kotlin
+plugins {
+    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
+}
+
+bridgeGuard {
+    moduleName.set("Shared")
+    baseline.set(layout.projectDirectory.file("api/baseline.json"))
+}
+```
+
+Run `./gradlew bridgeGuardUpdateBaseline` once for the approved release, review its output, and then run `./gradlew bridgeGuardCheck` on the candidate in CI. In 0.1.0, configure `consumerFixtures` and `baselineFramework` and additionally run `bridgeGuardConsumerCheck`. The development checkout adds integrated contracts to the main check. The [version-specific Gradle guide](gradle-plugin.md) includes the complete KMP configuration.
+
+## 5. Interpret results
+
+Exit 0 means compatible within established evidence or an observed-coverage allowance. Exit 1 means a confirmed break, 2 means execution/configuration failure, and 3 means potential or inconclusive analysis. Review the status and coverage flags before approving a baseline. The observed default permits identical nonempty observations with matching provenance; development builds also permit verified compatible additions with previous observations preserved. `--coverage strict` requires complete structural evidence.
+
+The maintainer reports that the Portal approved the public submission. Clean download verification remains an open release check. The [public installation sample](../examples/public-kmp/README.md) provides a reproducible test.
+
+## Development CLI from source
+
+Contributors can install the CLI built from the current checkout.
 
 ```sh
 ./gradlew :cli:installDist
@@ -23,33 +67,6 @@ export PATH="$PWD/cli/build/install/bridgeguard/bin:$PATH"
 bridgeguard --version
 ```
 
-## Use the local package
+The version in this checkout is `0.2.0-dev`. To build the local development distribution without a Gradle daemon, use the extracted Gradle 8.14.3 compiler libraries and a JDK to run `scripts/package-dev.sh`. Its archive and checksum are written to `dist/bridgeguard-0.2.0-dev.zip` and `dist/bridgeguard-0.2.0-dev.zip.sha256`. Configure `BRIDGEGUARD_GRADLE_LIB` if the distribution is outside the default `gradle-8.14.3/lib` path. The development archive is distinct from the published v0.1.0 release.
 
-Use the locally prepared `dist/bridgeguard-0.1.0.zip` (the archive was extracted and verified with a real comparison). The archive is generated locally; it is not checked into the repository. To rebuild and unpack:
-
-```sh
-./scripts/package-dev.sh
-unzip dist/bridgeguard-0.1.0.zip -d /tmp/bridgeguard-release
-/tmp/bridgeguard-release/bridgeguard-0.1.0/bin/bridgeguard --help
-```
-
-Set `JAVA_HOME` if `java` is unavailable on PATH. The archive contains the CLI and its pinned JVM dependencies. It does not install Xcode or Gradle.
-
-## Save and compare an API
-
-```sh
-bridgeguard snapshot --framework path/to/Shared.framework --output api-baseline.json
-bridgeguard snapshot --framework path/to/new/Shared.framework --output api-candidate.json
-bridgeguard compare --baseline api-baseline.json --candidate api-candidate.json
-```
-
-The candidate CLI reports `BREAKING`, `POTENTIAL_BREAKING`, `COMPATIBLE`, or `INCONCLUSIVE` structural status. Extractor coverage is currently provisional, so no observed differences may still produce an inconclusive result.
-
-Use the same Swift source against both versions to corroborate usage-specific problems:
-
-```sh
-bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework \
-  --fixtures swift-contract-tests --format markdown --report bridgeguard-report.md
-```
-
-See [CLI options](cli-reference.md), the [local staged-publication example](../examples/kmp/README.md), and [known feasibility limits](feasibility-report.md). Real KMP extraction and consumer regression detection have been verified. The ordinary Gradle build and KMP plugin example also passed on the measured macOS host. All seven verification workflows passed on release commit `4039331`, including packaged-plugin KMP integration. The Gradle Portal submission succeeded; public registry availability remains pending approval.
+For advanced options, see the [CLI reference](cli-reference.md), [Gradle guide](gradle-plugin.md), [supported platforms](supported-platforms.md) and [troubleshooting](troubleshooting.md).

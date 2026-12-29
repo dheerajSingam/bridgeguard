@@ -1,46 +1,69 @@
-# KMP Export Compatibility Benchmark — foundation
+# KMP export compatibility evaluation
 
-The development benchmark includes 40 explicitly labeled normalized-model scenarios, one real Swift importer scenario and one actual Kotlin/Native 2.3.21 scenario. Each case specifies a before/after API and a classification rationale before invoking the engine. It covers every initial rule, compatible changes, context-dependent changes, unknown evidence, and compiler/dependency-oriented hypotheses. The real importer scenario uses captured Swift compiler symbol graphs and an actual unchanged source compilation failure. The 40 model cases are authored fixtures, and cannot measure KMP compiler extraction coverage or external tool accuracy.
+BridgeGuard's measurements come from distinct experimental cohorts. The authored cases and captured compiler output test specific rules. Real framework contracts establish whether unchanged Swift usage compiles. External library evaluations cover pinned published dependencies exported through umbrella frameworks. These cohorts have different scopes and should be interpreted separately.
 
-Run with the extracted Gradle 8.14.3 embedded Kotlin compiler and JDK 17+:
+| Cohort | Measured result | Evidence |
+| --- | --- | --- |
+| Normalized model and captured importer | 42/42 expected labels matched (40 authored model fixtures, two captured compiler fixtures) | [Current model results](hardening/model-results.json) |
+| Authored Kotlin/Native framework matrix | 25 selected compiler/contract outcomes agree, including 19 confirmed source regressions | [Current replay](hardening/current-bridgeguard-results.json) |
+| Authored Objective-C importer control | An additional overload caused real Swift ambiguity; the typed call continued to compile | [Overload control](hardening/objc-overload-results.json) |
+| Original KMP feasibility cohort | Five source regressions and three passing-use controls | [Regressions](results/kmp-real-variants.json), [controls](results/kmp-native-controls.json) |
+| Report-derived reproduction fixtures | Three old Swift source failures and one generated-module import failure | [Measurements](real-world/evidence/release-hardening.json) |
+| Published external KMP dependency pairs | Six measured version pairs across five libraries; one confirmed Swift compiler regression and five passing selected usages | [Historical CI observations](external-projects/ci-results.json) |
+
+## Authored model and captured-importer benchmark
+
+The cases specify baseline/candidate observations, an expected classification and rationale before invoking the engine. They are authored by the project and are not an independently labeled population. The two captured-compiler cases use real Objective-C and Kotlin/Native importer outputs from source regressions with genuine failing Swift type-checks.
+
+Run with Gradle's embedded Kotlin compiler and JDK 17+:
 
 ```sh
 ./benchmarks/run.sh
 ```
 
-Machine-readable output is in [results/model-benchmark.json](results/model-benchmark.json). One execution on macOS ARM64/JDK 21.0.5 agreed with all 42 labels; 8 inconclusive, 8 potential, 17 confirmed breaking and 9 compatible. In the binary subset of expected breaking/compatible observations there were 17 true positives, 9 true negatives, zero false positives, zero false negatives and zero abstentions. Precision and recall in that deliberately finite subset were 1.0. Inconclusive rate in the entire suite was 8/42 (19.05%). Total measured engine comparison time was about 17.75 ms in that run; no compilation/extraction time is included. These are measurements of the stated fixture suite, not generalized accuracy estimates.
+The latest [model replay](hardening/model-results.json) on macOS ARM64/JBR 21.0.5 matched all 42 expected labels, with 18 breaking, nine compatible, seven potential and eight inconclusive results. In the finite breaking/compatible subset there were 18 true positives, nine true negatives, zero false positives, zero false negatives and zero abstentions. Precision and recall within that subset were 1.0. These measurements characterize the stated fixtures. The eight inconclusive results are included in the 42-case exact-label count. Total measured comparison-engine time was about 15.08 ms and excludes compiler extraction and build time.
 
-The real KMP rename experiment completed successfully. Kotlin ABI validation missed the Swift rename with byte-identical dumps, while Swift Digester, raw header diff and BridgeGuard detected it. See [actual measured KMP comparison](results/kmp-export-verification.json). The expanded KMP benchmark includes additional native mutations and controls. Upgrade/dependency matrices, Adyen Swift interface diff and objc-diff remain unexecuted. See [benchmark methodology](../docs/benchmark-methodology.md).
+The [0.1.0-era model results](results/model-benchmark.json) retain their original 17 breaking, nine compatible, eight potential and eight inconclusive labels, all 42 matched, and approximately 17.75 ms measured engine time. One directional nullability rule changed the expected classification in the current suite.
 
-## Five actual KMP mutation scenarios
+## Current real Kotlin/Native framework matrix
 
-The real compiler benchmark now includes five independent Kotlin/Native 2.3.21 changes. The unchanged Swift consumer failed for every candidate after passing the baseline. BridgeGuard's full artifact checks confirmed all five source regressions (exit 1). Three variants had byte-identical JVM and KLib ABI dumps and passed Kotlin ABI validation. The other two produced Kotlin ABI differences.
+The [authored hardening fixture](hardening/README.md) builds 25 actual candidate frameworks with Kotlin/Native 2.3.21 targeting the ARM64 iOS simulator. Several cases include alternative passing and failing unchanged Swift usage patterns. The [complete compatibility matrix](../docs/hardening/compatibility-matrix.md) records the measured structural and compiler outcomes.
 
-| Scenario | Kotlin ABI check | Swift contract | BridgeGuard structural result |
+The [current 0.2.0-dev CLI replay](hardening/current-bridgeguard-results.json) checked all 25 pairs from commit `b8178c2`. For each pair it used one directly measured unchanged Swift pattern, preferring an observed failure where present. The 19 observed failures all yielded confirmed consumer incompatibility and exit 1. Six patterns compiled against both frameworks; four passed with accepted structural observations (exit 0) and two had potential findings (exit 3). The structural engine identified 12 breaking, nine potential and four inconclusive results. The scoped consumer results agreed with direct Swift type-checks for all 25 selected patterns.
+
+On Xcode 26.3, Swift 6.2.4, iOS Simulator SDK 26.2 and JBR 21.0.5, individual live checks took 48.292–64.127 seconds and the four-worker replay took 393.4 seconds. These measurements include live structural extraction and contract compilation. Digester-only timings in the raw framework experiment used warmed per-artifact caches, so they are a different workload. The [coverage and provenance experiments](hardening/provenance-results.json) also demonstrate inconclusive results for graph-only removals and deployment/compiler metadata mismatches. The older Swift compiler's actual SDK extraction failed; same-SDK compiler-version migration remains unverified.
+
+The current matrix records standalone Kotlin/Native `klib dump-abi` observations and separate Swift API Digester diagnostics. Its local Gradle ABI-validator [attempt](hardening/abi-attempt.json) failed before project configuration, leaving all 25 candidate Gradle ABI checks unexecuted. Actual Gradle ABI validator results from the older five-mutation cohort remain available below. An Objective-C framework [ambiguity control](hardening/objc-overload-results.json) additionally demonstrates BG010 potential findings and a compiler-confirmed ambiguous call despite a no-change Digester diagnostic report.
+
+## Historical feasibility cohort (0.1.0)
+
+The original real Kotlin/Native 2.3.21 experiment produced five independent framework mutation pairs. All five unchanged Swift consumers failed only on the candidate. BridgeGuard returned exit 1 for each. Three variants had identical JVM and KLib ABI dumps and passed actual Kotlin Gradle ABI validation. The other two produced Kotlin ABI changes.
+
+| Scenario | Kotlin ABI check | Swift contract | Historical BridgeGuard structural result |
 | --- | --- | --- | --- |
 | Exported Swift name | Pass, identical dump | Confirmed break | BREAKING (BG002) |
-| Exported argument label | Pass, identical dump | Confirmed break | INCONCLUSIVE (identity changed) |
-| HiddenFromObjC | Pass, identical dump | Confirmed break | INCONCLUSIVE (absent symbol with incomplete inventory) |
+| Exported argument label | Pass, identical dump | Confirmed break | INCONCLUSIVE |
+| HiddenFromObjC | Pass, identical dump | Confirmed break | INCONCLUSIVE |
 | Non-null return to nullable | Fail, ABI difference | Confirmed break | POTENTIAL_BREAKING (BG005) |
-| Collision with added same-name class | Fail, ABI difference | Confirmed break | POTENTIAL_BREAKING (signature and identity changes) |
+| Collision with added same-name class | Fail, ABI difference | Confirmed break | POTENTIAL_BREAKING |
 
-Raw generated-header diff showed changes in all five cases; Swift API Digester emitted change diagnostics for all five. The Kotlin validator detected a Kotlin ABI difference in two cases. These comparisons measure different tool scopes. These five mutations are positive source-regression scenarios. The controls below provide a separate negative-use subset. See [machine-readable actual KMP evaluation](results/kmp-real-variants.json), including output-supported diagnostics, timings, and coverage observations.
+Raw header comparisons changed in all five cases and the Digester emitted diagnostics for all five. Read the [measured results](results/kmp-real-variants.json) and [individual export rename experiment](results/kmp-export-verification.json).
 
-
-## Three compatible-use native controls
-
-Direct compilation with Kotlin/Native 2.3.21 (KLib followed by framework, same Swift SDK) generated a baseline and independent method-body, unrelated-class and source-formatting variants. The unchanged Swift consumer passed all three. The raw header differed for the added class; the Digester emitted no change diagnostics for any control. BridgeGuard reported no confirmed breaks, passed the consumer contracts, and exited 3 because full inventory coverage remains unknown. The positive/negative usage results are 5/5 detected and 3/3 passing within these eight compiler-backed scenarios. They are small controlled samples and cannot estimate generalized accuracy or behavioral compatibility. Kotlin ABI validation was executed for the original five mutations only.
-
-[Measured control results](results/kmp-native-controls.json) include build, Swift compile, BridgeGuard and Digester timing. Digester controls used warmed per-artifact caches, whereas the original positive cases used separate cold caches.
+Three additional native controls changed a method body, added an unrelated public class or varied source formatting. All selected unchanged Swift usages passed. The Digester emitted no change diagnostics and the raw header changed for the added class. The original BridgeGuard checks had inconclusive structural coverage and exited 3. A later [0.1.0 control recheck](results/release-controls.json) accepted unchanged normalized observations for the body and formatting changes (exit 0) while the added class still exited 3. The [original controls](results/kmp-native-controls.json) were direct compiler experiments and did not run Gradle ABI validation.
 
 ```sh
 python3 benchmarks/run-native-controls.py --konanc /path/to/konanc --output benchmarks/build/native-controls
 python3 benchmarks/compare-control-digests.py --run benchmarks/build/native-controls
 ```
 
+## Public report-derived fixtures
 
-## Release-hardening evaluation
+The [report-derived benchmark](real-world/README.md) contains four project-authored minimal analogues of public Kotlin/Swift export issue reports and release notes. The observed compiler outcomes were three source regressions and one malformed module import, plus a separate passing workaround control. After fixes to async identity projection, diagnostic attribution and import classification, all four primary outcomes agreed with the direct compiler measurements. The records preserve initial and updated outcomes. They test authored reproducers, rather than the original historical SDK builds or an independent external user cohort.
 
-The [report-derived KMP export benchmark](real-world/README.md) adds four independently authored framework pairs informed by upstream issue reports and release notes. Actual Swift compiler observations revealed three source regressions and one malformed module import. After fixes to async projection identities, error diagnostics, and import classification, BridgeGuard correctly reported each result. Earlier benchmark files preserve the initial measured behavior. The [release-control recheck](results/release-controls.json) confirms that body-only and formatting-only changes now exit 0 while retaining inconclusive structural status and passing Swift contracts. An unrelated public class addition still exits 3 because the observed inventory changed.
+## Published external KMP library evaluation
 
-The [external dependency evaluation](external-projects/README.md) uses five upstream KMP library projects with six pinned release-pair scenarios. The initial local attempts failed at Gradle initialization. A subsequent macOS GitHub Actions run built all twelve frameworks, observed all six pairs, and produced six independent compiler agreements, including one confirmed Swift regression. See the [measured results](external-projects/ci-results.json) and the [external evaluation methodology](external-projects/README.md).
+The [0.1.0-era external CI evaluation](external-projects/ci-results.json) built twelve real Kotlin/Native umbrella frameworks for six pinned version pairs across five published libraries on an ARM64 macOS runner. Each pair checked one unchanged Swift usage expression. BridgeGuard's contracts agreed with all six direct compiler results. One usage failed (Okio 3.17.0 → 3.18.0 `ByteString.base64()` required a new `includePadding` argument); five passed. Three of the passing cases still had potential or inconclusive structural results. These are comparisons of the exported umbrella-module surfaces and specific Swift usages.
+
+The [expanded runner](external-projects/README.md) adds twelve proposed alternative usage probes and an optional Ktor client-core pair. The [fresh local attempt](external-projects/hardening-attempt.json) made fourteen Gradle link attempts, which all failed before configuration because a Gradle socket was denied. Maven Central and Plugin Portal DNS probes also failed. Zero new external pairs or additional usages were observed. A separate local authored-framework smoke test verified the runner's aggregate usage logic. Ktor support remains unverified.
+
+Read the [methodology](../docs/benchmark-methodology.md) for labeling, scope and measurement details.

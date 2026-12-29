@@ -2,30 +2,64 @@
 
 ## Swift or SDK missing
 
-Run `bridgeguard doctor`. Use `xcode-select -p`, `xcodebuild -version`, `xcodebuild -checkFirstLaunchStatus`, and `xcrun --sdk iphonesimulator --show-sdk-path` to verify Xcode. Review and accept the Xcode license in Terminal if prompted. Complete Xcode first-launch setup with `sudo xcodebuild -runFirstLaunch` if installer components are missing.
+Run `bridgeguard doctor`. Use `xcode-select -p`, `xcodebuild -version` and `xcrun --sdk iphonesimulator --show-sdk-path` to verify Xcode and its iOS simulator SDK. Complete Xcode first-launch setup if `xcodebuild -checkFirstLaunchStatus` reports it is incomplete. Source type-checking requires the SDK and does not launch a simulator device.
 
-A simulator device/runtime launch is unnecessary for source type-checking; the target SDK is required.
+## Cannot resolve the Gradle plugin
 
-## Gradle socket error
+For the published release, use `io.github.dheerajsingam.bridgeguard` version `0.1.0` and `gradlePluginPortal()` in the plugin-management repositories. The [public installation sample](../examples/public-kmp/README.md) exercises clean resolution without a local Maven publication. It needs access to the Portal and public dependency repositories. The maintainer reports approval, but a fresh download remains unverified.
 
-The agent sandbox denied Gradle `FileLockContentionHandler` initialization with `java.net.SocketException: Operation not permitted`. On a normal host, install Gradle 8.14.3 and JDK 21, then run the real KMP fixture from a normal Terminal. The development CLI's offline build works using Gradle's bundled compiler without starting Gradle services.
+The local development environment denied Gradle's lock communication socket (`FileLockContentionHandler`, `java.net.SocketException: Operation not permitted`) before plugin resolution. Direct DNS requests to the registry were also blocked. Run Gradle on a normal build host or hosted macOS CI with a working network, JDK 21 and Gradle 8.14.3. The development CLI can also be compiled using the extracted Gradle compiler libraries without starting Gradle services. See [getting started](getting-started.md#development-cli-from-source) for details. Staged local Maven resolution validates a different installation route from the public release.
+
+## Missing dependency or module import failure
+
+Start by checking the artifact path, the module name exported by `Modules/module.modulemap`, the public headers and the required ARM64 simulator slice. The compiler diagnostics in the JSON or console report identify missing modules and headers.
+
+In 0.1.0, the CLI accepts repeatable `--old-framework-path`, `--new-framework-path`, `--old-module-path` and `--new-module-path` options. The `snapshot` command accepts `--framework-search-path` and `--module-search-path`.
+
+The development version additionally accepts explicit dependency artifacts, include paths and compiler argument tokens. For example, a framework exposing a type from `DependencyKit` can use these inputs.
+
+```sh
+bridgeguard check --old approved/Shared.xcframework --new candidate/Shared.xcframework \
+  --fixtures swift-contract-tests \
+  --old-dependency-artifact approved/DependencyKit.xcframework \
+  --new-dependency-artifact candidate/DependencyKit.xcframework \
+  --old-include-path approved/include --new-include-path candidate/include
+```
+
+Configure the corresponding `baselineDependencyArtifacts`, `candidateDependencyArtifacts` and other per-side settings in the [development Gradle guide](gradle-plugin.md#dependencies-and-compiler-options). Use directories that exist and dependency versions compatible with each artifact. Include paths or arbitrary compiler arguments limit structural corroboration to graph observations on the measured Swift toolchain. Missing dependencies, compiler execution errors and invalid artifacts return exit 2 unless other evidence already confirms a break.
+
+The normal Gradle check requires a successful `bridgeGuardDump`. When extraction fails, the task logs contain the current failure and no fresh comparison report is produced. The standalone CLI `check` with both frameworks and fixtures can preserve useful compiler contract evidence even if extraction fails.
+
+## No observed changes but exit code 3
+
+The default observed-coverage policy accepts identical nonempty normalized observations with matching extraction metadata. The report keeps its coverage limitations and records `acceptedUnchangedObservations: true`. Development builds can also accept corroborated compatible additions when all previous observations are preserved and requested contracts pass. The report records `acceptedConfirmedAdditions: true` in that case.
+
+An exit code 3 indicates potential or inconclusive analysis, including unresolved disappearances, changed provenance, baseline consumer failure or strict structural coverage. Ordinary additions can be inconclusive in the published 0.1.0 release. Read the report's findings and coverage flags. `failOnInconclusive=false` permits an inconclusive Gradle check under an explicitly relaxed policy. Its report remains inconclusive. The development version always fails confirmed breaks, even if the legacy breaking policy is disabled. Keep `failOnBreakingChanges=true` when using 0.1.0.
+
+## Toolchain or extraction provenance mismatch
+
+The development version records and compares relevant Swift compiler, Xcode, SDK, deployment target, parser/extraction provenance and optional known Kotlin compiler version. A mismatch means the imported API observations may differ because of the extraction environment. The structural comparison can be inconclusive even when Kotlin source is unchanged.
+
+To migrate an approved baseline after changing Swift or extraction tools, retain the existing reference and historical framework. Extract the approved framework in the intended new environment into a separate candidate reference.
+
+```sh
+bridgeguard snapshot --framework approved/Shared.xcframework --output api/baseline-migration.json
+bridgeguard compare --baseline api/baseline.json --candidate api/baseline-migration.json \
+  --format markdown --report baseline-migration.md
+```
+
+Review both snapshots, report warnings and any unchanged Swift consumer usage before explicitly replacing the baseline. Use matching known Kotlin compiler provenance. If the Kotlin compiler version changes, extracting the old binary with a newer Swift importer cannot change the Kotlin producer version. Rebuilding the approved release's source with the intended Kotlin compiler may be needed to review and approve the new reference. Update the baseline only after reviewing the migration. In Gradle, `bridgeGuardUpdateBaseline` deliberately writes the current candidate. Invoke it against the release or migrated artifact you intend to approve.
+
+## Baseline fixture compilation failure or missing historical framework
+
+Verify that the approved framework and its dependencies expose the expected module. Correct the baseline artifact or fixture independently of the candidate. Only unchanged source that succeeds against the baseline can establish a newly introduced candidate source failure.
+
+The published plugin's separate `bridgeGuardConsumerCheck` requires the historical framework and fixture directory. The development plugin integrated check can attempt candidate-only fixture compilation when the historical framework is unavailable. It retains the diagnostic and reports inconclusive contract coverage. Acquire or reproduce the actual approved artifact to verify a regression.
 
 ## KGP ABI DSL script compilation
 
-The sample pins Kotlin 2.3.21. Use its version-specific ABI configuration (direct `enabled`, `klib` and `legacyDump` configuration; the `variants` container was removed). The simplified top-level `keepLocallyUnsupportedTargets` and `referenceDumpDir` are Kotlin 2.4 DSL changes. Current documentation cannot be copied unmodified into the earlier fixture. The first Terminal attempt found this mismatch and the second rejected the variants container. The corrected direct DSL block has been compiled against the cached KGP 2.3.21 API with Gradle’s Kotlin SAM-with-receiver compiler plugin. The fixture is in `fixtures/feasibility/project`.
+The historical feasibility fixture pins Kotlin 2.3.21 and uses that version's direct `enabled`, `klib` and `legacyDump` ABI configuration. The `variants` container was removed in that DSL. Simplified top-level `keepLocallyUnsupportedTargets` and `referenceDumpDir` are Kotlin 2.4 changes. Earlier attempts found this mismatch, and the corrected direct DSL block was compiled against the cached KGP 2.3.21 API. See [the fixture](../fixtures/feasibility/project/build.gradle.kts) for reproducing actual `checkKotlinAbi` experiments.
 
-## Cannot import a module or resolve dependencies
+## First Kotlin/Native build takes time
 
-Supply existing framework and module search directories using the CLI's repeatable path options. Check that the required XCFramework slice and module name are present. Candidate import failures, missing standard libraries, compiler errors and extraction failures cannot constitute a successful check.
-
-## No changes but exit code 3
-
-The default observed-coverage policy accepts an identical nonempty normalized snapshot with matching extraction metadata. An exit 3 can still indicate a changed or uncertain observation, toolchain mismatch, baseline consumer failure, or strict coverage mode. A report with `acceptedUnchangedObservations: true` records a successful observed-coverage check. Inspect the coverage limitations and compiler diagnostics in the report. Avoid substituting a passing consumer fixture for proof that all exported APIs are compatible.
-
-## Baseline fixture compilation failure
-
-Correct the baseline artifact or fixture independently. Only unchanged source that succeeds against the baseline provides evidence of a newly introduced failure in the candidate.
-
-## First Kotlin/Native build appears quiet
-
-The corrected run reached `downloadKotlinNativeDistribution` and started downloading the LLVM dependency; it was interrupted before linking. The initial dependency download is a one-time operation and can take a while, depending on network speed. The runner now shows Gradle output and reports elapsed time plus any visible partial download sizes every 15 seconds of silence. Resume a new run without `--output` to select a unique evidence directory and reuse caches. An interrupted or reused directory is preserved for investigation.
+The first KMP build may download the Kotlin/Native distribution and its Apple/native dependencies, including LLVM components. The feasibility runner reports Gradle progress, elapsed time and visible partial downloads during long silences. Run the experiment with a new output directory and reuse the configured Gradle/Konan caches. Previous interrupted experiments and their logs are retained as evidence.

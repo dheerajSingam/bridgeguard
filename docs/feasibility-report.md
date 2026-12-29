@@ -1,6 +1,6 @@
 # BridgeGuard feasibility report
 
-Date: 2026-12-24. Status: **Actual Kotlin/Native Swift-facing ABI gap reproduced on ARM64 iOS simulator.**
+Original report, 2026-12-24. **Actual Kotlin/Native Swift-facing ABI gap reproduced on ARM64 iOS simulator.** The following initial experiments retain their measured toolchains and results. For subsequent development measurements and scope, see the [benchmark guide](../benchmarks/README.md).
 
 Both real Kotlin/Native 2.3.21 iOS simulator frameworks built. Adding only `@ObjCName(swiftName = "lookupUser")` to `getUser` changed its imported Swift name while preserving JVM and KLib ABI dumps byte-for-byte. Kotlin ABI validation passed against the candidate. The same Swift consumer succeeded against the baseline and failed against the candidate. Swift API Digester and BridgeGuard both identified the rename; BridgeGuard's live full check returned exit 1 with BG002 and a confirmed consumer incompatibility. This establishes the primary feasibility hypothesis for the observed tuple. Four additional KMP variants have also been verified, confirming three annotation-only ABI gaps in total. Conventional Gradle plugin execution and broader coverage remain under test.
 
@@ -139,7 +139,7 @@ export JAVA_HOME=/path/to/jdk-21
 python3 fixtures/feasibility/run.py --gradle /path/to/gradle-8.14.3/bin/gradle --output fixtures/feasibility/build/full-run
 ```
 
-Use a new output directory per run. The [CI workflow](../.github/workflows/feasibility.yml) sets up the documented compatible toolchain, runs the experiment, and uploads evidence even on failure. CI has been configured locally; there is no remote repository or executed CI job to report.
+Use a new output directory per run. The [CI workflow](../.github/workflows/feasibility.yml) sets up the documented compatible toolchain, runs the experiment, and uploads evidence even on failure. At the time of this feasibility experiment, CI had been configured locally and remote execution had not yet been measured. The later 0.1.0 release-commit workflows succeeded, as recorded in [PROGRESS.md](../PROGRESS.md).
 
 ### Additional real KMP scenarios
 
@@ -184,4 +184,12 @@ Confirmed: an annotation-only Kotlin/Native change can break a Swift consumer wh
 
 Phase 4 verified the conventional Gradle build, three TestKit checks including configuration cache reuse, and real KMP framework linking and snapshot generation from the included example. [Actual logs and TestKit evidence](../fixtures/feasibility/evidence/gradle-plugin-verification/README.md).
 
-Phase 5 added three independent compatible-use controls to the five real Swift regressions. All controls passed unchanged source contracts while their structural results remained inconclusive. [Measured compiler cases](../benchmarks/README.md) and [evaluation methodology](benchmark-methodology.md) describe these results. Full inventory completeness, broader performance, direct Swift export, upgrades and additional toolchain matrices remain open research questions. Remote CI execution and public registry publication are pending.
+Phase 5 added three separately built compatible-use controls to the five real Swift regressions. All controls passed unchanged source contracts while their structural results remained inconclusive. [Measured compiler cases](../benchmarks/README.md) and [evaluation methodology](benchmark-methodology.md) describe this historical cohort. At that milestone, CI execution and registry publication were still pending.
+
+## 7. Subsequent pre-launch hardening
+
+Version 0.1.0 was released after all seven release-commit CI verification workflows passed. Its Gradle Plugin Portal submission was subsequently approved. The fresh public installation remains unverified because the local Gradle startup and DNS checks failed.
+
+The later [0.2.0-dev real-framework matrix](../benchmarks/hardening/current-bridgeguard-results.json) reproduced 25 project-authored mutation cases with genuine Kotlin/Native artifacts. All 19 failing selected usages were compiler-confirmed by BridgeGuard and exited 1. Six usages passed their contracts, with four accepted observed results and two potential findings. The current importer corroborates selected direct Objective-C declaration kinds with Swift API Digester and generated header evidence. Other inventory areas remain incomplete. The historical results in this report have been preserved as measured. See the [current compatibility matrix](hardening/compatibility-matrix.md) and [extraction decision](hardening/phase-1-detection.md) for the newer evidence.
+
+The earlier external evaluation established six pinned version-pair observations across five published dependencies, with one tested Swift usage failure and five passing usages. The expanded attempt was blocked before Gradle configuration and yielded no new external compatibility evidence. Full compiler upgrades, direct Swift export and unmeasured declaration kinds remain open research questions.

@@ -1,30 +1,145 @@
 # Gradle plugin
 
-The plugin id is `io.github.dheerajsingam.bridgeguard`. The Java 17 implementation and TestKit tests compile and pass against Gradle 8.14.3. The implementation calls BridgeGuard's Kotlin CLI API from task actions. No external compiler is invoked during configuration.
+Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. This guide distinguishes the approved public `0.1.0` release from the `0.2.0-dev` source checkout.
 
-The [sample KMP project](../examples/kmp/README.md) uses a local staged Maven publication before the public release. The public plugin ID follows the GitHub author's namespace, as required by the Portal's [plugin approval guidelines](https://plugins.gradle.org/docs/publish-plugin). Official Portal validation and submission succeeded on December 27, 2026. Public installation remains pending registry approval.
+## Install the published release
 
-The [successful validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52081442929/attempts/2) and [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52083788480) used the same source commit as the GitHub v0.1.0 release. Public registry availability and final ownership approval remain unverified.
+Use [Plugin Portal version 0.1.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0). The maintainer reports that the Portal approved the submission. The fresh isolated public installation attempt was blocked before resolution by local network and Gradle socket restrictions. The [public sample and verification script](../examples/public-kmp/README.md) exercises the approved version on a suitable host.
 
-Before public publication, build a staged Maven repository from the BridgeGuard checkout:
-
-```sh
-export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repository"
-./gradlew :gradle-plugin:publishAllPublicationsToLocalVerificationRepository
-```
-
-Configure the consuming project's settings to resolve BridgeGuard from that repository:
+Use JDK 21, Gradle 8.14.3 and Kotlin 2.3.21 for the documented project. An ARM64 Mac with Xcode and the iOS simulator SDK is required for live extraction and Swift consumer checks. See [supported platforms](supported-platforms.md) for measured toolchain combinations.
 
 ```kotlin
 // settings.gradle.kts
 pluginManagement {
     repositories {
-        val localRepository = providers.environmentVariable("BRIDGEGUARD_LOCAL_REPOSITORY").orNull
-        if (localRepository != null) {
-            exclusiveContent {
-                forRepository { maven { url = uri(localRepository) } }
-                filter { includeGroup("io.github.dheerajsingam.bridgeguard") }
-            }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+```
+
+```kotlin
+// build.gradle.kts in your KMP module
+plugins {
+    kotlin("multiplatform") version "2.3.21"
+    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
+}
+
+kotlin {
+    iosSimulatorArm64 {
+        binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+        }
+    }
+}
+
+bridgeGuard {
+    moduleName.set("Shared")
+    baseline.set(layout.projectDirectory.file("api/baseline.json"))
+}
+```
+
+On the Apple build host, create the baseline from the release you intend to approve. Review and commit the snapshot.
+
+```sh
+./gradlew bridgeGuardUpdateBaseline
+./gradlew bridgeGuardCheck
+```
+
+The default producer is `linkReleaseFrameworkIosSimulatorArm64`, with the conventional KMP path `build/bin/iosSimulatorArm64/releaseFramework/Shared.framework`. For custom binaries, set `frameworkBuildTask` to the actual producer and point `framework` to that task's declared output. Set an empty producer task name only for a supplied, already-built artifact. Keep the approved snapshot in source control. CI should run `bridgeGuardCheck` against it and upload `build/reports/bridgeguard/check.json`.
+
+For the published plugin, configure `baselineFramework` and `consumerFixtures`, retain the framework corresponding to the approved snapshot, and explicitly invoke both tasks in CI.
+
+```kotlin
+bridgeGuard {
+    baselineFramework.set(layout.projectDirectory.dir("approved/Shared.framework"))
+    consumerFixtures.set(layout.projectDirectory.dir("swift-contract-tests"))
+}
+```
+
+```sh
+./gradlew bridgeGuardCheck bridgeGuardConsumerCheck
+```
+
+## Development version (0.2.0-dev)
+
+The source checkout is staged locally for qualification. The public instructions above pin the released version. Use the [development KMP example](../examples/kmp/README.md) and staged repository below to exercise the new behavior.
+
+```kotlin
+bridgeGuard {
+    moduleName.set("Shared")
+    baseline.set(layout.projectDirectory.file("api/baseline.json"))
+    consumerFixtures.set(layout.projectDirectory.dir("swift-contract-tests"))
+    baselineFramework.set(layout.projectDirectory.dir("approved/Shared.framework"))
+    kotlinCompilerVersion.set("2.3.21")
+    baselineKotlinCompilerVersion.set("2.3.21")
+    failOnInconclusive.set(true)
+}
+```
+
+Set the compiler versions only when you know the versions that produced the corresponding artifacts. `kotlinCompilerVersion` is recorded in the candidate snapshot. `baselineKotlinCompilerVersion` is used when the separate consumer task extracts the historical framework. The integrated check uses the provenance already captured in the approved snapshot.
+
+When fixtures are configured, `bridgeGuardCheck` compares the approved snapshot and type-checks the same Swift source against both frameworks in one report. Keep the exact historical artifact used to approve the baseline. If the historical artifact is unavailable, BridgeGuard attempts candidate-only compilation and reports an inconclusive contract. A passing standalone candidate compile verifies the supplied usage on that candidate. It cannot establish a regression-free upgrade. Projects without fixtures can continue to run structural checks.
+
+### Dependencies and compiler options
+
+Configure the relevant development options for frameworks that expose external types. Use search directories that exist on the build host. File collections accept Gradle file providers and paths with spaces. Compiler arguments are individual tokens.
+
+```kotlin
+bridgeGuard {
+    candidateFrameworkSearchPaths.from(layout.projectDirectory.dir("dependencies/current"))
+    baselineFrameworkSearchPaths.from(layout.projectDirectory.dir("dependencies/approved"))
+    candidateDependencyArtifacts.from(layout.projectDirectory.dir("dependencies/current/DependencyKit.xcframework"))
+    baselineDependencyArtifacts.from(layout.projectDirectory.dir("dependencies/approved/DependencyKit.xcframework"))
+    candidateModuleSearchPaths.from(layout.projectDirectory.dir("modules/current"))
+    baselineModuleSearchPaths.from(layout.projectDirectory.dir("modules/approved"))
+    candidateIncludePaths.from(layout.projectDirectory.dir("include/current"))
+    baselineIncludePaths.from(layout.projectDirectory.dir("include/approved"))
+    candidateCompilerArguments.addAll("-Xcc", "-DFEATURE_ENABLED=1")
+    baselineCompilerArguments.addAll("-Xcc", "-DFEATURE_ENABLED=1")
+}
+```
+
+The framework and module paths become `-F` and `-I`. Include directories reach the Clang importer with `-Xcc`. A dependency artifact can be a supported `.framework` or `.xcframework`. BridgeGuard selects its simulator slice and adds the search path. The candidate configuration also applies to the structural snapshot. On the measured Swift toolchain, Digester cannot accept arbitrary include and compiler arguments, so these produce graph-only structural coverage with an explicit limitation. Missing dependencies and import failures are execution errors with compiler diagnostics. The published 0.1.0 Gradle extension has no dependency-search settings. Its CLI supports framework and module search paths for manual checks.
+
+### Tasks and policies
+
+| Task | Purpose |
+| --- | --- |
+| `bridgeGuardDump` | Build the candidate and write `build/bridgeguard/candidate.json`. |
+| `bridgeGuardCheck` | Compare candidate and approved snapshot. Development builds also run configured Swift contracts. Writes `build/reports/bridgeguard/check.json`. |
+| `bridgeGuardConsumerCheck` | Compare actual artifacts and type-check Swift fixtures. Requires historical framework and fixtures. Writes `consumer.json`. |
+| `bridgeGuardReport` | Produce a structural report without failing on compatibility findings. Execution errors still fail. Writes `report.json`. |
+| `bridgeGuardUpdateBaseline` | Explicitly replace the approved API snapshot with the reviewed candidate. |
+
+`failOnInconclusive=true` is the default. In development builds, confirmed breaks always fail verification even if the deprecated `failOnBreakingChanges=false` is set. `failOnInconclusive=false` allows exit-3 outcomes (potential and inconclusive) and logs the policy decision. Execution failures and confirmed breaks still fail. In 0.1.0 the legacy breaking switch is honored, so retain its default `true` for verification. Ordinary additions in the public version can be inconclusive because inventory coverage is provisional. `strictCoverage=true` disables the observed-policy allowances for unchanged snapshots and, in development, corroborated compatible additions. A passed observed check can still have structural `INCONCLUSIVE` and coverage warnings. Report fields `acceptedUnchangedObservations` and, in development, `acceptedConfirmedAdditions` identify these allowances.
+
+A failed dump stops the Gradle invocation before the comparison task produces a new report. Inspect the extraction error. The standalone CLI full check can collect compiler contract evidence even when live extraction fails.
+
+If the baseline and candidate toolchain provenance differ, review the mismatch in the report. Re-extract the approved release artifact in the intended comparison environment to a separate file. Retain the original baseline and review the new observations before explicitly approving a migrated reference. See [troubleshooting](troubleshooting.md#toolchain-or-extraction-provenance-mismatch).
+
+## Staged installation for contributors
+
+Build the current source version into an isolated local publication:
+
+```sh
+export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repository"
+./gradlew -PbridgeguardVerificationRepository="$BRIDGEGUARD_LOCAL_REPOSITORY" \
+  :gradle-plugin:publishAllPublicationsToLocalVerificationRepository
+./gradlew -p examples/kmp bridgeGuardUpdateBaseline
+```
+
+The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.0-dev`).
+
+```kotlin
+// settings.gradle.kts for the staged development build
+pluginManagement {
+    repositories {
+        val stagedRepository = providers.environmentVariable("BRIDGEGUARD_LOCAL_REPOSITORY").get()
+        exclusiveContent {
+            forRepository { maven { url = uri(stagedRepository) } }
+            filter { includeGroup("io.github.dheerajsingam.bridgeguard") }
         }
         gradlePluginPortal()
         mavenCentral()
@@ -34,90 +149,14 @@ pluginManagement {
 
 ```kotlin
 plugins {
-    kotlin("multiplatform") version "2.3.21"
-    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
-}
-
-bridgeGuard {
-    moduleName.set("Shared")
-    baseline.set(layout.projectDirectory.file("api/baseline.json"))
-    consumerFixtures.set(layout.projectDirectory.dir("swift-contract-tests"))
-    baselineFramework.set(layout.projectDirectory.dir("approved/Shared.framework"))
-    failOnBreakingChanges.set(true)
-    failOnInconclusive.set(true)
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.0-dev"
 }
 ```
 
-The default build dependency is `linkReleaseFrameworkIosSimulatorArm64`, and the default candidate path uses the conventional KMP release ARM64 simulator output. For custom framework binaries configure `frameworkBuildTask` and `framework` together, or wire `framework` directly to the producing task's output provider. An empty build task name is intended for an explicitly supplied, already-built artifact. The extraction tasks are macOS-only and deliberately rerun against the current compiler/toolchain. Report comparison consumes the lazy candidate snapshot provider so the producer and dump execute before comparison.
+Run `gradle-plugin/verify-publication.sh` to validate metadata, JARs, notices and a fresh isolated Gradle consumer. Artifacts and logs are retained under `gradle-plugin/build/publication-verification.*`. Set `BRIDGEGUARD_GRADLE_BIN` to an existing Gradle 8.14.3 executable if needed. The fresh Gradle home requires public dependency resolution and access to local Gradle sockets. The smoke test also checks extraction against captured Kotlin export headers on macOS. The bundled implementation includes BridgeGuard's internal JVM modules, and resolves Kotlin stdlib and serialization through Maven repositories.
 
-| Task | Purpose |
-| --- | --- |
-| `bridgeGuardDump` | Build the candidate and write `build/bridgeguard/candidate.json` without modifying the approved baseline. |
-| `bridgeGuardCheck` | Compare candidate and approved snapshot; write `build/reports/bridgeguard/check.json`. |
-| `bridgeGuardConsumerCheck` | Compare actual baseline and candidate frameworks and type-check the Swift fixtures. Requires `baselineFramework` and `consumerFixtures`; writes `consumer.json`. |
-| `bridgeGuardReport` | Generate `build/reports/bridgeguard/report.json` without failing on structural findings. Execution errors still fail. |
-| `bridgeGuardUpdateBaseline` | Explicitly replace the approved snapshot with the current candidate. |
+In historical release testing, three TestKit tests passed on macOS. TestKit and staged-publication CI jobs succeeded on Linux and macOS within their host-specific test scope. All five plugin tasks passed against a real ARM64 iOS simulator framework on release commit `4039331`, with passing Swift contracts and baseline preservation. See the [earlier verification evidence](../fixtures/feasibility/evidence/gradle-plugin-verification/README.md) and [release CI](https://github.com/dheerajSingam/bridgeguard/actions/runs/51841790770). The new development build awaits fresh runtime CI qualification. Its [integration evidence](hardening/phase-2-integration.md) covers actual compiler and JVM checks.
 
-### Verification
+## Maintainer release workflow
 
-```sh
-./gradle-plugin/compile-check.sh
-./gradle-8.14.3/bin/gradle :gradle-plugin:test
-```
-
-Both commands succeeded on the normal macOS host during the development checkpoint, before publication hardening. Three TestKit tests passed with no failures or skips, including configuration-cache reuse, lazy task registration, producer wiring, stale-artifact rejection, explicit baseline update and baseline protection. The included KMP example linked an actual ARM64 simulator framework and dumped 83 supported declarations, then updated the baseline explicitly. See the [verification evidence](../fixtures/feasibility/evidence/gradle-plugin-verification/README.md). On commit `bc85cad`, TestKit and fresh staged publication passed on Ubuntu and macOS, including real extraction from captured Kotlin-generated headers on macOS. The included-build KMP example failed during project configuration with a Gradle project state-lock error. The example now resolves the staged published plugin. All five plugin tasks passed on release commit `4039331` against a real ARM64 iOS simulator framework, with unchanged Swift contracts passing and the approved baseline preserved. See the [successful integration run](https://github.com/dheerajSingam/bridgeguard/actions/runs/51841790770).
-
-Plugin tasks support the provisional snapshot/contract scope. The default accepts identical, nonempty normalized observations with matching provenance when requested consumer contracts pass, even when structural coverage remains incomplete. Set `strictCoverage.set(true)` to preserve strict incomplete-coverage failure. Changed or otherwise inconclusive comparisons still fail by default. Gradle plugin dependency-search extension configuration and automated semantic version policy remain future work.
-
-
-### Publication and clean installation
-
-The Gradle build produces a Maven marker with ID `io.github.dheerajsingam.bridgeguard` and implementation artifact `io.github.dheerajsingam.bridgeguard:gradle-plugin:0.1.0`. The plugin JAR contains BridgeGuard's six internal JVM modules and their source JAR contains those sources. Kotlin stdlib and kotlinx.serialization are declared as ordinary Maven dependencies and resolved through Maven Central. The JARs include the Apache 2.0 license and dependency notices.
-
-To create a local Maven publication, verify its marker and metadata, and resolve the plugin from a separate Gradle home with no included source build, run:
-
-```sh
-./gradle-plugin/verify-publication.sh
-```
-
-This smoke test also runs real Swift extraction against captured Kotlin-generated export headers on macOS. It records its artifacts and logs under `gradle-plugin/build/publication-verification.*`. Set `BRIDGEGUARD_GRADLE_BIN` to an existing Gradle 8.14.3 executable to avoid downloading the wrapper distribution again. A fresh consumer Gradle home still needs access to Maven Central and the Plugin Portal. The smoke test must complete before publishing.
-
-After validation, a maintainer who owns the corresponding GitHub account can create a [Gradle Plugin Portal account](https://plugins.gradle.org/user/login), link their GitHub identity, and generate an API key. Store `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` as locally provided environment variables or CI secrets. Publishing credentials must be absent from the repository and build logs.
-
-Check the public ID and marker first. A missing marker version should return HTTP 404 before initial publication, and ownership still requires Portal review.
-
-```sh
-curl -sS -o /dev/null -w '%{http_code}\n'   https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard
-curl -L -sS -o /dev/null -w '%{http_code}\n'   https://plugins.gradle.org/m2/io/github/dheerajsingam/bridgeguard/io.github.dheerajsingam.bridgeguard.gradle.plugin/0.1.0/io.github.dheerajsingam.bridgeguard.gradle.plugin-0.1.0.pom
-```
-
-The separate publication build loads the official Portal client only when requested. Run the non-uploading validation first, then submit the same version after review of the release checks.
-
-```sh
-./gradlew -PbridgeguardPublishPortal=true :gradle-plugin:publishPlugins --validate-only
-./gradlew -PbridgeguardPublishPortal=true :gradle-plugin:publishPlugins
-```
-
-The initial submission is manually reviewed by Gradle. The release becomes publicly installable only after acceptance. See the [Gradle publishing guide](https://docs.gradle.org/current/userguide/publishing_gradle_plugins.html).
-
-When the Portal lists version 0.1.0, unset `BRIDGEGUARD_LOCAL_REPOSITORY` and use the published plugin:
-
-```kotlin
-// settings.gradle.kts
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        mavenCentral()
-    }
-}
-```
-
-```kotlin
-// build.gradle.kts
-plugins {
-    kotlin("multiplatform") version "2.3.21"
-    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
-}
-```
-
-Alternatively, configure the two Portal credentials as repository Actions secrets and run the manual [Publish Gradle plugin workflow](../.github/workflows/publish-gradle-plugin.yml) with submission disabled for validation. Enable submission after the corresponding GitHub release is published.
+Portal [validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52081442929/attempts/2) and [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52083788480) succeeded for 0.1.0 in December 2026. Future publication uses the version in `VERSION`, the [release checklist](release-checklist.md) and the separate manually dispatched [Plugin Portal workflow](../.github/workflows/publish-gradle-plugin.yml). Validation and submission require the owner's configured `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` credentials. Complete qualification and obtain approval before enabling submission. See [Gradle’s publication instructions](https://plugins.gradle.org/docs/publish-plugin).

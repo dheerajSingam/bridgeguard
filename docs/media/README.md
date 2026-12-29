@@ -32,3 +32,5 @@ bridgeguard check --old build/demo/old/Shared.xcframework \
 ```
 
 The expected demonstrated result is BG002 with exit 1 and a confirmed contract regression. Refer to the [feasibility evidence](../feasibility-report.md) for the original experiment and coverage details.
+
+The recording demonstrates the published 0.1.0 behavior. The current development CLI preserves BG002, the confirmed compiler failure and exit 1; its reports additionally include overall status and expanded extraction provenance. This reproduction uses the CLI built from the checkout, so output formatting and compiler diagnostics may differ from the historical recording. The GIF remains a labeled 0.1.0 demonstration.

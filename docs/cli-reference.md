@@ -1,50 +1,65 @@
 # CLI reference
 
-BridgeGuard's CLI can build deterministic snapshots from saved Swift symbol graphs or actual iOS simulator framework artifacts, compare snapshots and type-check consumer fixtures against two framework versions. The actual KMP annotation-only rename experiment is verified end-to-end; complete declaration inventory coverage remains under investigation. The launcher reports version `0.1.0`.
+The published CLI is version `0.1.0`. The current source checkout identifies as `0.2.0-dev`. Additions introduced in development are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
 
-## Build locally
+## Build and run from source
 
-Use JDK 17 or newer, Python 3, and extract Gradle 8.14.3 into the repository root. The offline verification build invokes only the distribution's embedded Kotlin compiler and copies its pinned runtime dependencies. It does not start Gradle services.
+```sh
+./gradlew :cli:installDist :cli:distZip
+cli/build/install/bridgeguard/bin/bridgeguard --version
+```
+
+The offline development build uses JDK 17+, Python 3 and Gradle 8.14.3's extracted libraries. Specify `BRIDGEGUARD_GRADLE_LIB` as the path to the distribution's `lib` directory if it is outside the checkout.
 
 ```sh
 ./cli/build.sh
-./bridgeguard --version
 ./bridgeguard --help
 ```
 
-The conventional Gradle multi-module build and distribution were also verified on macOS ARM64. Run `./gradlew :cli:installDist :cli:distZip` on a normal host. The installed launcher is `cli/build/install/bridgeguard/bin/bridgeguard`.
-
-## Commands
+## Commands (0.1.0 and development)
 
 ```sh
-./bridgeguard doctor
-./bridgeguard snapshot --framework ./Shared.framework --output ./baseline.json
-./bridgeguard snapshot --header ./Shared.h --module Shared --output ./baseline.json
-./bridgeguard snapshot --graphs ./saved-symbolgraphs --module Shared --output ./baseline.json
-./bridgeguard compare --baseline ./baseline.json --candidate ./candidate.json
-./bridgeguard check --old ./old/Shared.xcframework --new ./new/Shared.xcframework --fixtures ./swift-contract-tests
+bridgeguard doctor
+bridgeguard snapshot --framework Shared.framework --output baseline.json
+bridgeguard snapshot --header Shared.h --module Shared --output baseline.json
+bridgeguard snapshot --graphs saved-symbolgraphs --module Shared --output baseline.json
+bridgeguard compare --baseline baseline.json --candidate candidate.json
+bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework --fixtures swift-contract-tests
 ```
 
-- Artifact snapshots and full checks currently support `--target ios-simulator-arm64` and an optional `--deployment-target` (default `15.0`). The artifact may be a `.framework` or `.xcframework`. The resolver supports public modules with Objective-C headers. Saved symbol graph snapshots require the matching module name and target.
-- `compare` and `check` accept `--format console|json|markdown` and optional `--report FILE`. The report is also printed to stdout. Console colors may be enabled with `--color always` or `--color auto`; the default is `never` and saved reports remain plain text. JSON includes finding evidence, before/after declarations, snapshots and compiler diagnostics when present. Markdown can be written to a GitHub Actions job summary.
-- `check` optionally accepts `--fixtures DIRECTORY`, reading all Swift source files under it. Tests use the same temporary source copy and different module caches. `--verbose` prints exception details.
-- Paths can contain spaces. The CLI does not update a baseline implicitly. Snapshot writes only to the requested output path.
+- Live `snapshot` and `check` accept `--target ios-simulator-arm64` and `--deployment-target` (default `15.0`). Inputs may be `.framework`, `.xcframework` or, for snapshot, a header or saved Swift symbol graph directory. A header supplies compiler import evidence without a verified framework binary.
+- `compare` and `check` accept `--format console|json|markdown`, `--report FILE` and `--color never|auto|always`. Reports also go to stdout. JSON retains snapshots, before/after declarations, rules, coverage warnings and compiler evidence. `--verbose` prints exception details.
+- `check --fixtures DIRECTORY` reads Swift source files recursively, copies the unchanged sources and uses distinct compiler module caches for baseline and candidate.
+- Live `snapshot` allows repeatable `--framework-search-path` and `--module-search-path`. `check` accepts per-version `--old-framework-path`, `--new-framework-path`, `--old-module-path` and `--new-module-path`. Paths containing spaces work when quoted.
+
+## Development additions
+
+Compile configured Swift contracts when comparing approved snapshots.
+
+```sh
+bridgeguard compare --baseline api/baseline.json --candidate candidate.json \
+  --fixtures swift-contract-tests --old approved/Shared.framework --new candidate/Shared.framework
+```
+
+`--fixtures` requires `--new` for this form. `--old` is optional. When absent, the candidate is compiled and regression attribution is inconclusive, while dependency or execution failures retain their corresponding error status. A supplied historical artifact must match the baseline module and target. Retain the exact artifact used at approval. Contract-enabled `compare` accepts `--target ios-simulator-arm64` and `--deployment-target` (defaults to the candidate snapshot's recorded deployment target or `15.0`). A confirmed structural break still returns exit 1 even if contract configuration fails.
+
+Live `snapshot` accepts the repeatable options `--include-path DIRECTORY`, `--dependency-artifact ARTIFACT` and `--compiler-arg ARG`. With `check` and contract-enabled `compare`, use the `--old-` and `--new-` prefixes such as `--new-include-path`, `--old-dependency-artifact` and `--new-compiler-arg`. Use the old-side flags only when supplying an old artifact. Each dependency framework or XCFramework is resolved for the supported target and added to framework search paths. Each compiler argument is a separate option value. For a Clang define use `--compiler-arg -Xcc --compiler-arg -DFEATURE=1`. Include paths and custom compiler arguments use graph-only coverage because the measured Digester lacks compatible argument handling. Supply `--kotlin-compiler-version` for snapshot or `--old-kotlin-compiler-version` and `--new-kotlin-compiler-version` for check if the producer version is known. Saved graph snapshots accept the explicit Kotlin compiler version and use their captured deployment/compiler metadata.
+
+## Exit codes and report verdicts
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Successful command, compatible comparison within established coverage, or an allowed observed-coverage result. |
+| 1 | Confirmed structural breaking change or confirmed consumer incompatibility, even if other evidence is inconclusive. |
+| 2 | Execution/configuration failure, including artifact resolution, extraction, tools and missing dependencies. |
+| 3 | Potential breaking change or inconclusive analysis. |
+
+The default `--coverage observed` accepts identical nonempty normalized observations with matching provenance and passing requested contracts. In development, it also accepts corroborated compatible additions if previous observations are preserved and the extraction metadata matches. JSON preserves `structuralStatus: INCONCLUSIVE` when incomplete coverage remains, plus `acceptedUnchangedObservations` or the development field `acceptedConfirmedAdditions`. Development reports include `overallStatus`, which reflects confirmed contract failures in addition to structural findings. Successful contracts establish compatibility for the supplied source usages.
+
+`--coverage strict` keeps exit 3 when evidence is incomplete. Differing or partially recorded relevant toolchain provenance produces baseline migration guidance. Re-extract the approved artifact with the intended candidate toolchain, inspect the changes and explicitly approve a migrated baseline. Differing inventory corroboration appears in coverage warnings. Unresolved declaration disappearance is inconclusive. When baseline XCFramework metadata establishes the required target and the candidate lacks it, BG014 and exit 1 identify the missing slice. Unverified target evidence produces an inconclusive result.
 
 ## Semantic version recommendation
 
-Pass `--current-version` and `--proposed-version` to `compare` or `check` to include a version recommendation in the report. For example, a confirmed break from 1.4.0 suggests 2.0.0 and indicates whether proposed 1.5.0 meets that minimum. `--zero-major-policy minor|major` sets the breaking-change policy for 0.x versions (default minor). Confirmed compatible additions suggest a minor increase; known unchanged structural API suggests a patch minimum, subject to behavior changes. Potential/inconclusive analysis and existing prerelease versions do not produce a forced version recommendation. Recommendations are informational and do not alter comparison exit codes.
+Add `--current-version 1.4.0 --proposed-version 1.5.0` to get an informational recommendation. A confirmed break suggests `2.0.0` and a compatible addition within complete evidence suggests a minor increment. `--zero-major-policy minor|major` controls version guidance for 0.x releases. Potential and inconclusive results abstain from a forced version recommendation. The comparison verdict and execution policy determine exit codes independently of this guidance.
 
-## Exit codes
-
-| Code | Meaning |
-| ---- | ------- |
-| 0 | Successful command, compatible comparison within established coverage, or unchanged observations accepted under the default policy |
-| 1 | Confirmed structural breaking change or confirmed consumer incompatibility |
-| 2 | Execution/configuration failure, including failed artifact resolution or extraction |
-| 3 | Potential breaking changes or inconclusive analysis |
-
-The default `--coverage observed` policy returns exit 0 when nonempty normalized observations, target inventory and extraction metadata are identical, no findings are present, and any requested consumer fixtures pass. Structural status remains `INCONCLUSIVE` when inventory coverage is incomplete. JSON then contains `observationsUnchanged: true` and `acceptedUnchangedObservations: true`, and retains the coverage warnings. A changed toolchain, incomplete changed inventory, missing dependency or baseline fixture failure cannot pass this shortcut. Use `--coverage strict` to keep exit 3 for identical snapshots with incomplete coverage. A matched compiler identity can establish a rename even with incomplete coverage. If extraction fails during a full check, the CLI still includes consumer contract findings where available and reports the extraction failure.
-
-## Limitations
-
-The actual Kotlin/Native 2.3.21 fixture yielded 83 supported declarations. General KMP declaration inventory completeness has not yet been established. The CLI currently supports one target, header-only import with no binary evidence, no Swift-only interface import, no direct Swift export, and explicit repeatable framework and module dependency search paths via `--framework-search-path`, `--module-search-path` for snapshot and `--old-framework-path`, `--new-framework-path`, `--old-module-path`, `--new-module-path` for check. A source type-check does not establish binary or runtime compatibility. If the baseline XCFramework metadata establishes the requested target and the candidate has no matching slice, check reports BG014 and exit 1. A baseline with unverified target evidence yields an inconclusive result. The 0.1.0 distribution is prepared locally; public package registry publication is pending.
+The CLI writes snapshots only to the requested output. Review any baseline replacement explicitly. See [compatibility rules](compatibility-rules.md), [supported platforms](supported-platforms.md) and [troubleshooting](troubleshooting.md).

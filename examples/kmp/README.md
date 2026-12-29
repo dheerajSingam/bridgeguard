@@ -1,17 +1,36 @@
 # KMP example (development)
 
-This project applies the BridgeGuard Gradle plugin from a Maven publication (the local staging repository or Plugin Portal). See [plugin configuration](../../docs/gradle-plugin.md). It pins KGP 2.3.21, and builds a release framework named `Shared` for ARM64 iOS simulator. It requires JDK 21, Gradle 8.14.3 and a compatible, installed Xcode (documented tuple Xcode 26.0).
+This example uses the locally staged `0.2.0-dev` Gradle plugin and builds a real release `Shared` framework for ARM64 iOS simulator. Use JDK 21, Gradle 8.14.3, KGP 2.3.21 and ARM64 macOS with Xcode and the iOS simulator SDK. The [published 0.1.0 sample](../public-kmp/README.md) uses the public Plugin Portal separately.
+
+## Stage and approve the initial API
+
+From the BridgeGuard repository root, publish the development plugin into a local Maven repository. This sample restricts the BridgeGuard group to that repository while public repositories resolve the other dependencies.
 
 ```sh
-# From the BridgeGuard repository root, before public publication:
 export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repository"
-./gradlew :gradle-plugin:publishAllPublicationsToLocalVerificationRepository
-./gradlew -p examples/kmp bridgeGuardDump bridgeGuardUpdateBaseline
-mkdir -p examples/kmp/approved
-cp -R examples/kmp/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework examples/kmp/approved/
-./gradlew -p examples/kmp bridgeGuardCheck bridgeGuardReport bridgeGuardConsumerCheck
+./gradlew -PbridgeguardVerificationRepository="$BRIDGEGUARD_LOCAL_REPOSITORY" \
+  :gradle-plugin:publishAllPublicationsToLocalVerificationRepository
 ```
 
-`bridgeGuardUpdateBaseline` explicitly creates the approved baseline. Retain the approved framework at `approved/Shared.framework` to run `bridgeGuardConsumerCheck`. Identical nonempty normalized observations from the same extractor and toolchain pass the default check, with incomplete coverage retained in the report. Set `strictCoverage.set(true)` to require complete coverage. Other inconclusive comparisons fail by default. Generate your approved baseline from the actual linked framework.
+From a fresh example project, explicitly approve the initial snapshot and retain its matching historical framework. Review `api/baseline.json` before treating it as the approved reference.
 
-The earlier included-build example was built on macOS ARM64 with Gradle 8.14.3, Kotlin 2.3.21, JDK 21 and Xcode 26.3. The actual framework yielded 83 declarations; dump and explicit baseline update both succeeded. Three TestKit tests passed. The current example consumes the packaged plugin to exercise the same resolution path used by external projects. All five plugin tasks passed on release commit `4039331` in [macOS CI](https://github.com/dheerajSingam/bridgeguard/actions/runs/51841790770), including successful unchanged Swift contracts and baseline preservation. After public publication, unset `BRIDGEGUARD_LOCAL_REPOSITORY` to resolve the Portal release.
+```sh
+./gradlew -p examples/kmp bridgeGuardUpdateBaseline
+mkdir -p examples/kmp/approved
+cp -R examples/kmp/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework examples/kmp/approved/
+```
+
+Keep this historical framework and the approved snapshot when changing the Kotlin source. Run the configured structural and Swift consumer checks together through the main task.
+
+```sh
+./gradlew -p examples/kmp --configuration-cache bridgeGuardCheck
+./gradlew -p examples/kmp --configuration-cache bridgeGuardCheck
+```
+
+The second invocation should reuse the configuration cache. The check writes `build/reports/bridgeguard/check.json` within the example. An unchanged framework and passing Swift contracts should pass the observed-coverage policy. The report retains incomplete structural coverage. New required protocol requirements, confirmed removals and confirmed Swift source regressions fail verification even when `-PallowInconclusive=true` relaxes the example's fail-on-inconclusive policy. Ordinary corroborated additions may pass under observed coverage.
+
+The optional `bridgeGuardReport` task produces a structural report without failing on compatibility findings. The separate `bridgeGuardConsumerCheck` compares both live frameworks and Swift fixtures. It remains useful for artifact-specific evidence. See [Gradle settings and dependencies](../../docs/gradle-plugin.md).
+
+## Verification evidence
+
+Historical 0.1.0 macOS testing linked a real framework, extracted 83 declarations, ran the explicit baseline update and passed three TestKit tests. All five plugin tasks passed on release commit `4039331` in [macOS CI](https://github.com/dheerajSingam/bridgeguard/actions/runs/51841790770), including unchanged Swift contracts and preservation of the approved snapshot. The hardened CLI's framework and contract behavior has been verified locally. Staged Gradle runtime and configuration-cache execution of the new development plugin await hosted CI or a normal build host. See [CI qualification](../../docs/hardening/ci-verification.md).

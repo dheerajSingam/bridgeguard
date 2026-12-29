@@ -1,0 +1,123 @@
+{
+  "commit": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+  "previousFeasibility": {
+    "id": 52088680435,
+    "name": "Phase 0 feasibility",
+    "head_sha": "0ba11ee0f9e9e402bb984f136eab183efc7f084f",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 3,
+    "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52088680435"
+  },
+  "portal": {
+    "status": "NOT_PUBLICLY_AVAILABLE",
+    "httpStatus": 404,
+    "url": "https://plugins.gradle.org/m2/io/github/dheerajsingam/bridgeguard/io.github.dheerajsingam.bridgeguard.gradle.plugin/0.1.0/io.github.dheerajsingam.bridgeguard.gradle.plugin-0.1.0.pom"
+  },
+  "sampleAssets": [
+    {
+      "name": "bridgeguard-sample.zip",
+      "sha256": "b056e9bb3a22764b7a238a7e2171ae6e81577cb403bfb2128012d016dcf1a80b",
+      "url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip"
+    },
+    {
+      "name": "bridgeguard-sample.zip.sha256",
+      "sha256": "c382c7b7f8927b08d259c85d27c5a7b38bb409b7fa62d8cf8a89fce59bc0ccb9",
+      "url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip.sha256"
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "Add command-specific CLI help for snapshot, compare and check",
+      "url": "https://github.com/dheerajSingam/bridgeguard/issues/1"
+    },
+    {
+      "number": 2,
+      "title": "Preserve Swift generic signatures in Markdown reports",
+      "url": "https://github.com/dheerajSingam/bridgeguard/issues/2"
+    },
+    {
+      "number": 3,
+      "title": "Test inconclusive missing-slice results with an unverified baseline target",
+      "url": "https://github.com/dheerajSingam/bridgeguard/issues/3"
+    }
+  ],
+  "quickStartDispatchRequested": true,
+  "pushWorkflows": {
+    "core.yml": {
+      "id": 52276804445,
+      "name": "Core verification",
+      "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276804445"
+    },
+    "extraction.yml": {
+      "id": 52276804409,
+      "name": "Swift extraction and contracts",
+      "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276804409"
+    },
+    "cli.yml": {
+      "id": 52276804423,
+      "name": "CLI distribution and compatibility",
+      "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276804423"
+    },
+    "gradle-plugin.yml": {
+      "id": 52276804457,
+      "name": "Gradle plugin and KMP integration",
+      "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276804457"
+    },
+    "feasibility.yml": {
+      "id": 52276804446,
+      "name": "Phase 0 feasibility",
+      "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 3,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276804446"
+    },
+    "external-evaluation.yml": {
+      "id": 52276804320,
+      "name": "External KMP evaluation",
+      "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276804320"
+    },
+    "release.yml": {
+      "id": 52276804487,
+      "name": "Release preparation",
+      "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276804487"
+    }
+  },
+  "quickStartRunId": 52276820412,
+  "quickStart": {
+    "id": 52276820412,
+    "name": "Published CLI quick start",
+    "head_sha": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52276820412"
+  },
+  "complete": true
+}

@@ -1,18 +1,25 @@
 # Contributing to BridgeGuard
 
-Contributions should preserve reproducibility, distinguish real compiler observations from hypotheses, and document incomplete extraction or tool failures.
+Contributions should preserve reproducibility, distinguish compiler observations from authored hypotheses, and record incomplete extraction or tooling failures. Keep the published 0.1.0 artifact immutable. The `VERSION` file identifies the current development build.
 
 ## Local checks
 
+JDK 21 and Gradle 8.14.3 are used for the conventional developer build. The standalone CLI targets JDK 17 or newer.
+
 ```sh
-./gradlew check
-./artifact-resolver/test.sh
+./gradlew check :cli:installDist :benchmarks:runBenchmark
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
 python3 -m unittest discover -s fixtures/importer-probe -p 'test_*.py' -v
+python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
+python3 -m unittest discover -s benchmarks/external-projects -p 'test_*.py' -v
 ```
 
-On an appropriately configured ARM64 Mac, also run the importer and KMP experiments as described in the README. Keep generated framework binaries, module caches, and Gradle caches out of version control. Small compiler output evidence may be checked in with the corresponding reproducible source fixture and toolchain record.
+On Apple silicon macOS with Xcode, also run the [native framework matrix](benchmarks/hardening/README.md), [dependency and XCFramework fixture](fixtures/hardening-artifacts/README.md) and [staged Gradle integration](examples/kmp/README.md). `scripts/verify-public-plugin.sh` tests the published public 0.1.0 plugin with a clean Gradle home. `gradle-plugin/verify-publication.sh` publishes only to an isolated local staging repository and verifies a fresh consumer of the current development version.
 
-Changes should be focused, tested, and documented. Keep approved ABI baselines unchanged during compatibility checks. A failed import, failed extraction or missing toolchain should produce an explicit inconclusive or execution-error result.
+For offline development, the shell tests can use the Kotlin compiler and libraries from an extracted Gradle 8.14.3 distribution with `BRIDGEGUARD_GRADLE_LIB`, `BRIDGEGUARD_KOTLIN_LIB` and `GRADLE_LIB_DIR` pointing to its `lib` directory. Read the relevant module test script for its inputs. Direct Java compilation of the plugin is available with `gradle-plugin/compile-check.sh`; running TestKit requires a functioning Gradle host.
 
-By submitting a contribution, you agree to license it under the Apache License 2.0.
+## Compatibility evidence
+
+Report the Kotlin, Swift, SDK, Xcode and platform versions used. Include baseline and candidate source and unchanged Swift usage whenever possible. Keep framework binaries, module caches and Gradle caches out of source control. Small compiler evidence may be committed together with its reproduction command. Distinguish a passing usage from a confirmed generally compatible API, and preserve potential or inconclusive outcomes in the report. Approved snapshots are replaced only after explicit review.
+
+Submit bugs and feature requests using the [issue templates](https://github.com/dheerajSingam/bridgeguard/issues/new/choose). By submitting a contribution you agree to license it under Apache License 2.0.

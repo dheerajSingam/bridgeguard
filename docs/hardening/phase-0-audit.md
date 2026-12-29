@@ -42,3 +42,7 @@ The historical model benchmark has 40 authored model cases and two captured impo
 2. Integrate contracts and search paths in Gradle, verify failure propagation and protect the baseline. Keep the public 0.1.0 artifact untouched.
 3. Extend real native mutation fixtures and retain per-command evidence; seek clean staged and public Gradle runs on a network-enabled host. Keep benchmark cohorts distinct.
 4. Shorten onboarding and correct independently labeled/pending-registry language without altering historical measurements. Final release recommendation depends on executed qualification and outstanding gates.
+
+### Historical status recovered during documentation review
+
+The prior Codex thread’s actual normal-host status record was recovered after the initial audit. It shows the docs-only feasibility retry completed successfully, all seven workflows on `5929326` passed, and the public README-only CLI quick-start run `52276820412` passed with the sample uploaded. The earlier marker HTTP 404 was observed before the maintainer reported approval. See [the preserved record](historical-prelaunch-status.json). The hardened development commit still requires new CI and installation runs.

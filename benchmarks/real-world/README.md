@@ -1,6 +1,6 @@
 # Report-derived Kotlin/Native export benchmark
 
-These fixtures are independently authored, minimal reproductions of export-change patterns reported in public issue trackers and release notes. They run without Gradle or external library downloads after installing the pinned Kotlin/Native compiler and its dependencies. The tests do not claim to have rebuilt the original historical library versions.
+These fixtures are project-authored minimal analogues of export-change patterns reported in public issue trackers and release notes. They run without Gradle or external library downloads after installing the pinned Kotlin/Native compiler and its dependencies. The tests do not claim to have rebuilt the original historical library versions.
 
 ## Sources and initial measurements
 
@@ -8,8 +8,8 @@ These fixtures are independently authored, minimal reproductions of export-chang
 | --- | --- | --- | --- |
 | `kt-55770-protocol-selector` | Add unrelated protocol whose method would collide after Objective-C selector translation. [KT-55770](https://youtrack.jetbrains.com/issue/KT-55770) | Baseline imports and compiles. Existing method's argument label is mangled in the candidate and unchanged Swift fails to type-check. | Exit 1, confirmed contract regression. |
 | `kt-83736-value-class-block` | Rename a value-class lambda's first parameter to `id` with explicit Objective-C block parameter names enabled. [KT-83736](https://youtrack.jetbrains.com/issue/KT-83736) and duplicate [KT-84972](https://youtrack.jetbrains.com/issue/KT-84972) | Baseline imports and compiles. Candidate emits malformed Objective-C block declaration and cannot be imported. Disabling explicit parameter names restores compilation. | Exit 2, dependency/import error. |
-| `powersync-throws` | Independently model adding `@Throws` to a published callable. [PowerSync Kotlin BETA21 changelog](https://github.com/powersync-ja/powersync-kotlin/blob/main/CHANGELOG.md#100-beta21) | Swift now requires `try`. Existing source fails. | Exit 3, inconclusive contract result. |
-| `powersync-suspend-to-sync` | Independently model asynchronous transaction operation becoming synchronous, retaining an unchanged completion callback caller. [PowerSync Swift Beta.3 changelog](https://github.com/powersync-ja/powersync-swift/blob/main/CHANGELOG.md#100-beta3) | Old Swift completion-handler call fails against candidate. | Exit 2, conflicting compiler graph identity and inconclusive contract result. |
+| `powersync-throws` | Model adding `@Throws` to a published callable. [PowerSync Kotlin BETA21 changelog](https://github.com/powersync-ja/powersync-kotlin/blob/main/CHANGELOG.md#100-beta21) | Swift now requires `try`. Existing source fails. | Exit 3, inconclusive contract result. |
+| `powersync-suspend-to-sync` | Model an asynchronous transaction operation becoming synchronous, retaining an unchanged completion callback caller. [PowerSync Swift Beta.3 changelog](https://github.com/powersync-ja/powersync-swift/blob/main/CHANGELOG.md#100-beta3) | Old Swift completion-handler call fails against candidate. | Exit 2, conflicting compiler graph identity and inconclusive contract result. |
 
 The upstream KT-83736 issue reports a fix in the 2.3.20 line; the initial hypothesis was that the controlled case would pass with 2.3.21. Our new affected header and Swift import failure contradict that hypothesis, and the second run reproduced the result with an additional disabled-option control that passed. This is evidence about the minimal case on our toolchain, not proof that all original reported variants remained affected.
 
