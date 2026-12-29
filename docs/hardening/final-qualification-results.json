@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "scope": "Final qualification of source code at 07e5344; only documentation/evidence added subsequently. Local package is a development build, not a published release.",
+  "sourceCommit": "07e5344d4b641d4699600ddbdafb9cacf2b04e8d",
+  "environment": {
+    "macOS": "15.7.9",
+    "architecture": "arm64",
+    "jdk": "JBR 21.0.5",
+    "gradle": "8.14.3",
+    "xcode": "26.3 (17C529)",
+    "swift": "6.2.4",
+    "iosSimulatorSDK": "26.2",
+    "kotlinNative": "2.3.21"
+  },
+  "offlineSuites": [
+    {
+      "name": "artifact-resolver",
+      "command": "./artifact-resolver/test.sh",
+      "exitCode": 0,
+      "elapsedSeconds": 0.919,
+      "passLines": 24,
+      "log": "build/qualification-offline-07e5344/artifact-resolver.log"
+    },
+    {
+      "name": "core",
+      "command": "./core/test.sh",
+      "exitCode": 0,
+      "elapsedSeconds": 7.768,
+      "passLines": 38,
+      "log": "build/qualification-offline-07e5344/core.log"
+    },
+    {
+      "name": "swift-extractor",
+      "command": "./extractors/swift/test.sh",
+      "exitCode": 0,
+      "elapsedSeconds": 9.154,
+      "passLines": 6,
+      "log": "build/qualification-offline-07e5344/swift-extractor.log"
+    },
+    {
+      "name": "consumer-testing",
+      "command": "./consumer-testing/test.sh",
+      "exitCode": 0,
+      "elapsedSeconds": 23.799,
+      "passLines": 10,
+      "log": "build/qualification-offline-07e5344/consumer-testing.log"
+    },
+    {
+      "name": "compiler-extractor",
+      "command": "./extractors/compiler/test.sh",
+      "exitCode": 0,
+      "elapsedSeconds": 54.819,
+      "passLines": 3,
+      "log": "build/qualification-offline-07e5344/compiler-extractor.log"
+    }
+  ],
+  "pythonTests": [
+    {
+      "command": "python3 -m unittest discover -s scripts -p 'test_*.py' -v",
+      "tests": 3,
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s fixtures/importer-probe -p 'test_*.py' -v",
+      "tests": 4,
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v",
+      "tests": 5,
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s benchmarks/external-projects -p 'test_*.py' -v",
+      "tests": 2,
+      "exitCode": 0
+    }
+  ],
+  "modelBenchmark": {
+    "command": "bash benchmarks/run.sh build/verification/phase5/final-model.json",
+    "exitCode": 0,
+    "cases": 42,
+    "matched": 42,
+    "potential": 7,
+    "inconclusive": 8,
+    "binarySubset": {
+      "truePositive": 18,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 9,
+      "abstained": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "engineTimeMs": 18.120748
+  },
+  "localPackage": {
+    "command": "scripts/package-dev.sh (two builds)",
+    "version": "0.2.0-dev",
+    "sizeBytes": 2452615,
+    "sha256": "bd40ddcffef3fdb55bcd9beea6dfd48d60240a4886542b5406edd9dc6b17e66f",
+    "repeatIdentical": true,
+    "zipIntegrityVerified": true,
+    "licenseAndNoticesMatchSource": true,
+    "runtimeJars": [
+      "bridgeguard.jar",
+      "kotlin-stdlib-2.0.21.jar",
+      "kotlinx-serialization-core-jvm-1.6.2.jar",
+      "kotlinx-serialization-json-jvm-1.6.2.jar"
+    ],
+    "bridgeguardClassMajorVersion": 61,
+    "bridgeguardClassCount": 63,
+    "cleanInstallCommand": "scripts/verify-clean-install.sh dist/bridgeguard-0.2.0-dev.zip",
+    "cleanInstallExitCode": 0,
+    "jdk17RuntimeExecuted": false,
+    "packagedCliRegressionCommand": "BRIDGEGUARD_CLI=<UNPACKED>/bridgeguard-0.2.0-dev/bin/bridgeguard bash cli/test.sh",
+    "packagedCliRegressionExitCode": 0,
+    "packagedCliRegressionGroups": [
+      "saved graph snapshots, real BG002 finding, JSON report and exit 1",
+      "confirmed structural break takes precedence over invalid contract configuration",
+      "optional console color; saved report has no escape sequences",
+      "identical observations exit 0, strict/changed provenance/empty inventory exit 3",
+      "confirmed addition observed/strict policies and removal exit 1",
+      "missing artifact exits 2 without snapshot",
+      "authoritative missing simulator slice exits 1 with BG014",
+      "Objective-C header-only snapshot using Swift importer",
+      "live Swift extraction, path spaces, confirmed consumer regression and JSON report",
+      "compare contracts with history, candidate-only evidence, custom inputs and missing dependency diagnostics",
+      "unchanged real framework and consumer check with exit 0"
+    ],
+    "portableSampleExitCode": 0,
+    "sampleDeterministicPackageCheckExitCode": 0
+  },
+  "gradle": {
+    "sourceCommit": "07e5344d4b641d4699600ddbdafb9cacf2b04e8d",
+    "conventionalBuild": {
+      "command": "Gradle 8.14.3 --no-daemon --console=plain check :cli:installDist :cli:distZip :benchmarks:runBenchmark",
+      "exitCode": 1
+    },
+    "testkit": {
+      "command": "Gradle 8.14.3 :gradle-plugin:test",
+      "exitCode": 1
+    },
+    "stagedPublication": {
+      "command": "gradle-plugin/verify-publication.sh",
+      "exitCode": 1
+    },
+    "publicInstallation": {
+      "command": "scripts/verify-public-plugin.sh (new project and Gradle home, Portal only)",
+      "exitCode": 1
+    },
+    "publicMarkerCurl": {
+      "exitCode": 6,
+      "error": "curl: (6) Could not resolve host: plugins.gradle.org"
+    },
+    "blocker": "Gradle could not start: FileLockContentionHandler / java.net.SocketException: Operation not permitted (DatagramSocket bind). No Gradle tasks ran.",
+    "directJavaCompileExitCode": 0,
+    "directPolicyJUnitExitCode": 0,
+    "directPolicyJUnitTests": 4
+  },
+  "readmeQuickStart": {
+    "historicalActualPublicWorkflow": {
+      "runId": 52276820412,
+      "status": "success",
+      "commit": "5929326a2e22fe2cc6dcfde0f8eff6f71d6fd078"
+    },
+    "currentSameDownloadBlockExitCode": 6,
+    "currentSameDownloadError": "curl: (6) Could not resolve host: github.com",
+    "currentPostDownloadLocalHistoricalArchiveAndTrackedSampleExitCode": 0,
+    "sampleChecksumVerified": true
+  },
+  "workflowSyntax": {
+    "yamlFiles": 9,
+    "pass": true,
+    "shellBlocksAndScripts": true,
+    "remoteCurrentCommitVerified": false
+  },
+  "demoReview": {
+    "version": "0.1.0",
+    "frames": 15,
+    "durationSeconds": 47,
+    "dimensions": [
+      1240,
+      712
+    ],
+    "result": "Visually reviewed, preserves historically accurate confirmed regression and exit 1; README labels the published version."
+  },
+  "gitPush": {
+    "command": "git push origin main",
+    "exitCode": 128,
+    "error": "Could not resolve host: github.com",
+    "remoteUpdated": false
+  }
+}
