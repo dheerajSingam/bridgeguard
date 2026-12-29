@@ -1,0 +1,19 @@
+# External pull request review
+
+Reviewed both open PRs against the hardened development commit `79cbab7`. GitHub returned `mergeable: true` and `mergeable_state: unstable` for both. The PRs were based on `5929326`; the checks below used the current code and the downloaded PR file diffs. No PR was merged or commented on.
+
+## PR #4 — Preserve literal Swift signatures in Markdown reports
+
+[Pull request and proposed patch](https://github.com/dheerajSingam/bridgeguard/pull/4), head `2d67e4512712a22d1bcf05e3599e03973af12e20`.
+
+- Correct and relevant report-formatting fix. The current report leaves generic signatures and identities unquoted in Markdown. The contributor's regression test reproduced the failure on the current candidate (exit 1, Markdown assertion). The code-span delimiter is selected to exceed any embedded contiguous backtick run, with padding to preserve embedded backticks and leading/trailing spaces. Console and JSON rendering stay on their existing paths.
+- The downloaded patch failed `git apply --check` at `Reports.kt` because hardening changed the context around `ArtifactFinding` and `humanReport`. The CLI test patch applied. A scratch-only rebase of the literal-rendering edits preserved the current overall verdict and addition policy. The new generic-signature regression passed in that scratch build.
+- Recommendation: approve after the contributor rebases and the full hosted regression suite passes. The observed issue affects human-readable Markdown rendering of signatures; the stored structural and JSON semantics are unaffected. Keep the PR separate from release qualification unless the maintainer approves integration.
+
+## PR #5 — Cover missing slice with unverified baseline
+
+[Pull request and proposed patch](https://github.com/dheerajSingam/bridgeguard/pull/5), head `1c98790d0a6e0fff3182ca067a1cbbaaa962a200`.
+
+- Correct and relevant test-only coverage for target provenance. The new case removes enclosing XCFramework metadata from the same synthetic framework and expects exit 3 with `BG014 UNKNOWN`, no extraction error and no contracts. The authoritative case now also verifies the BREAKING severity and XCFRAMEWORK_METADATA evidence.
+- The downloaded patch applied cleanly in a scratch copy of the current CLI test. Both the strengthened authoritative case and the new unverified-target case passed using the current candidate CLI. The tests preserve the existing semantics of a confirmed missing platform slice versus incomplete evidence.
+- Recommendation: suitable for approval after normal hosted checks. There is no demonstrated source conflict with the hardened version. Both PRs modify nearby portions of `cli/test.sh`; revalidate combined changes if approved.

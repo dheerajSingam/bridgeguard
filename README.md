@@ -96,7 +96,7 @@ Run this on an Apple silicon CI runner with Xcode before a release:
 ./gradlew bridgeGuardCheck
 ```
 
-In published 0.1.0, use `bridgeGuardConsumerCheck` as well when you configure unchanged Swift fixtures and retain the approved framework. The `0.2.0-dev` source adds contract verification to `bridgeGuardCheck`, compiler inventory corroboration and dependency configuration. See the [Gradle guide](docs/gradle-plugin.md) for version-specific instructions. Approval of 0.1.0 has been reported by the maintainer; the [fresh Portal installation test](examples/public-kmp/README.md) is awaiting a network-enabled host.
+In published 0.1.0, use `bridgeGuardConsumerCheck` as well when you configure unchanged Swift fixtures and retain the approved framework. The `0.2.0` source adds contract verification to `bridgeGuardCheck`, compiler inventory corroboration and dependency configuration. See the [Gradle guide](docs/gradle-plugin.md) for version-specific instructions. The [Plugin Portal lists 0.1.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0). See the [release qualification checklist](docs/release-checklist.md) for installation verification.
 
 ## Supported platforms and limits
 

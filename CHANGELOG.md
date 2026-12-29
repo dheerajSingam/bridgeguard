@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.2.0-dev)
+## 0.2.0
 
 - Corroborate supported direct Objective-C declaration inventories using Swift API Digester together with symbol graphs. Detect ordinary exported additions, removals, renames and required protocol members when evidence is established; retain potential and inconclusive outcomes for unsupported coverage and overload risk.
 - Classify directional nullability changes, preserve potential type changes pending compiler evidence, correct Swift argument labels and recognize additional compiler-backed rename and nil argument diagnostics.
@@ -8,7 +8,7 @@
 - Integrate configured unchanged Swift contracts into `bridgeGuardCheck`, including candidate-only evidence with inconclusive historical compatibility, and support per-version framework, module, include, dependency artifact and compiler argument inputs.
 - Always fail confirmed verification breaks. The legacy `failOnBreakingChanges=false` setting is deprecated and cannot suppress exit 1. Report-only structural tasks remain available. Observed coverage can accept corroborated compatible additions with previous observations preserved; strict coverage keeps incomplete results inconclusive.
 - Qualify 25 authored actual Kotlin/Native framework cases, a separate Objective-C overload ambiguity probe, static/dynamic XCFrameworks and real cinterop dependencies. Extend external library usage probes, Gradle ABI experiments and CI evidence collection. [Detailed results](docs/hardening/compatibility-matrix.md) and [remaining qualification gates](docs/release-checklist.md).
-- Preserve the public 0.1.0 install workflow and document the isolated development staging workflow. Fresh public/staged Gradle installation and hosted CI qualification remain outstanding on a network-enabled host.
+- Preserve the public 0.1.0 install workflow and document the isolated development staging workflow. See the release qualification checklist for the current hosted CI and fresh public installation results.
 
 ## 0.1.0
 

@@ -1,6 +1,6 @@
 # CLI reference
 
-The published CLI is version `0.1.0`. The current source checkout identifies as `0.2.0-dev`. Additions introduced in development are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
+The published CLI is version `0.1.0`. The current source checkout identifies as `0.2.0`. Additions introduced in development are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
 
 ## Build and run from source
 

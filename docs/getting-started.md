@@ -67,6 +67,6 @@ export PATH="$PWD/cli/build/install/bridgeguard/bin:$PATH"
 bridgeguard --version
 ```
 
-The version in this checkout is `0.2.0-dev`. To build the local development distribution without a Gradle daemon, use the extracted Gradle 8.14.3 compiler libraries and a JDK to run `scripts/package-dev.sh`. Its archive and checksum are written to `dist/bridgeguard-0.2.0-dev.zip` and `dist/bridgeguard-0.2.0-dev.zip.sha256`. Configure `BRIDGEGUARD_GRADLE_LIB` if the distribution is outside the default `gradle-8.14.3/lib` path. The development archive is distinct from the published v0.1.0 release.
+The version in this checkout is `0.2.0`. To build the local development distribution without a Gradle daemon, use the extracted Gradle 8.14.3 compiler libraries and a JDK to run `scripts/package-dev.sh`. Its archive and checksum are written to `dist/bridgeguard-0.2.0.zip` and `dist/bridgeguard-0.2.0.zip.sha256`. Configure `BRIDGEGUARD_GRADLE_LIB` if the distribution is outside the default `gradle-8.14.3/lib` path. The development archive is distinct from the published v0.1.0 release.
 
 For advanced options, see the [CLI reference](cli-reference.md), [Gradle guide](gradle-plugin.md), [supported platforms](supported-platforms.md) and [troubleshooting](troubleshooting.md).

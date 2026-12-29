@@ -1,0 +1,1210 @@
+{
+  "commit": "79cbab7ce5301f379d4bdda35f3b6954c26c977b",
+  "observedAt": "2026-12-29T20:56:15.684274+00:00",
+  "source": "GitHub Actions API run, job and artifact records collected on network-enabled host; public marker direct HTTP request",
+  "publicMarker": {
+    "url": "https://plugins.gradle.org/m2/io/github/dheerajsingam/bridgeguard/io.github.dheerajsingam.bridgeguard.gradle.plugin/0.1.0/io.github.dheerajsingam.bridgeguard.gradle.plugin-0.1.0.pom",
+    "status": 200,
+    "bytes": 701
+  },
+  "runs": {
+    "core": {
+      "id": 52569788942,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788942",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:01:44Z",
+      "jobs": [
+        {
+          "name": "portable",
+          "id": 162658572449,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000157",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788942/job/162658572449",
+          "failedSteps": []
+        }
+      ]
+    },
+    "release-preparation": {
+      "id": 52569788847,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788847",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:01:40Z",
+      "jobs": [
+        {
+          "name": "package",
+          "id": 162658573152,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000159",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788847/job/162658573152",
+          "failedSteps": []
+        },
+        {
+          "name": "publish",
+          "id": 162659398593,
+          "status": "completed",
+          "conclusion": "skipped",
+          "runner_name": null,
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788847/job/162659398593",
+          "failedSteps": []
+        }
+      ]
+    },
+    "cli": {
+      "id": 52569788803,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788803",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:14:46Z",
+      "jobs": [
+        {
+          "name": "cli (ubuntu-latest)",
+          "id": 162658572381,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000160",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788803/job/162658572381",
+          "failedSteps": []
+        },
+        {
+          "name": "cli (macos-26)",
+          "id": 162658572876,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000177",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788803/job/162658572876",
+          "failedSteps": []
+        }
+      ]
+    },
+    "swift-extraction": {
+      "id": 52569788818,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788818",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:20:26Z",
+      "jobs": [
+        {
+          "name": "apple",
+          "id": 162658572365,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "runner_name": "",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788818/job/162658572365",
+          "failedSteps": []
+        }
+      ]
+    },
+    "gradle-plugin": {
+      "id": 52569788801,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788801",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:25:27Z",
+      "jobs": [
+        {
+          "name": "testkit (macos-26)",
+          "id": 162658572773,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "runner_name": "",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788801/job/162658572773",
+          "failedSteps": []
+        },
+        {
+          "name": "testkit (ubuntu-latest)",
+          "id": 162658573741,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000158",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788801/job/162658573741",
+          "failedSteps": []
+        }
+      ]
+    },
+    "native-feasibility": {
+      "id": 52569788668,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788668",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:24:47Z",
+      "jobs": [
+        {
+          "name": "kmp-ios",
+          "id": 162658572340,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "runner_name": "",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788668/job/162658572340",
+          "failedSteps": []
+        },
+        {
+          "name": "portable",
+          "id": 162658572794,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000161",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788668/job/162658572794",
+          "failedSteps": []
+        }
+      ]
+    },
+    "external-evaluation": {
+      "id": 52569788724,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788724",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:45:31Z",
+      "jobs": [
+        {
+          "name": "external",
+          "id": 162658572463,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000180",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788724/job/162658572463",
+          "failedSteps": []
+        }
+      ]
+    },
+    "public-installation": {
+      "id": 52570058529,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570058529",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:29:47Z",
+      "jobs": [
+        {
+          "name": "public-gradle-plugin",
+          "id": 162659490127,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "runner_name": "",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570058529/job/162659490127",
+          "failedSteps": []
+        },
+        {
+          "name": "public-install",
+          "id": 162659491259,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000167",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570058529/job/162659491259",
+          "failedSteps": []
+        }
+      ]
+    },
+    "expanded-external": {
+      "id": 52570223925,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570223925",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T17:45:30Z",
+      "jobs": [
+        {
+          "name": "external",
+          "id": 162660070360,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000170",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570223925/job/162660070360",
+          "failedSteps": []
+        }
+      ]
+    },
+    "full-native-abi": {
+      "id": 52570278394,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570278394",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T18:19:57Z",
+      "jobs": [
+        {
+          "name": "kmp-ios",
+          "id": 162660260932,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000184",
+          "labels": [
+            "macos-26"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570278394/job/162660260932",
+          "failedSteps": []
+        },
+        {
+          "name": "portable",
+          "id": 162660261444,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000168",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52570278394/job/162660261444",
+          "failedSteps": []
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "52569788668-attempt-1-logs.zip": {
+      "sha256": "e64e56022b0cca9d958908c642a2e1dfd5a617ddbbb991094645537eb0cdf4eb",
+      "size": 6313
+    },
+    "52569788724-external-evaluation.zip": {
+      "sha256": "f5640c1f13c5247dcd6f2e2eaf306ad9dd2d81bd65425d9fd3615a7b9605f9d4",
+      "size": 501680
+    },
+    "52569788801-attempt-1-logs.zip": {
+      "sha256": "d2b14adffff8702755df5ea0fc9d34b3c57093305480fca676f7fa879ac958e3",
+      "size": 13887
+    },
+    "52569788801-gradle-plugin-ubuntu-latest.zip": {
+      "sha256": "bddb0292e793024656709075f612434b6797b50827da3d2b3a08d97babe26795",
+      "size": 11652
+    },
+    "52569788803-bridgeguard-cli-macos-26.zip": {
+      "sha256": "24c0dc70cd3f00b2c0b6e7a347363acecc28288c522ef7b32c9ac9911a0c99e8",
+      "size": 2533988
+    },
+    "52569788803-bridgeguard-cli-ubuntu-latest.zip": {
+      "sha256": "69010372878383443a940c058f73e1c55c7a6e9dc07463fd581c18de85bea738",
+      "size": 2533988
+    },
+    "52569788818-attempt-1-logs.zip": {
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size": 22
+    },
+    "52569788847-bridgeguard-model-benchmark.zip": {
+      "sha256": "170d7a6bfc8bdee72617ad44730a3493627128a14462507ca7ee35c8c07a2863",
+      "size": 3157
+    },
+    "52569788847-bridgeguard-release-preparation.zip": {
+      "sha256": "647e4ae008dd999f51c4e352ea11896144a9a47ded488fb104793a133710b4a7",
+      "size": 2534182
+    },
+    "52570058529-attempt-1-logs.zip": {
+      "sha256": "f1c36670fc44fec883ad78be3da7bb93f6b17be0c620d9afcc656f46704df61a",
+      "size": 5017
+    },
+    "52570058529-published-quick-start.zip": {
+      "sha256": "959bb8b3a14cd14e2300c7ba3a04d60fffdee08f53adf2362bd72d69029f89f4",
+      "size": 2723
+    },
+    "52570223925-external-evaluation.zip": {
+      "sha256": "2254c273accc2d937586a37ad9b7706c3b1462c2f19272c59e6ef8b3228f93cb",
+      "size": 1230908
+    },
+    "52570278394-kmp-feasibility-evidence.zip": {
+      "sha256": "6b2267c0b651fecb9c7b54482a8b4454c96973a82ecf1df1ab89b244b6c33e77",
+      "size": 1308479
+    }
+  },
+  "developmentPackage": {
+    "sha256": "4810c92cf30ddce133a4e75b1f5d1eff461e364776a5d29da4e2f2a5780d6b53",
+    "size": 2534321,
+    "zipIntegrity": true,
+    "cleanJdk17Workflow": "success"
+  },
+  "modelBenchmark": {
+    "scope": "40 authored normalized API scenarios, one real Swift importer fixture, and one real KMP artifact scenario",
+    "javaVersion": "21.0.13.1",
+    "os": "Linux",
+    "architecture": "amd64",
+    "count": 42,
+    "matched": 42,
+    "inconclusive": 8,
+    "potential": 7,
+    "confirmedBinarySubset": {
+      "truePositive": 18,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 9,
+      "abstained": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "nativeMatrix": {
+    "toolchain": {
+      "target": "arm64-apple-ios15.0-simulator",
+      "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.13.1+2-LTS)",
+      "xcode": "Xcode 26.0.1\nBuild version 17A400",
+      "swift": "Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0",
+      "sdk": "26.0"
+    },
+    "cases": [
+      {
+        "id": "class-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 80.223,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "class-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 80.224,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "collection-element-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 75.703,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "generic-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 75.726,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "kotlin-rename-swift-stable",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 75.709,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "method-added",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 75.709,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "method-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 88.939,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "objcname-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 88.991,
+        "gradleAbi": "UNCHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "ordinary-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 85.306,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "overload-added",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "typed-argument",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 85.327,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "overload-explicit-name",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "nil-argument",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 3,
+        "elapsedSeconds": 79.614,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "parameter-nonnull-to-nullable",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "non-null-argument",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 3,
+        "elapsedSeconds": 79.807,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "parameter-nullable-to-nonnull",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "nil-argument",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 76.493,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "parameter-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 76.142,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "property-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 70.689,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "property-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 70.502,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "property-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 71.232,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "protocol-default",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "conformer",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 71.113,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "protocol-extension",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "conformer",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 70.329,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "protocol-required",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "conformer",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 70.326,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "protocol-requirement-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "caller",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 68.747,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "return-nonnull-to-nullable",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "direct-member",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 68.767,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "return-nullable-to-nonnull",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "optional-chaining",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 73.328,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "return-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 73.708,
+        "gradleAbi": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "unchanged",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 70.028,
+        "gradleAbi": "UNCHANGED_ABI",
+        "approvedDumpPreserved": true
+      }
+    ],
+    "baselineAbiExit": 0,
+    "artifactExits": {
+      "configured-dependency.exit": 0,
+      "malformed-metadata.exit": 2,
+      "missing-dependency.exit": 2,
+      "missing-slice.exit": 1,
+      "removed-version.exit": 1,
+      "static-to-dynamic.exit": 0
+    }
+  },
+  "regularExternal": {
+    "summary": {
+      "caseCount": 6,
+      "observedCases": 6,
+      "observedExternalProjects": 5,
+      "inconclusiveCases": 0,
+      "hypothesisMismatches": 1
+    },
+    "host": "Darwin arm64",
+    "kotlinVersion": "2.3.21",
+    "target": "ios-simulator-arm64",
+    "cases": [
+      {
+        "id": "datetime-day-rename",
+        "project": "Kotlin/kotlinx-datetime",
+        "baseline": "0.6.2",
+        "candidate": "0.7.0",
+        "swiftUsage": "_ = value.dayOfMonth",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": false,
+        "comparison": {
+          "structuralStatus": "BREAKING",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 865,
+            "candidate": 1095
+          },
+          "exit": 1,
+          "seconds": 99.457
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0
+      },
+      {
+        "id": "serialization-patch",
+        "project": "Kotlin/kotlinx.serialization",
+        "baseline": "1.8.0",
+        "candidate": "1.8.1",
+        "swiftUsage": "_ = value.configuration",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 391,
+            "candidate": 391
+          },
+          "exit": 3,
+          "seconds": 79.317
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0
+      },
+      {
+        "id": "okio-patch",
+        "project": "square/okio",
+        "baseline": "3.9.0",
+        "candidate": "3.9.1",
+        "swiftUsage": "_ = value.base64()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 560,
+            "candidate": 560
+          },
+          "exit": 0,
+          "seconds": 71.819
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0
+      },
+      {
+        "id": "kermit-patch",
+        "project": "touchlab/Kermit",
+        "baseline": "2.0.4",
+        "candidate": "2.0.6",
+        "swiftUsage": "_ = value.tag",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 133,
+            "candidate": 133
+          },
+          "exit": 0,
+          "seconds": 72.348
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0
+      },
+      {
+        "id": "koin-minor",
+        "project": "InsertKoinIO/koin",
+        "baseline": "4.0.0",
+        "candidate": "4.1.0",
+        "swiftUsage": "value.close()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 612,
+            "candidate": 666
+          },
+          "exit": 3,
+          "seconds": 65.214
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0
+      },
+      {
+        "id": "okio-native-base64-regression",
+        "project": "square/okio",
+        "baseline": "3.17.0",
+        "candidate": "3.18.0",
+        "swiftUsage": "_ = value.base64()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": null,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+          "supportedDeclarations": {
+            "baseline": 568,
+            "candidate": 586
+          },
+          "exit": 1,
+          "seconds": 58.71
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 1
+      }
+    ]
+  },
+  "expandedExternal": {
+    "summary": {
+      "caseCount": 7,
+      "observedCases": 7,
+      "observedExternalProjects": 6,
+      "inconclusiveCases": 0,
+      "hypothesisMismatches": 1,
+      "extendedUsagePlanned": 12,
+      "extendedUsageObserved": 12,
+      "extendedUsageInconclusive": 0,
+      "extendedCaseAggregatesInconclusive": 0
+    },
+    "host": "Darwin arm64",
+    "kotlinVersion": "2.3.21",
+    "target": "ios-simulator-arm64",
+    "cases": [
+      {
+        "id": "datetime-day-rename",
+        "project": "Kotlin/kotlinx-datetime",
+        "baseline": "0.6.2",
+        "candidate": "0.7.0",
+        "swiftUsage": "_ = value.dayOfMonth",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": false,
+        "comparison": {
+          "structuralStatus": "BREAKING",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 865,
+            "candidate": 1095
+          },
+          "exit": 1,
+          "seconds": 75.464
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0,
+        "extended": {
+          "matchesIndependentCompiler": true,
+          "comparison": {
+            "structuralStatus": "BREAKING",
+            "contractStatus": "PASSED",
+            "supportedDeclarations": {
+              "baseline": 865,
+              "candidate": 1095
+            },
+            "exit": 1,
+            "seconds": 74.493
+          },
+          "probes": [
+            {
+              "id": "year",
+              "swiftUsage": "_ = value.year",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            },
+            {
+              "id": "old-month-number",
+              "swiftUsage": "_ = value.monthNumber",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "serialization-patch",
+        "project": "Kotlin/kotlinx.serialization",
+        "baseline": "1.8.0",
+        "candidate": "1.8.1",
+        "swiftUsage": "_ = value.configuration",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 391,
+            "candidate": 391
+          },
+          "exit": 3,
+          "seconds": 69.823
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0,
+        "extended": {
+          "matchesIndependentCompiler": true,
+          "comparison": {
+            "structuralStatus": "INCONCLUSIVE",
+            "contractStatus": "PASSED",
+            "supportedDeclarations": {
+              "baseline": 391,
+              "candidate": 391
+            },
+            "exit": 3,
+            "seconds": 63.241
+          },
+          "probes": [
+            {
+              "id": "parse-json-element",
+              "swiftUsage": "_ = value.parseToJsonElement(string: \"null\")",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            },
+            {
+              "id": "serializers-module",
+              "swiftUsage": "_ = value.serializersModule",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "okio-patch",
+        "project": "square/okio",
+        "baseline": "3.9.0",
+        "candidate": "3.9.1",
+        "swiftUsage": "_ = value.base64()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 560,
+            "candidate": 560
+          },
+          "exit": 0,
+          "seconds": 60.14
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0,
+        "extended": {
+          "matchesIndependentCompiler": true,
+          "comparison": {
+            "structuralStatus": "INCONCLUSIVE",
+            "contractStatus": "PASSED",
+            "supportedDeclarations": {
+              "baseline": 560,
+              "candidate": 560
+            },
+            "exit": 0,
+            "seconds": 60.33
+          },
+          "probes": [
+            {
+              "id": "utf8",
+              "swiftUsage": "_ = value.utf8()",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            },
+            {
+              "id": "hex",
+              "swiftUsage": "_ = value.hex()",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "kermit-patch",
+        "project": "touchlab/Kermit",
+        "baseline": "2.0.4",
+        "candidate": "2.0.6",
+        "swiftUsage": "_ = value.tag",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 133,
+            "candidate": 133
+          },
+          "exit": 0,
+          "seconds": 61.804
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0,
+        "extended": {
+          "matchesIndependentCompiler": true,
+          "comparison": {
+            "structuralStatus": "INCONCLUSIVE",
+            "contractStatus": "PASSED",
+            "supportedDeclarations": {
+              "baseline": 133,
+              "candidate": 133
+            },
+            "exit": 0,
+            "seconds": 65.74
+          },
+          "probes": [
+            {
+              "id": "tagged-logger",
+              "swiftUsage": "_ = value.withTag(tag: \"probe\")",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "koin-minor",
+        "project": "InsertKoinIO/koin",
+        "baseline": "4.0.0",
+        "candidate": "4.1.0",
+        "swiftUsage": "value.close()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 612,
+            "candidate": 666
+          },
+          "exit": 3,
+          "seconds": 61.789
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0,
+        "extended": {
+          "matchesIndependentCompiler": true,
+          "comparison": {
+            "structuralStatus": "INCONCLUSIVE",
+            "contractStatus": "PASSED",
+            "supportedDeclarations": {
+              "baseline": 612,
+              "candidate": 666
+            },
+            "exit": 3,
+            "seconds": 58.948
+          },
+          "probes": [
+            {
+              "id": "contained-koin",
+              "swiftUsage": "_ = value.koin",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "okio-native-base64-regression",
+        "project": "square/okio",
+        "baseline": "3.17.0",
+        "candidate": "3.18.0",
+        "swiftUsage": "_ = value.base64()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": null,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+          "supportedDeclarations": {
+            "baseline": 568,
+            "candidate": 586
+          },
+          "exit": 1,
+          "seconds": 66.758
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 1,
+        "extended": {
+          "matchesIndependentCompiler": true,
+          "comparison": {
+            "structuralStatus": "INCONCLUSIVE",
+            "contractStatus": "PASSED",
+            "supportedDeclarations": {
+              "baseline": 568,
+              "candidate": 586
+            },
+            "exit": 3,
+            "seconds": 69.101
+          },
+          "probes": [
+            {
+              "id": "utf8",
+              "swiftUsage": "_ = value.utf8()",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            },
+            {
+              "id": "hex",
+              "swiftUsage": "_ = value.hex()",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "ktor-client-patch",
+        "project": "ktorio/ktor",
+        "baseline": "3.1.2",
+        "candidate": "3.1.3",
+        "swiftUsage": "value.close()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": null,
+        "comparison": {
+          "structuralStatus": "INCONCLUSIVE",
+          "contractStatus": "PASSED",
+          "supportedDeclarations": {
+            "baseline": 2198,
+            "candidate": 2198
+          },
+          "exit": 0,
+          "seconds": 59.905
+        },
+        "baselineCompilerExit": 0,
+        "candidateCompilerExit": 0,
+        "extended": {
+          "matchesIndependentCompiler": true,
+          "comparison": {
+            "structuralStatus": "INCONCLUSIVE",
+            "contractStatus": "PASSED",
+            "supportedDeclarations": {
+              "baseline": 2198,
+              "candidate": 2198
+            },
+            "exit": 0,
+            "seconds": 60.15
+          },
+          "probes": [
+            {
+              "id": "engine-property",
+              "swiftUsage": "_ = value.engine",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            },
+            {
+              "id": "request-pipeline",
+              "swiftUsage": "_ = value.requestPipeline",
+              "observation": "OBSERVED",
+              "baselineCompilerExit": 0,
+              "candidateCompilerExit": 0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

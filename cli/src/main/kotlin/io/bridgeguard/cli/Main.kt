@@ -12,7 +12,7 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import kotlin.system.exitProcess
 
-private const val VERSION = "0.2.0-dev"
+private const val VERSION = "0.2.0"
 private val initialTarget = ApiTarget("ios", "simulator", "arm64")
 private val artifactTarget = ArtifactResolver.Target.IOS_SIMULATOR_ARM64
 private val snapshotInputs = setOf("framework-search-path", "module-search-path", "include-path", "compiler-arg", "dependency-artifact")

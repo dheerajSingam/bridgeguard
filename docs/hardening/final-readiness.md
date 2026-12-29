@@ -1,5 +1,7 @@
 # Pre-launch hardening — final readiness assessment
 
+**Qualification follow-up:** the original assessment below records the local `0.2.0-dev` snapshot. See the [updated release checklist](../release-checklist.md) and [actual hosted evidence](hosted-qualification-79cbab7.json) for the successful development-commit workflows and remaining final-version gates.
+
 ## Decision
 
 **NO-GO for publishing the hardened version.** Recommend `0.2.0` after the remaining critical qualification gates are satisfied. The current source and offline local distribution identify as `0.2.0-dev`. The version represents new detection behavior, normal Gradle contract integration, provenance requiring reviewed baseline migration, and a stricter confirmed-break failure policy. The public 0.1.0 release and Portal submission are preserved. The maintainer reports Portal approval; a fresh public installation is still unverified.

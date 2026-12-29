@@ -6,7 +6,7 @@ The initial CLI, comparison engine, Swift importer, consumer contracts and Gradl
 
 ## Hardened development build
 
-The `0.2.0-dev` checkout includes compiler inventory corroboration, directional nullability rules, provenance diagnostics, integrated Gradle Swift contracts and per-version dependency inputs. The actual 25-case authored Kotlin/Native matrix and additional Apple artifact tests are recorded in [the evidence](hardening/compatibility-matrix.md). Complete hosted CI and fresh staged/public plugin installation before proposing `0.2.0` for publication.
+The `0.2.0` checkout includes compiler inventory corroboration, directional nullability rules, provenance diagnostics, integrated Gradle Swift contracts and per-version dependency inputs. The actual 25-case authored Kotlin/Native matrix and additional Apple artifact tests are recorded in [the evidence](hardening/compatibility-matrix.md). Complete the remaining hosted CI and fresh public plugin installation gates before publication.
 
 ## Further work
 

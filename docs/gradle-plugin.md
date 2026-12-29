@@ -1,6 +1,6 @@
 # Gradle plugin
 
-Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. This guide distinguishes the approved public `0.1.0` release from the `0.2.0-dev` source checkout.
+Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. This guide distinguishes the approved public `0.1.0` release from the `0.2.0` source checkout.
 
 ## Install the published release
 
@@ -62,7 +62,7 @@ bridgeGuard {
 ./gradlew bridgeGuardCheck bridgeGuardConsumerCheck
 ```
 
-## Development version (0.2.0-dev)
+## Development version (0.2.0)
 
 The source checkout is staged locally for qualification. The public instructions above pin the released version. Use the [development KMP example](../examples/kmp/README.md) and staged repository below to exercise the new behavior.
 
@@ -130,7 +130,7 @@ export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repos
 ./gradlew -p examples/kmp bridgeGuardUpdateBaseline
 ```
 
-The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.0-dev`).
+The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.0`).
 
 ```kotlin
 // settings.gradle.kts for the staged development build
@@ -149,7 +149,7 @@ pluginManagement {
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.0-dev"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.0"
 }
 ```
 
