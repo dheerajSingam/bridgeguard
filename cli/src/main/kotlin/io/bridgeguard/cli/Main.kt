@@ -12,9 +12,15 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import kotlin.system.exitProcess
 
-private const val VERSION = "0.1.0"
+private const val VERSION = "0.2.0-dev"
 private val initialTarget = ApiTarget("ios", "simulator", "arm64")
 private val artifactTarget = ArtifactResolver.Target.IOS_SIMULATOR_ARM64
+private val snapshotInputs = setOf("framework-search-path", "module-search-path", "include-path", "compiler-arg", "dependency-artifact")
+private val sideInputs = listOf("old", "new").flatMap { side ->
+    listOf("framework-path", "module-path", "include-path", "compiler-arg", "dependency-artifact").map { "$side-$it" }
+}.toSet()
+private val comparisonOptions = setOf("format", "report", "color", "coverage", "current-version", "proposed-version", "zero-major-policy")
+private val contractOptions = setOf("fixtures", "old", "new", "target", "deployment-target") + sideInputs
 
 fun main(args: Array<String>) {
     exitProcess(BridgeGuardCli().run(args.toList()))
@@ -32,9 +38,9 @@ class BridgeGuardCli {
         }
         return try {
             when (arguments.first()) {
-                "snapshot" -> snapshot(Options(arguments.drop(1), setOf("framework", "header", "graphs", "module", "output", "target", "deployment-target", "framework-search-path", "module-search-path"), setOf("framework-search-path", "module-search-path")))
-                "compare" -> compare(Options(arguments.drop(1), setOf("baseline", "candidate", "format", "report", "color", "coverage", "current-version", "proposed-version", "zero-major-policy")))
-                "check" -> check(Options(arguments.drop(1), setOf("old", "new", "target", "fixtures", "deployment-target", "format", "report", "color", "coverage", "current-version", "proposed-version", "zero-major-policy", "old-framework-path", "new-framework-path", "old-module-path", "new-module-path"), setOf("old-framework-path", "new-framework-path", "old-module-path", "new-module-path")))
+                "snapshot" -> snapshot(Options(arguments.drop(1), setOf("framework", "header", "graphs", "module", "output", "target", "deployment-target", "kotlin-compiler-version") + snapshotInputs, snapshotInputs))
+                "compare" -> compare(Options(arguments.drop(1), setOf("baseline", "candidate") + comparisonOptions + contractOptions, sideInputs))
+                "check" -> check(Options(arguments.drop(1), comparisonOptions + contractOptions + setOf("old-kotlin-compiler-version", "new-kotlin-compiler-version"), sideInputs))
                 "doctor" -> {
                     require(arguments.size == 1) { "doctor does not accept options" }
                     doctor()
@@ -56,16 +62,16 @@ class BridgeGuardCli {
         require(listOfNotNull(graphs, framework, header).size == 1) { "Specify exactly one of --framework, --header or --graphs" }
         val result = if (graphs != null) {
             require(options.optional("deployment-target") == null) { "Deployment target comes from existing symbol graph metadata" }
-            require(options.paths("framework-search-path").isEmpty() && options.paths("module-search-path").isEmpty()) { "Search paths only apply to live framework extraction" }
+            require(snapshotInputs.none { options.values(it).isNotEmpty() }) { "Compiler inputs only apply to live framework extraction" }
             SymbolGraphExtractor().extract(Path.of(graphs), options.required("module"), initialTarget)
         } else if (header != null) {
             extractHeader(Path.of(header), options.required("module"), options.optional("deployment-target") ?: "15.0",
-                options.paths("framework-search-path"), options.paths("module-search-path"))
+                inputs(options))
         } else {
             require(options.optional("module") == null) { "Module name is resolved from the artifact" }
-            extract(resolve(framework!!), options.optional("deployment-target") ?: "15.0", options.paths("framework-search-path"), options.paths("module-search-path"))
+            extract(resolve(framework!!), options.optional("deployment-target") ?: "15.0", inputs(options))
         }
-        write(Path.of(options.required("output")), SnapshotJson.encode(result))
+        write(Path.of(options.required("output")), SnapshotJson.encode(withKotlinVersion(result, options.optional("kotlin-compiler-version"))))
         println("Snapshot saved (${result.declarations.size} supported declarations; coverage is provisional)")
         return 0
     }
@@ -73,9 +79,29 @@ class BridgeGuardCli {
     private fun compare(options: Options): Int {
         strictCoverage(options)
         versionOptions(options)
+        validateTarget(options.optional("target"))
         val baseline = SnapshotJson.decode(Files.readString(Path.of(options.required("baseline"))))
         val candidate = SnapshotJson.decode(Files.readString(Path.of(options.required("candidate"))))
-        return report(CompatibilityEngine.compare(baseline, candidate), null, options)
+        val comparison = CompatibilityEngine.compare(baseline, candidate)
+        val fixtures = options.optional("fixtures")
+        val contracts = if (fixtures == null) {
+            require((contractOptions - "fixtures").none { options.values(it).isNotEmpty() }) { "Contract options require --fixtures" }
+            null
+        } else {
+            try {
+                val old = options.optional("old")?.let(::resolve)
+                val new = resolve(options.required("new"))
+                require(candidate.target == initialTarget && (old == null || baseline.target == initialTarget)) { "Contract artifacts must match snapshot targets" }
+                require(old == null || old.moduleName() == baseline.module) { "Historical artifact module differs from the baseline snapshot" }
+                require(new.moduleName() == candidate.module) { "Candidate artifact module differs from the candidate snapshot" }
+                require(old != null || sideInputs.filter { it.startsWith("old-") }.none { options.values(it).isNotEmpty() }) { "Old compiler inputs require --old ARTIFACT" }
+                runContracts(old, new, Path.of(fixtures), deploymentForComparison(options, candidate),
+                    inputs(options, "old"), inputs(options, "new"))
+            } catch (error: Exception) {
+                ContractResult(ContractStatus.INVALID_CONFIGURATION, error.message ?: "Invalid consumer contract configuration")
+            }
+        }
+        return report(comparison, contracts, options)
     }
 
     private fun check(options: Options): Int {
@@ -94,18 +120,21 @@ class BridgeGuardCli {
             return if (confirmed) 1 else 3
         }
         val deployment = options.optional("deployment-target") ?: "15.0"
-        val oldFrameworkPaths = options.paths("old-framework-path")
-        val newFrameworkPaths = options.paths("new-framework-path")
-        val oldModulePaths = options.paths("old-module-path")
-        val newModulePaths = options.paths("new-module-path")
+        val (oldInputs, newInputs) = try {
+            inputs(options, "old") to inputs(options, "new")
+        } catch (error: IllegalArgumentException) {
+            val message = error.message ?: "Invalid compiler inputs"
+            val contracts = options.optional("fixtures")?.let { ContractResult(ContractStatus.INVALID_CONFIGURATION, message) }
+            emit(null, contracts, options, extractionError = message)
+            return 2
+        }
         // Contract checks remain meaningful even when structural extraction fails, but that failure is never a compatibility pass.
         val contracts = options.optional("fixtures")?.let {
-            ConsumerContractRunner().check(ContractConfiguration(baseline, candidate, Path.of(it), deployment,
-                oldFrameworkPaths, newFrameworkPaths, oldModulePaths, newModulePaths))
+            runContracts(baseline, candidate, Path.of(it), deployment, oldInputs, newInputs)
         }
         val comparison = try {
-            CompatibilityEngine.compare(extract(baseline, deployment, oldFrameworkPaths, oldModulePaths),
-                extract(candidate, deployment, newFrameworkPaths, newModulePaths))
+            CompatibilityEngine.compare(withKotlinVersion(extract(baseline, deployment, oldInputs), options.optional("old-kotlin-compiler-version")),
+                withKotlinVersion(extract(candidate, deployment, newInputs), options.optional("new-kotlin-compiler-version")))
         } catch (error: Exception) {
             emit(null, contracts, options, error.message ?: "Extraction failed")
             return if (contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY) 1 else 2
@@ -192,8 +221,46 @@ class BridgeGuardCli {
 
     private fun resolve(path: String): ArtifactResolver.ResolvedFramework = ArtifactResolver().resolve(Path.of(path), artifactTarget)
 
-    private fun extract(framework: ArtifactResolver.ResolvedFramework, deployment: String, frameworkPaths: List<Path>, modulePaths: List<Path>): ApiSnapshot =
-        SwiftSymbolGraphCommand().extract(framework, deployment, frameworkPaths, modulePaths).use { generated ->
+    private data class CompilerInputs(val frameworkPaths: List<Path>, val modulePaths: List<Path>,
+        val includePaths: List<Path>, val compilerArguments: List<String>)
+
+    private fun inputs(options: Options, side: String? = null): CompilerInputs {
+        fun flag(local: String, perSide: String = local): String = if (side == null) local else "$side-$perSide"
+        val dependencies = options.paths(flag("dependency-artifact")).map { path ->
+            try {
+                resolve(path.toString())
+            } catch (error: ArtifactResolver.ResolutionException) {
+                throw IllegalArgumentException("Cannot resolve dependency artifact $path: ${error.message}", error)
+            }
+        }
+        require(dependencies.map { it.moduleName() }.toSet().size == dependencies.size) { "Multiple configured dependencies expose the same module" }
+        val frameworkPaths = options.paths(flag("framework-search-path", "framework-path")) + dependencies.map { it.frameworkSearchPath() }
+        val modulePaths = options.paths(flag("module-search-path", "module-path"))
+        val includePaths = options.paths(flag("include-path"))
+        val compilerArgs = options.values(flag("compiler-arg"))
+        (frameworkPaths + modulePaths + includePaths).forEach { require(Files.isDirectory(it)) { "Compiler search directory does not exist: $it" } }
+        return CompilerInputs(frameworkPaths.distinct(), modulePaths, includePaths, compilerArgs)
+    }
+
+    private fun deploymentForComparison(options: Options, candidate: ApiSnapshot): String =
+        options.optional("deployment-target") ?: candidate.extraction.toolchain["deploymentTarget"] ?: "15.0"
+
+    private fun runContracts(baseline: ArtifactResolver.ResolvedFramework?, candidate: ArtifactResolver.ResolvedFramework, fixtures: Path,
+        deployment: String, old: CompilerInputs, new: CompilerInputs): ContractResult =
+        ConsumerContractRunner().check(ContractConfiguration(baseline, candidate, fixtures, deployment,
+            baselineFrameworkSearchPaths = old.frameworkPaths, candidateFrameworkSearchPaths = new.frameworkPaths,
+            baselineModuleSearchPaths = old.modulePaths, candidateModuleSearchPaths = new.modulePaths,
+            baselineIncludePaths = old.includePaths, candidateIncludePaths = new.includePaths,
+            baselineCompilerArguments = old.compilerArguments, candidateCompilerArguments = new.compilerArguments))
+
+    private fun withKotlinVersion(snapshot: ApiSnapshot, version: String?): ApiSnapshot = if (version == null) snapshot else {
+        require(version.isNotBlank()) { "Kotlin compiler version must be nonblank" }
+        snapshot.copy(extraction = snapshot.extraction.copy(toolchain = snapshot.extraction.toolchain + ("kotlinCompilerVersion" to version)))
+    }
+
+    private fun extract(framework: ArtifactResolver.ResolvedFramework, deployment: String, inputs: CompilerInputs): ApiSnapshot =
+        SwiftSymbolGraphCommand().extract(framework, deployment, inputs.frameworkPaths, inputs.modulePaths,
+            includePaths = inputs.includePaths, compilerArguments = inputs.compilerArguments).use { generated ->
             val extractor = SymbolGraphExtractor()
             val graph = extractor.extractFiles(generated.graphFiles, framework.moduleName(), initialTarget)
             val snapshot = generated.digesterFile?.let { extractor.corroborateLiveInventory(graph, it, framework.publicHeaders()) } ?: graph
@@ -204,7 +271,7 @@ class BridgeGuardCli {
             snapshot.copy(extraction = metadata)
         }
 
-    private fun extractHeader(header: Path, module: String, deployment: String, frameworkPaths: List<Path>, modulePaths: List<Path>): ApiSnapshot {
+    private fun extractHeader(header: Path, module: String, deployment: String, inputs: CompilerInputs): ApiSnapshot {
         require(Files.isRegularFile(header) && Files.isReadable(header) && header.fileName.toString().endsWith(".h")) { "Expected a readable Objective-C .h file: $header" }
         require(module.matches(Regex("[A-Za-z_][A-Za-z0-9_]*"))) { "Invalid module name: $module" }
         val temp = Files.createTempDirectory("bridgeguard-header-")
@@ -216,7 +283,7 @@ class BridgeGuardCli {
             val moduleMap = framework.resolve("Modules/module.modulemap")
             Files.createDirectories(moduleMap.parent)
             Files.writeString(moduleMap, "framework module $module { umbrella header \"$module.h\" export * }\n")
-            val snapshot = extract(resolve(framework.toString()), deployment, frameworkPaths, modulePaths)
+            val snapshot = extract(resolve(framework.toString()), deployment, inputs)
             return snapshot.copy(extraction = snapshot.extraction.copy(limitations = snapshot.extraction.limitations +
                 "Header-only extraction does not establish framework binary or architecture availability."))
         } finally {
@@ -271,11 +338,15 @@ class BridgeGuardCli {
         snapshot --framework ARTIFACT --output FILE [--target ios-simulator-arm64]
         snapshot --header HEADER --module NAME --output FILE
         snapshot --graphs DIRECTORY --module NAME --output FILE
-        compare --baseline FILE --candidate FILE [--format console|json|markdown] [--report FILE]
+        compare --baseline FILE --candidate FILE [--fixtures DIRECTORY --new ARTIFACT [--old ARTIFACT]]
         check --old ARTIFACT --new ARTIFACT [--fixtures DIRECTORY] [--format console|json|markdown] [--report FILE]
-        Search paths: snapshot --framework-search-path PATH --module-search-path PATH
-        check --old-framework-path PATH --new-framework-path PATH --old-module-path PATH --new-module-path PATH
-        Search path options may be repeated.
+        Inputs: snapshot --framework-search-path PATH --module-search-path PATH --include-path PATH
+          --dependency-artifact ARTIFACT --compiler-arg ARG --kotlin-compiler-version VERSION
+        check/contract-enabled compare: --old-framework-path PATH --new-framework-path PATH
+          --old-module-path PATH --new-module-path PATH --old-include-path PATH --new-include-path PATH
+          --old-dependency-artifact ARTIFACT --new-dependency-artifact ARTIFACT
+          --old-compiler-arg ARG --new-compiler-arg ARG
+        Compiler input options may be repeated. Compiler arguments are passed as individual tokens.
         compare/check --color never|auto|always (console only)
         compare/check --coverage observed|strict (default observed)
         compare/check --current-version 1.4.0 --proposed-version 1.5.0 [--zero-major-policy minor|major]
@@ -297,14 +368,15 @@ private class Options(arguments: List<String>, allowed: Set<String>, repeatable:
             val flag = arguments[index++]
             if (flag == "--verbose") continue
             require(flag.startsWith("--") && flag.removePrefix("--") in allowed) { "Unknown option $flag" }
-            require(index < arguments.size && !arguments[index].startsWith("--")) { "Option $flag requires a value" }
             val key = flag.removePrefix("--")
+            require(index < arguments.size && (key.endsWith("compiler-arg") || !arguments[index].startsWith("--"))) { "Option $flag requires a value" }
             val optionValues = values.getOrPut(key) { mutableListOf() }
             require(optionValues.isEmpty() || key in repeatable) { "Duplicate option $flag" }
             optionValues.add(arguments[index++])
         }
     }
     fun optional(key: String): String? = values[key]?.singleOrNull()
+    fun values(key: String): List<String> = values[key].orEmpty()
     fun paths(key: String): List<Path> = values[key].orEmpty().map(Path::of)
     fun required(key: String): String = optional(key) ?: throw IllegalArgumentException("Missing --$key")
 }

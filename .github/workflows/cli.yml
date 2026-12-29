@@ -32,7 +32,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Exercise distribution in a clean JDK 17 environment
-        run: scripts/verify-clean-install.sh cli/build/distributions/bridgeguard-0.1.0.zip
+        run: scripts/verify-clean-install.sh "cli/build/distributions/bridgeguard-$(cat VERSION).zip"
       - uses: actions/upload-artifact@v6
         with:
           name: bridgeguard-cli-${{ matrix.os }}

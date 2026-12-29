@@ -9,7 +9,7 @@ plugins {
 
 allprojects {
     group = "io.bridgeguard"
-    version = "0.1.0"
+    version = rootProject.file("VERSION").readText().trim()
 }
 
 subprojects {

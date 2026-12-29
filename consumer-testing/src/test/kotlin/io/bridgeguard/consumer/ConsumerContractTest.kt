@@ -45,6 +45,36 @@ fun main(args: Array<String>) {
         val same = runner.check(config.copy(candidate = baseline))
         check(same.status == ContractStatus.PASSED) { same.toString() }
         println("PASS unchanged Swift API against both artifacts")
+        val noHistory = runner.check(config.copy(baseline = null, candidate = baseline))
+        check(noHistory.status == ContractStatus.INCONCLUSIVE && noHistory.baselineCompile == null && noHistory.candidateCompile?.exitCode == 0)
+        val noHistoryFailure = runner.check(config.copy(baseline = null))
+        check(noHistoryFailure.status == ContractStatus.INCONCLUSIVE && noHistoryFailure.baselineCompile == null && noHistoryFailure.candidateCompile?.exitCode == 1)
+        println("PASS candidate-only successful and failing fixtures remain inconclusive without historical artifact")
+        // When the old Swift API matches the Objective-C selector, the importer can emit a
+        // renamed-to diagnostic instead of the more common missing-member error.
+        val renameHeader = candidate.publicHeaders().single()
+        val oldHeader = baseline.publicHeaders().single()
+        val oldText = Files.readString(oldHeader)
+        val newText = Files.readString(renameHeader)
+        val renameFixture = work.resolve("rename fixture")
+        Files.createDirectories(renameFixture)
+        renameFixture.resolve("Rename.swift").writeText("import BridgeSample\nfunc use(_ service: UserService) { _ = service.explicit() }\n")
+        val nullabilityFixture = work.resolve("nullability fixture")
+        Files.createDirectories(nullabilityFixture)
+        nullabilityFixture.resolve("Nullable.swift").writeText("import BridgeSample\nfunc use(_ service: UserService) { service.accept(value: nil) }\n")
+        try {
+            oldHeader.writeText(oldText.replace("@end", "- (NSString *)explicit __attribute__((swift_name(\"explicit()\")));\n- (void)acceptValue:(NSString * _Nullable)value __attribute__((swift_name(\"accept(value:)\")));\n@end"))
+            renameHeader.writeText(newText.replace("@end", "- (NSString *)explicit __attribute__((swift_name(\"revised()\")));\n- (void)acceptValue:(NSString *)value __attribute__((swift_name(\"accept(value:)\")));\n@end"))
+            val renamed = runner.check(config.copy(fixtures = renameFixture))
+            check(renamed.status == ContractStatus.CONFIRMED_INCOMPATIBILITY && renamed.candidateCompile?.stderr?.contains("has been renamed to") == true) { renamed.toString() }
+            println("PASS attributable Swift renamed-to diagnostic")
+            val nullability = runner.check(config.copy(fixtures = nullabilityFixture))
+            check(nullability.status == ContractStatus.CONFIRMED_INCOMPATIBILITY && nullability.candidateCompile?.stderr?.contains("is not compatible with expected argument type") == true) { nullability.toString() }
+            println("PASS attributable nil argument type diagnostic")
+        } finally {
+            oldHeader.writeText(oldText)
+            renameHeader.writeText(newText)
+        }
         val missingImport = work.resolve("bad fixtures")
         Files.createDirectories(missingImport)
         missingImport.resolve("Bad.swift").writeText("import DefinitelyMissingBridgeGuardModule\n")

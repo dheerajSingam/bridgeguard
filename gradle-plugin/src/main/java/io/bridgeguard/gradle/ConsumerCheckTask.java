@@ -6,6 +6,8 @@ import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.InputDirectory;
 import org.gradle.api.tasks.Internal;
+import org.gradle.api.tasks.Nested;
+import org.gradle.api.tasks.Optional;
 import org.gradle.api.tasks.OutputFile;
 import org.gradle.api.tasks.PathSensitive;
 import org.gradle.api.tasks.PathSensitivity;
@@ -14,6 +16,7 @@ import org.gradle.work.DisableCachingByDefault;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 @DisableCachingByDefault(because = "The selected Apple compiler and SDK are external to Gradle's declared inputs")
@@ -23,6 +26,12 @@ public abstract class ConsumerCheckTask extends ArtifactTask {
 
     @InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
     public abstract DirectoryProperty getFixtures();
+
+    @Nested
+    public abstract CompilerInputs getBaselineCompiler();
+
+    @Input @Optional
+    public abstract Property<String> getBaselineKotlinCompilerVersion();
 
     @Internal
     public abstract RegularFileProperty getProtectedBaseline();
@@ -47,12 +56,23 @@ public abstract class ConsumerCheckTask extends ArtifactTask {
         Path baseline = getBaselineFramework().get().getAsFile().toPath();
         Path fixtures = getFixtures().get().getAsFile().toPath();
         Path report = getReport().get().getAsFile().toPath();
-        TaskSupport.safeOutput(report, framework, baseline, fixtures, getProtectedBaseline().get().getAsFile().toPath());
+        List<Path> protectedPaths = new ArrayList<>(List.of(framework, baseline, fixtures, getProtectedBaseline().get().getAsFile().toPath()));
+        protectedPaths.addAll(getCandidateCompiler().protectedPaths());
+        protectedPaths.addAll(getBaselineCompiler().protectedPaths());
+        TaskSupport.safeOutput(report, protectedPaths.toArray(Path[]::new));
         TaskSupport.warnLegacyPolicy(getFailOnBreakingChanges().get(), getLogger());
-        TaskSupport.invoke(List.of("check", "--old", baseline.toString(), "--new", framework.toString(),
+        List<String> args = new ArrayList<>(List.of("check", "--old", baseline.toString(), "--new", framework.toString(),
                 "--fixtures", fixtures.toString(), "--target", getTarget().get(),
                 "--coverage", getStrictCoverage().get() ? "strict" : "observed",
-                "--deployment-target", getDeploymentTarget().get(), "--format", "json", "--report", report.toString()),
-                report, TaskSupport.Mode.CHECK, getFailOnInconclusive().get(), getLogger());
+                "--deployment-target", getDeploymentTarget().get(), "--format", "json", "--report", report.toString()));
+        getCandidateCompiler().appendArguments(args, "new");
+        getBaselineCompiler().appendArguments(args, "old");
+        if (getKotlinCompilerVersion().isPresent()) {
+            args.addAll(List.of("--new-kotlin-compiler-version", getKotlinCompilerVersion().get()));
+        }
+        if (getBaselineKotlinCompilerVersion().isPresent()) {
+            args.addAll(List.of("--old-kotlin-compiler-version", getBaselineKotlinCompilerVersion().get()));
+        }
+        TaskSupport.invoke(args, report, TaskSupport.Mode.CHECK, getFailOnInconclusive().get(), getLogger());
     }
 }

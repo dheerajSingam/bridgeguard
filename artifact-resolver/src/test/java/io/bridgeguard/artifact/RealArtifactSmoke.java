@@ -5,13 +5,14 @@ import java.nio.file.Path;
 /** Checks that a compiler-built probe framework is resolvable using its actual metadata. */
 public final class RealArtifactSmoke {
     public static void main(String[] args) throws Exception {
-        if (args.length != 1) {
-            throw new IllegalArgumentException("Expected one framework or XCFramework path");
+        if (args.length < 1 || args.length > 2) {
+            throw new IllegalArgumentException("Expected a framework or XCFramework path and optional module name");
         }
+        String module = args.length == 2 ? args[1] : "BridgeSample";
         var resolved = new ArtifactResolver().resolve(
                 Path.of(args[0]), ArtifactResolver.Target.IOS_SIMULATOR_ARM64);
-        if (!resolved.moduleName().equals("BridgeSample") || resolved.publicHeaders().size() != 1
-                || !resolved.publicHeaders().get(0).getFileName().toString().equals("BridgeSample.h")) {
+        if (!resolved.moduleName().equals(module) || resolved.publicHeaders().size() != 1
+                || !resolved.publicHeaders().get(0).getFileName().toString().equals(module + ".h")) {
             throw new AssertionError("Unexpected probe module: " + resolved);
         }
         System.out.println("Resolved actual artifact: " + resolved.moduleName());

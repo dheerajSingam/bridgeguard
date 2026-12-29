@@ -36,13 +36,15 @@ class SwiftSymbolGraphCommand {
         deploymentTarget: String = "15.0",
         frameworkSearchPaths: List<Path> = emptyList(),
         moduleSearchPaths: List<Path> = emptyList(),
-        timeoutSeconds: Long = 120
+        timeoutSeconds: Long = 120,
+        includePaths: List<Path> = emptyList(),
+        compilerArguments: List<String> = emptyList()
     ): Output {
         if (!System.getProperty("os.name").startsWith("Mac")) throw ExtractionException("An Apple Swift toolchain is required")
         if (framework.target() != ArtifactResolver.Target.IOS_SIMULATOR_ARM64) throw ExtractionException("Unsupported target: ${framework.target()}")
         if (!deploymentTarget.matches(Regex("[0-9]+(?:\\.[0-9]+){1,2}"))) throw ExtractionException("Invalid iOS deployment target: $deploymentTarget")
         if (timeoutSeconds !in 1..3600) throw ExtractionException("Invalid compiler timeout: $timeoutSeconds")
-        (frameworkSearchPaths + moduleSearchPaths).firstOrNull { !it.isDirectory() }?.let {
+        (frameworkSearchPaths + moduleSearchPaths + includePaths).firstOrNull { !it.isDirectory() }?.let {
             throw ExtractionException("Search directory does not exist: $it")
         }
         val temporary = Files.createTempDirectory("bridgeguard-symbolgraph-")
@@ -56,9 +58,10 @@ class SwiftSymbolGraphCommand {
             val graphs = Files.createDirectory(temporary.resolve("graphs"))
             val frameworkArgs = (listOf(framework.frameworkSearchPath()) + frameworkSearchPaths).flatMap { listOf("-F", it.toAbsolutePath().toString()) }
             val moduleArgs = moduleSearchPaths.flatMap { listOf("-I", it.toAbsolutePath().toString()) }
-            val cmd = listOf("xcrun", "swift-symbolgraph-extract", "-module-name", framework.moduleName(),
+            val includeArgs = includePaths.flatMap { listOf("-Xcc", "-I${it.toAbsolutePath()}") }
+            val cmd = listOf("xcrun", "swift-symbolgraph-extract") + frameworkArgs + moduleArgs + includeArgs + compilerArguments + listOf("-module-name", framework.moduleName(),
                 "-target", "arm64-apple-ios$deploymentTarget-simulator", "-sdk", sdk, "-minimum-access-level", "public",
-                "-module-cache-path", cache.toString(), "-output-dir", graphs.toString()) + frameworkArgs + moduleArgs
+                "-module-cache-path", cache.toString(), "-output-dir", graphs.toString())
             val result = successful(cmd, temporary, "extract", timeoutSeconds)
             val outputs = Files.list(graphs).use { files -> files.filter { it.isRegularFile() && it.fileName.toString().endsWith(".symbols.json") }.sorted().toList() }
             if (outputs.isEmpty()) throw ExtractionException("Symbol graph extraction returned no graph files", result)
@@ -68,6 +71,8 @@ class SwiftSymbolGraphCommand {
                 "Framework binary unavailable; declaration inventory was not corroborated."
             } else if (result.stderr.isNotBlank()) {
                 "Symbol graph extraction emitted diagnostics; declaration inventory was not corroborated."
+            } else if (includePaths.isNotEmpty() || compilerArguments.isNotEmpty()) {
+                "Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated."
             } else {
                 val digester = listOf("xcrun", "swift-api-digester", "-dump-sdk", "-abort-on-module-fail", "-module", framework.moduleName(),
                     "-target", "arm64-apple-ios$deploymentTarget-simulator", "-sdk", sdk,

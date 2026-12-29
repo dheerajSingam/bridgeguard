@@ -24,17 +24,25 @@ public class BridgeGuardPluginTest {
                 abstract class SampleFramework extends DefaultTask {
                     @OutputDirectory
                     abstract DirectoryProperty getFrameworkDir()
+                    @Input
+                    abstract Property<String> getMethodName()
+                    @Input
+                    abstract Property<Boolean> getExposeDependency()
                     @TaskAction
                     void createFramework() {
                         def fw = frameworkDir.get().asFile
                         new File(fw, 'Headers').mkdirs()
                         new File(fw, 'Modules').mkdirs()
-                        new File(fw, 'Headers/Sample.h').text = '#import <Foundation/Foundation.h>\\n@interface BGUser : NSObject\\n- (NSString *)name;\\n@end\\n'
+                        def imports = getExposeDependency().get() ? '#import <Dependency/Dependency.h>\\n' : ''
+                        def extraMethod = getExposeDependency().get() ? '- (BGDependency *)dependency;\\n' : ''
+                        new File(fw, 'Headers/Sample.h').text = '#import <Foundation/Foundation.h>\\n' + imports + '@interface BGUser : NSObject\\n- (NSString *)' + methodName.get() + ';\\n' + extraMethod + '@end\\n'
                         new File(fw, 'Modules/module.modulemap').text = 'framework module Sample { umbrella header "Sample.h" export * }\\n'
                     }
                 }
                 tasks.register('linkReleaseFrameworkIosSimulatorArm64', SampleFramework) {
                     frameworkDir.set(layout.buildDirectory.dir('bin/iosSimulatorArm64/releaseFramework/Sample.framework'))
+                    methodName.set('name')
+                    exposeDependency.set(false)
                 }
                 """);
         return project;
@@ -112,5 +120,98 @@ public class BridgeGuardPluginTest {
         assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/check.json")).contains("\"structuralStatus\": \"BREAKING\""));
         runner(project, "bridgeGuardReport", "--configuration-cache").build();
         assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/report.json")).contains("\"structuralStatus\": \"BREAKING\""));
+    }
+
+    @Test public void configuredContractsParticipateInCheckWithOrWithoutHistoricalFramework() throws Exception {
+        Assume.assumeTrue(System.getProperty("os.name").startsWith("Mac"));
+        Path project = setup();
+        Path fixtures = Files.createDirectories(project.resolve("swift-contract-tests"));
+        Files.writeString(fixtures.resolve("Consumer.swift"), "import Sample\nfunc use(_ user: BGUser) { _ = user.name() }\n");
+        Files.writeString(project.resolve("build.gradle"), """
+                bridgeGuard {
+                    consumerFixtures.set(layout.projectDirectory.dir('swift-contract-tests'))
+                    baselineFramework.set(layout.projectDirectory.dir('approved/Sample.framework'))
+                }
+                """, java.nio.file.StandardOpenOption.APPEND);
+        runner(project, "bridgeGuardUpdateBaseline", "--configuration-cache").build();
+        Path baseline = project.resolve("api/baseline.json");
+        byte[] approved = Files.readAllBytes(baseline);
+        Path report = project.resolve("build/reports/bridgeguard/check.json");
+
+        runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+        String missingHistory = Files.readString(report);
+        assertTrue(missingHistory.contains("\"status\": \"INCONCLUSIVE\""));
+        assertTrue(missingHistory.contains("\"candidateCompile\": {"));
+
+        retainFramework(project);
+        var passed = runner(project, "bridgeGuardCheck", "--configuration-cache").build();
+        assertTrue(passed.getOutput().contains("Reusing configuration cache"));
+        assertTrue(Files.readString(report).contains("\"status\": \"PASSED\""));
+        assertNull(passed.task(":bridgeGuardConsumerCheck"));
+        assertArrayEquals(approved, Files.readAllBytes(baseline));
+
+        Files.writeString(project.resolve("build.gradle"), """
+                tasks.named('linkReleaseFrameworkIosSimulatorArm64') { methodName.set('renamed') }
+                bridgeGuard.failOnInconclusive.set(false)
+                """, java.nio.file.StandardOpenOption.APPEND);
+        runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+        String broken = Files.readString(report);
+        assertTrue(broken.contains("\"status\": \"CONFIRMED_INCOMPATIBILITY\""));
+        assertTrue(broken.contains("has no member 'name'"));
+        assertArrayEquals(approved, Files.readAllBytes(baseline));
+    }
+
+    @Test public void dependencyArtifactsReachExtractionAndBothSwiftCompilations() throws Exception {
+        Assume.assumeTrue(System.getProperty("os.name").startsWith("Mac"));
+        Path project = setup();
+        Path dependency = project.resolve("dependencies/Dependency.framework");
+        Files.createDirectories(dependency.resolve("Headers"));
+        Files.createDirectories(dependency.resolve("Modules"));
+        Files.writeString(dependency.resolve("Headers/Dependency.h"),
+                "#import <Foundation/Foundation.h>\n@interface BGDependency : NSObject\n@end\n");
+        Files.writeString(dependency.resolve("Modules/module.modulemap"),
+                "framework module Dependency { umbrella header \"Dependency.h\" export * }\n");
+        Files.writeString(project.resolve("build.gradle"), """
+                tasks.named('linkReleaseFrameworkIosSimulatorArm64') { exposeDependency.set(true) }
+                """, java.nio.file.StandardOpenOption.APPEND);
+        var missing = runner(project, "bridgeGuardDump").buildAndFail();
+        assertTrue(missing.getOutput().contains("Dependency/Dependency.h"));
+
+        Path fixtures = Files.createDirectories(project.resolve("swift-contract-tests"));
+        Files.writeString(fixtures.resolve("Consumer.swift"), """
+                import Sample
+                import Dependency
+                func use(_ user: BGUser) {
+                    let _: BGDependency? = user.dependency()
+                }
+                """);
+        Files.writeString(project.resolve("build.gradle"), """
+                bridgeGuard {
+                    candidateDependencyArtifacts.from(layout.projectDirectory.dir('dependencies/Dependency.framework'))
+                    baselineDependencyArtifacts.from(layout.projectDirectory.dir('dependencies/Dependency.framework'))
+                    consumerFixtures.set(layout.projectDirectory.dir('swift-contract-tests'))
+                    baselineFramework.set(layout.projectDirectory.dir('approved/Sample.framework'))
+                }
+                """, java.nio.file.StandardOpenOption.APPEND);
+        runner(project, "bridgeGuardUpdateBaseline", "--configuration-cache").build();
+        retainFramework(project);
+        runner(project, "bridgeGuardCheck", "--configuration-cache").build();
+        String report = Files.readString(project.resolve("build/reports/bridgeguard/check.json"));
+        assertTrue(report.contains("\"status\": \"PASSED\""));
+        assertTrue(report.contains("\"baselineCompile\": {"));
+        assertTrue(report.contains("\"candidateCompile\": {"));
+        assertTrue(report.contains(dependency.getParent().toString()));
+    }
+
+    private static void retainFramework(Path project) throws Exception {
+        Path original = project.resolve("build/bin/iosSimulatorArm64/releaseFramework/Sample.framework");
+        Path retained = project.resolve("approved/Sample.framework");
+        try (var files = Files.walk(original)) {
+            for (Path source : files.toList()) {
+                Path target = retained.resolve(original.relativize(source));
+                if (Files.isDirectory(source)) Files.createDirectories(target);
+                else Files.copy(source, target);
+            }
+        }
     }
 }

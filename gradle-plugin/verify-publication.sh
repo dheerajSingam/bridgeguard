@@ -3,7 +3,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 gradle="${BRIDGEGUARD_GRADLE_BIN:-$root/gradlew}"
-version="${BRIDGEGUARD_PLUGIN_VERSION:-0.1.0}"
+version="${BRIDGEGUARD_PLUGIN_VERSION:-$(cat "$root/VERSION")}"
 plugin_id="io.github.dheerajsingam.bridgeguard"
 mkdir -p "$root/gradle-plugin/build"
 work="$(mktemp -d "$root/gradle-plugin/build/publication-verification.XXXXXX")"

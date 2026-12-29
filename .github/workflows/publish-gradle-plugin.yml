@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       submit:
-        description: Submit 0.1.0 to the Gradle Plugin Portal after validation
+        description: Submit the final VERSION to the Gradle Plugin Portal after validation
         type: boolean
         default: false
 permissions:
@@ -40,8 +40,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v0.1.0" --jq .sha)" = "$GITHUB_SHA"
-          test "$(gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v$version" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh release view "v$version" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
       - name: Submit plugin for Portal review
         if: inputs.submit
         env:

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "scope": "Two distinct actual Kotlin/Native artifact runs; build qualification on included KMP example source, BridgeGuard check qualification on authored hardening matrix source and cinterop source.",
+  "environment": {
+    "os": "15.7.9",
+    "xcode": "Xcode 26.3\nBuild version 17C529",
+    "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+    "sdk": "26.2",
+    "kotlinNative": "2.3.21",
+    "target": "ios-simulator-arm64"
+  },
+  "buildCommands": {
+    "simulator-klib": {
+      "exitCode": 0,
+      "elapsedSeconds": 3.381
+    },
+    "simulator-static": {
+      "exitCode": 0,
+      "elapsedSeconds": 16.892
+    },
+    "simulator-dynamic": {
+      "exitCode": 0,
+      "elapsedSeconds": 17.706
+    },
+    "device-klib": {
+      "exitCode": 0,
+      "elapsedSeconds": 3.77
+    },
+    "device-static": {
+      "exitCode": 0,
+      "elapsedSeconds": 11.948
+    },
+    "device-dynamic": {
+      "exitCode": 0,
+      "elapsedSeconds": 11.003
+    },
+    "static-xcframework": {
+      "exitCode": 0,
+      "elapsedSeconds": 1.243
+    },
+    "static-file": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.007
+    },
+    "static-architecture": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.014
+    },
+    "dynamic-xcframework": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.978
+    },
+    "dynamic-file": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.004
+    },
+    "dynamic-architecture": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.011
+    },
+    "dependency-framework": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.443
+    },
+    "cinterop": {
+      "exitCode": 0,
+      "elapsedSeconds": 3.159
+    },
+    "dependent-framework": {
+      "exitCode": 0,
+      "elapsedSeconds": 11.944
+    },
+    "with-dependency": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.899
+    },
+    "missing-dependency": {
+      "exitCode": 1,
+      "elapsedSeconds": 0.878
+    }
+  },
+  "distributions": {
+    "static": {
+      "slices": [
+        {
+          "BinaryPath": "Shared.framework/Shared",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "Shared.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        {
+          "BinaryPath": "Shared.framework/Shared",
+          "LibraryIdentifier": "ios-arm64-simulator",
+          "LibraryPath": "Shared.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        }
+      ],
+      "simulatorBinaryType": "current ar archive random library",
+      "architecture": "arm64"
+    },
+    "dynamic": {
+      "slices": [
+        {
+          "BinaryPath": "Shared.framework/Shared",
+          "LibraryIdentifier": "ios-arm64-simulator",
+          "LibraryPath": "Shared.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "BinaryPath": "Shared.framework/Shared",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "Shared.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        }
+      ],
+      "simulatorBinaryType": "Mach-O 64-bit dynamically linked shared library arm64",
+      "architecture": "arm64"
+    }
+  },
+  "checks": [
+    {
+      "case": "static-to-dynamic",
+      "exitCode": 0,
+      "overallStatus": "INCONCLUSIVE",
+      "structuralStatus": "INCONCLUSIVE",
+      "acceptedUnchangedObservations": true,
+      "baselineCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "METHOD",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "candidateCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "METHOD",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "findings": [],
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateDiagnostics": []
+    },
+    {
+      "case": "removed-version",
+      "exitCode": 1,
+      "overallStatus": "BREAKING",
+      "structuralStatus": "BREAKING",
+      "acceptedUnchangedObservations": false,
+      "baselineCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "METHOD",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "candidateCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "METHOD",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "findings": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateDiagnostics": [
+        "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-17166760323008607493/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'removeMe'",
+        "  |                                                          `- error: value of type 'Service' has no member 'removeMe'"
+      ]
+    },
+    {
+      "case": "dependency-configured",
+      "exitCode": 0,
+      "overallStatus": "INCONCLUSIVE",
+      "structuralStatus": "INCONCLUSIVE",
+      "acceptedUnchangedObservations": true,
+      "baselineCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "candidateCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "findings": [],
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateDiagnostics": []
+    },
+    {
+      "case": "dependency-missing",
+      "exitCode": 2,
+      "overallStatus": "EXECUTION_ERROR",
+      "structuralStatus": "INCONCLUSIVE",
+      "acceptedUnchangedObservations": false,
+      "baselineCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "candidateCompleteKinds": [
+        "CLASS",
+        "INITIALIZER",
+        "PROPERTY",
+        "PROTOCOL"
+      ],
+      "findings": [],
+      "contractStatus": "MISSING_DEPENDENCIES",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateDiagnostics": [
+        "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-1746271167066996134/fixtures/Consumer.swift:2:8: error: no such module 'DependencyKit'",
+        "  |        `- error: no such module 'DependencyKit'"
+      ]
+    }
+  ]
+}

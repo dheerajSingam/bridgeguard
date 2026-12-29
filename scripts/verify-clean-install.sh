@@ -2,6 +2,7 @@
 # Exercise the packaged launcher with a fresh home and working directory.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
+version="${BRIDGEGUARD_EXPECTED_VERSION:-$(cat "$root/VERSION")}"
 archive="${1:?Usage: verify-clean-install.sh PATH_TO_ZIP}"
 archive="$(cd "$(dirname "$archive")" && pwd)/$(basename "$archive")"
 test -f "$archive"
@@ -10,10 +11,10 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/home" "$work/tmp" "$work/consumer"
 unzip -tq "$archive"
 unzip -q "$archive" -d "$work"
-launcher="$work/bridgeguard-0.1.0/bin/bridgeguard"
+launcher="$work/bridgeguard-$version/bin/bridgeguard"
 test -x "$launcher"
-test -f "$work/bridgeguard-0.1.0/LICENSE"
-test -f "$work/bridgeguard-0.1.0/THIRD_PARTY_NOTICES.md"
+test -f "$work/bridgeguard-$version/LICENSE"
+test -f "$work/bridgeguard-$version/THIRD_PARTY_NOTICES.md"
 java_home="${JAVA_HOME:-}"
 if [[ -z "$java_home" ]]; then
     echo 'Set JAVA_HOME to the JDK used for installation verification.' >&2
@@ -27,7 +28,7 @@ cd "$work/consumer"
 run_cli() {
     env -i HOME="$work/home" TMPDIR="$work/tmp" PATH="/usr/bin:/bin" JAVA_HOME="$java_home" "$launcher" "$@"
 }
-test "$(run_cli --version)" = "BridgeGuard 0.1.0"
+test "$(run_cli --version)" = "BridgeGuard $version"
 run_cli --help > help.txt
 run_cli snapshot --graphs 'old graphs' --module Shared --output old.json
 run_cli snapshot --graphs 'old graphs' --module Shared --output same.json

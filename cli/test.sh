@@ -27,6 +27,17 @@ assert report['versionRecommendation']['meetsRecommendation'] is False
 PY
 printf 'PASS saved graph snapshots, real BG002 finding, JSON report and exit 1\n'
 status=0
+"$cli" compare --baseline "$work/baseline.json" --candidate "$work/candidate.json" \
+    --fixtures "$probe/swift" --new "$work/missing.framework" --format json > "$work/structural-with-invalid-contract.json" || status=$?
+test "$status" = 1
+python3 - "$work/structural-with-invalid-contract.json" <<'PYTEST'
+import json, sys
+report=json.load(open(sys.argv[1]))
+assert report['overallStatus']=='BREAKING'
+assert report['contracts']['status']=='INVALID_CONFIGURATION'
+PYTEST
+printf 'PASS confirmed structural break takes precedence over invalid contract configuration\n'
+status=0
 "$cli" compare --baseline "$work/baseline.json" --candidate "$work/candidate.json" --color always --report "$work/plain.txt" > "$work/colored.txt" || status=$?
 test "$status" = 1
 python3 - "$work/colored.txt" "$work/plain.txt" <<'PYTEST'
@@ -164,6 +175,36 @@ assert report['contracts']['candidateCompile']['exitCode']==1
 assert "has no member 'lookup'" in report['contracts']['candidateCompile']['stderr']
 PY
     printf 'PASS live Swift extraction, path spaces, confirmed consumer regression and JSON report\n'
+    status=0
+    "$cli" compare --baseline "$work/live-baseline.json" --candidate "$work/live-candidate.json" \
+        --old "$work/baseline path/BridgeSample.framework" --new "$work/candidate path/BridgeSample.framework" \
+        --fixtures "$probe/swift" --format json > "$work/compare-contract.json" || status=$?
+    test "$status" = 1
+    status=0
+    "$cli" compare --baseline "$work/live-baseline.json" --candidate "$work/live-baseline.json" \
+        --new "$work/baseline path/BridgeSample.framework" --fixtures "$probe/swift" \
+        --new-include-path "$work" --new-compiler-arg -Xcc --new-compiler-arg -DBRIDGEGUARD_TEST \
+        --format json > "$work/candidate-only.json" || status=$?
+    test "$status" = 3
+    status=0
+    "$cli" compare --baseline "$work/live-baseline.json" --candidate "$work/live-baseline.json" \
+        --new "$work/baseline path/BridgeSample.framework" --fixtures "$probe/swift" \
+        --new-dependency-artifact "$work/missing.framework" --format json > "$work/missing-dependency.json" || status=$?
+    test "$status" = 2
+    python3 - "$work" <<'PYTHON'
+import json,sys,pathlib
+root=pathlib.Path(sys.argv[1])
+regression=json.loads((root/'compare-contract.json').read_text())
+assert regression['contracts']['status']=='CONFIRMED_INCOMPATIBILITY'
+candidate=json.loads((root/'candidate-only.json').read_text())
+assert candidate['contracts']['status']=='INCONCLUSIVE'
+assert candidate['contracts']['baselineCompile'] is None
+assert candidate['contracts']['candidateCompile']['exitCode']==0
+assert '-DBRIDGEGUARD_TEST' in candidate['contracts']['candidateCompile']['command']
+missing=json.loads((root/'missing-dependency.json').read_text())
+assert missing['overallStatus']=='EXECUTION_ERROR' and 'Cannot resolve dependency artifact' in missing['contracts']['explanation']
+PYTHON
+    printf 'PASS compare contracts with history, candidate-only evidence, custom inputs and missing dependency diagnostics\n'
     "$cli" check --old "$work/baseline path/BridgeSample.framework" --new "$work/baseline path/BridgeSample.framework" \
         --fixtures "$probe/swift" --format json > "$work/unchanged-contract.json"
     python3 - "$work/unchanged-contract.json" <<'PYTEST'

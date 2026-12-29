@@ -25,7 +25,7 @@ run_step() {
 run_step build "$gradle" --no-daemon --console=plain check :cli:installDist :cli:distZip :benchmarks:runBenchmark
 build_result=$?
 if [[ "$build_result" == 0 ]]; then
-    run_step clean-cli scripts/verify-clean-install.sh cli/build/distributions/bridgeguard-0.1.0.zip
+    run_step clean-cli scripts/verify-clean-install.sh "cli/build/distributions/bridgeguard-$(cat VERSION).zip"
     run_step plugin-publication gradle-plugin/verify-publication.sh
     run_step external-projects python3 benchmarks/external-projects/run.py \
         --gradle "$gradle" --cli cli/build/install/bridgeguard/bin/bridgeguard \

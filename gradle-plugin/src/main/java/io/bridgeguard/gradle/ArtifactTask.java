@@ -9,6 +9,7 @@ import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.InputDirectory;
 import org.gradle.api.tasks.InputFiles;
+import org.gradle.api.tasks.Nested;
 import org.gradle.api.tasks.Optional;
 import org.gradle.api.tasks.PathSensitive;
 import org.gradle.api.tasks.PathSensitivity;
@@ -30,6 +31,12 @@ public abstract class ArtifactTask extends DefaultTask {
 
     @Input
     public abstract Property<String> getDeploymentTarget();
+
+    @Input @Optional
+    public abstract Property<String> getKotlinCompilerVersion();
+
+    @Nested
+    public abstract CompilerInputs getCandidateCompiler();
 
     @Input
     public abstract Property<String> getFrameworkBuildTask();

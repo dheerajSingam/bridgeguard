@@ -5,6 +5,8 @@ import org.gradle.api.Project;
 import org.gradle.api.file.ProjectLayout;
 import org.gradle.api.tasks.TaskProvider;
 
+import java.util.List;
+
 /** Registers tasks lazily and wires the configured KMP producer's declared outputs. */
 public final class BridgeGuardPlugin implements Plugin<Project> {
     @Override public void apply(Project project) {
@@ -20,6 +22,8 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
         extension.getFailOnInconclusive().convention(true);
         extension.getStrictCoverage().convention(false);
         extension.getReport().convention(layout.getBuildDirectory().file("reports/bridgeguard/check.json"));
+        extension.getCandidateCompilerArguments().convention(List.of());
+        extension.getBaselineCompilerArguments().convention(List.of());
 
         TaskProvider<SnapshotTask> dump = project.getTasks().register("bridgeGuardDump", SnapshotTask.class, task -> {
             task.setGroup("verification");
@@ -30,20 +34,25 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
         });
         project.getTasks().register("bridgeGuardCheck", CompareTask.class, task -> {
             task.setGroup("verification");
-            task.setDescription("Compare the current framework API with the approved baseline.");
+            task.setDescription("Compare the current framework API with the approved baseline and verify configured Swift fixtures.");
             task.getBaseline().set(extension.getBaseline());
             task.getCandidate().set(dump.flatMap(SnapshotTask::getSnapshot));
+            configureComparisonInputs(task, extension);
+            task.getFixtures().set(extension.getConsumerFixtures());
             task.getFailOnBreakingChanges().set(extension.getFailOnBreakingChanges());
             task.getFailOnInconclusive().set(extension.getFailOnInconclusive());
             task.getStrictCoverage().set(extension.getStrictCoverage());
             task.getFormat().set("json");
             task.getReport().set(extension.getReport());
+            // Contracts use an external Swift compiler and SDK; do not reuse their results after a toolchain change.
+            task.getOutputs().upToDateWhen(ignored -> false);
         });
         project.getTasks().register("bridgeGuardReport", ReportTask.class, task -> {
             task.setGroup("verification");
             task.setDescription("Generate a report without failing on breaking or inconclusive findings.");
             task.getBaseline().set(extension.getBaseline());
             task.getCandidate().set(dump.flatMap(SnapshotTask::getSnapshot));
+            configureComparisonInputs(task, extension);
             task.getFailOnBreakingChanges().set(true);
             task.getFailOnInconclusive().set(false);
             task.getStrictCoverage().set(extension.getStrictCoverage());
@@ -55,6 +64,8 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             task.setDescription("Type-check unchanged Swift fixtures against baseline and candidate frameworks.");
             configureArtifactTask(task, extension);
             task.getBaselineFramework().set(extension.getBaselineFramework());
+            task.getBaselineKotlinCompilerVersion().set(extension.getBaselineKotlinCompilerVersion());
+            configureBaselineCompiler(task.getBaselineCompiler(), extension);
             task.getFixtures().set(extension.getConsumerFixtures());
             task.getProtectedBaseline().set(extension.getBaseline());
             task.getFailOnBreakingChanges().set(extension.getFailOnBreakingChanges());
@@ -93,6 +104,32 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
         task.getFrameworkBuildTask().set(extension.getFrameworkBuildTask());
         task.getTarget().set("ios-simulator-arm64");
         task.getDeploymentTarget().set(extension.getDeploymentTarget());
+        task.getKotlinCompilerVersion().set(extension.getKotlinCompilerVersion());
+        configureCandidateCompiler(task.getCandidateCompiler(), extension);
         task.getOutputs().upToDateWhen(ignored -> false);
+    }
+
+    private static void configureComparisonInputs(CompareTask task, BridgeGuardExtension extension) {
+        task.getFramework().set(extension.getFramework());
+        task.getBaselineFramework().set(extension.getBaselineFramework());
+        task.getDeploymentTarget().set(extension.getDeploymentTarget());
+        configureCandidateCompiler(task.getCandidateCompiler(), extension);
+        configureBaselineCompiler(task.getBaselineCompiler(), extension);
+    }
+
+    private static void configureCandidateCompiler(CompilerInputs inputs, BridgeGuardExtension extension) {
+        inputs.getFrameworkSearchPaths().from(extension.getCandidateFrameworkSearchPaths());
+        inputs.getModuleSearchPaths().from(extension.getCandidateModuleSearchPaths());
+        inputs.getIncludePaths().from(extension.getCandidateIncludePaths());
+        inputs.getDependencyArtifacts().from(extension.getCandidateDependencyArtifacts());
+        inputs.getCompilerArguments().set(extension.getCandidateCompilerArguments());
+    }
+
+    private static void configureBaselineCompiler(CompilerInputs inputs, BridgeGuardExtension extension) {
+        inputs.getFrameworkSearchPaths().from(extension.getBaselineFrameworkSearchPaths());
+        inputs.getModuleSearchPaths().from(extension.getBaselineModuleSearchPaths());
+        inputs.getIncludePaths().from(extension.getBaselineIncludePaths());
+        inputs.getDependencyArtifacts().from(extension.getBaselineDependencyArtifacts());
+        inputs.getCompilerArguments().set(extension.getBaselineCompilerArguments());
     }
 }

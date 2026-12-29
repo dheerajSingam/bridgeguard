@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish v0.1.0 from main after successful CI
+        description: Publish the final VERSION from main after successful CI
         type: boolean
         default: false
 permissions:
@@ -33,11 +33,12 @@ jobs:
           java-version: '17'
       - name: Verify clean installation and checksum
         run: |
-          scripts/verify-clean-install.sh cli/build/distributions/bridgeguard-0.1.0.zip
+          version=$(cat VERSION)
+          scripts/verify-clean-install.sh "cli/build/distributions/bridgeguard-$version.zip"
           mkdir -p "$RUNNER_TEMP/release-package"
-          cp cli/build/distributions/bridgeguard-0.1.0.zip "$RUNNER_TEMP/release-package/"
+          cp "cli/build/distributions/bridgeguard-$version.zip" "$RUNNER_TEMP/release-package/"
           cd "$RUNNER_TEMP/release-package"
-          sha256sum bridgeguard-0.1.0.zip > SHA256SUMS
+          sha256sum "bridgeguard-$version.zip" > SHA256SUMS
           sha256sum --check SHA256SUMS
       - uses: actions/upload-artifact@v6
         with:
@@ -57,12 +58,17 @@ jobs:
       actions: read
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Verify required workflows passed for this exact commit
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           for workflow in core.yml extraction.yml cli.yml gradle-plugin.yml feasibility.yml external-evaluation.yml; do
             conclusion="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&event=push&per_page=20" --jq '.workflow_runs[0].conclusion // "pending"')"
@@ -73,14 +79,15 @@ jobs:
         with:
           name: bridgeguard-release-preparation
           path: release-assets
-      - name: Publish version 0.1.0
+      - name: Publish reviewed final version
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          version=$(cat VERSION)
           cd release-assets
           sha256sum --check SHA256SUMS
-          gh release create v0.1.0 bridgeguard-0.1.0.zip SHA256SUMS \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "BridgeGuard 0.1.0" --generate-notes
-          gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,url,assets
+          gh release create "v$version" "bridgeguard-$version.zip" SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "BridgeGuard $version" --generate-notes
+          gh release view "v$version" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,url,assets

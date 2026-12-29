@@ -45,7 +45,7 @@ data class ContractResult(
 )
 
 data class ContractConfiguration(
-    val baseline: ArtifactResolver.ResolvedFramework,
+    val baseline: ArtifactResolver.ResolvedFramework?,
     val candidate: ArtifactResolver.ResolvedFramework,
     val fixtures: Path,
     val deploymentTarget: String = "15.0",
@@ -53,7 +53,11 @@ data class ContractConfiguration(
     val candidateFrameworkSearchPaths: List<Path> = emptyList(),
     val baselineModuleSearchPaths: List<Path> = emptyList(),
     val candidateModuleSearchPaths: List<Path> = emptyList(),
-    val timeoutSeconds: Long = 120
+    val timeoutSeconds: Long = 120,
+    val baselineIncludePaths: List<Path> = emptyList(),
+    val candidateIncludePaths: List<Path> = emptyList(),
+    val baselineCompilerArguments: List<String> = emptyList(),
+    val candidateCompilerArguments: List<String> = emptyList()
 )
 
 class ConsumerContractRunner {
@@ -79,7 +83,7 @@ class ConsumerContractRunner {
     }
 
     private fun validate(config: ContractConfiguration): String? {
-        if (config.baseline.target() != ArtifactResolver.Target.IOS_SIMULATOR_ARM64 ||
+        if (config.baseline?.target()?.let { it != ArtifactResolver.Target.IOS_SIMULATOR_ARM64 } == true ||
             config.candidate.target() != ArtifactResolver.Target.IOS_SIMULATOR_ARM64) {
             return "Only ios-simulator-arm64 is currently supported"
         }
@@ -89,7 +93,7 @@ class ConsumerContractRunner {
         if (config.timeoutSeconds !in 1..3600) return "Compiler timeout must be between 1 and 3600 seconds"
         if (!config.fixtures.isDirectory()) return "Swift fixture directory does not exist: ${config.fixtures}"
         val searchPaths = config.baselineFrameworkSearchPaths + config.candidateFrameworkSearchPaths +
-            config.baselineModuleSearchPaths + config.candidateModuleSearchPaths
+            config.baselineModuleSearchPaths + config.candidateModuleSearchPaths + config.baselineIncludePaths + config.candidateIncludePaths
         return searchPaths.firstOrNull { !it.isDirectory() }?.let { "Search directory does not exist: $it" }
     }
 
@@ -122,29 +126,39 @@ class ConsumerContractRunner {
         }
         val version = (versionEvidence.stdout + versionEvidence.stderr).trim()
         val target = "arm64-apple-ios${config.deploymentTarget}-simulator"
-        val baseline = compileSide(config.baseline, config.baselineFrameworkSearchPaths, config.baselineModuleSearchPaths,
-            copies, sdk, target, work, "baseline", config.timeoutSeconds)
-        val baselineStatus = classifyFailure(baseline.first, baseline.second, copies, baseline = true)
-        if (baselineStatus != null) return ContractResult(baselineStatus, "Baseline contract did not compile successfully",
-            baseline.first, baseline.second, sdk = sdk, swiftVersion = version, sdkProbe = sdkEvidence, versionProbe = versionEvidence)
+        val baseline = config.baseline?.let {
+            compileSide(it, config.baselineFrameworkSearchPaths, config.baselineModuleSearchPaths, config.baselineIncludePaths,
+                config.baselineCompilerArguments, copies, sdk, target, work, "baseline", config.timeoutSeconds)
+        }
+        if (baseline != null) {
+            val baselineStatus = classifyFailure(baseline.first, baseline.second, copies, baseline = true)
+            if (baselineStatus != null) return ContractResult(baselineStatus, "Baseline contract did not compile successfully",
+                baseline.first, baseline.second, sdk = sdk, swiftVersion = version, sdkProbe = sdkEvidence, versionProbe = versionEvidence)
+        }
         val candidate = compileSide(config.candidate, config.candidateFrameworkSearchPaths, config.candidateModuleSearchPaths,
-            copies, sdk, target, work, "candidate", config.timeoutSeconds)
-        val status = classifyFailure(candidate.first, candidate.second, copies, baseline = false) ?: ContractStatus.PASSED
+            config.candidateIncludePaths, config.candidateCompilerArguments, copies, sdk, target, work, "candidate", config.timeoutSeconds)
+        val failure = classifyFailure(candidate.first, candidate.second, copies, baseline = false)
+        val status = if (baseline == null && (failure == null || failure == ContractStatus.CONFIRMED_INCOMPATIBILITY)) {
+            ContractStatus.INCONCLUSIVE
+        } else failure ?: ContractStatus.PASSED
+        val historyExplanation = if (baseline == null) "No historical framework was supplied. Candidate fixture type-check ${if (candidate.second?.exitCode == 0) "succeeded" else "did not succeed"}; regression status cannot be established." else null
         val explanation = when (status) {
             ContractStatus.PASSED -> "The same Swift fixtures type-checked against both frameworks"
             ContractStatus.CONFIRMED_INCOMPATIBILITY -> "The unchanged Swift fixtures compiled against the baseline and failed with a source API diagnostic against the candidate"
             ContractStatus.MISSING_DEPENDENCIES -> "Candidate dependency resolution failed"
             ContractStatus.MODULE_IMPORT_FAILED -> "Candidate module import failed; inspect compiler diagnostics"
             ContractStatus.TOOLCHAIN_FAILURE -> "Candidate compiler execution failed"
-            else -> "Candidate compilation failed without a supported, attributable source API diagnostic"
+            else -> historyExplanation ?: "Candidate compilation failed without a supported, attributable source API diagnostic"
         }
-        return ContractResult(status, explanation, baseline.first, baseline.second, candidate.first, candidate.second, sdk, version, sdkEvidence, versionEvidence)
+        return ContractResult(status, explanation, baseline?.first, baseline?.second, candidate.first, candidate.second, sdk, version, sdkEvidence, versionEvidence)
     }
 
     private fun compileSide(
         framework: ArtifactResolver.ResolvedFramework,
         dependencies: List<Path>,
         modules: List<Path>,
+        includes: List<Path>,
+        compilerArguments: List<String>,
         sources: List<String>,
         sdk: String,
         target: String,
@@ -156,9 +170,10 @@ class ConsumerContractRunner {
         val importProbe = work.resolve("$side-import.swift")
         importProbe.writeText("import ${framework.moduleName()}\n")
         val search = (listOf(framework.frameworkSearchPath()) + dependencies).flatMap { listOf("-F", it.toAbsolutePath().toString()) } +
-            modules.flatMap { listOf("-I", it.toAbsolutePath().toString()) }
-        val command = listOf("xcrun", "swiftc", "-typecheck", "-target", target, "-sdk", sdk,
-            "-module-cache-path", cache.toString()) + search
+            modules.flatMap { listOf("-I", it.toAbsolutePath().toString()) } +
+            includes.flatMap { listOf("-Xcc", "-I${it.toAbsolutePath()}") }
+        val command = listOf("xcrun", "swiftc") + search + compilerArguments + listOf("-typecheck", "-target", target, "-sdk", sdk,
+            "-module-cache-path", cache.toString())
         val imported = run(command + importProbe.toString(), work, "$side-import", timeout)
         val compiled = if (imported.exitCode == 0) run(command + sources, work, "$side-contract", timeout) else null
         return imported to compiled
@@ -200,7 +215,8 @@ class ConsumerContractRunner {
         "extra trailing closure passed in call", "call can throw, but it is not marked with 'try'",
         "cannot convert value of type", "cannot assign value of type", "get-only property", "is inaccessible due to",
         "ambiguous use of", "does not conform to protocol", "cannot find type", "cannot find '", "is unavailable",
-        "value of optional type", "cannot use optional chaining", "requires that"
+        "value of optional type", "cannot use optional chaining", "requires that", "has been renamed to",
+        "is not compatible with expected argument type"
     ).any { diagnostic.contains(it) }
 
     private fun run(command: List<String>, work: Path, name: String, timeout: Long): CompilerEvidence {

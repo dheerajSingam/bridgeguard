@@ -41,13 +41,16 @@ jobs:
         if: runner.os == 'macOS'
         env:
           BRIDGEGUARD_LOCAL_REPOSITORY: ${{ runner.temp }}/bridgeguard-plugin-maven
+          GRADLE_USER_HOME: ${{ runner.temp }}/bridgeguard-kmp-consumer-gradle
         shell: bash
         run: |
           ./gradlew --no-daemon --console=plain -p examples/kmp bridgeGuardDump bridgeGuardUpdateBaseline
           cp examples/kmp/api/baseline.json "$RUNNER_TEMP/approved.json"
           mkdir -p examples/kmp/approved
           cp -R examples/kmp/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework examples/kmp/approved/
-          ./gradlew --no-daemon --console=plain -p examples/kmp bridgeGuardCheck bridgeGuardReport bridgeGuardConsumerCheck
+          ./gradlew --no-daemon --console=plain --configuration-cache -p examples/kmp bridgeGuardCheck bridgeGuardReport bridgeGuardConsumerCheck
+          ./gradlew --no-daemon --console=plain --configuration-cache -p examples/kmp bridgeGuardCheck bridgeGuardReport bridgeGuardConsumerCheck | tee "$RUNNER_TEMP/configuration-cache.log"
+          grep -F 'Reusing configuration cache' "$RUNNER_TEMP/configuration-cache.log"
           cmp "$RUNNER_TEMP/approved.json" examples/kmp/api/baseline.json
           python3 - <<'PYTEST'
           import json
@@ -56,9 +59,36 @@ jobs:
           for name in ('check', 'consumer'):
               report = json.loads((directory / (name + '.json')).read_text())
               assert report['acceptedUnchangedObservations'] is True
-              if name == 'consumer':
-                  assert report['contracts']['status'] == 'PASSED'
+              assert report['contracts']['status'] == 'PASSED'
           PYTEST
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          p = Path('examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt')
+          p.write_text(p.read_text().replace('fun visibleFeature()', 'fun extraFeature(): String = "extra"\n\n    fun visibleFeature()'))
+          PYTEST
+          ./gradlew --no-daemon --console=plain -p examples/kmp bridgeGuardCheck
+          cp examples/kmp/build/reports/bridgeguard/check.json examples/kmp/build/reports/bridgeguard/addition.json
+          python3 - <<'PYTEST'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('examples/kmp/build/reports/bridgeguard/addition.json').read_text())
+          assert report['acceptedConfirmedAdditions'] or report['structuralStatus'] == 'COMPATIBLE'
+          assert report['contracts']['status'] == 'PASSED'
+          p = Path('examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt')
+          p.write_text(p.read_text().replace('fun getUser(', 'fun lookupUser('))
+          PYTEST
+          if ./gradlew --no-daemon --console=plain -p examples/kmp -PallowInconclusive=true bridgeGuardCheck; then
+            echo 'Breaking mutation unexpectedly passed'; exit 1
+          fi
+          python3 - <<'PYTEST'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('examples/kmp/build/reports/bridgeguard/check.json').read_text())
+          assert report['overallStatus'] == 'BREAKING'
+          assert report['contracts']['status'] == 'CONFIRMED_INCOMPATIBILITY'
+          PYTEST
+          ./gradlew --no-daemon --console=plain -p examples/kmp bridgeGuardReport
+          cmp "$RUNNER_TEMP/approved.json" examples/kmp/api/baseline.json
       - name: Publish testing evidence
         if: always()
         uses: actions/upload-artifact@v6
