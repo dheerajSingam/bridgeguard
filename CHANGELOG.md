@@ -8,7 +8,7 @@
 - Integrate configured unchanged Swift contracts into `bridgeGuardCheck`, including candidate-only evidence with inconclusive historical compatibility, and support per-version framework, module, include, dependency artifact and compiler argument inputs.
 - Always fail confirmed verification breaks. The legacy `failOnBreakingChanges=false` setting is deprecated and cannot suppress exit 1. Report-only structural tasks remain available. Observed coverage can accept corroborated compatible additions with previous observations preserved; strict coverage keeps incomplete results inconclusive.
 - Qualify 25 authored actual Kotlin/Native framework cases, a separate Objective-C overload ambiguity probe, static/dynamic XCFrameworks and real cinterop dependencies. Extend external library usage probes, Gradle ABI experiments and CI evidence collection. [Detailed results](docs/hardening/compatibility-matrix.md) and [remaining qualification gates](docs/release-checklist.md).
-- Preserve the public 0.1.0 install workflow and document the isolated development staging workflow. See the release qualification checklist for the current hosted CI and fresh public installation results.
+- Verify the published 0.2.0 CLI and Gradle plugin from clean environments, including integrated Swift contracts and real KMP configuration-cache reuse. Preserve the historical 0.1.0 installation results and document isolated development staging. See the [release qualification checklist](docs/release-checklist.md).
 
 ## 0.1.0
 

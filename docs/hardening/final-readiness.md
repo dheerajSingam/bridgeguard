@@ -1,6 +1,6 @@
 # Pre-launch hardening — final readiness assessment
 
-**Qualification follow-up:** the original assessment below records the local `0.2.0-dev` snapshot. See the [updated release checklist](../release-checklist.md) and [actual hosted evidence](hosted-qualification-79cbab7.json) for the successful development-commit workflows and remaining final-version gates.
+**Qualification follow-up:** the original assessment below records the local `0.2.0-dev` snapshot. See the [updated release checklist](../release-checklist.md) and [actual hosted evidence](hosted-qualification-79cbab7.json) for the successful development-commit workflows. The [final-version hosted qualification](hosted-qualification-e9dbfe2.json) and [current release checklist](../release-checklist.md) supersede the historical decision below.
 
 ## Decision
 

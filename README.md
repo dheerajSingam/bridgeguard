@@ -36,18 +36,18 @@ BridgeGuard returned exit 1 with BG002 and confirmed the compiler failure. Swift
 
 ### Try a real regression in under five minutes
 
-Start in an empty directory with JDK 17 or newer, `curl`, `unzip` and `shasum` (available on macOS and typical Linux installations). Download the [released CLI and sample](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) directly from GitHub:
+Start in an empty directory with JDK 17 or newer, `curl`, `unzip` and `shasum` (available on macOS and typical Linux installations). Download the [released 0.2.0 CLI](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.0) and the [compiler-derived sample](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) directly from GitHub:
 
 ```sh
-curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-0.1.0.zip
-curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/SHA256SUMS
+curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.0/bridgeguard-0.2.0.zip
+curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.0/SHA256SUMS
 curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip
 curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip.sha256
 shasum -a 256 -c SHA256SUMS
 shasum -a 256 -c bridgeguard-sample.zip.sha256
-unzip -q bridgeguard-0.1.0.zip
+unzip -q bridgeguard-0.2.0.zip
 unzip -q bridgeguard-sample.zip
-export PATH="$PWD/bridgeguard-0.1.0/bin:$PATH"
+export PATH="$PWD/bridgeguard-0.2.0/bin:$PATH"
 bridgeguard --version
 bridgeguard compare --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json
 status=0
@@ -58,7 +58,7 @@ test "$status" -eq 1
 
 The first comparison passes (exit 0). The second reports `BG002 [BREAKING]`, an exported method rename from `getUser` to `lookupUser`, and returns exit 1. See `comparison.txt` for details. The sample uses compiler-derived snapshots from an actual Kotlin/Native build and runs without Xcode or Gradle.
 
-[Sample sources and reproduction](examples/quick-start/README.md) · [Successful published quick-start CI run](https://github.com/dheerajSingam/bridgeguard/actions/runs/52276820412).
+[Sample sources and reproduction](examples/quick-start/README.md) · [Published installation evidence](docs/release-checklist.md).
 
 ## Check your own frameworks
 
@@ -71,11 +71,11 @@ bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework \
 
 ## Gradle Plugin Portal
 
-Install the approved release [io.github.dheerajsingam.bridgeguard 0.1.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0) in the module that produces your KMP framework:
+Install the approved release [io.github.dheerajsingam.bridgeguard 0.2.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.0) in the module that produces your KMP framework:
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.0"
 }
 
 bridgeGuard {
@@ -96,7 +96,7 @@ Run this on an Apple silicon CI runner with Xcode before a release:
 ./gradlew bridgeGuardCheck
 ```
 
-In published 0.1.0, use `bridgeGuardConsumerCheck` as well when you configure unchanged Swift fixtures and retain the approved framework. The `0.2.0` source adds contract verification to `bridgeGuardCheck`, compiler inventory corroboration and dependency configuration. See the [Gradle guide](docs/gradle-plugin.md) for version-specific instructions. The [Plugin Portal lists 0.1.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0). See the [release qualification checklist](docs/release-checklist.md) for installation verification.
+Configure `consumerFixtures` and retain the approved `baselineFramework` to run Swift consumer contracts as part of `bridgeGuardCheck`. See the [Gradle guide](docs/gradle-plugin.md) for dependency configuration, failure policy and baseline migration when upgrading from 0.1.0. The [release qualification checklist](docs/release-checklist.md) records installation verification.
 
 ## Supported platforms and limits
 

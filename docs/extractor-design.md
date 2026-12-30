@@ -1,6 +1,6 @@
 # Extractor design
 
-The published 0.1.0 extractor uses Swift symbol graph 0.6.x JSON. The `0.2.0` development extractor preserves that format and adds bounded inventory corroboration during live framework extraction.
+The published 0.1.0 extractor uses Swift symbol graph 0.6.x JSON. The `0.2.0` extractor preserves that format and adds bounded inventory corroboration during live framework extraction.
 
 ## Symbol graphs and identity
 

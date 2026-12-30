@@ -2,11 +2,11 @@
 
 ## Published 0.1.0
 
-The initial CLI, comparison engine, Swift importer, consumer contracts and Gradle plugin are published. The approved Gradle Plugin Portal release still needs a fresh public installation run after approval. See the [release checklist](release-checklist.md).
+The initial CLI, comparison engine, Swift importer, consumer contracts and Gradle plugin are published. The approved 0.1.0 Gradle Plugin Portal release passed a fresh isolated public installation during the 0.2.0 qualification. See the [release checklist](release-checklist.md).
 
-## Hardened development build
+## Published 0.2.0
 
-The `0.2.0` checkout includes compiler inventory corroboration, directional nullability rules, provenance diagnostics, integrated Gradle Swift contracts and per-version dependency inputs. The actual 25-case authored Kotlin/Native matrix and additional Apple artifact tests are recorded in [the evidence](hardening/compatibility-matrix.md). Complete the remaining hosted CI and fresh public plugin installation gates before publication.
+The published `0.2.0` release includes compiler inventory corroboration, directional nullability rules, provenance diagnostics, integrated Gradle Swift contracts and per-version dependency inputs. The actual 25-case authored Kotlin/Native matrix and additional Apple artifact tests are recorded in [the evidence](hardening/compatibility-matrix.md). See the [release checklist](release-checklist.md) for hosted CI and public-installation evidence.
 
 ## Further work
 

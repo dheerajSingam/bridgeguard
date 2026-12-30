@@ -1,0 +1,1702 @@
+{
+  "commit": "e9dbfe28ea1c9269d3a55025f2bc7a92fad4f1b0",
+  "observedAt": "2026-12-30T09:11:16.770691+00:00",
+  "complete": true,
+  "reruns": [
+    {
+      "id": 52613090474,
+      "attempt": 1,
+      "reason": "unassigned failed Apple job"
+    },
+    {
+      "id": 52613090474,
+      "attempt": 2,
+      "reason": "unassigned failed Apple job"
+    },
+    {
+      "id": 52613090349,
+      "attempt": 1,
+      "reason": "unassigned failed Apple job"
+    },
+    {
+      "id": 52613090349,
+      "attempt": 2,
+      "reason": "unassigned failed Apple job"
+    },
+    {
+      "id": 52618410641,
+      "attempt": 1,
+      "reason": "unassigned failed Apple job"
+    },
+    {
+      "id": 52618410641,
+      "attempt": 2,
+      "reason": "unassigned failed Apple job"
+    },
+    {
+      "id": 52618415722,
+      "attempt": 1,
+      "reason": "unassigned failed Apple job"
+    },
+    {
+      "id": 52618415722,
+      "attempt": 2,
+      "reason": "unassigned failed Apple job"
+    }
+  ],
+  "runs": {
+    "core": {
+      "id": 52613090478,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090478",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T21:03:28Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 162808104158,
+          "name": "portable",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000192",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090478/job/162808104158",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify JVM core and artifact resolver",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "swift-extraction": {
+      "id": 52613090474,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090474",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 3,
+      "updated_at": "2026-12-29T21:57:55Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 162838388689,
+          "name": "apple",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000219",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090474/job/162838388689",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run test \"$(uname -m)\" = arm64",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify live extraction and consumer checks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "cli": {
+      "id": 52613090233,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090233",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T21:09:08Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 162808106031,
+          "name": "cli (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000195",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090233/job/162808106031",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select Xcode on macOS",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build distribution",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise distribution in a clean JDK 17 environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run CLI regression suite against the packaged launcher",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the portable sample with the packaged launcher",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 162808106619,
+          "name": "cli (macos-26)",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000191",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090233/job/162808106619",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select Xcode on macOS",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build distribution",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise distribution in a clean JDK 17 environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run CLI regression suite against the packaged launcher",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the portable sample with the packaged launcher",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "gradle-plugin": {
+      "id": 52613090220,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090220",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T21:25:11Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 162808103746,
+          "name": "testkit (macos-26)",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000186",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090220/job/162808103746",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select Xcode on macOS",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Gradle integration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify local publication and fresh consumer",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build actual KMP framework and verify all plugin tasks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Publish testing evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 162808104497,
+          "name": "testkit (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000194",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090220/job/162808104497",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select Xcode on macOS",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Test Gradle integration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify local publication and fresh consumer",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build actual KMP framework and verify all plugin tasks",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Publish testing evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "native-feasibility": {
+      "id": 52613090349,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090349",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 3,
+      "updated_at": "2026-12-29T23:16:42Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 162855239611,
+          "name": "kmp-ios",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000223",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090349/job/162855239611",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify host and selected Xcode",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise Swift importer on iOS simulator",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and compare actual Kotlin frameworks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build BridgeGuard and locate the downloaded Kotlin/Native compiler",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce documented Swift export regressions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build actual frameworks and measure unchanged Swift consumer patterns",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify BridgeGuard against measured real framework cases",
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure Gradle Kotlin ABI validator on authored native cases",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and check actual XCFrameworks and cinterop dependency",
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure Objective-C importer overload ambiguity control",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Resolve compiler-built XCFramework",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload experiment evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload generated native framework artifacts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 162855241799,
+          "name": "portable",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000193",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090349/job/162855241799",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test evidence collector",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test symbol identity analysis",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test KMP experiment preparation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test external evaluation preparation and classification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test JVM artifact resolution",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "external-evaluation": {
+      "id": 52613090347,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090347",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T21:27:39Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 162808104211,
+          "name": "external",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000188",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090347/job/162808104211",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build BridgeGuard",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and check selected published external Kotlin libraries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "release-preparation": {
+      "id": 52613090236,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090236",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T21:04:01Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 162808103852,
+          "name": "package",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000187",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090236/job/162808103852",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify benchmark and package CLI",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify clean installation and checksum",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 162809132052,
+          "name": "publish",
+          "status": "completed",
+          "conclusion": "skipped",
+          "runner_name": null,
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52613090236/job/162809132052",
+          "steps": []
+        }
+      ]
+    },
+    "public-installation": {
+      "id": 52618410641,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52618410641",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 3,
+      "updated_at": "2026-12-30T04:05:48Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 163013189276,
+          "name": "public-gradle-plugin",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000227",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52618410641/job/163013189276",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify public Gradle Plugin Portal installation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 163013191237,
+          "name": "public-install",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000210",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52618410641/job/163013191237",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download README and extract the public quick start",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install the released CLI and run documentation verbatim on a fresh runner",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload clean-install evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "portal-validation": {
+      "id": 52618415722,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52618415722",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 3,
+      "updated_at": "2026-12-30T09:10:10Z",
+      "unassignedRunnerFailure": false,
+      "jobs": [
+        {
+          "id": 163155330884,
+          "name": "portal",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000231",
+          "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52618415722/job/163155330884",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify public plugin staging",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate Plugin Portal submission",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm matching published GitHub release",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Submit plugin for Portal review",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "52613090220-gradle-plugin-macos-26.zip": {
+      "bytes": 46468,
+      "sha256": "c0624c09a773e8ba1fad95dbc90bd9e5db5be8b3ecf0a4c706267437771c7561"
+    },
+    "52613090220-gradle-plugin-ubuntu-latest.zip": {
+      "bytes": 11640,
+      "sha256": "764db017db63390036d866e2dcb495691f64d1958149f3c8174380573584efa7"
+    },
+    "52613090233-bridgeguard-cli-macos-26.zip": {
+      "bytes": 2533921,
+      "sha256": "f00892d770772ec106f710dc80e270fc528f54fd6a2034979793e361e88637e6"
+    },
+    "52613090233-bridgeguard-cli-ubuntu-latest.zip": {
+      "bytes": 2533921,
+      "sha256": "2191313c9747ad3ed615c9f1a1a685287b2cb95cb20bb05eca0a79b1d1f5f851"
+    },
+    "52613090236-bridgeguard-model-benchmark.zip": {
+      "bytes": 3169,
+      "sha256": "f6f467989997f137c01555ad87a5fb97384c6a5bce1ac514845ccac4af764b0a"
+    },
+    "52613090236-bridgeguard-release-preparation.zip": {
+      "bytes": 2534111,
+      "sha256": "fc41f265b3642c6442553d2150469c803c482203a48da2e8111c0e4c9aa34977"
+    },
+    "52613090347-external-evaluation.zip": {
+      "bytes": 501659,
+      "sha256": "12f7f4221e575dd3d78ce92a422b71e5dc43e1791d9da156033adeb5bd1d94f0"
+    },
+    "52613090349-attempt-1-logs.zip": {
+      "bytes": 15802,
+      "sha256": "6d65d307a5e299e2672f8b4ab3be95e9a81bed946150154a9edde789250fbf6d"
+    },
+    "52613090349-attempt-2-logs.zip": {
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "52613090349-kmp-feasibility-evidence.zip": {
+      "bytes": 1259239,
+      "sha256": "a8171141da8b310c418b0970c0c8344f7102c716a094f731b7b79217c5b2d28e"
+    },
+    "52613090474-attempt-1-logs.zip": {
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "52613090474-attempt-2-logs.zip": {
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "52618410641-attempt-1-logs.zip": {
+      "bytes": 11799,
+      "sha256": "c00f1b2f0c875b82951582b7e68653bc7db8ab231e8d33c176b81f7e299bba12"
+    },
+    "52618410641-attempt-2-logs.zip": {
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "52618410641-public-gradle-plugin-verification.zip": {
+      "bytes": 90289,
+      "sha256": "ad1c2af035cf18e592ce3f9f9fb4fc0e0295866219dd67c246f6401c7b846d22"
+    },
+    "52618410641-published-quick-start.zip": {
+      "bytes": 2723,
+      "sha256": "d8850650b4088e870c00a6e0e0a34fec5302abb11abe6c3ab46cb274eb4b6a26"
+    },
+    "52618415722-attempt-1-logs.zip": {
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "52618415722-attempt-2-logs.zip": {
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "bridgeguard-0.2.0.zip": {
+      "bytes": 2534124,
+      "sha256": "dfbcc241c28e407483aefe25688ada525df683b5f4b4af519226b13dec66bed7"
+    }
+  },
+  "modelBenchmark": {
+    "count": 42,
+    "matched": 42,
+    "inconclusive": 8,
+    "potential": 7,
+    "scope": "40 authored normalized API scenarios, one real Swift importer fixture, and one real KMP artifact scenario",
+    "confirmedBinarySubset": {
+      "truePositive": 18,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 9,
+      "abstained": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "gradle": {
+    "52613090220-gradle-plugin-macos-26.zip": {
+      "testSuites": [
+        {
+          "name": "io.bridgeguard.gradle.BridgeGuardPluginTest",
+          "tests": "6",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        },
+        {
+          "name": "io.bridgeguard.gradle.TaskSupportTest",
+          "tests": "4",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "reports": {
+        "examples/kmp/build/reports/bridgeguard/addition.json": {
+          "overallStatus": "INCONCLUSIVE",
+          "structuralStatus": "INCONCLUSIVE",
+          "acceptedUnchangedObservations": false,
+          "acceptedConfirmedAdditions": true,
+          "contractStatus": "PASSED"
+        },
+        "examples/kmp/build/reports/bridgeguard/check.json": {
+          "overallStatus": "BREAKING",
+          "structuralStatus": "BREAKING",
+          "acceptedUnchangedObservations": false,
+          "acceptedConfirmedAdditions": false,
+          "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "examples/kmp/build/reports/bridgeguard/consumer.json": {
+          "overallStatus": "INCONCLUSIVE",
+          "structuralStatus": "INCONCLUSIVE",
+          "acceptedUnchangedObservations": true,
+          "acceptedConfirmedAdditions": false,
+          "contractStatus": "PASSED"
+        },
+        "examples/kmp/build/reports/bridgeguard/report.json": {
+          "overallStatus": "BREAKING",
+          "structuralStatus": "BREAKING",
+          "acceptedUnchangedObservations": false,
+          "acceptedConfirmedAdditions": false,
+          "contractStatus": null
+        }
+      }
+    },
+    "52613090220-gradle-plugin-ubuntu-latest.zip": {
+      "testSuites": [
+        {
+          "name": "io.bridgeguard.gradle.BridgeGuardPluginTest",
+          "tests": "6",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "4"
+        },
+        {
+          "name": "io.bridgeguard.gradle.TaskSupportTest",
+          "tests": "4",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "reports": {}
+    }
+  },
+  "external": {
+    "summary": {
+      "caseCount": 6,
+      "observedCases": 6,
+      "observedExternalProjects": 5,
+      "inconclusiveCases": 0,
+      "hypothesisMismatches": 1
+    },
+    "cases": [
+      {
+        "id": "datetime-day-rename",
+        "project": "Kotlin/kotlinx-datetime",
+        "baseline": "0.6.2",
+        "candidate": "0.7.0",
+        "swiftUsage": "_ = value.dayOfMonth",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": false,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "PASSED",
+        "exit": 1
+      },
+      {
+        "id": "serialization-patch",
+        "project": "Kotlin/kotlinx.serialization",
+        "baseline": "1.8.0",
+        "candidate": "1.8.1",
+        "swiftUsage": "_ = value.configuration",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "exit": 3
+      },
+      {
+        "id": "okio-patch",
+        "project": "square/okio",
+        "baseline": "3.9.0",
+        "candidate": "3.9.1",
+        "swiftUsage": "_ = value.base64()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "exit": 0
+      },
+      {
+        "id": "kermit-patch",
+        "project": "touchlab/Kermit",
+        "baseline": "2.0.4",
+        "candidate": "2.0.6",
+        "swiftUsage": "_ = value.tag",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "exit": 0
+      },
+      {
+        "id": "koin-minor",
+        "project": "InsertKoinIO/koin",
+        "baseline": "4.0.0",
+        "candidate": "4.1.0",
+        "swiftUsage": "value.close()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": true,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "exit": 3
+      },
+      {
+        "id": "okio-native-base64-regression",
+        "project": "square/okio",
+        "baseline": "3.17.0",
+        "candidate": "3.18.0",
+        "swiftUsage": "_ = value.base64()",
+        "observation": "OBSERVED",
+        "matchesIndependentCompiler": true,
+        "matchesHypothesis": null,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "exit": 1
+      }
+    ]
+  },
+  "nativeMatrix": {
+    "toolchain": {
+      "target": "arm64-apple-ios15.0-simulator",
+      "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.13.1+2-LTS)",
+      "xcode": "Xcode 26.0.1\nBuild version 17A400",
+      "swift": "Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0",
+      "sdk": "26.0"
+    },
+    "bridgeguard": "BridgeGuard 0.2.0",
+    "cases": [
+      {
+        "id": "class-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 80.724
+      },
+      {
+        "id": "class-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 80.69
+      },
+      {
+        "id": "collection-element-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 92.68
+      },
+      {
+        "id": "generic-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 92.619
+      },
+      {
+        "id": "kotlin-rename-swift-stable",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 94.454
+      },
+      {
+        "id": "method-added",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 94.428
+      },
+      {
+        "id": "method-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 84.085
+      },
+      {
+        "id": "objcname-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 84.059
+      },
+      {
+        "id": "ordinary-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 79.001
+      },
+      {
+        "id": "overload-added",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "typed-argument",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 78.949
+      },
+      {
+        "id": "overload-explicit-name",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "nil-argument",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 3,
+        "elapsedSeconds": 74.405
+      },
+      {
+        "id": "parameter-nonnull-to-nullable",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "non-null-argument",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 3,
+        "elapsedSeconds": 74.447
+      },
+      {
+        "id": "parameter-nullable-to-nonnull",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "nil-argument",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 70.799
+      },
+      {
+        "id": "parameter-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 70.722
+      },
+      {
+        "id": "property-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 77.794
+      },
+      {
+        "id": "property-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 77.722
+      },
+      {
+        "id": "property-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 81.694
+      },
+      {
+        "id": "protocol-default",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "conformer",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 81.578
+      },
+      {
+        "id": "protocol-extension",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "conformer",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 68.622
+      },
+      {
+        "id": "protocol-required",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "conformer",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 68.552
+      },
+      {
+        "id": "protocol-requirement-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "caller",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 62.666
+      },
+      {
+        "id": "return-nonnull-to-nullable",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "direct-member",
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 62.655
+      },
+      {
+        "id": "return-nullable-to-nonnull",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "optional-chaining",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 66.574
+      },
+      {
+        "id": "return-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "matchesCompiler": true,
+        "exit": 1,
+        "elapsedSeconds": 66.568
+      },
+      {
+        "id": "unchanged",
+        "compilerStatus": "PASSING_USAGE",
+        "selectedPattern": "usage",
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "matchesCompiler": true,
+        "exit": 0,
+        "elapsedSeconds": 59.783
+      }
+    ],
+    "gradleAbiCases": [
+      {
+        "id": "unchanged",
+        "status": "UNCHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "method-added",
+        "status": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "method-removed",
+        "status": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "ordinary-rename",
+        "status": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "objcname-rename",
+        "status": "UNCHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "return-nonnull-to-nullable",
+        "status": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      },
+      {
+        "id": "protocol-required",
+        "status": "CHANGED_ABI",
+        "approvedDumpPreserved": true
+      }
+    ],
+    "baselineAbiExit": 0,
+    "artifactExits": {
+      "configured-dependency.exit": 0,
+      "malformed-metadata.exit": 2,
+      "missing-dependency.exit": 2,
+      "missing-slice.exit": 1,
+      "removed-version.exit": 1,
+      "static-to-dynamic.exit": 0
+    }
+  },
+  "publicPlugin": {
+    "version": "0.1.0",
+    "isolatedGradleHome": true,
+    "exits": {
+      "baseline.exit": 0,
+      "body-change.exit": 0,
+      "breaking-consumer.exit": 1,
+      "breaking.exit": 1,
+      "cache-reuse.exit": 0,
+      "configure.exit": 0,
+      "environment.exit": 0,
+      "ordinary-addition-relaxed.exit": 0,
+      "ordinary-addition.exit": 1,
+      "unchanged.exit": 0
+    },
+    "reports": {
+      "addition-relaxed.json": {
+        "structuralStatus": "INCONCLUSIVE",
+        "acceptedUnchangedObservations": false,
+        "contractStatus": null
+      },
+      "addition-strict-policy.json": {
+        "structuralStatus": "INCONCLUSIVE",
+        "acceptedUnchangedObservations": false,
+        "contractStatus": null
+      },
+      "body-change.json": {
+        "structuralStatus": "INCONCLUSIVE",
+        "acceptedUnchangedObservations": true,
+        "contractStatus": null
+      },
+      "breaking-consumer.json": {
+        "structuralStatus": "BREAKING",
+        "acceptedUnchangedObservations": false,
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      "breaking.json": {
+        "structuralStatus": "BREAKING",
+        "acceptedUnchangedObservations": false,
+        "contractStatus": null
+      },
+      "unchanged-consumer.json": {
+        "structuralStatus": "INCONCLUSIVE",
+        "acceptedUnchangedObservations": true,
+        "contractStatus": "PASSED"
+      },
+      "unchanged.json": {
+        "structuralStatus": "INCONCLUSIVE",
+        "acceptedUnchangedObservations": true,
+        "contractStatus": null
+      }
+    },
+    "configurationCacheReuse": true
+  },
+  "distribution": {
+    "sha256": "dfbcc241c28e407483aefe25688ada525df683b5f4b4af519226b13dec66bed7",
+    "bytes": 2534124,
+    "verifiedCleanInstall": true,
+    "javaClassMajor": 61,
+    "hostedJdk17Passed": true,
+    "readmeLocalReplayPassed": true
+  },
+  "portalValidation": {
+    "status": "success",
+    "validateOnly": true,
+    "submissionSkipped": true,
+    "attempt": 3,
+    "runId": 52618415722
+  },
+  "publication": {
+    "githubRelease": {
+      "url": "https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.0",
+      "id": 503697929,
+      "assets": [
+        {
+          "id": 970710680,
+          "name": "bridgeguard-0.2.0.zip",
+          "size": 2534124,
+          "digest": "sha256:dfbcc241c28e407483aefe25688ada525df683b5f4b4af519226b13dec66bed7",
+          "browser_download_url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.0/bridgeguard-0.2.0.zip"
+        },
+        {
+          "id": 970710678,
+          "name": "SHA256SUMS",
+          "size": 88,
+          "digest": "sha256:2b976b3e6223a75a76bb29e77303d017b97466508a51290b886f4eebe549b02d",
+          "browser_download_url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.0/SHA256SUMS"
+        }
+      ]
+    },
+    "githubReleaseRun": {
+      "id": 52721157557,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52721157557",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    },
+    "portalSubmissionRun": {
+      "id": 52721539791,
+      "html_url": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52721539791",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    },
+    "portalSubmissionComplete": true,
+    "publicPluginInstallation": {
+      "status": "success",
+      "version": "0.2.0",
+      "publicMarkerHttpStatus": 200,
+      "markerSha256": "dfe4f2a6bfa2d7aa0fb1e63dae08b398e1ab2a111f7ae8602c02b81a5b61fc92",
+      "pluginJarSha256": "68a571d21296e0416de5cbc7603d55099d4d4eb2217f62463ea2d7fa2da5f7aa",
+      "pluginJarBytes": 243410,
+      "zipIntegrity": true,
+      "licenseAndNoticesMatch": true,
+      "gradleHomeInitiallyEmpty": true,
+      "pluginRepositories": [
+        "Gradle Plugin Portal"
+      ],
+      "dependencyRepositories": [
+        "Maven Central"
+      ],
+      "gradleVersion": "8.14.3",
+      "kotlinVersion": "2.3.21",
+      "javaVersion": "JBR 21.0.5",
+      "host": "macOS 15.7.9 arm64",
+      "xcode": "Xcode 26.3\nBuild version 17C529",
+      "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+      "exits": {
+        "cache-reuse": 0,
+        "configure": 0,
+        "unchanged": 0,
+        "baseline": 0,
+        "environment": 0,
+        "breaking": 1,
+        "addition": 0
+      },
+      "configurationCacheReused": true,
+      "approvedBaselinePreserved": true,
+      "approvedBaselineSha256": "fdf6326cdcfe55d511258be4dae0b61614db1bd552b14014775571eedb9fb714",
+      "reports": {
+        "unchanged": {
+          "overallStatus": "INCONCLUSIVE",
+          "structuralStatus": "INCONCLUSIVE",
+          "acceptedUnchangedObservations": true,
+          "acceptedConfirmedAdditions": false,
+          "contractStatus": "PASSED",
+          "baselineSwiftCompilerExit": 0,
+          "candidateSwiftCompilerExit": 0,
+          "findings": []
+        },
+        "addition": {
+          "overallStatus": "INCONCLUSIVE",
+          "structuralStatus": "INCONCLUSIVE",
+          "acceptedUnchangedObservations": false,
+          "acceptedConfirmedAdditions": true,
+          "contractStatus": "PASSED",
+          "baselineSwiftCompilerExit": 0,
+          "candidateSwiftCompilerExit": 0,
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE"
+            }
+          ]
+        },
+        "breaking": {
+          "overallStatus": "BREAKING",
+          "structuralStatus": "BREAKING",
+          "acceptedUnchangedObservations": false,
+          "acceptedConfirmedAdditions": false,
+          "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+          "baselineSwiftCompilerExit": 0,
+          "candidateSwiftCompilerExit": 1,
+          "findings": [
+            {
+              "ruleId": "BG002",
+              "severity": "BREAKING"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE"
+            }
+          ],
+          "compilerDiagnostic": "error: value of type 'Service' has no member 'read'"
+        }
+      },
+      "evidenceSha256": {
+        "addition.log": "9e1a88809b64c71d193fc721c8b25a445d87c5386d54bcb0c6709ec6060096e1",
+        "breaking.log": "3b7cd6fd29892f9764aac6f9b4cffede2f05a57bb24a3534034209415cb8fbe6",
+        "cli-comparison.txt": "ac1ba5e9c5ce1b69176c900e17df89947e234ffa45a46e50af96d61130c29e03",
+        "environment.log": "560d0bf9a80d51fe08d5b38ea1e06bf4f8e0f57f0acbf599f509a2b4c6f9312b",
+        "configure.log": "4c4d148420beadaca5580f41955b9277d4691f95d70b23f70e6392e47c89a6ee",
+        "cache-reuse.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "swift.log": "068bbf5a239131acb3231a0fa67c33dc6fd5e8d3c34d56e89bea559f52751b66",
+        "configure.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "unchanged.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "baseline.log": "7e836df574ce44de418b6775f602bf7545387667d30300902e896c4aae0a0e63",
+        "plugin-marker.pom": "dfe4f2a6bfa2d7aa0fb1e63dae08b398e1ab2a111f7ae8602c02b81a5b61fc92",
+        "unchanged.json": "1c3d15f3393ee69554d9d278ed9131f4f9599fe66b6056a74795ba733da84ada",
+        "unchanged.log": "e4c9184a09598291f01669d8a34692f3fb3c15d4823df59023bd83f6923984c0",
+        "cli.log": "38d5e9cc653d2ed8a9dae61a3a6a130387d4c0400bbfc478e761b472a8cd8f29",
+        "baseline.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "approved.json": "fdf6326cdcfe55d511258be4dae0b61614db1bd552b14014775571eedb9fb714",
+        "environment.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "breaking.json": "c31d939acf0d9b652eec3c32bef11a4e37c4f293ebed8b76a30d3e3e283afdbe",
+        "xcode.log": "bb7fc9a8f5e063e81975b33054b3a526c91bcccff263ad11d5bd8bcdbe8f0973",
+        "addition.json": "3406d453987ab5b2ac2e81a559737af6248f6f910ef6c5db7b72ed3c8e1f0c34",
+        "breaking.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "success.txt": "98132bc932490cacc0f310bf00d8743fadcbb74fc0d637e4569f085d2cad6cbb",
+        "addition.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "cli-success.txt": "6096ffcefb9efff5c8f2bac41c10fb8108e70a5213092802ba0192e9f3b207a2",
+        "cache-reuse.log": "654912742a86cc20d9fb30ea43aef4fd9aef7f504815ee09211e3be996c72d90"
+      }
+    },
+    "publicCliInstallation": {
+      "status": "success",
+      "sha256": "dfbcc241c28e407483aefe25688ada525df683b5f4b4af519226b13dec66bed7",
+      "bytes": 2534124,
+      "readmePublicDownloadsAndVersionAdjustedCommandsPassed": true,
+      "readmeVerbatimPostDownloadReplayPassed": true
+    },
+    "finalReadiness": "GO for public testing within documented support boundaries"
+  }
+}

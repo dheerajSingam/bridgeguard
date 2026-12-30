@@ -1,6 +1,6 @@
 # Compatibility rules
 
-The [core module](../core/README.md) lists rules BG001–BG015. The development behavior described here applies to `0.2.0`. [Published 0.1.0](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) uses provisional symbol graph inventories and classifies known nullability changes as potential breaking.
+The [core module](../core/README.md) lists rules BG001–BG015. The behavior described here applies to the published `0.2.0` release. [Published 0.1.0](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) uses provisional symbol graph inventories and classifies known nullability changes as potential breaking.
 
 ## Evidence and verdicts
 

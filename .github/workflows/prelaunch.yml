@@ -65,11 +65,11 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/consumer"
           HOME="$RUNNER_TEMP/consumer-home" bash --noprofile --norc -euxo pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
-          grep -F 'BridgeGuard 0.1.0' quick-start.log
+          grep -F 'BridgeGuard 0.2.0' quick-start.log
           grep -F 'BG002 [BREAKING]' comparison.txt
           grep -F 'Decision: PASS' quick-start.log
-          test -f bridgeguard-0.1.0/LICENSE
-          test -f bridgeguard-0.1.0/THIRD_PARTY_NOTICES.md
+          test -f bridgeguard-0.2.0/LICENSE
+          test -f bridgeguard-0.2.0/THIRD_PARTY_NOTICES.md
       - name: Upload clean-install evidence
         if: always()
         uses: actions/upload-artifact@v6

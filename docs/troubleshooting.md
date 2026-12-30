@@ -6,7 +6,7 @@ Run `bridgeguard doctor`. Use `xcode-select -p`, `xcodebuild -version` and `xcru
 
 ## Cannot resolve the Gradle plugin
 
-For the published release, use `io.github.dheerajsingam.bridgeguard` version `0.1.0` and `gradlePluginPortal()` in the plugin-management repositories. The [public installation sample](../examples/public-kmp/README.md) exercises clean resolution without a local Maven publication. It needs access to the Portal and public dependency repositories. The maintainer reports approval, but a fresh download remains unverified.
+For the published release, use `io.github.dheerajsingam.bridgeguard` version `0.2.0` and `gradlePluginPortal()` in the plugin-management repositories. The [public installation sample](../examples/public-kmp/README.md) exercises clean resolution without a local Maven publication. It needs access to the Portal and public dependency repositories. See the [release checklist](release-checklist.md) for public installation evidence.
 
 The local development environment denied Gradle's lock communication socket (`FileLockContentionHandler`, `java.net.SocketException: Operation not permitted`) before plugin resolution. Direct DNS requests to the registry were also blocked. Run Gradle on a normal build host or hosted macOS CI with a working network, JDK 21 and Gradle 8.14.3. The development CLI can also be compiled using the extracted Gradle compiler libraries without starting Gradle services. See [getting started](getting-started.md#development-cli-from-source) for details. Staged local Maven resolution validates a different installation route from the public release.
 
@@ -34,11 +34,11 @@ The normal Gradle check requires a successful `bridgeGuardDump`. When extraction
 
 The default observed-coverage policy accepts identical nonempty normalized observations with matching extraction metadata. The report keeps its coverage limitations and records `acceptedUnchangedObservations: true`. Development builds can also accept corroborated compatible additions when all previous observations are preserved and requested contracts pass. The report records `acceptedConfirmedAdditions: true` in that case.
 
-An exit code 3 indicates potential or inconclusive analysis, including unresolved disappearances, changed provenance, baseline consumer failure or strict structural coverage. Ordinary additions can be inconclusive in the published 0.1.0 release. Read the report's findings and coverage flags. `failOnInconclusive=false` permits an inconclusive Gradle check under an explicitly relaxed policy. Its report remains inconclusive. The development version always fails confirmed breaks, even if the legacy breaking policy is disabled. Keep `failOnBreakingChanges=true` when using 0.1.0.
+An exit code 3 indicates potential or inconclusive analysis, including unresolved disappearances, changed provenance, baseline consumer failure or strict structural coverage. Ordinary additions can be inconclusive in the published 0.1.0 release. Read the report's findings and coverage flags. `failOnInconclusive=false` permits an inconclusive Gradle check under an explicitly relaxed policy. Its report remains inconclusive. The 0.2.0 version always fails confirmed breaks, even if the legacy breaking policy is disabled. Keep `failOnBreakingChanges=true` when using 0.1.0.
 
 ## Toolchain or extraction provenance mismatch
 
-The development version records and compares relevant Swift compiler, Xcode, SDK, deployment target, parser/extraction provenance and optional known Kotlin compiler version. A mismatch means the imported API observations may differ because of the extraction environment. The structural comparison can be inconclusive even when Kotlin source is unchanged.
+Version 0.2.0 records and compares relevant Swift compiler, Xcode, SDK, deployment target, parser/extraction provenance and optional known Kotlin compiler version. A mismatch means the imported API observations may differ because of the extraction environment. The structural comparison can be inconclusive even when Kotlin source is unchanged.
 
 To migrate an approved baseline after changing Swift or extraction tools, retain the existing reference and historical framework. Extract the approved framework in the intended new environment into a separate candidate reference.
 

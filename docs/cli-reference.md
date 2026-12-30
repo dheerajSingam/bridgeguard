@@ -1,6 +1,6 @@
 # CLI reference
 
-The published CLI is version `0.1.0`. The current source checkout identifies as `0.2.0`. Additions introduced in development are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
+The published CLI is version `0.2.0`. Features added since 0.1.0 are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
 
 ## Build and run from source
 
@@ -16,7 +16,7 @@ The offline development build uses JDK 17+, Python 3 and Gradle 8.14.3's extract
 ./bridgeguard --help
 ```
 
-## Commands (0.1.0 and development)
+## Commands (0.1.0 and 0.2.0)
 
 ```sh
 bridgeguard doctor
@@ -32,7 +32,7 @@ bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework --fi
 - `check --fixtures DIRECTORY` reads Swift source files recursively, copies the unchanged sources and uses distinct compiler module caches for baseline and candidate.
 - Live `snapshot` allows repeatable `--framework-search-path` and `--module-search-path`. `check` accepts per-version `--old-framework-path`, `--new-framework-path`, `--old-module-path` and `--new-module-path`. Paths containing spaces work when quoted.
 
-## Development additions
+## 0.2.0 additions
 
 Compile configured Swift contracts when comparing approved snapshots.
 
@@ -54,7 +54,7 @@ Live `snapshot` accepts the repeatable options `--include-path DIRECTORY`, `--de
 | 2 | Execution/configuration failure, including artifact resolution, extraction, tools and missing dependencies. |
 | 3 | Potential breaking change or inconclusive analysis. |
 
-The default `--coverage observed` accepts identical nonempty normalized observations with matching provenance and passing requested contracts. In development, it also accepts corroborated compatible additions if previous observations are preserved and the extraction metadata matches. JSON preserves `structuralStatus: INCONCLUSIVE` when incomplete coverage remains, plus `acceptedUnchangedObservations` or the development field `acceptedConfirmedAdditions`. Development reports include `overallStatus`, which reflects confirmed contract failures in addition to structural findings. Successful contracts establish compatibility for the supplied source usages.
+The default `--coverage observed` accepts identical nonempty normalized observations with matching provenance and passing requested contracts. In 0.2.0, it also accepts corroborated compatible additions if previous observations are preserved and the extraction metadata matches. JSON preserves `structuralStatus: INCONCLUSIVE` when incomplete coverage remains, plus `acceptedUnchangedObservations` or the 0.2.0 field `acceptedConfirmedAdditions`. 0.2.0 reports include `overallStatus`, which reflects confirmed contract failures in addition to structural findings. Successful contracts establish compatibility for the supplied source usages.
 
 `--coverage strict` keeps exit 3 when evidence is incomplete. Differing or partially recorded relevant toolchain provenance produces baseline migration guidance. Re-extract the approved artifact with the intended candidate toolchain, inspect the changes and explicitly approve a migrated baseline. Differing inventory corroboration appears in coverage warnings. Unresolved declaration disappearance is inconclusive. When baseline XCFramework metadata establishes the required target and the candidate lacks it, BG014 and exit 1 identify the missing slice. Unverified target evidence produces an inconclusive result.
 

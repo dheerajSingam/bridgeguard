@@ -4,7 +4,7 @@ BridgeGuard helps maintainers of Kotlin Multiplatform libraries identify Swift-f
 
 ## 1. Try the published CLI
 
-Use JDK 17 or newer. Follow the [README quick start](../README.md#quick-start) for the released `0.1.0` CLI and a compiler-derived sample. You can compare the snapshots on Linux or macOS without Xcode. The sample demonstrates a real Swift-facing rename that passed Kotlin ABI checking and returns BridgeGuard exit 1. The released CLI archive passed clean-install CI on JDK 17, and the historical [public quick-start workflow](https://github.com/dheerajSingam/bridgeguard/actions/runs/52276820412) successfully exercised installation from published assets.
+Use JDK 17 or newer. Follow the [README quick start](../README.md#quick-start) for the released `0.2.0` CLI and a compiler-derived sample. You can compare the snapshots on Linux or macOS without Xcode. The sample demonstrates a real Swift-facing rename that passed Kotlin ABI checking and returns BridgeGuard exit 1. The released CLI archive passed clean-install CI on JDK 17, and the [release qualification checklist](release-checklist.md) records public-download verification.
 
 To extract your own frameworks, use an Apple silicon Mac with Xcode and the ARM64 iOS simulator SDK. Check your environment:
 
@@ -36,11 +36,11 @@ Review and commit `api/baseline.json` for the approved release. Preserve the exa
 
 ## 4. Integrate Gradle
 
-Install the approved [0.1.0 Gradle Plugin Portal release](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.1.0) in the project producing your KMP framework:
+Install the approved [0.2.0 Gradle Plugin Portal release](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.0) in the project producing your KMP framework:
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.1.0"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.0"
 }
 
 bridgeGuard {
@@ -49,7 +49,7 @@ bridgeGuard {
 }
 ```
 
-Run `./gradlew bridgeGuardUpdateBaseline` once for the approved release, review its output, and then run `./gradlew bridgeGuardCheck` on the candidate in CI. In 0.1.0, configure `consumerFixtures` and `baselineFramework` and additionally run `bridgeGuardConsumerCheck`. The development checkout adds integrated contracts to the main check. The [version-specific Gradle guide](gradle-plugin.md) includes the complete KMP configuration.
+Run `./gradlew bridgeGuardUpdateBaseline` once for the approved release, review its output, and then run `./gradlew bridgeGuardCheck` on the candidate in CI. In 0.2.0, configure `consumerFixtures` and `baselineFramework` to run integrated Swift contracts in the main check. The [version-specific Gradle guide](gradle-plugin.md) includes the complete KMP configuration.
 
 ## 5. Interpret results
 
@@ -67,6 +67,6 @@ export PATH="$PWD/cli/build/install/bridgeguard/bin:$PATH"
 bridgeguard --version
 ```
 
-The version in this checkout is `0.2.0`. To build the local development distribution without a Gradle daemon, use the extracted Gradle 8.14.3 compiler libraries and a JDK to run `scripts/package-dev.sh`. Its archive and checksum are written to `dist/bridgeguard-0.2.0.zip` and `dist/bridgeguard-0.2.0.zip.sha256`. Configure `BRIDGEGUARD_GRADLE_LIB` if the distribution is outside the default `gradle-8.14.3/lib` path. The development archive is distinct from the published v0.1.0 release.
+The version in this checkout is `0.2.0`. To build the local development distribution without a Gradle daemon, use the extracted Gradle 8.14.3 compiler libraries and a JDK to run `scripts/package-dev.sh`. Its archive and checksum are written to `dist/bridgeguard-0.2.0.zip` and `dist/bridgeguard-0.2.0.zip.sha256`. Configure `BRIDGEGUARD_GRADLE_LIB` if the distribution is outside the default `gradle-8.14.3/lib` path. The local development archive is distinct from the published v0.2.0 Gradle-built distribution.
 
 For advanced options, see the [CLI reference](cli-reference.md), [Gradle guide](gradle-plugin.md), [supported platforms](supported-platforms.md) and [troubleshooting](troubleshooting.md).
