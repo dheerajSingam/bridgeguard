@@ -77,7 +77,7 @@ final class ModuleMap {
                     quoted();
                 } else if (consume("module")) {
                     if (!consume("*")) {
-                        throw unsupported("Named submodules are unsupported");
+                        throw unsupported("Named submodules are unsupported, including SKIE-generated Swift modules. BridgeGuard requires a conventional Kotlin/Native Objective-C module map");
                     }
                     require("{");
                     while (consume("export")) {
@@ -91,7 +91,7 @@ final class ModuleMap {
                 }
             }
             if (position != tokens.size()) {
-                throw unsupported("Expected exactly one top-level module");
+                throw unsupported("Multiple top-level modules are unsupported, including SKIE-generated Swift modules. BridgeGuard requires a conventional Kotlin/Native Objective-C module map");
             }
             headers.removeAll(excluded);
             if (headers.isEmpty()) {

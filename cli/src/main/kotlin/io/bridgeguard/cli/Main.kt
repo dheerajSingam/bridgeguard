@@ -12,7 +12,7 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import kotlin.system.exitProcess
 
-private const val VERSION = "0.2.0"
+private const val VERSION = "0.2.1"
 private val initialTarget = ApiTarget("ios", "simulator", "arm64")
 private val artifactTarget = ArtifactResolver.Target.IOS_SIMULATOR_ARM64
 private val snapshotInputs = setOf("framework-search-path", "module-search-path", "include-path", "compiler-arg", "dependency-artifact")
@@ -26,7 +26,7 @@ fun main(args: Array<String>) {
     exitProcess(BridgeGuardCli().run(args.toList()))
 }
 
-class BridgeGuardCli {
+class BridgeGuardCli(private val concise: Boolean = false, private val allowHarmlessCoverage: Boolean = false) {
     fun run(arguments: List<String>): Int {
         if (arguments.isEmpty() || arguments == listOf("--help")) {
             println(help)
@@ -34,6 +34,10 @@ class BridgeGuardCli {
         }
         if (arguments == listOf("--version")) {
             println("BridgeGuard $VERSION")
+            return 0
+        }
+        if (arguments.size == 2 && arguments[1] in setOf("--help", "-h") && arguments[0] in subcommandHelp) {
+            println(subcommandHelp.getValue(arguments[0]))
             return 0
         }
         return try {
@@ -148,9 +152,10 @@ class BridgeGuardCli {
             SemVerPolicy.recommend(comparison, current, proposed, policy, contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY)
         }
         val contractsSatisfied = contracts == null || contracts.status == ContractStatus.PASSED
-        val acceptUnchanged = !strictCoverage(options) && comparison.status == ComparisonStatus.INCONCLUSIVE &&
-            comparison.observationsUnchanged && comparison.findings.isEmpty() && contractsSatisfied
-        val acceptAdditions = !strictCoverage(options) && comparison.status == ComparisonStatus.INCONCLUSIVE &&
+        val mayAcceptCoverage = !strictCoverage(options) || allowHarmlessCoverage
+        val acceptUnchanged = mayAcceptCoverage && comparison.status == ComparisonStatus.INCONCLUSIVE &&
+            comparison.unchangedCoverageAcceptable && comparison.findings.isEmpty() && contractsSatisfied
+        val acceptAdditions = mayAcceptCoverage && comparison.status == ComparisonStatus.INCONCLUSIVE &&
             comparison.onlyConfirmedAdditions && contractsSatisfied
         emit(comparison, contracts, options, recommendation = recommendation, acceptedUnchanged = acceptUnchanged,
             acceptedAdditions = acceptAdditions)
@@ -183,8 +188,14 @@ class BridgeGuardCli {
             "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation, acceptedUnchanged, acceptedAdditions)
             else -> throw IllegalArgumentException("Unknown report format: $format")
         }
-        options.optional("report")?.let { write(Path.of(it), output) }
-        print(if (format == "console" && color) colorReport(output) else output)
+        val reportPath = options.optional("report")
+        reportPath?.let { write(Path.of(it), output) }
+        val display = if (concise || format == "console") {
+            humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false,
+                acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions, compact = true) +
+                (reportPath?.let { "Detailed report: ${Path.of(it).toAbsolutePath().normalize()}\n" } ?: "")
+        } else output
+        print(if ((format == "console" || concise) && color) colorReport(display) else display)
     }
 
     private fun colorReport(report: String): String = report.lineSequence().joinToString("\n") { line ->
@@ -219,7 +230,9 @@ class BridgeGuardCli {
         return Triple(SemVer.parse(current), SemVer.parse(proposed), policy)
     }
 
-    private fun resolve(path: String): ArtifactResolver.ResolvedFramework = ArtifactResolver().resolve(Path.of(path), artifactTarget)
+    private fun resolve(path: String): ArtifactResolver.ResolvedFramework = ArtifactResolver().resolve(Path.of(path), artifactTarget).also { framework ->
+        framework.warnings().forEach { System.err.println("BridgeGuard artifact warning: $it") }
+    }
 
     private data class CompilerInputs(val frameworkPaths: List<Path>, val modulePaths: List<Path>,
         val includePaths: List<Path>, val compilerArguments: List<String>)
@@ -266,7 +279,8 @@ class BridgeGuardCli {
             val snapshot = generated.digesterFile?.let { extractor.corroborateLiveInventory(graph, it, framework.publicHeaders()) } ?: graph
             val metadata = snapshot.extraction.copy(toolchain = snapshot.extraction.toolchain + mapOf(
                 "swiftVersion" to generated.swiftVersion, "sdkVersion" to generated.sdkVersion,
-                "xcodeVersion" to generated.xcodeVersion, "targetEvidence" to framework.targetEvidence().name
+                "xcodeVersion" to generated.xcodeVersion, "targetEvidence" to framework.targetEvidence().name,
+                "artifactObservation" to if (Files.isRegularFile(framework.framework().resolve(framework.moduleName()))) "binary-backed" else "header-only"
             ), limitations = snapshot.extraction.limitations + listOfNotNull(generated.inventoryDiagnostic))
             snapshot.copy(extraction = metadata)
         }
@@ -354,10 +368,35 @@ class BridgeGuardCli {
         --version
         --help
 
-        Exit codes for comparison: 0 compatible or observed coverage accepted, 1 breaking change,
-        2 execution/configuration failure, 3 potential or inconclusive analysis.
+        Exit codes: 0 PASS (compatible or harmless observed coverage accepted), 1 FAIL (breaking change),
+        2 FAIL (execution/configuration failure), 3 REVIEW (unresolved risk or strict coverage review).
+        Use COMMAND --help for examples and options.
         Apple artifact extraction currently supports ios-simulator-arm64. Graph coverage remains provisional.
     """.trimIndent()
+
+    private val subcommandHelp = mapOf(
+        "snapshot" to """Create a normalized candidate snapshot (review before approving).
+            |  snapshot --framework PATH --output candidate.json
+            |  snapshot --header HEADER --module NAME --output candidate.json
+            |  snapshot --graphs DIRECTORY --module NAME --output candidate.json
+            |  Optional: --target ios-simulator-arm64 --deployment-target 15.0 --kotlin-compiler-version VERSION
+            |  Live inputs (repeatable): --framework-search-path PATH --module-search-path PATH --include-path PATH
+            |    --dependency-artifact ARTIFACT --compiler-arg ARG""".trimMargin(),
+        "compare" to """Compare an approved baseline with a candidate snapshot.
+            |  compare --baseline baseline.json --candidate candidate.json --format json --report report.json
+            |  Optional: --coverage observed|strict --format console|json|markdown --color never|auto|always
+            |  With Swift contracts: --fixtures DIRECTORY --new ARTIFACT [--old ARTIFACT] [--deployment-target 15.0]
+            |  Use check --help for compiler and version options. Exit codes: 0 PASS, 1 breaking, 2 error, 3 REVIEW.""".trimMargin(),
+        "check" to """Extract and compare two frameworks or XCFrameworks.
+            |  check --old OLD --new NEW --fixtures DIRECTORY --format json --report report.json
+            |  Optional: --target ios-simulator-arm64 --deployment-target 15.0 --coverage observed|strict
+            |    --format console|json|markdown --report FILE --color never|auto|always
+            |    --current-version VERSION --proposed-version VERSION --zero-major-policy minor|major
+            |  Per-artifact options use --old- or --new-: framework-path, module-path, include-path,
+            |    dependency-artifact, compiler-arg (repeatable), and kotlin-compiler-version.
+            |  Exit codes: 0 PASS, 1 breaking, 2 error, 3 REVIEW. Passing fixtures cover only their tested usages.""".trimMargin(),
+        "doctor" to "Check the local Apple SDK and Swift compiler environment: doctor",
+    )
 }
 
 private class Options(arguments: List<String>, allowed: Set<String>, repeatable: Set<String> = emptySet()) {

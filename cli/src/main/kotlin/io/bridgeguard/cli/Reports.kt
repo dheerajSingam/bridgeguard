@@ -32,21 +32,40 @@ internal fun overallStatus(comparison: ComparisonReport?, contracts: ContractRes
     else -> "INCONCLUSIVE"
 }
 
-internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false): String = buildString {
+private fun policyVerdict(overall: String, acceptedUnchanged: Boolean, acceptedAdditions: Boolean): String = when {
+    overall in setOf("BREAKING", "EXECUTION_ERROR") -> "FAIL"
+    overall == "COMPATIBLE" || acceptedUnchanged || acceptedAdditions -> "PASS"
+    else -> "REVIEW"
+}
+
+internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false, compact: Boolean = false): String = buildString {
     val heading = if (markdown) "# " else ""
     appendLine("${heading}BridgeGuard — Compatibility Check")
-    appendLine("Overall result: ${overallStatus(comparison, contracts, error, artifactFinding)}")
+    val overall = overallStatus(comparison, contracts, error, artifactFinding)
+    appendLine("Verification decision: ${policyVerdict(overall, acceptedUnchanged, acceptedAdditions)}")
+    appendLine("Overall result: $overall")
     if (comparison != null) {
         appendLine("Module: ${comparison.baseline.module}")
         appendLine("Target: ${comparison.baseline.target}")
         appendLine("Structural result: ${comparison.status}")
         if (acceptedUnchanged) {
-            appendLine("Decision: PASS — normalized observations unchanged; incomplete coverage remains.")
+            appendLine("Decision: PASS — observed Swift declarations unchanged; coverage or provenance warnings remain.")
         }
         if (acceptedAdditions) {
             appendLine("Decision: PASS — corroborated compatible additions with previous observations preserved; incomplete coverage remains.")
         }
-        for (finding in comparison.findings) {
+        val confirmed = comparison.findings.count { it.severity == Severity.BREAKING }
+        val suspected = comparison.findings.count { it.severity in setOf(Severity.POTENTIAL_BREAKING, Severity.UNKNOWN) }
+        appendLine("Confirmed breaking findings: $confirmed; suspected or unresolved findings: $suspected; coverage warnings: ${comparison.coverageWarnings.size}")
+        val prioritized = comparison.findings.sortedBy { when (it.severity) {
+            Severity.BREAKING -> 0
+            Severity.POTENTIAL_BREAKING -> 1
+            Severity.UNKNOWN -> 2
+            Severity.COMPATIBLE -> 3
+            Severity.INFORMATIONAL -> 4
+        } }
+        val displayed = if (compact) prioritized.groupBy { it.severity }.values.flatMap { it.take(5) } else comparison.findings
+        for (finding in displayed) {
             appendLine()
             appendLine("${if (markdown) "## " else ""}${finding.ruleId} [${finding.severity}] ${finding.message}")
             finding.identity?.let { appendLine("Identity: $it") }
@@ -55,9 +74,15 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
             finding.evidence.forEach { appendLine("Evidence: $it") }
             finding.remediation?.let { appendLine("Remediation: $it") }
         }
+        if (displayed.size < comparison.findings.size) appendLine("${comparison.findings.size - displayed.size} additional findings omitted from summary; use --format json for full details.")
         if (comparison.coverageWarnings.isNotEmpty()) {
             appendLine(); appendLine("${if (markdown) "## " else ""}Coverage limitations")
-            comparison.coverageWarnings.forEach { appendLine("- $it") }
+            val displayedWarnings = if (compact) comparison.coverageWarnings.take(10) else comparison.coverageWarnings
+            displayedWarnings.forEach { appendLine("- $it") }
+            if (displayedWarnings.size < comparison.coverageWarnings.size) appendLine("- ${comparison.coverageWarnings.size - displayedWarnings.size} more coverage warnings in the full report.")
+        }
+        if (overall in setOf("POTENTIAL_BREAKING", "INCONCLUSIVE") && !acceptedUnchanged && !acceptedAdditions) {
+            appendLine("Review unresolved declarations, compare with matching toolchains, and compile unchanged Swift consumers before approving a new baseline.")
         }
     }
     if (artifactFinding != null) {
@@ -81,7 +106,11 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
             "Candidate import" to contracts.candidateImport, "Candidate compilation" to contracts.candidateCompile).forEach { (label, evidence) ->
             evidence?.let {
                 appendLine("$label: exit ${it.exitCode ?: "unavailable"}")
-                if (it.stderr.isNotBlank()) appendLine(if (markdown) "```text\n${it.stderr.trim()}\n```" else it.stderr.trim())
+                if (it.stderr.isNotBlank()) {
+                    val diagnostics = if (compact) it.stderr.trim().lines().take(16).joinToString("\n") else it.stderr.trim()
+                    appendLine(if (markdown) "```text\n$diagnostics\n```" else diagnostics)
+                    if (compact && diagnostics != it.stderr.trim()) appendLine("Additional compiler diagnostics in the full report.")
+                }
                 it.executionError?.let(::appendLine)
             }
         }
@@ -96,7 +125,10 @@ internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult
     val after = candidate?.get("declarations")?.jsonArray?.associateBy { it.jsonObject.getValue("identity").jsonPrimitive.content }.orEmpty()
     val data = buildJsonObject {
         put("schemaVersion", 1)
-        put("overallStatus", overallStatus(comparison, contracts, error, artifactFinding))
+        val overall = overallStatus(comparison, contracts, error, artifactFinding)
+        put("overallStatus", overall)
+        put("policyVerdict", policyVerdict(overall, acceptedUnchanged, acceptedAdditions))
+        put("coverageOnly", comparison?.coverageOnly == true && (contracts == null || contracts.status == ContractStatus.PASSED))
         put("structuralStatus", (comparison?.status?.name ?: artifactFinding?.let {
             if (it.severity == Severity.BREAKING) "BREAKING" else "INCONCLUSIVE"
         })?.let(::JsonPrimitive) ?: JsonNull)

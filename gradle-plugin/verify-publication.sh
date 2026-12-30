@@ -106,7 +106,17 @@ if [[ "$(uname -s)" == Darwin ]]; then
     mkdir -p "$consumer/Shared.framework/Headers" "$consumer/Shared.framework/Modules"
     cp "$fixture/Shared.h" "$consumer/Shared.framework/Headers/"
     cp "$fixture/module.modulemap" "$consumer/Shared.framework/Modules/"
-    cp "$fixture/Info.plist" "$consumer/Shared.framework/"
+    # This fixture reconstructs captured headers for source extraction only.
+    # Do not preserve a declaration of an executable that was never copied.
+    python3 - "$fixture/Info.plist" "$consumer/Shared.framework/Info.plist" <<'PYPLIST'
+import plistlib
+import sys
+from pathlib import Path
+source, destination = map(Path, sys.argv[1:])
+metadata = plistlib.loads(source.read_bytes())
+metadata.pop("CFBundleExecutable", None)
+destination.write_bytes(plistlib.dumps(metadata))
+PYPLIST
     "$gradle" -p "$consumer" --no-daemon --console=plain bridgeGuardDump bridgeGuardUpdateBaseline 2>&1 | tee "$work/extraction.log"
     cp "$consumer/api/baseline.json" "$work/approved-before.json"
     "$gradle" -p "$consumer" --no-daemon --console=plain bridgeGuardCheck bridgeGuardReport 2>&1 | tee "$work/comparison.log"

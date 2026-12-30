@@ -34,7 +34,7 @@ final class TaskSupport {
                        boolean failOnInconclusive, Logger logger) throws IOException {
         // A failed invocation cannot accidentally leave a previous generated report or candidate as evidence.
         Files.deleteIfExists(output);
-        int result = new BridgeGuardCli().run(arguments);
+        int result = new BridgeGuardCli(true, mode == Mode.CHECK && !failOnInconclusive).run(arguments);
         if (result == 0 && Files.isRegularFile(output)) {
             return;
         }
@@ -42,8 +42,8 @@ final class TaskSupport {
             logger.warn("BridgeGuard detected breaking changes; inspect {}.", output);
             return;
         }
-        if (result == 3 && (mode == Mode.REPORT_ONLY || !failOnInconclusive) && Files.isRegularFile(output)) {
-            logger.warn("BridgeGuard analysis is inconclusive; the configured policy allows this result. Inspect {}.", output);
+        if (result == 3 && mode == Mode.REPORT_ONLY && Files.isRegularFile(output)) {
+            logger.warn("BridgeGuard verification requires review. Inspect {}.", output);
             return;
         }
         String reason = switch (result) {

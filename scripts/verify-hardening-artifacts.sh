@@ -15,6 +15,11 @@ for mode in static dynamic; do
     grep -F 'XCFRAMEWORK_METADATA' "$reports/$mode-resolver.log"
 done
 
+"$root/artifact-resolver/test.sh" --universal "$artifacts/universal/Shared.xcframework" \
+    "$artifacts/simulator/static/Shared.framework" "$artifacts/device/static/Shared.framework" \
+    > "$reports/universal-resolver.log"
+grep -F 'PASS real universal simulator framework with stale embedded platform metadata' "$reports/universal-resolver.log"
+
 xcodebuild -create-xcframework -framework "$matrix/baseline/Shared.framework" \
     -output "$reports/baseline.xcframework" > "$reports/baseline-xcframework.log" 2>&1
 xcodebuild -create-xcframework -framework "$matrix/method-removed/Shared.framework" \
@@ -32,6 +37,15 @@ check() {
     test "$result" = "$expected"
 }
 
+check universal 0 --old "$artifacts/static/Shared.xcframework" \
+    --new "$artifacts/universal/Shared.xcframework" --fixtures "$root/examples/kmp/swift-contract-tests"
+cp -R "$artifacts/universal/Shared.xcframework" "$reports/stale-universal.xcframework"
+inner="$reports/stale-universal.xcframework/ios-arm64_x86_64-simulator/Shared.framework/Info.plist"
+plutil -replace CFBundleSupportedPlatforms -json '["iPhoneOS"]' "$inner"
+plutil -replace DTPlatformName -string iphoneos "$inner"
+check stale-universal 0 --old "$artifacts/universal/Shared.xcframework" \
+    --new "$reports/stale-universal.xcframework" --fixtures "$root/examples/kmp/swift-contract-tests"
+grep -F 'both actual binary architectures' "$reports/stale-universal.stderr"
 check static-to-dynamic 0 --old "$artifacts/static/Shared.xcframework" \
     --new "$artifacts/dynamic/Shared.xcframework" --fixtures "$root/examples/kmp/swift-contract-tests"
 check removed-version 1 --old "$reports/baseline.xcframework" --new "$reports/removed.xcframework" \
@@ -61,7 +75,7 @@ import sys
 root = Path(sys.argv[1])
 def report(name):
     return json.loads((root / (name + '.json')).read_text())
-for name in ('static-to-dynamic', 'configured-dependency'):
+for name in ('universal', 'stale-universal', 'static-to-dynamic', 'configured-dependency'):
     data = report(name)
     assert data['acceptedUnchangedObservations'] or data['structuralStatus'] == 'COMPATIBLE'
     assert data['contracts']['status'] == 'PASSED'

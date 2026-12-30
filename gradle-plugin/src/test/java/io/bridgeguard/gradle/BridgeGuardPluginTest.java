@@ -159,6 +159,23 @@ public class BridgeGuardPluginTest {
         assertTrue(broken.contains("\"status\": \"CONFIRMED_INCOMPATIBILITY\""));
         assertTrue(broken.contains("has no member 'name'"));
         assertArrayEquals(approved, Files.readAllBytes(baseline));
+
+        // Force graph-only coverage while verifying a stable, unrelated Swift use site.
+        // The original name is still absent; relaxing inconclusive policy must not hide that risk.
+        Files.writeString(fixtures.resolve("Consumer.swift"), "import Sample\nfunc use(_ user: BGUser) { _ = user.description }\n");
+        Files.writeString(project.resolve("build.gradle"), """
+                bridgeGuard.candidateCompilerArguments.addAll('-Xcc', '-DBRIDGEGUARD_REGRESSION=1')
+                """, java.nio.file.StandardOpenOption.APPEND);
+        var review = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+        String unresolved = Files.readString(report);
+        assertTrue(unresolved.contains("\"policyVerdict\": \"REVIEW\""));
+        assertTrue(unresolved.contains("\"coverageOnly\": false"));
+        assertTrue(unresolved.contains("\"status\": \"PASSED\""));
+        assertTrue(unresolved.contains("\"ruleId\": \"BG001\""));
+        assertTrue(review.getOutput().contains("Verification decision: REVIEW"));
+        assertTrue(review.getOutput().contains("Detailed report:"));
+        assertFalse(review.getOutput().contains("\"schemaVersion\": 1"));
+        assertArrayEquals(approved, Files.readAllBytes(baseline));
     }
 
     @Test public void dependencyArtifactsReachExtractionAndBothSwiftCompilations() throws Exception {

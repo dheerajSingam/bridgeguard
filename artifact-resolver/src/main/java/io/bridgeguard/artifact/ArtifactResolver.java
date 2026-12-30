@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Resolves the public Objective-C entry points of an Apple framework. */
 public final class ArtifactResolver {
@@ -52,7 +53,8 @@ public final class ArtifactResolver {
 
     /**
      * The target is the requested target. TargetEvidence records whether bundle
-     * metadata establishes its availability. It does not verify Mach-O contents.
+     * metadata establishes its availability. Available framework binaries are checked
+     * against the selected architecture and platform using Xcode tools.
      */
     public record ResolvedFramework(
             Path artifact,
@@ -61,9 +63,16 @@ public final class ArtifactResolver {
             Path moduleMap,
             List<Path> publicHeaders,
             Target target,
-            TargetEvidence targetEvidence) {
+            TargetEvidence targetEvidence,
+            List<String> warnings) {
         public ResolvedFramework {
             publicHeaders = List.copyOf(publicHeaders);
+            warnings = List.copyOf(warnings);
+        }
+
+        public ResolvedFramework(Path artifact, Path framework, String moduleName, Path moduleMap,
+                                 List<Path> publicHeaders, Target target, TargetEvidence targetEvidence) {
+            this(artifact, framework, moduleName, moduleMap, publicHeaders, target, targetEvidence, List.of());
         }
 
         public Path frameworkSearchPath() {
@@ -82,11 +91,11 @@ public final class ArtifactResolver {
             Path root = artifact.toRealPath();
             String fileName = artifact.getFileName() == null ? "" : artifact.getFileName().toString();
             if (fileName.endsWith(".framework")) {
-                return resolveFramework(root, root, target, false);
+                return resolveFramework(root, root, target, Set.of(), null, false);
             }
             if (fileName.endsWith(".xcframework")) {
-                Path slice = selectSlice(root, target);
-                return resolveFramework(root, slice, target, true);
+                Slice slice = selectSlice(root, target);
+                return resolveFramework(root, slice.framework(), target, slice.architectures(), slice.binary(), true);
             }
             throw new ResolutionException(Failure.UNSUPPORTED_ARTIFACT,
                     "Expected a .framework or .xcframework directory: " + artifact);
@@ -98,7 +107,9 @@ public final class ArtifactResolver {
         }
     }
 
-    private Path selectSlice(Path root, Target target) throws IOException {
+    private record Slice(Path framework, Set<String> architectures, Path binary) {}
+
+    private Slice selectSlice(Path root, Target target) throws IOException {
         Path metadata = containedFile(root, "Info.plist", Failure.MALFORMED_METADATA);
         Map<String, Object> plist = XmlPlist.read(metadata);
         if (!(plist.get("AvailableLibraries") instanceof List<?> libraries) || libraries.isEmpty()) {
@@ -144,38 +155,85 @@ public final class ArtifactResolver {
             throw new ResolutionException(Failure.UNSUPPORTED_ARTIFACT,
                     "XCFramework slice is not a .framework: " + libraryPath);
         }
-        return containedDirectory(slice, libraryPath, Failure.INVALID_ARTIFACT);
+        Set<String> architectures = new HashSet<>();
+        for (Object architecture : (List<?>) library.get("SupportedArchitectures")) {
+            if (!architectures.add((String) architecture)) {
+                throw malformed(metadata, "Duplicate SupportedArchitectures entry: " + architecture);
+            }
+        }
+        Path framework = containedDirectory(slice, libraryPath, Failure.INVALID_ARTIFACT);
+        Path binary = library.containsKey("BinaryPath")
+                ? containedFile(slice, requiredString(library, "BinaryPath", metadata), Failure.INVALID_ARTIFACT) : null;
+        if (binary != null && !binary.startsWith(framework)) {
+            throw malformed(metadata, "BinaryPath does not identify a binary inside the selected framework");
+        }
+        return new Slice(framework, architectures, binary);
     }
 
     private ResolvedFramework resolveFramework(
-            Path artifact, Path framework, Target target, boolean xcframework) throws IOException {
+            Path artifact, Path framework, Target target, Set<String> advertised, Path advertisedBinary, boolean xcframework) throws IOException {
         TargetEvidence evidence = xcframework ? TargetEvidence.XCFRAMEWORK_METADATA : TargetEvidence.UNVERIFIED;
-        if (Files.exists(framework.resolve("Info.plist"), LinkOption.NOFOLLOW_LINKS)) {
-            Path metadata = containedFile(framework, "Info.plist", Failure.MALFORMED_METADATA);
-            Map<String, Object> plist = XmlPlist.read(metadata);
-            if (plist.containsKey("CFBundleSupportedPlatforms")) {
-                if (!(plist.get("CFBundleSupportedPlatforms") instanceof List<?> platforms)
-                        || platforms.isEmpty()
-                        || platforms.stream().anyMatch(value -> !(value instanceof String))) {
-                    throw malformed(metadata, "CFBundleSupportedPlatforms must be a nonempty string array");
-                }
-                if (!platforms.contains("iPhoneSimulator")) {
-                    throw new ResolutionException(xcframework ? Failure.MALFORMED_METADATA : Failure.MISSING_SLICE,
-                            "Framework metadata does not support iPhoneSimulator: " + metadata);
-                }
-                if (!xcframework) {
-                    evidence = TargetEvidence.FRAMEWORK_PLATFORM_METADATA;
-                }
+        var warnings = new ArrayList<String>();
+        Path metadata = framework.resolve("Info.plist");
+        Map<String, Object> plist = Map.of();
+        if (Files.exists(metadata, LinkOption.NOFOLLOW_LINKS)) {
+            metadata = containedFile(framework, "Info.plist", Failure.MALFORMED_METADATA);
+            plist = XmlPlist.read(metadata);
+        }
+        String frameworkName = framework.getFileName().toString().replaceFirst("\\.framework$", "");
+        String executable = plist.containsKey("CFBundleExecutable")
+                ? requiredString(plist, "CFBundleExecutable", metadata)
+                : frameworkName;
+        // Header-only inputs are retained for structural compiler probes. A declared
+        // executable must exist, and a present binary must corroborate its actual target.
+        Set<String> actual = Set.of();
+        if (plist.containsKey("CFBundleExecutable") || advertisedBinary != null
+                || Files.exists(framework.resolve(executable), LinkOption.NOFOLLOW_LINKS)) {
+            Path binary = containedFile(framework, executable, Failure.INVALID_ARTIFACT);
+            if (advertisedBinary != null && !binary.equals(advertisedBinary)) {
+                throw malformed(metadata, "XCFramework BinaryPath and framework executable disagree");
             }
-            if (plist.containsKey("DTPlatformName")) {
-                String platform = requiredString(plist, "DTPlatformName", metadata);
-                if (!platform.equals("iphonesimulator")) {
-                    throw new ResolutionException(xcframework ? Failure.MALFORMED_METADATA : Failure.MISSING_SLICE,
-                            "Framework DTPlatformName does not indicate an iOS simulator: " + metadata);
-                }
-                if (!xcframework) {
-                    evidence = TargetEvidence.FRAMEWORK_PLATFORM_METADATA;
-                }
+            actual = BinaryTarget.verifySimulator(binary, advertised, target.architecture());
+        }
+        if (advertised.size() > 1 && actual.isEmpty()) {
+            throw new ResolutionException(Failure.INVALID_ARTIFACT,
+                    "Multi-architecture XCFramework slice requires an actual framework binary to verify architecture and platform: " + framework);
+        }
+        boolean platformMismatch = false;
+        boolean hasPlatformMetadata = false;
+        if (plist.containsKey("CFBundleSupportedPlatforms")) {
+            if (!(plist.get("CFBundleSupportedPlatforms") instanceof List<?> platforms)
+                    || platforms.isEmpty()
+                    || platforms.stream().anyMatch(value -> !(value instanceof String))) {
+                throw malformed(metadata, "CFBundleSupportedPlatforms must be a nonempty string array");
+            }
+            platformMismatch = !platforms.contains("iPhoneSimulator") || platforms.contains("iPhoneOS");
+            hasPlatformMetadata = true;
+        }
+        if (plist.containsKey("DTPlatformName")) {
+            String platform = requiredString(plist, "DTPlatformName", metadata);
+            platformMismatch |= !platform.equals("iphonesimulator");
+            hasPlatformMetadata = true;
+        }
+        if (platformMismatch) {
+            // Merge tools can preserve the wrong thin bundle's plist. Only accept this
+            // narrow case when the distributed XCFramework and every actual architecture
+            // agree on iOS simulator. Do not reinterpret an unverified/device binary.
+            if (xcframework && actual.equals(Set.of("arm64", "x86_64"))) {
+                warnings.add("Embedded framework Info.plist has conflicting platform metadata; the XCFramework metadata and both actual binary architectures establish iOS simulator support. Correct the embedded Info.plist when distributing this framework: " + metadata);
+            } else {
+                throw new ResolutionException(xcframework ? Failure.MALFORMED_METADATA : Failure.MISSING_SLICE,
+                        "Framework metadata does not consistently indicate an iOS simulator: " + metadata
+                                + ". Verify the selected slice and rebuild or correct the bundle metadata.");
+            }
+        }
+        if (!xcframework && hasPlatformMetadata) evidence = TargetEvidence.FRAMEWORK_PLATFORM_METADATA;
+        Path modulesDirectory = containedDirectory(framework, "Modules", Failure.MISSING_DECLARATIONS);
+        try (var modules = Files.walk(modulesDirectory)) {
+            if (modules.anyMatch(path -> path.getFileName().toString().endsWith(".swiftmodule")
+                    || path.getFileName().toString().endsWith(".swiftinterface"))) {
+                throw new ResolutionException(Failure.UNSUPPORTED_METADATA,
+                        "Framework contains native Swift module artifacts. SKIE-generated Swift wrappers and direct Swift export are unsupported; BridgeGuard currently verifies conventional Kotlin/Native Objective-C exports: " + modulesDirectory);
             }
         }
         Path moduleMap = containedFile(framework, "Modules/module.modulemap", Failure.MISSING_DECLARATIONS);
@@ -189,7 +247,7 @@ public final class ArtifactResolver {
             }
         }
         headers.sort(Path::compareTo);
-        return new ResolvedFramework(artifact, framework, module.name(), moduleMap, headers, target, evidence);
+        return new ResolvedFramework(artifact, framework, module.name(), moduleMap, headers, target, evidence, warnings);
     }
 
     private static String requiredString(Map<?, ?> dictionary, String key, Path source) throws ResolutionException {

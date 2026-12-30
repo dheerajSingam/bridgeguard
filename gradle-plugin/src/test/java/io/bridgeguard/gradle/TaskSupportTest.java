@@ -63,14 +63,27 @@ public class TaskSupportTest {
         }
     }
 
-    @Test public void relaxedPolicyAllowsInconclusiveButPreservesItsStatus() throws Exception {
+    @Test public void neitherPolicyAllowsUnresolvedRemoval() throws Exception {
         String baseline = snapshot("", declaration("1", "Before"));
         String candidate = snapshot("");
         for (boolean failOnInconclusive : new boolean[]{false, true}) {
             String report = Files.readString(compare(baseline, candidate, TaskSupport.Mode.CHECK,
-                    failOnInconclusive, failOnInconclusive));
+                    failOnInconclusive, true));
             assertTrue(report.contains("\"structuralStatus\": \"INCONCLUSIVE\""));
             assertTrue(report.contains("\"acceptedUnchangedObservations\": false"));
+            assertTrue(report.contains("\"policyVerdict\": \"REVIEW\""));
+            assertTrue(report.contains("\"coverageOnly\": false"));
+        }
+    }
+
+    @Test public void relaxedPolicyAcceptsOnlyHarmlessCoverage() throws Exception {
+        String unchanged = snapshot("", declaration("1", "Before"));
+        for (boolean failOnInconclusive : new boolean[]{false, true}) {
+            String report = Files.readString(compare(unchanged, unchanged, TaskSupport.Mode.CHECK,
+                    failOnInconclusive, failOnInconclusive));
+            assertTrue(report.contains("\"structuralStatus\": \"INCONCLUSIVE\""));
+            assertTrue(report.contains("\"coverageOnly\": true"));
+            assertTrue(report.contains("\"policyVerdict\": \"" + (failOnInconclusive ? "REVIEW" : "PASS") + "\""));
         }
     }
 
@@ -89,6 +102,8 @@ public class TaskSupportTest {
         for (boolean failOnInconclusive : new boolean[]{false, true}) {
             compare(baseline, renamed, TaskSupport.Mode.REPORT_ONLY, failOnInconclusive, false);
             compare(baseline, missing, TaskSupport.Mode.REPORT_ONLY, failOnInconclusive, false);
+            String unchanged = Files.readString(compare(baseline, baseline, TaskSupport.Mode.REPORT_ONLY, failOnInconclusive, false));
+            assertTrue(unchanged.contains("\"policyVerdict\": \"REVIEW\""));
         }
         Path stale = temp.newFile("stale.json").toPath();
         for (TaskSupport.Mode mode : TaskSupport.Mode.values()) {

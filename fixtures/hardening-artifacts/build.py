@@ -58,6 +58,30 @@ def main():
             return 2
         run(linkage + '-file', ['file', output / 'simulator' / linkage / 'Shared.framework/Shared'])
         run(linkage + '-architecture', ['xcrun', 'lipo', '-info', output / 'simulator' / linkage / 'Shared.framework/Shared'])
+    # Compile the same API separately for Intel simulator, then combine real
+    # native object archives. The consumer target remains ARM64 simulator.
+    x64 = output / 'simulator-x64'
+    x64.mkdir()
+    if not run('simulator-x64-klib', [compiler, '-p', 'library', '-target', 'ios_x64', '-Xmulti-platform',
+                f'-Xcommon-sources={source}', '-module-name', 'Shared', '-o', x64 / 'SharedKlib', source]):
+        return 2
+    if not run('simulator-x64-static', [compiler, '-p', 'framework', '-target', 'ios_x64', '-opt',
+                '-Xstatic-framework', f'-Xinclude={x64 / "SharedKlib.klib"}', '-o', x64 / 'Shared']):
+        return 2
+    universal = output / 'universal'
+    framework = universal / 'Shared.framework'
+    arm64 = output / 'simulator/static/Shared.framework'
+    if (arm64 / 'Headers/Shared.h').read_bytes() != (x64 / 'Shared.framework/Headers/Shared.h').read_bytes():
+        raise RuntimeError('Generated simulator headers differ between architectures')
+    shutil.copytree(arm64, framework)
+    if not run('universal-lipo', ['xcrun', 'lipo', '-create', arm64 / 'Shared',
+                x64 / 'Shared.framework/Shared', '-output', framework / 'Shared']):
+        return 2
+    if not run('universal-xcframework', ['xcodebuild', '-create-xcframework', '-framework', framework,
+                '-output', universal / 'Shared.xcframework']):
+        return 2
+    if not run('universal-architectures', ['xcrun', 'lipo', '-archs', framework / 'Shared']):
+        return 2
     dependency = output / 'dependencies' / 'DependencyKit.framework'
     (dependency / 'Headers').mkdir(parents=True)
     (dependency / 'Modules').mkdir()

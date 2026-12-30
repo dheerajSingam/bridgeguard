@@ -19,5 +19,6 @@ public final class RealArtifactSmoke {
         System.out.println("Framework: " + resolved.framework());
         System.out.println("Header: " + resolved.publicHeaders().get(0));
         System.out.println("Target evidence: " + resolved.targetEvidence());
+        for (String warning : resolved.warnings()) System.out.println("Warning: " + warning);
     }
 }

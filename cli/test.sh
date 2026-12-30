@@ -11,6 +11,10 @@ fi
 test -x "$cli"
 "$cli" --version
 "$cli" --help > "$work/help.txt"
+for command in snapshot compare check doctor; do
+    "$cli" "$command" --help > "$work/$command-help.txt"
+    test -s "$work/$command-help.txt"
+done
 for variant in baseline candidate; do
     "$cli" snapshot --graphs "$probe/evidence/ios-simulator/$variant/graphs" --module BridgeSample --output "$work/$variant.json"
 done
@@ -66,6 +70,7 @@ for r in (observed,strict):
     assert r['observationsUnchanged'] is True and r['coverageWarnings']
 assert observed['acceptedUnchangedObservations'] is True
 assert strict['acceptedUnchangedObservations'] is False
+assert observed['policyVerdict']=='PASS' and strict['policyVerdict']=='REVIEW'
 changed=json.loads((work/'baseline.json').read_text())
 changed['extraction']['toolchain']['testCompiler']='different'
 (work/'different-toolchain.json').write_text(json.dumps(changed))
@@ -88,6 +93,26 @@ for name in ('toolchain','empty-report'):
     assert r['acceptedUnchangedObservations'] is False
 PYTEST
 printf 'PASS identical observations exit 0, strict/changed provenance/empty inventory exit 3\n'
+python3 - "$work" <<'PYTEST'
+import json,sys
+from pathlib import Path
+work=Path(sys.argv[1]); old=json.loads((work/'baseline.json').read_text())
+new=json.loads(json.dumps(old)); new['declarations'].pop()
+new['extraction']['toolchain']['swift']='different observed Swift version'
+(work/'provenance-removal.json').write_text(json.dumps(new))
+PYTEST
+for coverage in observed strict; do
+    rc=0
+    "$cli" compare --baseline "$work/baseline.json" --candidate "$work/provenance-removal.json" --coverage "$coverage" --format json > "$work/provenance-removal-$coverage.json" || rc=$?
+    test "$rc" = 3
+    python3 - "$work/provenance-removal-$coverage.json" <<'PYTEST'
+import json,sys
+r=json.load(open(sys.argv[1])); assert r['policyVerdict']=='REVIEW' and not r['coverageOnly']
+assert any(f['before'] and f['after'] is None and f['severity']=='UNKNOWN' for f in r['findings'])
+assert any('migrated baseline' in w for w in r['coverageWarnings'])
+PYTEST
+done
+printf 'PASS provenance differences preserve unresolved removals in both coverage policies\n'
 python3 - "$work" <<'PYTEST'
 import json,sys
 from pathlib import Path

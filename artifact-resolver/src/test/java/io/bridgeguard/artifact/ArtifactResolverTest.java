@@ -73,15 +73,37 @@ public final class ArtifactResolverTest {
         pass("device standalone rejected");
 
         Path xc = root.resolve("with spaces/Shared.xcframework");
-        Path simulator = framework(xc.resolve("ios-arm64_x86_64-simulator/Shared.framework"));
+        Path simulator = framework(xc.resolve("ios-arm64-simulator/Shared.framework"));
         framework(xc.resolve("ios-arm64/Shared.framework"));
         write(xc.resolve("Info.plist"), xcMetadata(
                 library("ios-arm64", "Shared.framework", "ios", "", "arm64"),
-                library("ios-arm64_x86_64-simulator", "Shared.framework", "ios", "simulator", "arm64", "x86_64")));
+                library("ios-arm64-simulator", "Shared.framework", "ios", "simulator", "arm64")));
         resolved = resolver.resolve(xc, IOS_SIMULATOR_ARM64);
         equal(simulator.toRealPath(), resolved.framework());
         equal(XCFRAMEWORK_METADATA, resolved.targetEvidence());
         pass("select simulator ARM64 slice from metadata");
+
+        Path stale = framework(root.resolve("stale.xcframework/ios-arm64_x86_64-simulator/Shared.framework"));
+        write(root.resolve("stale.xcframework/Info.plist"), xcMetadata(
+                library("ios-arm64_x86_64-simulator", "Shared.framework", "ios", "simulator", "arm64", "x86_64")));
+        failure(INVALID_ARTIFACT, root.resolve("stale.xcframework"));
+        pass("universal metadata without an actual binary rejected");
+        write(stale.resolve("Info.plist"), plist("<key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>"));
+        failure(INVALID_ARTIFACT, root.resolve("stale.xcframework"));
+        pass("conflicting universal metadata rejected without binary evidence");
+
+        Path missingExecutable = framework(root.resolve("missing-executable/Shared.framework"));
+        write(missingExecutable.resolve("Info.plist"), plist("<key>CFBundleExecutable</key><string>Shared</string>"));
+        failure(INVALID_ARTIFACT, missingExecutable);
+        pass("declared executable may not be missing");
+
+        Path badBinaryPath = root.resolve("binary-path.xcframework");
+        framework(badBinaryPath.resolve("slice/Shared.framework"));
+        String entry = library("slice", "Shared.framework", "ios", "simulator", "arm64");
+        write(badBinaryPath.resolve("Info.plist"), xcMetadata(entry.replace("<dict>",
+                "<dict><key>BinaryPath</key><string>Shared.framework/Shared</string>")));
+        failure(INVALID_ARTIFACT, badBinaryPath);
+        pass("XCFramework declared BinaryPath may not be missing");
 
         Path onlyDevice = root.resolve("device-only.xcframework");
         write(onlyDevice.resolve("Info.plist"), xcMetadata(library("ios-arm64", "Shared.framework", "ios", "", "arm64")));
@@ -169,6 +191,12 @@ public final class ArtifactResolverTest {
         write(multi.resolve("Modules/module.modulemap"), MODULE_MAP + "module Other { header \"Other.h\" }");
         failure(UNSUPPORTED_METADATA, multi);
         pass("multiple top-level modules explicitly unsupported");
+
+        Path swiftModule = framework(root.resolve("swift-wrapper/Shared.framework"));
+        write(swiftModule.resolve("Modules/Shared.swiftmodule/arm64-apple-ios-simulator.swiftinterface"),
+                "// simulated generated Swift interface");
+        failure(UNSUPPORTED_METADATA, swiftModule);
+        pass("native Swift module artifacts explicitly unsupported");
 
         Path partial = framework(root.resolve("unclosed.framework"));
         write(partial.resolve("Modules/module.modulemap"), "framework module Shared { umbrella header \"Shared.h\"");
