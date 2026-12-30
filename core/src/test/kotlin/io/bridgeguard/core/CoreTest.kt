@@ -55,6 +55,27 @@ fun main() {
             val comparison = CompatibilityEngine.compare(snapshot(method), candidate)
             assertRule(comparison, "BG001", Severity.UNKNOWN)
             check(comparison.status == ComparisonStatus.INCONCLUSIVE)
+            check(!comparison.coverageOnly)
+        },
+        "scoped absence is corroborated independently of unrelated owners" to {
+            val other = service.copy(identity = "other", name = "Other")
+            val otherMethod = method.copy(identity = "other-method", owner = "other")
+            val coverage = extraction.copy(completeKinds = emptySet(), completeScopes = setOf(InventoryScope(DeclarationKind.METHOD, "class")))
+            val old = snapshot(service, method, other, otherMethod).copy(extraction = coverage)
+            val candidate = snapshot(service, other).copy(extraction = coverage)
+            val comparison = CompatibilityEngine.compare(old, candidate)
+            check(comparison.findings.single { it.identity == method.identity }.severity == Severity.BREAKING)
+            check(comparison.findings.single { it.identity == otherMethod.identity }.severity == Severity.UNKNOWN)
+            check(!comparison.coverageOnly && SnapshotJson.decode(SnapshotJson.encode(old)) == old.normalized())
+        },
+        "scope does not conflate nested owners and removed owner proves member absence" to {
+            val nested = service.copy(identity = "nested", name = "Outer.Service", owner = "outer")
+            val nestedMethod = method.copy(identity = "nested-method", owner = nested.identity)
+            val coverage = extraction.copy(completeKinds = emptySet(), completeScopes = setOf(InventoryScope(DeclarationKind.CLASS, "outer")))
+            val old = snapshot(nested, nestedMethod, service, method).copy(extraction = coverage)
+            val candidate = snapshot(service, method).copy(extraction = coverage)
+            val comparison = CompatibilityEngine.compare(old, candidate)
+            check(comparison.findings.size == 2 && comparison.findings.all { it.severity == Severity.BREAKING })
         },
         "rename matched by stable identity" to { assertRule(report(method, method.copy(name = "lookup")), "BG002", Severity.BREAKING) },
         "no inferred rename from disjoint IDs" to {
@@ -108,6 +129,16 @@ fun main() {
             check(comparison.findings.isEmpty() && comparison.status == ComparisonStatus.INCONCLUSIVE)
             check(comparison.coverageWarnings.any { "return type" in it })
         },
+        "binary-backed graph-only equality requires review" to {
+            val graphOnly = snapshot(service, method).copy(extraction = extraction.copy(completeKinds = emptySet(),
+                toolchain = mapOf("artifactObservation" to "binary-backed")))
+            val comparison = CompatibilityEngine.compare(graphOnly, graphOnly)
+            check(comparison.observationsUnchanged && !comparison.unchangedCoverageAcceptable && !comparison.coverageOnly)
+            val legacy = graphOnly.copy(extraction = graphOnly.extraction.copy(toolchain = mapOf("targetEvidence" to "XCFRAMEWORK_METADATA")))
+            check(!CompatibilityEngine.compare(legacy, legacy).coverageOnly)
+            val header = graphOnly.copy(extraction = graphOnly.extraction.copy(toolchain = mapOf("artifactObservation" to "header-only")))
+            check(CompatibilityEngine.compare(header, header).coverageOnly)
+        },
         "property becomes read-only" to {
             val property = Declaration("property", DeclarationKind.PROPERTY, "name", writable = true, propertyType = string)
             assertRule(report(property, property.copy(writable = false)), "BG006", Severity.BREAKING)
@@ -156,13 +187,43 @@ fun main() {
             val newer = old.copy(extraction = extraction.copy(identityScheme = "other"))
             check(CompatibilityEngine.compare(old, newer).status == ComparisonStatus.INCONCLUSIVE)
         },
-        "toolchain mismatch supplies migration guidance and avoids unreliable findings" to {
+        "toolchain mismatch supplies migration guidance and preserves observed findings" to {
             val old = snapshot(method)
             val newer = snapshot(method.copy(name = "changed")).copy(extraction = extraction.copy(toolchain = mapOf("swift" to "6.3")))
             val comparison = CompatibilityEngine.compare(old, newer)
-            check(comparison.status == ComparisonStatus.INCONCLUSIVE && comparison.findings.isEmpty())
+            check(comparison.status == ComparisonStatus.BREAKING && !comparison.coverageOnly)
+            assertRule(comparison, "BG002", Severity.BREAKING)
             check(comparison.coverageWarnings.any { "swift: baseline=6.2.4; candidate=6.3" in it })
             check(comparison.coverageWarnings.any { "migrated baseline" in it })
+        },
+        "version-only mismatch can accept independently corroborated identical observations" to {
+            val old = snapshot(service, method)
+            val newer = old.copy(extraction = extraction.copy(toolchain = mapOf("swift" to "6.3")))
+            val comparison = CompatibilityEngine.compare(old, newer)
+            check(comparison.status == ComparisonStatus.INCONCLUSIVE && comparison.coverageOnly && !comparison.observationsUnchanged)
+            val removed = CompatibilityEngine.compare(old, newer.copy(declarations = listOf(service)))
+            assertRule(removed, "BG001", Severity.BREAKING)
+            val partial = newer.copy(extraction = newer.extraction.copy(completeKinds = emptySet()))
+            check(!CompatibilityEngine.compare(old, partial).coverageOnly)
+            val unproven = CompatibilityEngine.compare(old, partial.copy(declarations = listOf(service)))
+            assertRule(unproven, "BG001", Severity.UNKNOWN)
+            check(!unproven.coverageOnly)
+            val deployment = newer.copy(extraction = newer.extraction.copy(toolchain = mapOf("swift" to "6.3", "deploymentTarget" to "16.0")))
+            check(!CompatibilityEngine.compare(old, deployment).coverageOnly)
+        },
+        "callable effects and availability changes are explicit" to {
+            assertRule(report(method.copy(isThrowing = false), method.copy(isThrowing = true)), "BG004", Severity.BREAKING)
+            assertRule(report(method.copy(isAsync = false), method.copy(isAsync = true)), "BG004", Severity.BREAKING)
+            assertRule(report(method.copy(isThrowing = true), method.copy(isThrowing = false)), "BG004", Severity.POTENTIAL_BREAKING)
+            val throwing = method.copy(identity = "error-selector", isThrowing = true)
+            val direct = method.copy(isThrowing = false)
+            assertRule(report(direct, throwing), "BG004", Severity.BREAKING)
+            val removedThrows = report(throwing, direct)
+            check(removedThrows.status == ComparisonStatus.POTENTIAL_BREAKING)
+            check(removedThrows.findings.none { it.severity == Severity.BREAKING })
+            val deprecated = method.copy(availability = availability.copy(deprecated = true))
+            assertRule(report(method, deprecated), "BG012", Severity.INFORMATIONAL)
+            assertRule(report(service.copy(conformances = listOf("P")), service.copy(conformances = emptyList())), "BG004", Severity.POTENTIAL_BREAKING)
         },
         "stable SemVer breaking recommendation" to {
             val recommendation = SemVerPolicy.recommend(report(method, method.copy(name = "lookup")), SemVer.parse("1.4.0"), SemVer.parse("1.5.0"))

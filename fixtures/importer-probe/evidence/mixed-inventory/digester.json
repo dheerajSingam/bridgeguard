@@ -1,0 +1,485 @@
+{
+  "ABIRoot": {
+    "children": [
+      {
+        "children": [
+          {
+            "declKind": "Constructor",
+            "kind": "Constructor",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:187:1",
+            "moduleName": "Shared",
+            "name": "init",
+            "overriding": true,
+            "printedName": "init()",
+            "usr": "c:objc(cs)SharedFirst(im)init"
+          },
+          {
+            "children": [
+              {
+                "declKind": "Constructor",
+                "kind": "Constructor",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:194:1",
+                "moduleName": "Shared",
+                "name": "init",
+                "printedName": "init(label:)",
+                "usr": "c:objc(cs)SharedFirstEntry(im)initWithLabel:"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:195:1",
+                "moduleName": "Shared",
+                "name": "detail",
+                "printedName": "detail()",
+                "usr": "c:objc(cs)SharedFirstEntry(im)detail"
+              },
+              {
+                "declKind": "Var",
+                "kind": "Var",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:196:32",
+                "moduleName": "Shared",
+                "name": "label",
+                "printedName": "label",
+                "usr": "c:objc(cs)SharedFirstEntry(py)label"
+              }
+            ],
+            "declKind": "Class",
+            "isFromExtension": true,
+            "kind": "TypeDecl",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:193:12",
+            "moduleName": "Shared",
+            "name": "Entry",
+            "printedName": "Entry",
+            "usr": "c:objc(cs)SharedFirstEntry"
+          }
+        ],
+        "declKind": "Class",
+        "kind": "TypeDecl",
+        "location": "CAPTURED/Shared.framework/Headers/Shared.h:186:12",
+        "moduleName": "Shared",
+        "name": "First",
+        "printedName": "First",
+        "usr": "c:objc(cs)SharedFirst"
+      },
+      {
+        "children": [
+          {
+            "declKind": "Constructor",
+            "kind": "Constructor",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:265:1",
+            "moduleName": "Shared",
+            "name": "init",
+            "overriding": true,
+            "printedName": "init()",
+            "usr": "c:objc(cs)SharedSecond(im)init"
+          },
+          {
+            "children": [
+              {
+                "declKind": "Constructor",
+                "kind": "Constructor",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:272:1",
+                "moduleName": "Shared",
+                "name": "init",
+                "printedName": "init(label:)",
+                "usr": "c:objc(cs)SharedSecondEntry(im)initWithLabel:"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:273:1",
+                "moduleName": "Shared",
+                "name": "detail",
+                "printedName": "detail()",
+                "usr": "c:objc(cs)SharedSecondEntry(im)detail"
+              },
+              {
+                "declKind": "Var",
+                "kind": "Var",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:274:32",
+                "moduleName": "Shared",
+                "name": "label",
+                "printedName": "label",
+                "usr": "c:objc(cs)SharedSecondEntry(py)label"
+              }
+            ],
+            "declKind": "Class",
+            "isFromExtension": true,
+            "kind": "TypeDecl",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:271:12",
+            "moduleName": "Shared",
+            "name": "Entry",
+            "printedName": "Entry",
+            "usr": "c:objc(cs)SharedSecondEntry"
+          }
+        ],
+        "declKind": "Class",
+        "kind": "TypeDecl",
+        "location": "CAPTURED/Shared.framework/Headers/Shared.h:264:12",
+        "moduleName": "Shared",
+        "name": "Second",
+        "printedName": "Second",
+        "usr": "c:objc(cs)SharedSecond"
+      },
+      {
+        "children": [
+          {
+            "declKind": "Constructor",
+            "kind": "Constructor",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:280:1",
+            "moduleName": "Shared",
+            "name": "init",
+            "overriding": true,
+            "printedName": "init()",
+            "usr": "c:objc(cs)SharedService(im)init"
+          },
+          {
+            "declKind": "Var",
+            "kind": "Var",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:282:71",
+            "moduleName": "Shared",
+            "name": "companion",
+            "printedName": "companion",
+            "usr": "c:objc(cs)SharedService(cpy)companion"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:288:1",
+            "moduleName": "Shared",
+            "name": "_hiddenLooking",
+            "printedName": "_hiddenLooking(id:completionHandler:)",
+            "usr": "c:objc(cs)SharedService(im)_hiddenLookingId:completionHandler:"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:288:1",
+            "moduleName": "Shared",
+            "name": "_hiddenLooking",
+            "printedName": "_hiddenLooking(id:)",
+            "usr": "c:objc(cs)SharedService(im)_hiddenLookingId:completionHandler:"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:289:1",
+            "moduleName": "Shared",
+            "name": "_internalSpelling",
+            "printedName": "_internalSpelling()",
+            "usr": "c:objc(cs)SharedService(im)_internalSpelling"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:290:1",
+            "moduleName": "Shared",
+            "name": "boxed",
+            "printedName": "boxed()",
+            "usr": "c:objc(cs)SharedService(im)boxed"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:291:1",
+            "moduleName": "Shared",
+            "name": "callback",
+            "printedName": "callback(block:)",
+            "usr": "c:objc(cs)SharedService(im)callbackBlock:"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:292:1",
+            "moduleName": "Shared",
+            "name": "choose",
+            "printedName": "choose(value:)",
+            "usr": "c:objc(cs)SharedService(im)chooseValue:"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:293:1",
+            "moduleName": "Shared",
+            "name": "explicit",
+            "printedName": "explicit()",
+            "usr": "c:objc(cs)SharedService(im)explicit"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:299:1",
+            "moduleName": "Shared",
+            "name": "fetch",
+            "printedName": "fetch(id:completionHandler:)",
+            "usr": "c:objc(cs)SharedService(im)fetchId:completionHandler:"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:299:1",
+            "moduleName": "Shared",
+            "name": "fetch",
+            "printedName": "fetch(id:)",
+            "usr": "c:objc(cs)SharedService(im)fetchId:completionHandler:"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:300:1",
+            "moduleName": "Shared",
+            "name": "items",
+            "printedName": "items()",
+            "usr": "c:objc(cs)SharedService(im)items"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:301:1",
+            "moduleName": "Shared",
+            "name": "maybeRecord",
+            "printedName": "maybeRecord()",
+            "usr": "c:objc(cs)SharedService(im)maybeRecord"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:302:1",
+            "moduleName": "Shared",
+            "name": "migrate",
+            "printedName": "migrate()",
+            "usr": "c:objc(cs)SharedService(im)migrate"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:303:1",
+            "moduleName": "Shared",
+            "name": "number",
+            "printedName": "number()",
+            "usr": "c:objc(cs)SharedService(im)number"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:304:1",
+            "moduleName": "Shared",
+            "name": "read",
+            "printedName": "read()",
+            "usr": "c:objc(cs)SharedService(im)read"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:305:1",
+            "moduleName": "Shared",
+            "name": "removeMe",
+            "printedName": "removeMe()",
+            "usr": "c:objc(cs)SharedService(im)removeMe"
+          },
+          {
+            "declKind": "Func",
+            "kind": "Function",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:311:1",
+            "moduleName": "Shared",
+            "name": "throwsMe",
+            "printedName": "throwsMe()",
+            "usr": "c:objc(cs)SharedService(im)throwsMeAndReturnError:"
+          },
+          {
+            "declKind": "Var",
+            "kind": "Var",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:312:32",
+            "moduleName": "Shared",
+            "name": "label",
+            "printedName": "label",
+            "usr": "c:objc(cs)SharedService(py)label"
+          },
+          {
+            "children": [
+              {
+                "declKind": "Constructor",
+                "kind": "Constructor",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:320:1",
+                "moduleName": "Shared",
+                "name": "init",
+                "printedName": "init()",
+                "usr": "c:objc(cs)SharedServiceCompanion(cm)companion"
+              },
+              {
+                "declKind": "Var",
+                "kind": "Var",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:321:68",
+                "moduleName": "Shared",
+                "name": "shared",
+                "printedName": "shared",
+                "usr": "c:objc(cs)SharedServiceCompanion(cpy)shared"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:322:1",
+                "moduleName": "Shared",
+                "name": "defaultRecord",
+                "printedName": "defaultRecord()",
+                "usr": "c:objc(cs)SharedServiceCompanion(im)defaultRecord"
+              }
+            ],
+            "declKind": "Class",
+            "isFromExtension": true,
+            "kind": "TypeDecl",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:317:12",
+            "moduleName": "Shared",
+            "name": "Companion",
+            "printedName": "Companion",
+            "usr": "c:objc(cs)SharedServiceCompanion"
+          }
+        ],
+        "declKind": "Class",
+        "kind": "TypeDecl",
+        "location": "CAPTURED/Shared.framework/Headers/Shared.h:279:12",
+        "moduleName": "Shared",
+        "name": "Service",
+        "printedName": "Service",
+        "usr": "c:objc(cs)SharedService"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "declKind": "Constructor",
+                "kind": "Constructor",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:332:1",
+                "moduleName": "Shared",
+                "name": "init",
+                "printedName": "init(record:)",
+                "usr": "c:objc(cs)SharedStateReady(im)initWithRecord:"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:333:1",
+                "moduleName": "Shared",
+                "name": "doCopy",
+                "printedName": "doCopy(record:)",
+                "usr": "c:objc(cs)SharedStateReady(im)doCopyRecord:"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:334:1",
+                "moduleName": "Shared",
+                "name": "isEqual",
+                "overriding": true,
+                "printedName": "isEqual(_:)",
+                "usr": "c:objc(cs)SharedStateReady(im)isEqual:"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:335:1",
+                "moduleName": "Shared",
+                "name": "hash",
+                "printedName": "hash()",
+                "usr": "c:objc(cs)SharedStateReady(im)hash"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:336:1",
+                "moduleName": "Shared",
+                "name": "description",
+                "printedName": "description()",
+                "usr": "c:objc(cs)SharedStateReady(im)description"
+              },
+              {
+                "declKind": "Var",
+                "kind": "Var",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:337:36",
+                "moduleName": "Shared",
+                "name": "record",
+                "printedName": "record",
+                "usr": "c:objc(cs)SharedStateReady(py)record"
+              }
+            ],
+            "declKind": "Class",
+            "isFromExtension": true,
+            "kind": "TypeDecl",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:331:12",
+            "moduleName": "Shared",
+            "name": "Ready",
+            "printedName": "Ready",
+            "usr": "c:objc(cs)SharedStateReady"
+          },
+          {
+            "children": [
+              {
+                "declKind": "Constructor",
+                "kind": "Constructor",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:345:1",
+                "moduleName": "Shared",
+                "name": "init",
+                "printedName": "init()",
+                "usr": "c:objc(cs)SharedStateWaiting(cm)waiting"
+              },
+              {
+                "declKind": "Var",
+                "kind": "Var",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:346:64",
+                "moduleName": "Shared",
+                "name": "shared",
+                "printedName": "shared",
+                "usr": "c:objc(cs)SharedStateWaiting(cpy)shared"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:347:1",
+                "moduleName": "Shared",
+                "name": "isEqual",
+                "overriding": true,
+                "printedName": "isEqual(_:)",
+                "usr": "c:objc(cs)SharedStateWaiting(im)isEqual:"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:348:1",
+                "moduleName": "Shared",
+                "name": "hash",
+                "printedName": "hash()",
+                "usr": "c:objc(cs)SharedStateWaiting(im)hash"
+              },
+              {
+                "declKind": "Func",
+                "kind": "Function",
+                "location": "CAPTURED/Shared.framework/Headers/Shared.h:349:1",
+                "moduleName": "Shared",
+                "name": "description",
+                "printedName": "description()",
+                "usr": "c:objc(cs)SharedStateWaiting(im)description"
+              }
+            ],
+            "declKind": "Class",
+            "isFromExtension": true,
+            "kind": "TypeDecl",
+            "location": "CAPTURED/Shared.framework/Headers/Shared.h:342:12",
+            "moduleName": "Shared",
+            "name": "Waiting",
+            "printedName": "Waiting",
+            "usr": "c:objc(cs)SharedStateWaiting"
+          }
+        ],
+        "declKind": "Class",
+        "kind": "TypeDecl",
+        "location": "CAPTURED/Shared.framework/Headers/Shared.h:326:12",
+        "moduleName": "Shared",
+        "name": "State",
+        "printedName": "State",
+        "usr": "c:objc(cs)SharedState"
+      }
+    ],
+    "json_format_version": 8
+  }
+}

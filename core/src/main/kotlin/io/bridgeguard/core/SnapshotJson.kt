@@ -16,6 +16,13 @@ object SnapshotJson {
                 put("method", normalized.extraction.method)
                 put("identityScheme", normalized.extraction.identityScheme)
                 put("completeKinds", strings(normalized.extraction.completeKinds.map { it.name }.sorted()))
+                if (normalized.extraction.completeScopes.isNotEmpty()) {
+                    put("completeScopes", JsonArray(normalized.extraction.completeScopes
+                        .sortedWith(compareBy({ it.kind.name }, { it.owner ?: "" })).map { scope -> buildJsonObject {
+                            put("kind", scope.kind.name)
+                            put("owner", scope.owner?.let(::JsonPrimitive) ?: JsonNull)
+                        } }))
+                }
                 put("toolchain", buildJsonObject {
                     normalized.extraction.toolchain.toSortedMap().forEach { (key, value) -> put(key, value) }
                 })
@@ -41,6 +48,10 @@ object SnapshotJson {
                     ?: emptySet(),
                 toolchain = extraction.getValue("toolchain").jsonObject.mapValues { (_, value) -> value.strictString() },
                 limitations = extraction.stringList("limitations") ?: emptyList(),
+                completeScopes = extraction.optional("completeScopes")?.jsonArray?.map { item ->
+                    val scope = item.jsonObject
+                    InventoryScope(DeclarationKind.valueOf(scope.string("kind")), scope.optionalString("owner"))
+                }?.toSet().orEmpty(),
             ),
             declarations = root.getValue("declarations").jsonArray.map(::readDeclaration),
             schemaVersion = schema,
@@ -65,11 +76,15 @@ object SnapshotJson {
         put("availability", value.availability?.let { availability -> buildJsonObject {
             put("introduced", availability.introduced?.let(::JsonPrimitive) ?: JsonNull)
             put("unavailable", availability.unavailable?.let(::JsonPrimitive) ?: JsonNull)
+            availability.deprecated?.let { put("deprecated", it) }
+            availability.obsoleted?.let { put("obsoleted", it) }
         } } ?: JsonNull)
         put("selector", value.selector?.let(::JsonPrimitive) ?: JsonNull)
         put("genericParameters", value.genericParameters?.let(::strings) ?: JsonNull)
         put("inheritance", value.inheritance?.let(::strings) ?: JsonNull)
         put("conformances", value.conformances?.let(::strings) ?: JsonNull)
+        value.isThrowing?.let { put("isThrowing", it) }
+        value.isAsync?.let { put("isAsync", it) }
     }
 
     private fun readDeclaration(element: JsonElement): Declaration {
@@ -88,12 +103,14 @@ object SnapshotJson {
             required = objectValue.optionalBoolean("required"),
             open = objectValue.optionalBoolean("open"),
             availability = objectValue.optional("availability")?.jsonObject?.let {
-                Availability(it.optionalString("introduced"), it.optionalBoolean("unavailable"))
+                Availability(it.optionalString("introduced"), it.optionalBoolean("unavailable"), it.optionalBoolean("deprecated"), it.optionalString("obsoleted"))
             },
             selector = objectValue.optionalString("selector"),
             genericParameters = objectValue.stringList("genericParameters"),
             inheritance = objectValue.stringList("inheritance"),
             conformances = objectValue.stringList("conformances"),
+            isThrowing = objectValue.optionalBoolean("isThrowing"),
+            isAsync = objectValue.optionalBoolean("isAsync"),
         )
     }
 

@@ -7,6 +7,7 @@ import io.bridgeguard.core.Availability
 import io.bridgeguard.core.Declaration
 import io.bridgeguard.core.DeclarationKind
 import io.bridgeguard.core.ExtractionMetadata
+import io.bridgeguard.core.InventoryScope
 import io.bridgeguard.core.Nullability
 import io.bridgeguard.core.Parameter
 import kotlinx.serialization.json.Json
@@ -26,17 +27,21 @@ class SymbolGraphExtractor {
      * Saved graphs cannot establish this coverage by themselves.
      */
     fun corroborateLiveInventory(snapshot: ApiSnapshot, digesterFile: Path, publicHeaders: List<Path>): ApiSnapshot {
-        val verified = try {
+        try {
             val root = (Json.parseToJsonElement(Files.readString(digesterFile)) as JsonObject).obj("ABIRoot")
             if (root.integer("json_format_version") != 8) return limitedInventory(snapshot, "Unsupported Swift API Digester inventory format.")
             val headerPaths = publicHeaders.map { it.toRealPath() }.toSet()
-            val inventory = mutableMapOf<DeclarationKind, MutableSet<InventoryEntry>>()
-            val uncertain = mutableSetOf<DeclarationKind>()
-            fun visit(node: JsonObject, owner: String?) {
+            val inventory = mutableMapOf<InventoryScope, MutableSet<InventoryEntry>>()
+            val uncertain = mutableSetOf<InventoryScope>()
+            val nodes = mutableMapOf<InventoryEntry, JsonObject>()
+            val ambiguousEntries = mutableSetOf<InventoryEntry>()
+            val ownerPaths = mutableMapOf<String, List<String>>()
+            fun visit(node: JsonObject, owner: String?, path: List<String>) {
                 val nodeKind = node.text("kind")
                 val declKind = node.textOrNull("declKind")
                 val identity = node.textOrNull("usr")
                 val module = node.textOrNull("moduleName")
+                val printedName = node.textOrNull("printedName")
                 if (module == snapshot.module && nodeKind != "Import") {
                     val kind = when (declKind) {
                         "Class" -> DeclarationKind.CLASS
@@ -48,61 +53,136 @@ class SymbolGraphExtractor {
                         else -> throw SymbolGraphException("Unrecognized digester declaration shape")
                     }
                     if (kind in corroboratableKinds && kind != null) {
+                        val scope = InventoryScope(kind, owner)
                         // Digester repeats inherited constructors under subclasses. Their USR refers to
                         // the declaring type, so they do not represent direct additions to that subclass.
                         val inheritedConstructor = kind == DeclarationKind.INITIALIZER && owner != null &&
                             identity?.startsWith("c:objc(cs)") == true && !identity.startsWith("$owner(") &&
                             node.boolOrNull("overriding") == true && node.boolOrNull("isFromExtension") != true
-                        if (!inheritedConstructor) {
+                        if (inheritedConstructor) {
+                            uncertain += scope
+                        } else {
                             val location = node.textOrNull("location")?.let { sourceLocation.matchEntire(it)?.groupValues?.get(1) }
                             val ownHeader = location?.let { runCatching { Path.of(it).toRealPath() }.getOrNull() in headerPaths } == true
-                            val printedName = node.textOrNull("printedName")
                             if (!ownHeader || identity == null || !identity.startsWith("c:objc(") || printedName.isNullOrBlank()) {
-                                uncertain += kind
+                                uncertain += scope
                             } else {
-                                val entry = InventoryEntry(identity, owner, printedName)
-                                if (!inventory.getOrPut(kind) { mutableSetOf() }.add(entry)) uncertain += kind
+                                // Graph type titles are fully qualified. Digester gives the short title
+                                // beneath its lexical container. Preserve the complete path on both sides.
+                                val title = if (kind in nominalKinds) (path + printedName).joinToString(".") else printedName
+                                val entry = InventoryEntry(identity, owner, title)
+                                if (!inventory.getOrPut(scope) { mutableSetOf() }.add(entry)) {
+                                    uncertain += scope
+                                    ambiguousEntries += entry
+                                }
+                                nodes[entry] = node
                             }
                         }
                     }
                 }
-                // External type containers are included by Digester for module-owned extension
-                // members (for example Kotlin's NSError.kotlinException property).
+                // External type containers are included for module-owned extension members.
                 if (nodeKind == "TypeDecl") {
-                    node.arrayOrNull("children")?.forEach { visit(it as JsonObject, identity) }
+                    if (identity == null || printedName.isNullOrBlank()) throw SymbolGraphException("Invalid digester type container")
+                    val qualified = path + printedName
+                    ownerPaths[identity] = qualified
+                    node.arrayOrNull("children")?.forEach { visit(it as JsonObject, identity, qualified) }
                 }
             }
-            root.array("children").forEach { visit(it as JsonObject, null) }
-            val matchingKinds = corroboratableKinds.filterTo(mutableSetOf()) { kind ->
-                val declarations = snapshot.declarations.filter { it.kind == kind }
-                val graphEntries = declarations.mapNotNull { declaration ->
+            root.array("children").forEach { visit(it as JsonObject, null, emptyList()) }
+            val graph = snapshot.declarations.filter { it.kind in corroboratableKinds }
+                .groupBy { InventoryScope(it.kind, it.owner) }
+            val graphIdentities = snapshot.declarations.map { baseIdentity(it.identity) }.toSet()
+            val supplements = mutableListOf<Declaration>()
+            val exactScopes = mutableSetOf<InventoryScope>()
+            val coveredScopes = mutableSetOf<InventoryScope>()
+            val matchedOwners = mutableSetOf<String?>()
+            val allScopes = graph.keys + inventory.keys + uncertain
+            for (scope in allScopes) {
+                val declarations = graph[scope].orEmpty()
+                val observed = declarations.mapNotNull { declaration ->
                     val title = exportedTitle(declaration) ?: return@mapNotNull null
-                    if (!declaration.identity.startsWith("c:objc(") || "#swift-projection:" in declaration.identity) return@mapNotNull null
-                    InventoryEntry(declaration.identity, declaration.owner, title)
+                    if (!declaration.identity.startsWith("c:objc(")) return@mapNotNull null
+                    InventoryEntry(baseIdentity(declaration.identity), declaration.owner, title)
                 }
-                kind !in uncertain && graphEntries.size == declarations.size &&
-                    graphEntries.toSet().size == graphEntries.size && graphEntries.toSet() == inventory[kind].orEmpty()
+                val expected = inventory[scope].orEmpty()
+                val consistent = scope !in uncertain && observed.size == declarations.size && observed.toSet().size == observed.size && expected.containsAll(observed)
+                if (consistent && observed.toSet() == expected) {
+                    exactScopes += scope
+                    coveredScopes += scope
+                } else {
+                    // Clang's symbol graph omits public underscore-prefixed declarations even when
+                    // its digester and generated header expose them. Record these as partial observations
+                    // rather than ignoring the discrepancy. Other graph omissions remain uncovered.
+                    val absent = expected - observed.toSet()
+                    val groups = absent.groupBy { it.identity }
+                    val partial = absent.mapNotNull { entry ->
+                        val node = nodes.getValue(entry)
+                        val name = node.text("name")
+                        val hiddenName = name.startsWith('_') || ownerPaths[entry.owner].orEmpty().any { it.startsWith('_') }
+                        if (!hiddenName || entry.identity in graphIdentities || entry in ambiguousEntries) return@mapNotNull null
+                        val distinctProjection = groups.getValue(entry.identity).size > 1
+                        val identity = if (distinctProjection) "${entry.identity}#swift-projection:digester:${entry.name}" else entry.identity
+                        val parameters = if (scope.kind in callableKinds) {
+                            entry.name.substringAfter('(', "").removeSuffix(")").split(':').dropLast(1).map { Parameter(it, null) }
+                        } else null
+                        Declaration(identity = identity, kind = scope.kind,
+                            name = if (scope.kind in nominalKinds) entry.name else name,
+                            owner = entry.owner, parameters = parameters)
+                    }
+                    supplements += partial
+                    if (consistent && partial.size == absent.size) coveredScopes += scope
+                }
+                if (scope in coveredScopes && scope.kind in nominalKinds && observed.isNotEmpty()) matchedOwners += observed.map { it.identity }
             }
-            matchingKinds.takeIf { kinds -> kinds.any { inventory[it].orEmpty().isNotEmpty() } }.orEmpty()
+            // Empty member inventories are meaningful for an independently matched owner. Do not
+            // manufacture coverage for owners missing from both outputs or an empty module.
+            val hasIndependentMatch = exactScopes.any { graph[it].orEmpty().isNotEmpty() }
+            if (hasIndependentMatch) {
+                matchedOwners += null
+                matchedOwners += exactScopes.filter { graph[it].orEmpty().isNotEmpty() }.mapNotNull { it.owner }
+                for (owner in matchedOwners) {
+                    for (kind in corroboratableKinds) {
+                        val scope = InventoryScope(kind, owner)
+                        if (scope !in allScopes) coveredScopes += scope
+                    }
+                }
+            } else {
+                coveredScopes.clear()
+                if (supplements.isEmpty()) return limitedInventory(snapshot, "Swift API Digester and the symbol graph did not establish a matching supported declaration inventory.")
+            }
+            // A compiler identifier repeated under distinct containers is ambiguous; keep those
+            // scopes uncovered and avoid constructing a snapshot with duplicate observations.
+            val duplicateSupplements = supplements.groupBy { it.identity }.filterValues { it.size > 1 }.keys
+            val validSupplements = supplements.filterNot { it.identity in duplicateSupplements }
+            supplements.filter { it.identity in duplicateSupplements }.forEach {
+                coveredScopes -= InventoryScope(it.kind, it.owner)
+            }
+            val limitations = snapshot.extraction.limitations - incompleteInventory +
+                "Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete." +
+                if (validSupplements.isNotEmpty()) listOf("Swift API Digester exposed ${validSupplements.size} underscore-prefixed declaration observations absent from the symbol graph. Their source signatures are incomplete; disappearance is checked against the candidate inventory.") else emptyList()
+            return snapshot.copy(
+                declarations = snapshot.declarations + validSupplements,
+                extraction = snapshot.extraction.copy(
+                    completeKinds = emptySet(),
+                    completeScopes = coveredScopes,
+                    toolchain = snapshot.extraction.toolchain + mapOf("inventoryMechanism" to "swift-symbolgraph-extract+swift-api-digester", "digesterFormat" to "8"),
+                    limitations = limitations
+                )
+            ).normalized()
         } catch (_: Exception) {
             return limitedInventory(snapshot, "Swift API Digester returned an unsupported or malformed declaration inventory.")
         }
-        if (verified.isEmpty()) return limitedInventory(snapshot, "Swift API Digester and the symbol graph did not establish a matching supported declaration inventory.")
-        val limitations = snapshot.extraction.limitations - incompleteInventory +
-            "Swift API Digester corroborates direct Objective-C declaration inventories. Inherited and unsupported Swift APIs are outside this coverage."
-        return snapshot.copy(extraction = snapshot.extraction.copy(
-            completeKinds = verified,
-            toolchain = snapshot.extraction.toolchain + mapOf("inventoryMechanism" to "swift-symbolgraph-extract+swift-api-digester", "digesterFormat" to "8"),
-            limitations = limitations
-        )).normalized()
     }
 
+    private fun baseIdentity(identity: String): String = identity.substringBefore("#swift-projection:")
+
     private fun limitedInventory(snapshot: ApiSnapshot, message: String): ApiSnapshot = snapshot.copy(
-        extraction = snapshot.extraction.copy(limitations = snapshot.extraction.limitations + message)
+        extraction = snapshot.extraction.copy(completeKinds = emptySet(), completeScopes = emptySet(),
+            limitations = snapshot.extraction.limitations + message)
     ).normalized()
 
     private fun exportedTitle(declaration: Declaration): String? = when (declaration.kind) {
-        DeclarationKind.METHOD, DeclarationKind.INITIALIZER -> declaration.parameters?.let { parameters ->
+        DeclarationKind.FUNCTION, DeclarationKind.METHOD, DeclarationKind.INITIALIZER -> declaration.parameters?.let { parameters ->
             if (parameters.any { it.label == null }) null
             else declaration.name + parameters.joinToString("", "(", ")") { "${it.label}:" }
         }
@@ -144,7 +224,7 @@ class SymbolGraphExtractor {
                 // with the same Objective-C precise identifier. Preserve the original owner and selector,
                 // and distinguish the explicit async projection even if only one projection was emitted.
                 val asyncProjection = kind == DeclarationKind.METHOD && identity.startsWith("c:objc(") &&
-                    hasMethodAsyncKeyword(fragments(symbol.arrayOrNull("declarationFragments")))
+                    imported.isAsync == true
                 (if (asyncProjection) imported.copy(identity = "$identity#swift-projection:async") else imported).normalized()
             } catch (error: IllegalArgumentException) {
                 throw SymbolGraphException("Invalid symbol $identity: ${error.message}", error)
@@ -158,9 +238,9 @@ class SymbolGraphExtractor {
         val limitations = mutableListOf(
             incompleteInventory,
             "Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
-            "Apple availability, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+            "Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
             "Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
-            "Generic bounds, static/instance distinctions, deprecation, and accessor-specific availability are not modeled."
+            "Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled."
         )
         if (skipped.isNotEmpty()) limitations += "Skipped symbol categories: ${skipped.joinToString(", ")}."
         return ApiSnapshot(
@@ -170,7 +250,7 @@ class SymbolGraphExtractor {
                 method = "swift-symbolgraph-extract",
                 identityScheme = "swift-symbol-graph-precise",
                 completeKinds = emptySet(),
-                toolchain = metadata + ("symbolGraphParserVersion" to "2"),
+                toolchain = metadata + ("symbolGraphParserVersion" to "3"),
                 limitations = limitations
             ),
             declarations = declarations.values.toList()
@@ -270,7 +350,9 @@ class SymbolGraphExtractor {
             selector = selector,
             genericParameters = genericParameters,
             inheritance = relationships.targets("inheritsFrom"),
-            conformances = relationships.targets("conformsTo")
+            conformances = relationships.targets("conformsTo"),
+            isThrowing = if (kind in callableKinds) callableEffects(fragments)?.any { it == "throws" || it == "rethrows" } else null,
+            isAsync = if (kind in callableKinds) callableEffects(fragments)?.contains("async") else null
         )
     }
 
@@ -281,8 +363,12 @@ class SymbolGraphExtractor {
         if (values.isEmpty()) return null
         val introduced = values.mapNotNull { it.objOrNull("introduced")?.let(::version) }.distinct()
         val unavailable = values.mapNotNull { it.boolOrNull("isUnconditionallyUnavailable") }.distinct()
-        if (introduced.size > 1 || unavailable.size > 1) return null
-        return Availability(introduced.singleOrNull(), unavailable.singleOrNull())
+        val deprecated = values.mapNotNull { value ->
+            if (value.objOrNull("deprecated") != null) true else value.boolOrNull("isUnconditionallyDeprecated")
+        }.distinct()
+        val obsoleted = values.mapNotNull { it.objOrNull("obsoleted")?.let(::version) }.distinct()
+        if (introduced.size > 1 || unavailable.size > 1 || deprecated.size > 1 || obsoleted.size > 1) return null
+        return Availability(introduced.singleOrNull(), unavailable.singleOrNull(), deprecated.singleOrNull(), obsoleted.singleOrNull())
     }
 
     private fun version(version: JsonObject): String {
@@ -298,27 +384,30 @@ class SymbolGraphExtractor {
         Fragment(item.text("kind"), item.text("spelling"), item.textOrNull("preciseIdentifier"))
     }.orEmpty()
 
-    /** Only the callable's own async keyword is evidence of an async projection.
-     * An async closure nested in a parameter or returned by the callable is a different type.
+    /** Collect only the callable's own effects after its parameter list. A nested closure
+     * in its parameters or return type can independently be async or throwing.
      */
-    private fun hasMethodAsyncKeyword(fragments: List<Fragment>): Boolean {
-        var method = false
+    private fun callableEffects(fragments: List<Fragment>): Set<String>? {
+        var callable = false
         var parameters = false
         var depth = 0
+        val effects = mutableSetOf<String>()
         for (fragment in fragments) {
-            if (fragment.kind == "keyword" && fragment.spelling == "func") method = true
-            if (!method) continue
-            if (fragment.kind == "keyword" && fragment.spelling == "async" && parameters && depth == 0) return true
+            if (fragment.kind == "keyword" && fragment.spelling in setOf("func", "init")) callable = true
+            if (!callable) continue
+            if (fragment.kind == "keyword" && fragment.spelling in setOf("async", "throws", "rethrows") && parameters && depth == 0) {
+                effects += fragment.spelling
+            }
             if (fragment.kind != "text") continue
             for ((index, character) in fragment.spelling.withIndex()) {
                 when (character) {
                     '(' -> { parameters = true; depth++ }
                     ')' -> depth--
-                    '-' -> if (parameters && depth == 0 && fragment.spelling.getOrNull(index + 1) == '>') return false
+                    '-' -> if (parameters && depth == 0 && fragment.spelling.getOrNull(index + 1) == '>') return effects
                 }
             }
         }
-        return false
+        return effects.takeIf { parameters && depth == 0 }
     }
 
     private fun afterColon(fragments: List<Fragment>): List<Fragment> {
@@ -376,6 +465,8 @@ class SymbolGraphExtractor {
     private companion object {
         const val incompleteInventory = "Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive."
         val sourceLocation = Regex("(.+):[0-9]+:[0-9]+")
+        val nominalKinds = setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL)
+        val callableKinds = setOf(DeclarationKind.FUNCTION, DeclarationKind.METHOD, DeclarationKind.INITIALIZER)
         val corroboratableKinds = setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL, DeclarationKind.METHOD, DeclarationKind.INITIALIZER, DeclarationKind.PROPERTY)
         val supportedKinds = mapOf(
             "swift.class" to DeclarationKind.CLASS,

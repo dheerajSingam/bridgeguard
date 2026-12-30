@@ -1,0 +1,4663 @@
+{
+  "metadata": {
+    "formatVersion": {
+      "major": 0,
+      "minor": 6,
+      "patch": 0
+    },
+    "generator": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)"
+  },
+  "module": {
+    "name": "Shared",
+    "platform": {
+      "architecture": "arm64",
+      "environment": "simulator",
+      "operatingSystem": {
+        "minimumVersion": {
+          "major": 15,
+          "minor": 0
+        },
+        "name": "ios"
+      },
+      "vendor": "apple"
+    }
+  },
+  "relationships": [
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedFirst",
+      "target": "c:objc(cs)SharedBase"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedFirst(im)init",
+      "target": "c:objc(cs)SharedFirst"
+    },
+    {
+      "kind": "overrides",
+      "source": "c:objc(cs)SharedFirst(im)init",
+      "target": "c:objc(cs)SharedBase(im)init"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedSecond",
+      "target": "c:objc(cs)SharedBase"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedSecond(im)init",
+      "target": "c:objc(cs)SharedSecond"
+    },
+    {
+      "kind": "overrides",
+      "source": "c:objc(cs)SharedSecond(im)init",
+      "target": "c:objc(cs)SharedBase(im)init"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedService",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedService",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedService",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedService",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedService",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedService",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedService",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedService",
+      "target": "c:objc(cs)SharedBase"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)init",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "overrides",
+      "source": "c:objc(cs)SharedService(im)init",
+      "target": "c:objc(cs)SharedBase(im)init"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(cpy)companion",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)boxed",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)callbackBlock:",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)chooseValue:",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)explicit",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)fetchId:completionHandler:",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)fetchId:completionHandler:",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)items",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)maybeRecord",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)migrate",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)number",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)read",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)removeMe",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(im)throwsMeAndReturnError:",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedService(py)label",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedState",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedState",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedState",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedState",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedState",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedState",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedState",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedState",
+      "target": "c:objc(cs)SharedBase"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "c:objc(cs)SharedFirst"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedFirstEntry",
+      "target": "c:objc(cs)SharedBase"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedFirstEntry(im)initWithLabel:",
+      "target": "c:objc(cs)SharedFirstEntry"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedFirstEntry(im)detail",
+      "target": "c:objc(cs)SharedFirstEntry"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedFirstEntry(py)label",
+      "target": "c:objc(cs)SharedFirstEntry"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "c:objc(cs)SharedSecond"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedSecondEntry",
+      "target": "c:objc(cs)SharedBase"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedSecondEntry(im)initWithLabel:",
+      "target": "c:objc(cs)SharedSecondEntry"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedSecondEntry(im)detail",
+      "target": "c:objc(cs)SharedSecondEntry"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedSecondEntry(py)label",
+      "target": "c:objc(cs)SharedSecondEntry"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "c:objc(cs)SharedService"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedServiceCompanion",
+      "target": "c:objc(cs)SharedBase"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedServiceCompanion(cm)companion",
+      "target": "c:objc(cs)SharedServiceCompanion"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedServiceCompanion(cpy)shared",
+      "target": "c:objc(cs)SharedServiceCompanion"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedServiceCompanion(im)defaultRecord",
+      "target": "c:objc(cs)SharedServiceCompanion"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "c:objc(cs)SharedState"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedStateReady",
+      "target": "c:objc(cs)SharedState"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateReady(im)initWithRecord:",
+      "target": "c:objc(cs)SharedStateReady"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateReady(im)doCopyRecord:",
+      "target": "c:objc(cs)SharedStateReady"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateReady(im)isEqual:",
+      "target": "c:objc(cs)SharedStateReady"
+    },
+    {
+      "kind": "overrides",
+      "source": "c:objc(cs)SharedStateReady(im)isEqual:",
+      "target": "c:objc(pl)NSObject(im)isEqual:",
+      "targetFallback": "ObjectiveC.NSObject.isEqual(_:)"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateReady(im)hash",
+      "target": "c:objc(cs)SharedStateReady"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateReady(im)description",
+      "target": "c:objc(cs)SharedStateReady"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateReady(py)record",
+      "target": "c:objc(cs)SharedStateReady"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "c:objc(cs)SharedState"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "c:objc(pl)NSObject",
+      "targetFallback": "ObjectiveC.NSObjectProtocol"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "s:SQ",
+      "targetFallback": "Swift.Equatable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "s:SH",
+      "targetFallback": "Swift.Hashable"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "s:s7CVarArgP",
+      "targetFallback": "Swift.CVarArg"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "s:s23CustomStringConvertibleP",
+      "targetFallback": "Swift.CustomStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "targetFallback": "Swift.CustomDebugStringConvertible"
+    },
+    {
+      "kind": "conformsTo",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "c:objc(pl)NSCopying",
+      "targetFallback": "Foundation.NSCopying"
+    },
+    {
+      "kind": "inheritsFrom",
+      "source": "c:objc(cs)SharedStateWaiting",
+      "target": "c:objc(cs)SharedState"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateWaiting(cm)waiting",
+      "target": "c:objc(cs)SharedStateWaiting"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateWaiting(cpy)shared",
+      "target": "c:objc(cs)SharedStateWaiting"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateWaiting(im)isEqual:",
+      "target": "c:objc(cs)SharedStateWaiting"
+    },
+    {
+      "kind": "overrides",
+      "source": "c:objc(cs)SharedStateWaiting(im)isEqual:",
+      "target": "c:objc(pl)NSObject(im)isEqual:",
+      "targetFallback": "ObjectiveC.NSObject.isEqual(_:)"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateWaiting(im)hash",
+      "target": "c:objc(cs)SharedStateWaiting"
+    },
+    {
+      "kind": "memberOf",
+      "source": "c:objc(cs)SharedStateWaiting(im)description",
+      "target": "c:objc(cs)SharedStateWaiting"
+    }
+  ],
+  "symbols": [
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "First"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedFirst"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "First"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "First"
+          }
+        ],
+        "title": "First"
+      },
+      "pathComponents": [
+        "First"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "()"
+        }
+      ],
+      "functionSignature": {},
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedFirst(im)init"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "()"
+          }
+        ],
+        "title": "init()"
+      },
+      "pathComponents": [
+        "First",
+        "init()"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "Second"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedSecond"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "Second"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "Second"
+          }
+        ],
+        "title": "Second"
+      },
+      "pathComponents": [
+        "Second"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "()"
+        }
+      ],
+      "functionSignature": {},
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedSecond(im)init"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "()"
+          }
+        ],
+        "title": "init()"
+      },
+      "pathComponents": [
+        "Second",
+        "init()"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "Service"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "Service"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "Service"
+          }
+        ],
+        "title": "Service"
+      },
+      "pathComponents": [
+        "Service"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "()"
+        }
+      ],
+      "functionSignature": {},
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)init"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "()"
+          }
+        ],
+        "title": "init()"
+      },
+      "pathComponents": [
+        "Service",
+        "init()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "companion"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedService",
+          "spelling": "Service"
+        },
+        {
+          "kind": "text",
+          "spelling": "."
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedServiceCompanion",
+          "spelling": "Companion"
+        },
+        {
+          "kind": "text",
+          "spelling": " { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(cpy)companion"
+      },
+      "kind": {
+        "displayName": "Type Property",
+        "identifier": "swift.type.property"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "companion"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedService",
+            "spelling": "Service"
+          },
+          {
+            "kind": "text",
+            "spelling": "."
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedServiceCompanion",
+            "spelling": "Companion"
+          }
+        ],
+        "title": "companion"
+      },
+      "pathComponents": [
+        "Service",
+        "companion"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "boxed"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedBox",
+          "spelling": "Box"
+        },
+        {
+          "kind": "text",
+          "spelling": "<"
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)NSString",
+          "spelling": "NSString"
+        },
+        {
+          "kind": "text",
+          "spelling": ">"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedBox",
+            "spelling": "Box"
+          },
+          {
+            "kind": "text",
+            "spelling": "<"
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)NSString",
+            "spelling": "NSString"
+          },
+          {
+            "kind": "text",
+            "spelling": ">"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)boxed"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "boxed"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedBox",
+            "spelling": "Box"
+          },
+          {
+            "kind": "text",
+            "spelling": "<"
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)NSString",
+            "spelling": "NSString"
+          },
+          {
+            "kind": "text",
+            "spelling": ">"
+          }
+        ],
+        "title": "boxed()"
+      },
+      "pathComponents": [
+        "Service",
+        "boxed()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "callback"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "block"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "attribute",
+          "spelling": "@escaping "
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        },
+        {
+          "kind": "text",
+          "spelling": ") -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:s4Voida",
+          "spelling": "Void"
+        },
+        {
+          "kind": "text",
+          "spelling": ")"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "block"
+              },
+              {
+                "kind": "text",
+                "spelling": ": ("
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "c:objc(cs)SharedRecord",
+                "spelling": "Record"
+              },
+              {
+                "kind": "text",
+                "spelling": ") -> "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:s4Voida",
+                "spelling": "Void"
+              }
+            ],
+            "name": "block"
+          }
+        ],
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:s4Voida",
+            "spelling": "Void"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)callbackBlock:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "callback"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "block"
+          },
+          {
+            "kind": "text",
+            "spelling": ": ("
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          },
+          {
+            "kind": "text",
+            "spelling": ") -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:s4Voida",
+            "spelling": "Void"
+          },
+          {
+            "kind": "text",
+            "spelling": ")"
+          }
+        ],
+        "title": "callback(block:)"
+      },
+      "pathComponents": [
+        "Service",
+        "callback(block:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "choose"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "value"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": "?) -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "value"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:SS",
+                "spelling": "String"
+              },
+              {
+                "kind": "text",
+                "spelling": "?"
+              }
+            ],
+            "name": "value"
+          }
+        ],
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)chooseValue:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "choose"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "value"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          },
+          {
+            "kind": "text",
+            "spelling": "?) -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "choose(value:)"
+      },
+      "pathComponents": [
+        "Service",
+        "choose(value:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "explicit"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)explicit"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "explicit"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "explicit()"
+      },
+      "pathComponents": [
+        "Service",
+        "explicit()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "fetch"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "id"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": ", "
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "completionHandler"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "attribute",
+          "spelling": "@escaping "
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        },
+        {
+          "kind": "text",
+          "spelling": "?, (any "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:s5ErrorP",
+          "spelling": "Error"
+        },
+        {
+          "kind": "text",
+          "spelling": ")?) -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:s4Voida",
+          "spelling": "Void"
+        },
+        {
+          "kind": "text",
+          "spelling": ")"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "id"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:SS",
+                "spelling": "String"
+              }
+            ],
+            "name": "id"
+          },
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "completionHandler"
+              },
+              {
+                "kind": "text",
+                "spelling": ": ("
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "c:objc(cs)SharedRecord",
+                "spelling": "Record"
+              },
+              {
+                "kind": "text",
+                "spelling": "?, (any "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:s5ErrorP",
+                "spelling": "Error"
+              },
+              {
+                "kind": "text",
+                "spelling": ")?) -> "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:s4Voida",
+                "spelling": "Void"
+              }
+            ],
+            "name": "completionHandler"
+          }
+        ],
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:s4Voida",
+            "spelling": "Void"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)fetchId:completionHandler:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "fetch"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "id"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          },
+          {
+            "kind": "text",
+            "spelling": ", "
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "completionHandler"
+          },
+          {
+            "kind": "text",
+            "spelling": ": ("
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          },
+          {
+            "kind": "text",
+            "spelling": "?, (any "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:s5ErrorP",
+            "spelling": "Error"
+          },
+          {
+            "kind": "text",
+            "spelling": ")?) -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:s4Voida",
+            "spelling": "Void"
+          },
+          {
+            "kind": "text",
+            "spelling": ")"
+          }
+        ],
+        "title": "fetch(id:completionHandler:)"
+      },
+      "pathComponents": [
+        "Service",
+        "fetch(id:completionHandler:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "fetch"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "id"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": ") "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "async"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "throws"
+        },
+        {
+          "kind": "text",
+          "spelling": " -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "id"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:SS",
+                "spelling": "String"
+              }
+            ],
+            "name": "id"
+          }
+        ],
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)fetchId:completionHandler:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "fetch"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "id"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          },
+          {
+            "kind": "text",
+            "spelling": ") "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "async"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "throws"
+          },
+          {
+            "kind": "text",
+            "spelling": " -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          }
+        ],
+        "title": "fetch(id:)"
+      },
+      "pathComponents": [
+        "Service",
+        "fetch(id:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "items"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> ["
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": "]"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "text",
+            "spelling": "["
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          },
+          {
+            "kind": "text",
+            "spelling": "]"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)items"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "items"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> ["
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          },
+          {
+            "kind": "text",
+            "spelling": "]"
+          }
+        ],
+        "title": "items()"
+      },
+      "pathComponents": [
+        "Service",
+        "items()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "maybeRecord"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)maybeRecord"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "maybeRecord"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          }
+        ],
+        "title": "maybeRecord()"
+      },
+      "pathComponents": [
+        "Service",
+        "maybeRecord()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "migrate"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)migrate"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "migrate"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "migrate()"
+      },
+      "pathComponents": [
+        "Service",
+        "migrate()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "number"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:s5Int32V",
+          "spelling": "Int32"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:s5Int32V",
+            "spelling": "Int32"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)number"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "number"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:s5Int32V",
+            "spelling": "Int32"
+          }
+        ],
+        "title": "number()"
+      },
+      "pathComponents": [
+        "Service",
+        "number()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "read"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)read"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "read"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "read()"
+      },
+      "pathComponents": [
+        "Service",
+        "read()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "removeMe"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)removeMe"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "removeMe"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "removeMe()"
+      },
+      "pathComponents": [
+        "Service",
+        "removeMe()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "throwsMe"
+        },
+        {
+          "kind": "text",
+          "spelling": "() "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "throws"
+        },
+        {
+          "kind": "text",
+          "spelling": " -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(im)throwsMeAndReturnError:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "throwsMe"
+          },
+          {
+            "kind": "text",
+            "spelling": "() "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "throws"
+          },
+          {
+            "kind": "text",
+            "spelling": " -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "throwsMe()"
+      },
+      "pathComponents": [
+        "Service",
+        "throwsMe()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "label"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": " { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedService(py)label"
+      },
+      "kind": {
+        "displayName": "Instance Property",
+        "identifier": "swift.property"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "label"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "label"
+      },
+      "pathComponents": [
+        "Service",
+        "label"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "State"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedState"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "State"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "State"
+          }
+        ],
+        "title": "State"
+      },
+      "pathComponents": [
+        "State"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "Entry"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedFirstEntry"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "Entry"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "Entry"
+          }
+        ],
+        "title": "First.Entry"
+      },
+      "pathComponents": [
+        "First",
+        "Entry"
+      ],
+      "swiftExtension": {
+        "extendedModule": "Shared",
+        "typeKind": "swift.class"
+      }
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "label"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": ")"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "label"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:SS",
+                "spelling": "String"
+              }
+            ],
+            "name": "label"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedFirstEntry(im)initWithLabel:"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "label"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          },
+          {
+            "kind": "text",
+            "spelling": ")"
+          }
+        ],
+        "title": "init(label:)"
+      },
+      "pathComponents": [
+        "First",
+        "Entry",
+        "init(label:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "detail"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedFirstEntry(im)detail"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "detail"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "detail()"
+      },
+      "pathComponents": [
+        "First",
+        "Entry",
+        "detail()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "label"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": " { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedFirstEntry(py)label"
+      },
+      "kind": {
+        "displayName": "Instance Property",
+        "identifier": "swift.property"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "label"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "label"
+      },
+      "pathComponents": [
+        "First",
+        "Entry",
+        "label"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "Entry"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedSecondEntry"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "Entry"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "Entry"
+          }
+        ],
+        "title": "Second.Entry"
+      },
+      "pathComponents": [
+        "Second",
+        "Entry"
+      ],
+      "swiftExtension": {
+        "extendedModule": "Shared",
+        "typeKind": "swift.class"
+      }
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "label"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": ")"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "label"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "s:SS",
+                "spelling": "String"
+              }
+            ],
+            "name": "label"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedSecondEntry(im)initWithLabel:"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "label"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          },
+          {
+            "kind": "text",
+            "spelling": ")"
+          }
+        ],
+        "title": "init(label:)"
+      },
+      "pathComponents": [
+        "Second",
+        "Entry",
+        "init(label:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "detail"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedSecondEntry(im)detail"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "detail"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "detail()"
+      },
+      "pathComponents": [
+        "Second",
+        "Entry",
+        "detail()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "label"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        },
+        {
+          "kind": "text",
+          "spelling": " { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedSecondEntry(py)label"
+      },
+      "kind": {
+        "displayName": "Instance Property",
+        "identifier": "swift.property"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "label"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "label"
+      },
+      "pathComponents": [
+        "Second",
+        "Entry",
+        "label"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "Companion"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedServiceCompanion"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "Companion"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "Companion"
+          }
+        ],
+        "title": "Service.Companion"
+      },
+      "pathComponents": [
+        "Service",
+        "Companion"
+      ],
+      "swiftExtension": {
+        "extendedModule": "Shared",
+        "typeKind": "swift.class"
+      }
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "convenience"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "()"
+        }
+      ],
+      "functionSignature": {},
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedServiceCompanion(cm)companion"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "convenience"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "()"
+          }
+        ],
+        "title": "init()"
+      },
+      "pathComponents": [
+        "Service",
+        "Companion",
+        "init()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "shared"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedService",
+          "spelling": "Service"
+        },
+        {
+          "kind": "text",
+          "spelling": "."
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedServiceCompanion",
+          "spelling": "Companion"
+        },
+        {
+          "kind": "text",
+          "spelling": " { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedServiceCompanion(cpy)shared"
+      },
+      "kind": {
+        "displayName": "Type Property",
+        "identifier": "swift.type.property"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "shared"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedService",
+            "spelling": "Service"
+          },
+          {
+            "kind": "text",
+            "spelling": "."
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedServiceCompanion",
+            "spelling": "Companion"
+          }
+        ],
+        "title": "shared"
+      },
+      "pathComponents": [
+        "Service",
+        "Companion",
+        "shared"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "defaultRecord"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedServiceCompanion(im)defaultRecord"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "defaultRecord"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          }
+        ],
+        "title": "defaultRecord()"
+      },
+      "pathComponents": [
+        "Service",
+        "Companion",
+        "defaultRecord()"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "Ready"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateReady"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "Ready"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "Ready"
+          }
+        ],
+        "title": "State.Ready"
+      },
+      "pathComponents": [
+        "State",
+        "Ready"
+      ],
+      "swiftExtension": {
+        "extendedModule": "Shared",
+        "typeKind": "swift.class"
+      }
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "record"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        },
+        {
+          "kind": "text",
+          "spelling": ")"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "record"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "c:objc(cs)SharedRecord",
+                "spelling": "Record"
+              }
+            ],
+            "name": "record"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateReady(im)initWithRecord:"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "record"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          },
+          {
+            "kind": "text",
+            "spelling": ")"
+          }
+        ],
+        "title": "init(record:)"
+      },
+      "pathComponents": [
+        "State",
+        "Ready",
+        "init(record:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "doCopy"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "record"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        },
+        {
+          "kind": "text",
+          "spelling": ") -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedState",
+          "spelling": "State"
+        },
+        {
+          "kind": "text",
+          "spelling": "."
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedStateReady",
+          "spelling": "Ready"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "record"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "typeIdentifier",
+                "preciseIdentifier": "c:objc(cs)SharedRecord",
+                "spelling": "Record"
+              }
+            ],
+            "name": "record"
+          }
+        ],
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedState",
+            "spelling": "State"
+          },
+          {
+            "kind": "text",
+            "spelling": "."
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedStateReady",
+            "spelling": "Ready"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateReady(im)doCopyRecord:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "doCopy"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "externalParam",
+            "spelling": "record"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          },
+          {
+            "kind": "text",
+            "spelling": ") -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedState",
+            "spelling": "State"
+          },
+          {
+            "kind": "text",
+            "spelling": "."
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedStateReady",
+            "spelling": "Ready"
+          }
+        ],
+        "title": "doCopy(record:)"
+      },
+      "pathComponents": [
+        "State",
+        "Ready",
+        "doCopy(record:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "isEqual"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "_"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "internalParam",
+          "spelling": "other"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "Any"
+        },
+        {
+          "kind": "text",
+          "spelling": "?) -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:Sb",
+          "spelling": "Bool"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "other"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "keyword",
+                "spelling": "Any"
+              },
+              {
+                "kind": "text",
+                "spelling": "?"
+              }
+            ],
+            "name": "other"
+          }
+        ],
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Sb",
+            "spelling": "Bool"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateReady(im)isEqual:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "isEqual"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "keyword",
+            "spelling": "Any"
+          },
+          {
+            "kind": "text",
+            "spelling": "?) -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Sb",
+            "spelling": "Bool"
+          }
+        ],
+        "title": "isEqual(_:)"
+      },
+      "pathComponents": [
+        "State",
+        "Ready",
+        "isEqual(_:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "hash"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:Su",
+          "spelling": "UInt"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Su",
+            "spelling": "UInt"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateReady(im)hash"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "hash"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Su",
+            "spelling": "UInt"
+          }
+        ],
+        "title": "hash()"
+      },
+      "pathComponents": [
+        "State",
+        "Ready",
+        "hash()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "description"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateReady(im)description"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "description"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "description()"
+      },
+      "pathComponents": [
+        "State",
+        "Ready",
+        "description()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "record"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedRecord",
+          "spelling": "Record"
+        },
+        {
+          "kind": "text",
+          "spelling": " { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateReady(py)record"
+      },
+      "kind": {
+        "displayName": "Instance Property",
+        "identifier": "swift.property"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "record"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedRecord",
+            "spelling": "Record"
+          }
+        ],
+        "title": "record"
+      },
+      "pathComponents": [
+        "State",
+        "Ready",
+        "record"
+      ]
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "Waiting"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateWaiting"
+      },
+      "kind": {
+        "displayName": "Class",
+        "identifier": "swift.class"
+      },
+      "names": {
+        "navigator": [
+          {
+            "kind": "identifier",
+            "spelling": "Waiting"
+          }
+        ],
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "Waiting"
+          }
+        ],
+        "title": "State.Waiting"
+      },
+      "pathComponents": [
+        "State",
+        "Waiting"
+      ],
+      "swiftExtension": {
+        "extendedModule": "Shared",
+        "typeKind": "swift.class"
+      }
+    },
+    {
+      "accessLevel": "public",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "convenience"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "init"
+        },
+        {
+          "kind": "text",
+          "spelling": "()"
+        }
+      ],
+      "functionSignature": {},
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateWaiting(cm)waiting"
+      },
+      "kind": {
+        "displayName": "Initializer",
+        "identifier": "swift.init"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "convenience"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "init"
+          },
+          {
+            "kind": "text",
+            "spelling": "()"
+          }
+        ],
+        "title": "init()"
+      },
+      "pathComponents": [
+        "State",
+        "Waiting",
+        "init()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "class"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "var"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "shared"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedState",
+          "spelling": "State"
+        },
+        {
+          "kind": "text",
+          "spelling": "."
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SharedStateWaiting",
+          "spelling": "Waiting"
+        },
+        {
+          "kind": "text",
+          "spelling": " { "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "get"
+        },
+        {
+          "kind": "text",
+          "spelling": " }"
+        }
+      ],
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateWaiting(cpy)shared"
+      },
+      "kind": {
+        "displayName": "Type Property",
+        "identifier": "swift.type.property"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "class"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "keyword",
+            "spelling": "var"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "shared"
+          },
+          {
+            "kind": "text",
+            "spelling": ": "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedState",
+            "spelling": "State"
+          },
+          {
+            "kind": "text",
+            "spelling": "."
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "c:objc(cs)SharedStateWaiting",
+            "spelling": "Waiting"
+          }
+        ],
+        "title": "shared"
+      },
+      "pathComponents": [
+        "State",
+        "Waiting",
+        "shared"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "isEqual"
+        },
+        {
+          "kind": "text",
+          "spelling": "("
+        },
+        {
+          "kind": "externalParam",
+          "spelling": "_"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "internalParam",
+          "spelling": "other"
+        },
+        {
+          "kind": "text",
+          "spelling": ": "
+        },
+        {
+          "kind": "keyword",
+          "spelling": "Any"
+        },
+        {
+          "kind": "text",
+          "spelling": "?) -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:Sb",
+          "spelling": "Bool"
+        }
+      ],
+      "functionSignature": {
+        "parameters": [
+          {
+            "declarationFragments": [
+              {
+                "kind": "identifier",
+                "spelling": "other"
+              },
+              {
+                "kind": "text",
+                "spelling": ": "
+              },
+              {
+                "kind": "keyword",
+                "spelling": "Any"
+              },
+              {
+                "kind": "text",
+                "spelling": "?"
+              }
+            ],
+            "name": "other"
+          }
+        ],
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Sb",
+            "spelling": "Bool"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateWaiting(im)isEqual:"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "isEqual"
+          },
+          {
+            "kind": "text",
+            "spelling": "("
+          },
+          {
+            "kind": "keyword",
+            "spelling": "Any"
+          },
+          {
+            "kind": "text",
+            "spelling": "?) -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Sb",
+            "spelling": "Bool"
+          }
+        ],
+        "title": "isEqual(_:)"
+      },
+      "pathComponents": [
+        "State",
+        "Waiting",
+        "isEqual(_:)"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "hash"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:Su",
+          "spelling": "UInt"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Su",
+            "spelling": "UInt"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateWaiting(im)hash"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "hash"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:Su",
+            "spelling": "UInt"
+          }
+        ],
+        "title": "hash()"
+      },
+      "pathComponents": [
+        "State",
+        "Waiting",
+        "hash()"
+      ]
+    },
+    {
+      "accessLevel": "open",
+      "declarationFragments": [
+        {
+          "kind": "keyword",
+          "spelling": "func"
+        },
+        {
+          "kind": "text",
+          "spelling": " "
+        },
+        {
+          "kind": "identifier",
+          "spelling": "description"
+        },
+        {
+          "kind": "text",
+          "spelling": "() -> "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:SS",
+          "spelling": "String"
+        }
+      ],
+      "functionSignature": {
+        "returns": [
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ]
+      },
+      "identifier": {
+        "interfaceLanguage": "swift",
+        "precise": "c:objc(cs)SharedStateWaiting(im)description"
+      },
+      "kind": {
+        "displayName": "Instance Method",
+        "identifier": "swift.method"
+      },
+      "names": {
+        "subHeading": [
+          {
+            "kind": "keyword",
+            "spelling": "func"
+          },
+          {
+            "kind": "text",
+            "spelling": " "
+          },
+          {
+            "kind": "identifier",
+            "spelling": "description"
+          },
+          {
+            "kind": "text",
+            "spelling": "() -> "
+          },
+          {
+            "kind": "typeIdentifier",
+            "preciseIdentifier": "s:SS",
+            "spelling": "String"
+          }
+        ],
+        "title": "description()"
+      },
+      "pathComponents": [
+        "State",
+        "Waiting",
+        "description()"
+      ]
+    }
+  ]
+}

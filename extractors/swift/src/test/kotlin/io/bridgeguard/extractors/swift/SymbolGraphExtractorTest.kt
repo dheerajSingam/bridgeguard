@@ -6,6 +6,7 @@ import io.bridgeguard.core.CompatibilityEngine
 import io.bridgeguard.core.ComparisonStatus
 import io.bridgeguard.core.Severity
 import io.bridgeguard.core.DeclarationKind
+import io.bridgeguard.core.InventoryScope
 import io.bridgeguard.core.Nullability
 import io.bridgeguard.core.SnapshotJson
 import kotlinx.serialization.json.Json
@@ -132,18 +133,80 @@ fun main(args: Array<String>) {
             .replace(capturedDigester) { header.toString() }
         val digestFile = temp.resolve("digester.json").also { Files.writeString(it, remapped) }
         val corroborated = extractor.corroborateLiveInventory(kmpBaseline, digestFile, listOf(header))
-        val verifiedKinds = setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL, DeclarationKind.METHOD, DeclarationKind.INITIALIZER, DeclarationKind.PROPERTY)
-        check(corroborated.extraction.completeKinds == verifiedKinds) { "Corroborated kinds: ${corroborated.extraction.completeKinds}; ${corroborated.extraction.limitations}" }
+        val userServiceScope = InventoryScope(DeclarationKind.METHOD, "c:objc(cs)SharedUserService")
+        check(corroborated.extraction.completeKinds.isEmpty())
+        check(InventoryScope(DeclarationKind.CLASS, null) in corroborated.extraction.completeScopes)
+        check(InventoryScope(DeclarationKind.PROTOCOL, null) in corroborated.extraction.completeScopes)
+        check(userServiceScope in corroborated.extraction.completeScopes) { "Corroborated scopes: ${corroborated.extraction.completeScopes}; ${corroborated.extraction.limitations}" }
+        check(InventoryScope(DeclarationKind.INITIALIZER, "c:objc(cs)SharedBoolean") !in corroborated.extraction.completeScopes)
+        check(InventoryScope(DeclarationKind.METHOD, "c:objc(cs)UnobservedType") !in corroborated.extraction.completeScopes)
         check(corroborated.extraction.toolchain["digesterFormat"] == "8")
         val incompleteGraph = kmpBaseline.copy(declarations = kmpBaseline.declarations.filterNot { it.identity == "c:objc(cs)SharedUserService(im)visibleFeature" })
         val incomplete = extractor.corroborateLiveInventory(incompleteGraph, digestFile, listOf(header))
-        check(incomplete.extraction.completeKinds == verifiedKinds - DeclarationKind.METHOD)
+        check(userServiceScope !in incomplete.extraction.completeScopes)
+        check(InventoryScope(DeclarationKind.CLASS, null) in incomplete.extraction.completeScopes)
         val malformedDigest = temp.resolve("malformed-digester.json").also { Files.writeString(it, "{}") }
-        check(extractor.corroborateLiveInventory(kmpBaseline, malformedDigest, listOf(header)).extraction.completeKinds.isEmpty())
+        check(extractor.corroborateLiveInventory(kmpBaseline, malformedDigest, listOf(header)).extraction.completeScopes.isEmpty())
         val emptyDigest = temp.resolve("empty-digester.json").also { Files.writeString(it, """{"ABIRoot":{"json_format_version":8,"children":[]}}""") }
-        check(extractor.corroborateLiveInventory(kmpBaseline, emptyDigest, listOf(header)).extraction.completeKinds.isEmpty())
-        check(extractor.corroborateLiveInventory(kmpBaseline, digestFile, listOf(source)).extraction.completeKinds.isEmpty())
+        check(extractor.corroborateLiveInventory(kmpBaseline, emptyDigest, listOf(header)).extraction.completeScopes.isEmpty())
+        check(extractor.corroborateLiveInventory(kmpBaseline, digestFile, listOf(source)).extraction.completeScopes.isEmpty())
         println("PASS captured Kotlin/Native digester corroboration; missing method and malformed digest retain incomplete coverage")
+        val mixedCapture = evidence.resolve("mixed-inventory")
+        val mixedHeader = mixedCapture.resolve("Shared.h").toRealPath()
+        val mixedRaw = extractor.extract(mixedCapture, "Shared", ios)
+        val mixedDigest = temp.resolve("mixed-digester.json").also { path ->
+            Files.writeString(path, Files.readString(mixedCapture.resolve("digester.json"))
+                .replace("CAPTURED/Shared.framework/Headers/Shared.h", mixedHeader.toString()))
+        }
+        val mixed = extractor.corroborateLiveInventory(mixedRaw, mixedDigest, listOf(mixedHeader))
+        val serviceId = "c:objc(cs)SharedService"
+        val methodScope = InventoryScope(DeclarationKind.METHOD, serviceId)
+        check(methodScope in mixed.extraction.completeScopes)
+        check(mixed.extraction.completeKinds.isEmpty()) // Live coverage is deliberately scoped.
+        check(mixed.declarations.single { it.identity == "c:objc(cs)SharedFirstEntry" }.name == "First.Entry")
+        check(mixed.declarations.single { it.identity == "c:objc(cs)SharedSecondEntry" }.name == "Second.Entry")
+        check(mixed.declarations.single { it.identity == "c:objc(cs)SharedServiceCompanion" }.name == "Service.Companion")
+        check(mixed.declarations.single { it.identity == "c:objc(cs)SharedStateReady" }.name == "State.Ready")
+        val fetch = "$serviceId(im)fetchId:completionHandler:"
+        check(mixed.declarations.single { it.identity == fetch }.isAsync == false)
+        check(mixed.declarations.single { it.identity == "$fetch#swift-projection:async" }.isAsync == true)
+        check(mixed.declarations.single { it.identity == "$fetch#swift-projection:async" }.isThrowing == true)
+        check(mixed.declarations.single { it.identity == "$serviceId(im)throwsMeAndReturnError:" }.isThrowing == true)
+        val hidden = mixed.declarations.filter { it.name == "_hiddenLooking" }
+        check(hidden.size == 2 && hidden.map { it.identity }.distinct().size == 2)
+        check(hidden.map { it.parameters?.map { parameter -> parameter.label } }.toSet() == setOf(listOf("id"), listOf("id", "completionHandler")))
+        check(mixed.declarations.single { it.name == "_internalSpelling" }.identity == "$serviceId(im)_internalSpelling")
+        // An unrelated omission from one owner does not invalidate a different owner's matching inventory.
+        val incompleteMixed = extractor.corroborateLiveInventory(mixedRaw.copy(declarations = mixedRaw.declarations.filterNot {
+            it.identity == "c:objc(cs)SharedFirstEntry(im)detail"
+        }), mixedDigest, listOf(mixedHeader))
+        check(InventoryScope(DeclarationKind.METHOD, "c:objc(cs)SharedFirstEntry") !in incompleteMixed.extraction.completeScopes)
+        check(InventoryScope(DeclarationKind.METHOD, "c:objc(cs)SharedSecondEntry") in incompleteMixed.extraction.completeScopes)
+        check(methodScope in incompleteMixed.extraction.completeScopes)
+        // Missing visible projections cannot be recovered by the underscore-specific supplemental path.
+        val missingProjection = extractor.corroborateLiveInventory(mixedRaw.copy(declarations = mixedRaw.declarations.filterNot {
+            it.identity == "$fetch#swift-projection:async"
+        }), mixedDigest, listOf(mixedHeader))
+        check(methodScope !in missingProjection.extraction.completeScopes)
+        val digestWithoutUnderscore = temp.resolve("removed-underscore.json").also { path ->
+            val inventoryRoot = Json.parseToJsonElement(Files.readString(mixedDigest)).jsonObject
+            val abiRoot = inventoryRoot.getValue("ABIRoot").jsonObject
+            val inventoryChildren = abiRoot.getValue("children").jsonArray.map { item ->
+                val type = item.jsonObject
+                if (type["usr"]?.jsonPrimitive?.content == serviceId) {
+                    type.replacing("children", JsonArray(type.getValue("children").jsonArray.filterNot { child ->
+                        child.jsonObject["usr"]?.jsonPrimitive?.content == "$serviceId(im)_internalSpelling"
+                    }))
+                } else type
+            }
+            Files.writeString(path, inventoryRoot.replacing("ABIRoot", abiRoot.replacing("children", JsonArray(inventoryChildren))).toString())
+        }
+        val removedUnderscore = extractor.corroborateLiveInventory(mixedRaw, digestWithoutUnderscore, listOf(mixedHeader))
+        check(CompatibilityEngine.compare(mixed, removedUnderscore).findings.any {
+            it.identity == "$serviceId(im)_internalSpelling" && it.severity == Severity.BREAKING
+        })
+        check(SnapshotJson.decode(SnapshotJson.encode(mixed)) == mixed)
+        println("PASS captured mixed K/N inventory: qualified nested identities, scoped coverage, suspend projections, public underscore observations and callable effects")
         fun write(name: String, graph: JsonObject) = temp.resolve(name).also { Files.writeString(it, graph.toString()) }
         val reordered = original.replacing("symbols", JsonArray(original.getValue("symbols").jsonArray.reversed()))
             .replacing("relationships", JsonArray(original.getValue("relationships").jsonArray.reversed()))

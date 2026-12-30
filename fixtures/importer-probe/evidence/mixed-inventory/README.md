@@ -1,0 +1,3 @@
+# Captured mixed Kotlin/Native importer inventory
+
+This reduced capture comes from `benchmarks/hardening/mixed/Baseline.kt` (Kotlin/Native 2.3.21, Xcode 26.3, Apple Swift 6.2.4, iOS Simulator SDK 26.2, arm64 simulator, iOS 15.0 deployment target). Both compiler extraction commands completed with exit code 0. The symbol graph retains selected Service, First, Second and State declarations and their relationships. The Digester dump retains the corresponding declaration inventory fields and replaces machine-specific header prefixes. The generated public header is unchanged. This is a regression fixture for inventory matching, not a complete module snapshot or independent external evaluation.

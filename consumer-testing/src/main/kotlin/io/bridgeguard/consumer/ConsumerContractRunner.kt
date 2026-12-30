@@ -214,7 +214,7 @@ class ConsumerContractRunner {
         "has no member", "incorrect argument label", "missing argument for parameter", "extra argument",
         "extra trailing closure passed in call", "call can throw, but it is not marked with 'try'",
         "cannot convert value of type", "cannot assign value of type", "get-only property", "is inaccessible due to",
-        "ambiguous use of", "does not conform to protocol", "cannot find type", "cannot find '", "is unavailable",
+        "ambiguous use of", "does not conform to protocol", "does not conform to specified type", "cannot find type", "cannot find '", "is unavailable",
         "value of optional type", "cannot use optional chaining", "requires that", "has been renamed to",
         "is not compatible with expected argument type"
     ).any { diagnostic.contains(it) }

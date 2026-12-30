@@ -75,6 +75,24 @@ fun main(args: Array<String>) {
             oldHeader.writeText(oldText)
             renameHeader.writeText(newText)
         }
+        val conformanceFixture = work.resolve("conformance fixture")
+        Files.createDirectories(conformanceFixture)
+        conformanceFixture.resolve("Conformance.swift").writeText(
+            "import BridgeSample\nfunc use(_ service: UserService) { let _: any Marked = service }\n")
+        try {
+            val protocol = "@protocol Marked\n@end\n"
+            oldHeader.writeText(oldText.replace("NS_ASSUME_NONNULL_BEGIN", "NS_ASSUME_NONNULL_BEGIN\n" + protocol)
+                .replace("@interface BGUserService : NSObject", "@interface BGUserService : NSObject <Marked>"))
+            renameHeader.writeText(newText.replace("NS_ASSUME_NONNULL_BEGIN", "NS_ASSUME_NONNULL_BEGIN\n" + protocol))
+            val conformance = runner.check(config.copy(fixtures = conformanceFixture))
+            check(conformance.status == ContractStatus.CONFIRMED_INCOMPATIBILITY &&
+                conformance.baselineCompile?.exitCode == 0 && conformance.candidateCompile?.exitCode == 1 &&
+                conformance.candidateCompile.stderr.contains("does not conform to specified type")) { conformance.toString() }
+            println("PASS attributable Swift protocol conversion diagnostic")
+        } finally {
+            oldHeader.writeText(oldText)
+            renameHeader.writeText(newText)
+        }
         val missingImport = work.resolve("bad fixtures")
         Files.createDirectories(missingImport)
         missingImport.resolve("Bad.swift").writeText("import DefinitelyMissingBridgeGuardModule\n")
@@ -111,7 +129,10 @@ fun main(args: Array<String>) {
             Files.createDirectories(dir.resolve("Modules"))
             Files.copy(generated.resolve("Shared.h"), dir.resolve("Headers/Shared.h"))
             Files.copy(generated.resolve("module.modulemap"), dir.resolve("Modules/module.modulemap"))
-            Files.copy(generated.resolve("Info.plist"), dir.resolve("Info.plist"))
+            // Do not advertise a binary that is absent from this header-only source fixture.
+            val metadata = Files.readString(generated.resolve("Info.plist"))
+                .replace("    <key>CFBundleExecutable</key>\n    <string>Shared</string>\n", "")
+            dir.resolve("Info.plist").writeText(metadata)
             return resolver.resolve(dir, target)
         }
         val kmpResult = runner.check(ContractConfiguration(capturedFramework("baseline"), capturedFramework("exported-name"),
