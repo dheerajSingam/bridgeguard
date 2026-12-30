@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "scope": "Authored Objective-C framework import experiment; no Kotlin producer or Kotlin ABI validator.",
+  "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+  "target": "arm64-apple-ios15.0-simulator",
+  "commands": {
+    "baseline-framework": {
+      "exitCode": 0,
+      "seconds": 0.749,
+      "diagnostics": []
+    },
+    "baseline-nil": {
+      "exitCode": 0,
+      "seconds": 2.028,
+      "diagnostics": []
+    },
+    "baseline-typed": {
+      "exitCode": 0,
+      "seconds": 0.164,
+      "diagnostics": []
+    },
+    "baseline-digester": {
+      "exitCode": 0,
+      "seconds": 0.153,
+      "diagnostics": []
+    },
+    "candidate-framework": {
+      "exitCode": 0,
+      "seconds": 0.379,
+      "diagnostics": []
+    },
+    "candidate-nil": {
+      "exitCode": 1,
+      "seconds": 2.023,
+      "diagnostics": [
+        "<OUTPUT>/fixtures/nil/Consumer.swift:2:52: error: ambiguous use of 'choose(value:)'",
+        "1 | import OverloadKit",
+        "2 | func consume(_ value: BGService) -> String { value.choose(value: nil) }",
+        "  |                                                    `- error: ambiguous use of 'choose(value:)'",
+        "3 | ",
+        "",
+        "OverloadKit.BGService.choose:2:11: note: found this candidate in module 'OverloadKit'",
+        "1 | class BGService {",
+        "2 | open func choose(value: String?) -> String}",
+        "  |           `- note: found this candidate in module 'OverloadKit'",
+        "3 | ",
+        "",
+        "OverloadKit.BGService.choose:2:11: note: found this candidate in module 'OverloadKit'",
+        "1 | class BGService {",
+        "2 | open func choose(value: NSNumber?) -> String}",
+        "  |           `- note: found this candidate in module 'OverloadKit'",
+        "3 | "
+      ]
+    },
+    "candidate-typed": {
+      "exitCode": 0,
+      "seconds": 0.166,
+      "diagnostics": []
+    },
+    "candidate-digester": {
+      "exitCode": 0,
+      "seconds": 0.14,
+      "diagnostics": []
+    },
+    "digester-diagnose": {
+      "exitCode": 0,
+      "seconds": 0.052,
+      "diagnostics": []
+    },
+    "bridgeguard-nil": {
+      "exitCode": 1,
+      "seconds": 130.1,
+      "diagnostics": []
+    },
+    "bridgeguard-typed": {
+      "exitCode": 3,
+      "seconds": 112.862,
+      "diagnostics": []
+    }
+  },
+  "bridgeguard-nil": {
+    "structuralStatus": "POTENTIAL_BREAKING",
+    "overallStatus": "BREAKING",
+    "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+    "findings": [
+      {
+        "ruleId": "BG010",
+        "severity": "POTENTIAL_BREAKING"
+      }
+    ]
+  },
+  "bridgeguard-typed": {
+    "structuralStatus": "POTENTIAL_BREAKING",
+    "overallStatus": "POTENTIAL_BREAKING",
+    "contractStatus": "PASSED",
+    "findings": [
+      {
+        "ruleId": "BG010",
+        "severity": "POTENTIAL_BREAKING"
+      }
+    ]
+  },
+  "digesterDiagnostics": [
+    "",
+    "/* Generic Signature Changes */",
+    "",
+    "/* RawRepresentable Changes */",
+    "",
+    "/* Removed Decls */",
+    "",
+    "/* Moved Decls */",
+    "",
+    "/* Renamed Decls */",
+    "",
+    "/* Type Changes */",
+    "",
+    "/* Decl Attribute changes */",
+    "",
+    "/* Fixed-layout Type Changes */",
+    "",
+    "/* Protocol Conformance Change */",
+    "",
+    "/* Protocol Requirement Change */",
+    "",
+    "/* Class Inheritance Change */",
+    "",
+    "/* Others */"
+  ]
+}

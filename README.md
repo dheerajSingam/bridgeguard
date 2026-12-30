@@ -6,7 +6,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Gradle 8.14.3](https://img.shields.io/badge/Gradle-8.14.3-02303A?logo=gradle)](gradle/wrapper/gradle-wrapper.properties)
 
-BridgeGuard helps Kotlin Multiplatform library authors detect breaking changes in their Swift-facing APIs before release. With Swift consumer tests, it can verify incompatibilities and report the actual compiler errors. It integrates with Gradle and CI using approved API baselines.
+BridgeGuard helps Kotlin Multiplatform library authors identify Swift consumer code that API changes could break before release, with compiler-backed evidence when Swift fixtures are configured. It integrates with Gradle and CI using explicitly approved API baselines.
 
 If you distribute KMP Apple frameworks, BridgeGuard complements Kotlin ABI validation by examining what Swift callers actually import. It is intended for library maintainers who want to identify public API regressions before publishing a framework.
 
@@ -33,6 +33,8 @@ BridgeGuard returned exit 1 with BG002 and confirmed the compiler failure. Swift
 
 ## Quick start
 
+The current published version is **0.2.0**. The source checkout also contains the [0.2.1 release candidate](docs/releases/v0.2.1.md), which is undergoing qualification.
+
 
 ### Try a real regression in under five minutes
 
@@ -50,10 +52,10 @@ unzip -q bridgeguard-sample.zip
 export PATH="$PWD/bridgeguard-0.2.0/bin:$PATH"
 bridgeguard --version
 bridgeguard compare --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json
-status=0
+rc=0
 bridgeguard compare --baseline bridgeguard-sample/baseline.json \
-  --candidate bridgeguard-sample/candidate.json --report comparison.txt || status=$?
-test "$status" -eq 1
+  --candidate bridgeguard-sample/candidate.json --report comparison.txt || rc=$?
+test "$rc" -eq 1
 ```
 
 The first comparison passes (exit 0). The second reports `BG002 [BREAKING]`, an exported method rename from `getUser` to `lookupUser`, and returns exit 1. See `comparison.txt` for details. The sample uses compiler-derived snapshots from an actual Kotlin/Native build and runs without Xcode or Gradle.
@@ -103,7 +105,7 @@ Configure `consumerFixtures` and retain the approved `baselineFramework` to run 
 - Saved snapshot comparison: macOS and Linux, JDK 17 or newer.
 - Live framework/XCFramework extraction and Swift consumer type-checking: Apple silicon macOS, ARM64 iOS simulator. Release tests used Kotlin 2.3.21, Gradle 8.14.3 and Xcode 26.0.1/26.3.
 - Results can be breaking, potentially breaking, compatible or inconclusive. Compiler-backed confirmation applies to the supplied unchanged Swift usage. Unchanged observed coverage can pass with warnings; strict coverage requires complete evidence.
-- Direct Swift export, other Apple targets, binary and runtime compatibility, and comprehensive downstream Swift compatibility remain outside the verified scope.
+- SKIE-generated Swift modules and direct Swift export are unverified. Other Apple targets, binary and runtime compatibility, and comprehensive downstream Swift compatibility are outside the verified scope.
 
 [Supported configurations and toolchains](docs/supported-platforms.md) · [Compatibility rules](docs/compatibility-rules.md)
 

@@ -1,6 +1,6 @@
 # Gradle plugin
 
-Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. This guide covers the published `0.2.0` release and identifies relevant changes from 0.1.0.
+Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. Installation examples use the published `0.2.0` release. The 0.2.1 source candidate changes verification policy and log output as described below.
 
 ## Install the published release
 
@@ -115,6 +115,12 @@ The framework and module paths become `-F` and `-I`. Include directories reach t
 
 `failOnInconclusive=true` is the default. In 0.2.0, confirmed breaks always fail verification even if the deprecated `failOnBreakingChanges=false` is set. `failOnInconclusive=false` allows exit-3 outcomes (potential and inconclusive) and logs the policy decision. Execution failures and confirmed breaks still fail. In 0.1.0 the legacy breaking switch is honored, so retain its default `true` for verification. Ordinary additions in 0.1.0 can be inconclusive because inventory coverage is provisional. `strictCoverage=true` disables the observed-policy allowances for unchanged snapshots and, in 0.2.0, corroborated compatible additions. A passed observed check can still have structural `INCONCLUSIVE` and coverage warnings. Report fields `acceptedUnchangedObservations` and `acceptedConfirmedAdditions` in 0.2.0 identify these allowances.
 
+### 0.2.1 candidate policy
+
+Confirmed breaks and execution errors always fail verification. Exit 3 means REVIEW. The `failOnInconclusive=false` setting only permits review outcomes with positive evidence of unchanged observations or corroborated ordinary additions, with no unresolved findings and passing configured contracts. Suspected removals, overload risks, changed signatures, incomplete contract verification and other unresolved compatibility risks still fail both policy settings. With `strictCoverage=true` and `failOnInconclusive=true`, missing coverage remains REVIEW even when observations match. `failOnInconclusive=false` allows only the harmless-coverage cases. Use `bridgeGuardReport` for non-gating inspection; it preserves the underlying policy outcome in its report.
+
+The normal Gradle check prints a bounded human-readable summary, including PASS, FAIL or REVIEW, declaration findings, coverage, Swift errors and the report location. Full JSON is written to the existing `build/reports/bridgeguard/` paths. Passing unrelated fixtures cannot override structural findings. A live binary-backed snapshot without corroborated direct inventory requires review even if normalized observations match. Stored legacy live snapshots without corroborated coverage also require migration. Snapshots with v0.2.0 provenance can require a reviewed migration using the historical framework.
+
 A failed dump stops the Gradle invocation before the comparison task produces a new report. Inspect the extraction error. The standalone CLI full check can collect compiler contract evidence even when live extraction fails.
 
 If the baseline and candidate toolchain provenance differ, review the mismatch in the report. Re-extract the approved release artifact in the intended comparison environment to a separate file. Retain the original baseline and review the new observations before explicitly approving a migrated reference. See [troubleshooting](troubleshooting.md#toolchain-or-extraction-provenance-mismatch).
@@ -130,7 +136,7 @@ export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repos
 ./gradlew -p examples/kmp bridgeGuardUpdateBaseline
 ```
 
-The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.0`).
+The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.1`).
 
 ```kotlin
 // settings.gradle.kts for the staged development build
@@ -149,7 +155,7 @@ pluginManagement {
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.0"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.1"
 }
 ```
 

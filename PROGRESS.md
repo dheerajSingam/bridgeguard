@@ -1,3 +1,12 @@
+# Current progress — v0.2.1 release candidate
+
+- Phases 1–2: reproduced v0.2.0 declaration inventory, provenance and relaxed-policy defects. Implemented per-owner corroboration, explicit unresolved-risk policy, compiler-backed diagnostic improvements, binary verification of universal simulator XCFrameworks and bounded reports.
+- Phase 3: built 31 mixed Kotlin/Native mutations and independently type-checked Swift fixtures. The added exception-type usage validates a source regression when `@Throws` removal also removes an exported exception class. See [native qualification](docs/hardening/v0.2.1-validation.md) for measured replay outcomes. External Gradle builds attempted in the restricted environment failed at Gradle socket initialization; hosted execution required.
+- Phase 4: corrected bash/zsh quick start, documented limitations and added a security reporting policy. Current public installation instructions continue to refer to v0.2.0 until publication of v0.2.1.
+- Phases 5–6: qualification in progress. Conventional Gradle/hosted CI, fresh public installation and publication require network-enabled execution and approval. See [release readiness](docs/hardening/v0.2.1-readiness.md).
+
+The remainder of this file preserves historical progress through v0.2.0.
+
 # Phase 0 progress
 
 - Verified actual five independent Kotlin/Native mutation scenarios with unchanged Swift source.

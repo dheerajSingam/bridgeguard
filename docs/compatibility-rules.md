@@ -36,3 +36,7 @@ Structural and contract verdicts remain visible in the report. A confirmed break
 A changed or missing relevant compiler, SDK, Xcode, deployment target, extraction mechanism or parser provenance can make identity and signature comparison unreliable. Re-extract the exact historical artifact with the intended candidate toolchain where possible, inspect the differences and explicitly approve a migrated baseline. Preserve the prior baseline for review. A missing historical artifact limits what can be confirmed about regression origin.
 
 See the [CLI reference](cli-reference.md), [extractor design](extractor-design.md) and [supported platforms](supported-platforms.md) for configuration and scope.
+
+## 0.2.1 candidate refinements
+
+Coverage may be established for an exact `(declaration kind, owner identity)` instead of an entire kind. A removed owner whose disappearance is corroborated can also establish the absence of its previously observed members. Missing inventory remains UNKNOWN, and unrelated passing Swift fixtures do not change its decision. Callable throwing and asynchronous effects, supported availability changes, and observed inheritance/conformance changes receive explicit findings when the extractor has evidence. Type changes and relationship changes with unresolved Swift semantics remain potential or unknown pending compiler evidence. Version-only provenance mismatches retain declaration comparisons and warning-guided migration.

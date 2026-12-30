@@ -1,6 +1,6 @@
 # CLI reference
 
-The published CLI is version `0.2.0`. Features added since 0.1.0 are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
+The published CLI is version `0.2.0`. This checkout prepares `0.2.1`. Features added since 0.1.0 are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
 
 ## Build and run from source
 
@@ -63,3 +63,10 @@ The default `--coverage observed` accepts identical nonempty normalized observat
 Add `--current-version 1.4.0 --proposed-version 1.5.0` to get an informational recommendation. A confirmed break suggests `2.0.0` and a compatible addition within complete evidence suggests a minor increment. `--zero-major-policy minor|major` controls version guidance for 0.x releases. Potential and inconclusive results abstain from a forced version recommendation. The comparison verdict and execution policy determine exit codes independently of this guidance.
 
 The CLI writes snapshots only to the requested output. Review any baseline replacement explicitly. See [compatibility rules](compatibility-rules.md), [supported platforms](supported-platforms.md) and [troubleshooting](troubleshooting.md).
+
+## 0.2.1 candidate behavior
+
+- `snapshot --help`, `compare --help`, `check --help` and `doctor --help` provide command-specific guidance. Console output is bounded. Supply `--format json --report FILE` for detailed machine-readable output. JSON stdout remains available for integrations. The Gradle plugin saves full JSON and prints the console summary.
+- JSON `policyVerdict` is `PASS`, `FAIL` or `REVIEW`. `coverageOnly` indicates an inconclusive result with sufficient matching observations or confirmed ordinary additions and satisfied contracts. Only those results can be accepted under observed coverage. Binary-backed graph-only equality and legacy live snapshots without corroborated coverage remain REVIEW, because exports can be omitted from both observations. Structural statuses remain visible, and exit 3 always requires review on the CLI.
+- Matching declaration identities continue to be compared across toolchain versions. Identical nonempty observations can be accepted despite version-only provenance differences when both inventories corroborate all observed declarations. Preserve the warnings and explicitly review baseline migration. Differences in parser, deployment target or extraction method remain important uncertainty.
+- The candidate handles verified direct owner scopes and distinct Swift projections, including partial Digester-only underscore-prefixed observations. Universal simulator XCFramework inputs require actual binary architecture and platform evidence. Unsupported extra Swift module layouts produce an actionable configuration error.

@@ -70,6 +70,15 @@ jobs:
           grep -F 'Decision: PASS' quick-start.log
           test -f bridgeguard-0.2.0/LICENSE
           test -f bridgeguard-0.2.0/THIRD_PARTY_NOTICES.md
+      - name: Verify published README commands in zsh
+        shell: bash
+        run: |
+          command -v zsh || (sudo apt-get update && sudo apt-get install -y zsh)
+          mkdir -p "$RUNNER_TEMP/zsh-consumer" "$RUNNER_TEMP/zsh-home"
+          cd "$RUNNER_TEMP/zsh-consumer"
+          HOME="$RUNNER_TEMP/zsh-home" zsh -f -eux -o pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
+          grep -F 'BG002 [BREAKING]' comparison.txt
+          grep -F 'Decision: PASS' quick-start.log
       - name: Upload clean-install evidence
         if: always()
         uses: actions/upload-artifact@v6
@@ -79,4 +88,6 @@ jobs:
             ${{ runner.temp }}/quick-start.sh
             ${{ runner.temp }}/consumer/quick-start.log
             ${{ runner.temp }}/consumer/comparison.txt
+            ${{ runner.temp }}/zsh-consumer/quick-start.log
+            ${{ runner.temp }}/zsh-consumer/comparison.txt
           if-no-files-found: warn

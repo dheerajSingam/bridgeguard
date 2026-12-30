@@ -1,5 +1,7 @@
 # Release qualification checklist
 
+**Current candidate: [v0.2.1 qualification and readiness](hardening/v0.2.1-readiness.md).** The checklist below records the completed v0.2.0 release and remains historical evidence.
+
 The public `0.1.0` release was published on 27 December 2026 from commit `4039331`. The Plugin Portal lists 0.1.0, its public marker POM returned HTTP 200, and the isolated public installation passed. The hardened candidate is `0.2.0` at commit `e9dbfe28ea1c9269d3a55025f2bc7a92fad4f1b0`. **Current assessment: GO for public testing on documented supported configurations.** GitHub v0.2.0 and the Gradle Plugin Portal version are publicly available. The clean public CLI and isolated KMP plugin installation both succeeded after maintainer-approved publication. [v0.2.0 release](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.0) · [Plugin Portal 0.2.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.0).
 
 ## Current hardened version

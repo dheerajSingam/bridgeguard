@@ -11,6 +11,12 @@ BridgeGuard's measurements come from distinct experimental cohorts. The authored
 | Report-derived reproduction fixtures | Three old Swift source failures and one generated-module import failure | [Measurements](real-world/evidence/release-hardening.json) |
 | Published external KMP dependency pairs | Six measured version pairs across five libraries; one confirmed Swift compiler regression and five passing selected usages | [Historical CI observations](external-projects/ci-results.json) |
 
+## v0.2.1 candidate measurements
+
+The [v0.2.1 model replay](results/model-benchmark-0.2.1.json) returned exit 0 with 42/42 authored or captured expected classifications: **18 breaking, 9 compatible, 8 potential, 7 inconclusive**. The known superclass-change model expectation was updated to potential based on documented Swift subtype impact and the real compiler regression. The finite authored model results are rule checks. They do not estimate independent downstream classification accuracy.
+
+The [mixed native evaluation](../docs/hardening/v0.2.1-validation.md) separates actual compiler-confirmed regressions from passing usage sites, structural verdicts and review outcomes. It includes 31 source mutations in a realistic Kotlin/Native module, including cases initially missed in v0.2.0. External v0.2.1 measurements remain pending where Gradle startup was blocked. Historical cohorts below retain their recorded measurements.
+
 ## Authored model and captured-importer benchmark
 
 The cases specify baseline/candidate observations, an expected classification and rationale before invoking the engine. They are authored by the project and are not an independently labeled population. The two captured-compiler cases use real Objective-C and Kotlin/Native importer outputs from source regressions with genuine failing Swift type-checks.
@@ -21,15 +27,15 @@ Run with Gradle's embedded Kotlin compiler and JDK 17+:
 ./benchmarks/run.sh
 ```
 
-The latest [model replay](hardening/model-results.json) on macOS ARM64/JBR 21.0.5 matched all 42 expected labels, with 18 breaking, nine compatible, seven potential and eight inconclusive results. In the finite breaking/compatible subset there were 18 true positives, nine true negatives, zero false positives, zero false negatives and zero abstentions. Precision and recall within that subset were 1.0. These measurements characterize the stated fixtures. The eight inconclusive results are included in the 42-case exact-label count. Total measured comparison-engine time was about 15.08 ms and excludes compiler extraction and build time.
+The 0.2.0 [model replay](hardening/model-results.json) on macOS ARM64/JBR 21.0.5 matched all 42 expected labels, with 18 breaking, nine compatible, seven potential and eight inconclusive results. In the finite breaking/compatible subset there were 18 true positives, nine true negatives, zero false positives, zero false negatives and zero abstentions. Precision and recall within that subset were 1.0. These measurements characterize the stated fixtures. The eight inconclusive results are included in the 42-case exact-label count. Total measured comparison-engine time was about 15.08 ms and excludes compiler extraction and build time.
 
 The [0.1.0-era model results](results/model-benchmark.json) retain their original 17 breaking, nine compatible, eight potential and eight inconclusive labels, all 42 matched, and approximately 17.75 ms measured engine time. One directional nullability rule changed the expected classification in the current suite.
 
-## Current real Kotlin/Native framework matrix
+## Historical 0.2.0 real Kotlin/Native framework matrix
 
 The [authored hardening fixture](hardening/README.md) builds 25 actual candidate frameworks with Kotlin/Native 2.3.21 targeting the ARM64 iOS simulator. Several cases include alternative passing and failing unchanged Swift usage patterns. The [complete compatibility matrix](../docs/hardening/compatibility-matrix.md) records the measured structural and compiler outcomes.
 
-The [current 0.2.0-dev CLI replay](hardening/current-bridgeguard-results.json) checked all 25 pairs from commit `b8178c2`. For each pair it used one directly measured unchanged Swift pattern, preferring an observed failure where present. The 19 observed failures all yielded confirmed consumer incompatibility and exit 1. Six patterns compiled against both frameworks; four passed with accepted structural observations (exit 0) and two had potential findings (exit 3). The structural engine identified 12 breaking, nine potential and four inconclusive results. The scoped consumer results agreed with direct Swift type-checks for all 25 selected patterns.
+The [0.2.0-dev CLI replay](hardening/current-bridgeguard-results.json) checked all 25 pairs from commit `b8178c2`. For each pair it used one directly measured unchanged Swift pattern, preferring an observed failure where present. The 19 observed failures all yielded confirmed consumer incompatibility and exit 1. Six patterns compiled against both frameworks; four passed with accepted structural observations (exit 0) and two had potential findings (exit 3). The structural engine identified 12 breaking, nine potential and four inconclusive results. The scoped consumer results agreed with direct Swift type-checks for all 25 selected patterns.
 
 On Xcode 26.3, Swift 6.2.4, iOS Simulator SDK 26.2 and JBR 21.0.5, individual live checks took 48.292–64.127 seconds and the four-worker replay took 393.4 seconds. These measurements include live structural extraction and contract compilation. Digester-only timings in the raw framework experiment used warmed per-artifact caches, so they are a different workload. The [coverage and provenance experiments](hardening/provenance-results.json) also demonstrate inconclusive results for graph-only removals and deployment/compiler metadata mismatches. The older Swift compiler's actual SDK extraction failed; same-SDK compiler-version migration remains unverified.
 
