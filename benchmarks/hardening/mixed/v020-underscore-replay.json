@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "bridgeguard": "BridgeGuard 0.2.0",
+  "summary": {
+    "structuralCounts": {
+      "INCONCLUSIVE": 2
+    },
+    "caseCount": 2,
+    "violations": 4
+  },
+  "cases": [
+    {
+      "id": "underscore-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "BREAKING",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "BREAKING",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed"
+      ]
+    },
+    {
+      "id": "underscore-suspend-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "BREAKING",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "BREAKING",
+          "policyVerdict": null,
+          "coverageOnly": null,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed"
+      ]
+    }
+  ],
+  "controlled": []
+}

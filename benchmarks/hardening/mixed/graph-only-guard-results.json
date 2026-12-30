@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "packageSha256": "1d59503f0a6add688e1b7d4b5b0f549aca16402d91c9e75267cfa3e3e1d6d96d",
+  "command": "bridgeguard snapshot --framework ARTIFACT --output SNAPSHOT --compiler-arg -Xcc --compiler-arg -DBRIDGEGUARD_TEST=1",
+  "baselineSnapshotExit": 0,
+  "candidateSnapshotExit": 0,
+  "declarationsIdentical": true,
+  "baselineExtraction": {
+    "method": "swift-symbolgraph-extract",
+    "identityScheme": "swift-symbol-graph-precise",
+    "completeKinds": [],
+    "toolchain": {
+      "artifactObservation": "binary-backed",
+      "deploymentTarget": "15.0.0",
+      "sdkVersion": "26.2",
+      "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+      "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+      "symbolGraphFormat": "0.6.0",
+      "symbolGraphParserVersion": "3",
+      "targetEvidence": "FRAMEWORK_PLATFORM_METADATA",
+      "xcodeVersion": "Xcode 26.3\nBuild version 17C529"
+    },
+    "limitations": [
+      "Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+      "Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+      "Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+      "Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+      "Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated.",
+      "Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved."
+    ]
+  },
+  "candidateExtraction": {
+    "method": "swift-symbolgraph-extract",
+    "identityScheme": "swift-symbol-graph-precise",
+    "completeKinds": [],
+    "toolchain": {
+      "artifactObservation": "binary-backed",
+      "deploymentTarget": "15.0.0",
+      "sdkVersion": "26.2",
+      "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+      "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+      "symbolGraphFormat": "0.6.0",
+      "symbolGraphParserVersion": "3",
+      "targetEvidence": "FRAMEWORK_PLATFORM_METADATA",
+      "xcodeVersion": "Xcode 26.3\nBuild version 17C529"
+    },
+    "limitations": [
+      "Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+      "Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+      "Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+      "Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+      "Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated.",
+      "Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved."
+    ]
+  },
+  "checks": [
+    {
+      "coverage": "observed",
+      "exitCode": 3,
+      "overallStatus": "INCONCLUSIVE",
+      "structuralStatus": "INCONCLUSIVE",
+      "coverageOnly": false,
+      "policyVerdict": "REVIEW",
+      "contracts": "PASSED",
+      "coverageWarnings": [
+        "A binary-backed snapshot lacks corroborated declaration inventory. Identical graph-only observations can omit exported declarations; review is required. Re-extract with Digester-compatible compiler inputs when possible.",
+        "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+        "Baseline: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+        "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+        "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+        "Baseline: Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated.",
+        "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+        "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+        "Candidate: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+        "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+        "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+        "Candidate: Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated.",
+        "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+        "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+        "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+      ]
+    },
+    {
+      "coverage": "strict",
+      "exitCode": 3,
+      "overallStatus": "INCONCLUSIVE",
+      "structuralStatus": "INCONCLUSIVE",
+      "coverageOnly": false,
+      "policyVerdict": "REVIEW",
+      "contracts": "PASSED",
+      "coverageWarnings": [
+        "A binary-backed snapshot lacks corroborated declaration inventory. Identical graph-only observations can omit exported declarations; review is required. Re-extract with Digester-compatible compiler inputs when possible.",
+        "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+        "Baseline: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+        "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+        "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+        "Baseline: Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated.",
+        "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+        "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+        "Candidate: Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive.",
+        "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+        "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+        "Candidate: Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated.",
+        "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+        "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+        "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+      ]
+    }
+  ]
+}

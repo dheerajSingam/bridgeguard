@@ -1,0 +1,2056 @@
+{
+  "schemaVersion": 1,
+  "scope": "Authored Kotlin/Native framework experiment using unchanged Swift consumer source",
+  "target": "arm64-apple-ios15.0-simulator",
+  "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.5+8-b631.30)",
+  "xcode": "Xcode 26.3\nBuild version 17C529",
+  "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+  "sdk": "26.2",
+  "baseline": {
+    "klib": {
+      "exitCode": 0,
+      "elapsedSeconds": 2.448
+    },
+    "klibAbi": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.178
+    },
+    "framework": {
+      "exitCode": 0,
+      "elapsedSeconds": 10.674
+    },
+    "headerSha256": "bba9e0732ad4943b7d4ccbb8177f27a4681ea4ff641a36c3312287007cb5dd07",
+    "import": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.89
+    },
+    "digester": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.1
+    },
+    "symbolgraph": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.096
+    }
+  },
+  "scenarios": [
+    {
+      "id": "class-added",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.489
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.192
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.658
+        },
+        "headerSha256": "4b69ad99fddb5f943e6befcd7df2be4c37c43989707614159bdc8f6440d1e899",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.002
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.112
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.107
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.183,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.137,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.041
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "class-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.559
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.19
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.326
+        },
+        "headerSha256": "b7d3eddad43d58d1fc3ed0f3d7b829db9f29a3876f3fb7654d12ee5d3437996b",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.002
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.135
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.121
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.159,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.137,
+            "diagnostics": [
+              "<MATRIX>/class-removed/fixtures/usage.swift:4:21: error: cannot find type 'Obsolete' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ value: Obsolete) {}",
+              "  |                     `- error: cannot find type 'Obsolete' in scope",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class Obsolete has been removed"
+      ]
+    },
+    {
+      "id": "collection-type",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.452
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.22
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.62
+        },
+        "headerSha256": "8b5aafc040b26039003fd6a8722b854dbf9eeaa8b209d4e138391943ff8504a8",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.184
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.129
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.108
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.159,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.141,
+            "diagnostics": [
+              "<MATRIX>/collection-type/fixtures/usage.swift:4:60: error: cannot assign value of type '[KotlinInt]' to type '[String]'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: [String] = service.items() }",
+              "  |                                                            |- error: cannot assign value of type '[KotlinInt]' to type '[String]'",
+              "  |                                                            `- note: arguments to generic parameter 'Element' ('KotlinInt' and 'String') are expected to be equal",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.items() has return type change from [Swift.String] to [Shared.KotlinInt]"
+      ]
+    },
+    {
+      "id": "companion-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.716
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.277
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 15.872
+        },
+        "headerSha256": "76bebd1413305e3a6aaa41944a212a4dbb49abd8f8d8ae378f32430503b7a168",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.089
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.125
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.121
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.165,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.131,
+            "diagnostics": [
+              "<MATRIX>/companion-removed/fixtures/usage.swift:4:38: error: value of type 'Service.Companion' has no member 'defaultRecord'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = Service.companion.defaultRecord() }",
+              "  |                                      `- error: value of type 'Service.Companion' has no member 'defaultRecord'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.055
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.Companion.defaultRecord() has been removed"
+      ]
+    },
+    {
+      "id": "conformance-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.441
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.193
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.681
+        },
+        "headerSha256": "dc1339118b9e9bfcbcab7114da77153db775b7d6317ca87cfaac5af9b8ed598e",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.06
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.113
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.112
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.149,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.13,
+            "diagnostics": [
+              "<MATRIX>/conformance-removed/fixtures/usage.swift:4:50: error: value of type 'Child' does not conform to specified type 'Marked'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ child: Child) { let _: any Marked = child }",
+              "  |                                                  `- error: value of type 'Child' does not conform to specified type 'Marked'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.036
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class Child has removed conformance to Marked"
+      ]
+    },
+    {
+      "id": "deprecation-error",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.537
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.193
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.54
+        },
+        "headerSha256": "4d5388f4f12685ff2f938fdf996b50a76d36faf320f449eeb6b2639c302769c7",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.913
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.103
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.103
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.125,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.123,
+            "diagnostics": [
+              "<MATRIX>/deprecation-error/fixtures/usage.swift:4:46: error: 'migrate()' is unavailable: use read",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                              `- error: 'migrate()' is unavailable: use read",
+              "5 | ",
+              "",
+              "Shared.Service.migrate:3:13: note: 'migrate()' has been explicitly marked unavailable here",
+              "1 | class Service {",
+              "2 | @available(*, unavailable, message: \"use read\")",
+              "3 |   open func migrate() -> String}",
+              "  |             `- note: 'migrate()' has been explicitly marked unavailable here",
+              "4 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.037
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.migrate() has been removed"
+      ]
+    },
+    {
+      "id": "deprecation-hidden",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.374
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.322
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 16.029
+        },
+        "headerSha256": "7a1101829613e725ae05a66b93fcf92ab8e2c52d857afe05d35964bf3ba22b49",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.307
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.124
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.122
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.16,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.141,
+            "diagnostics": [
+              "<MATRIX>/deprecation-hidden/fixtures/usage.swift:4:46: error: value of type 'Service' has no member 'migrate'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                              `- error: value of type 'Service' has no member 'migrate'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.041
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.migrate() has been removed"
+      ]
+    },
+    {
+      "id": "deprecation-warning",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.369
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.22
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.534
+        },
+        "headerSha256": "8e9f3f722d774b568307d74f7ed0700e782a1a9469b0c5c44dd2c764630223ae",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.915
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.12
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.105
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.122,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.129,
+            "diagnostics": [
+              "<MATRIX>/deprecation-warning/fixtures/usage.swift:4:46: warning: 'migrate()' is deprecated: use read [#DeprecatedDeclaration]",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                              `- warning: 'migrate()' is deprecated: use read [#DeprecatedDeclaration]",
+              "5 | ",
+              "",
+              "[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>"
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.036
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "enum-case-added",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.562
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.195
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.555
+        },
+        "headerSha256": "aac44e540378e78361dfd985d7cb45f322bbc01595184f8341e5e5a298daceea",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.062
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.113
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.11
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.151,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.125,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.038
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "enum-case-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.451
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.207
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.855
+        },
+        "headerSha256": "edada66c81d00b98149d3b4e21f2424cd814c17b00631cc73c99efab5a42e50a",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.938
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.115
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.108
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.151,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.126,
+            "diagnostics": [
+              "<MATRIX>/enum-case-removed/fixtures/usage.swift:4:31: error: type 'Mode' has no member 'inactive'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { let _: Mode = .inactive }",
+              "  |                               `- error: type 'Mode' has no member 'inactive'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Var Mode.inactive has been removed"
+      ]
+    },
+    {
+      "id": "extension-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.719
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.399
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 17.286
+        },
+        "headerSha256": "0f3c6ae3cfb6e8fb2fc0516ee1c2c66f6fb3e64622b84feec4ef6081a34feda3",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.893
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.114
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.106
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.129,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.125,
+            "diagnostics": [
+              "<MATRIX>/extension-removed/fixtures/usage.swift:4:43: error: value of type 'Record' has no member 'decorated'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ record: Record) { _ = record.decorated() }",
+              "  |                                           `- error: value of type 'Record' has no member 'decorated'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.035
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Record.decorated() has been removed"
+      ]
+    },
+    {
+      "id": "generic-type",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.501
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.225
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.552
+        },
+        "headerSha256": "3a25283e51c4ded57a1fe9bb00103d1c12e8dd054267707e6e2aa35caa170184",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.186
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.127
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.109
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.16,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.144,
+            "diagnostics": [
+              "<MATRIX>/generic-type/fixtures/usage.swift:4:65: error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: Box<NSString> = service.boxed() }",
+              "  |                                                                 `- error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'",
+              "5 | ",
+              "",
+              "<MATRIX>/generic-type/Shared.framework/Headers/Shared.h:149:22: note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal",
+              "147 | __attribute__((objc_subclassing_restricted))",
+              "148 | __attribute__((swift_name(\"Box\")))",
+              "149 | @interface SharedBox<T> : SharedBase",
+              "    |                      `- note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal",
+              "150 | - (instancetype)initWithValue:(T)value __attribute__((swift_name(\"init(value:)\"))) __attribute__((objc_designated_initializer));",
+              "151 | @property (readonly) T value __attribute__((swift_name(\"value\")));"
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.036
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.boxed() has return type change from Shared.Box<Foundation.NSString> to Shared.Box<Shared.Record>"
+      ]
+    },
+    {
+      "id": "initializer-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.556
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.193
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.436
+        },
+        "headerSha256": "8f5b60c34cdef9d3dd48d22f5f69723641878577f8e6e0e87b91ee76e19ee8c1",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.916
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.127
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.119
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.174,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.132,
+            "diagnostics": [
+              "<MATRIX>/initializer-removed/fixtures/usage.swift:4:20: error: 'init()' is unavailable",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = Constructible() }",
+              "  |                    `- error: 'init()' is unavailable",
+              "5 | ",
+              "",
+              "<MATRIX>/initializer-removed/Shared.framework/Headers/Shared.h:27:1: note: 'init()' has been explicitly marked unavailable here",
+              " 25 | __attribute__((swift_name(\"KotlinBase\")))",
+              " 26 | @interface SharedBase : NSObject",
+              " 27 | - (instancetype)init __attribute__((unavailable));",
+              "    | `- note: 'init()' has been explicitly marked unavailable here",
+              " 28 | + (instancetype)new __attribute__((unavailable));",
+              " 29 | + (void)initialize __attribute__((objc_requires_super));"
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.04
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Constructor Constructible.init() has been removed"
+      ]
+    },
+    {
+      "id": "method-added",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.643
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.185
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.722
+        },
+        "headerSha256": "6dcea1e93dbc8101625d9ab75670f02fdfceefb2edd6de4253488a95c8d27d04",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.917
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.105
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.129
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.127,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.13,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.037
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "method-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.556
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.193
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.224
+        },
+        "headerSha256": "6db5fb30db713fa160961eaff5b2ffe92aa8ebae4a03f17a8c1b141de4e2b7ae",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.105
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.137
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.131
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.154,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.132,
+            "diagnostics": [
+              "<MATRIX>/method-removed/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'removeMe'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: String = service.removeMe() }",
+              "  |                                                          `- error: value of type 'Service' has no member 'removeMe'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.removeMe() has been removed"
+      ]
+    },
+    {
+      "id": "nested-collision",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.572
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.24
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.152
+        },
+        "headerSha256": "96998c25c4532e7afb1c64f4070369ded0b2a014b7d33735b2b9e9f61c0f6409",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.878
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.102
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.102
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.121,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.118,
+            "diagnostics": [
+              "<MATRIX>/nested-collision/fixtures/usage.swift:4:46: error: value of type 'First.Entry' has no member 'detail'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ entry: First.Entry) { _ = entry.detail() }",
+              "  |                                              `- error: value of type 'First.Entry' has no member 'detail'",
+              "5 | "
+            ]
+          }
+        },
+        {
+          "name": "other-entry",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.12,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.121,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.033
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func First.Entry.detail() has been removed"
+      ]
+    },
+    {
+      "id": "nullable-return",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.451
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.196
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.867
+        },
+        "headerSha256": "28ae5904f26fe3807fefd3817b8c7c9bd7381d4ca06da57c540191e0e1a29581",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.938
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.115
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.108
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.148,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.13,
+            "diagnostics": [
+              "<MATRIX>/nullable-return/fixtures/usage.swift:4:58: error: value of optional type 'Record?' must be unwrapped to a value of type 'Record'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: Record = service.maybeRecord() }",
+              "  |                                                          |- error: value of optional type 'Record?' must be unwrapped to a value of type 'Record'",
+              "  |                                                          |- note: coalesce using '??' to provide a default when the optional value contains 'nil'",
+              "  |                                                          `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.038
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.maybeRecord() has return type change from Shared.Record to Shared.Record?"
+      ]
+    },
+    {
+      "id": "numeric-type",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.391
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.2
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.152
+        },
+        "headerSha256": "557bd1197bb540fac516e10570ac923608f3782b7a08d7c81bf76c16af28d70e",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.882
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.106
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.102
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.122,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.122,
+            "diagnostics": [
+              "<MATRIX>/numeric-type/fixtures/usage.swift:4:57: error: cannot convert value of type 'Int64' to specified type 'Int32'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: Int32 = service.number() }",
+              "  |                                                         `- error: cannot convert value of type 'Int64' to specified type 'Int32'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.065
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.number() has return type change from Swift.Int32 to Swift.Int64"
+      ]
+    },
+    {
+      "id": "ordinary-class-rename",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.957
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.253
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.187
+        },
+        "headerSha256": "6c4e0a8f9cc9c4655ee8ff1dfc0d331d46b9f9e90b985f489df641d4e5da04eb",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.084
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.135
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.121
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.172,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.149,
+            "diagnostics": [
+              "<MATRIX>/ordinary-class-rename/fixtures/usage.swift:4:21: error: cannot find type 'Obsolete' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ value: Obsolete) {}",
+              "  |                     `- error: cannot find type 'Obsolete' in scope",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.041
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class Obsolete has been removed"
+      ]
+    },
+    {
+      "id": "ordinary-method-rename",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.903
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.25
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.248
+        },
+        "headerSha256": "a7a5326f3850b89974d9701ee266ae2c65c087395ac0d7573c2a4d44209fcb5c",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.085
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.133
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.123
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.174,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.148,
+            "diagnostics": [
+              "<MATRIX>/ordinary-method-rename/fixtures/usage.swift:4:46: error: value of type 'Service' has no member 'read'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.read() }",
+              "  |                                              `- error: value of type 'Service' has no member 'read'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.read() has been removed"
+      ]
+    },
+    {
+      "id": "required-member",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.547
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.19
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.835
+        },
+        "headerSha256": "58a9dbe34ed80982678af924ac703fad5caecc81f546d2dc59cba932f44cf721",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.91
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.106
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.105
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.138,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.122,
+            "diagnostics": [
+              "<MATRIX>/required-member/fixtures/usage.swift:4:13: error: type 'ClientRepo' does not conform to protocol 'Repository'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | final class ClientRepo: NSObject, Repository { func find(id: String) -> Record { Record(id: id, count: 0) } }",
+              "  |             |- error: type 'ClientRepo' does not conform to protocol 'Repository'",
+              "  |             `- note: add stubs for conformance",
+              "5 | ",
+              "",
+              "Shared.Repository.count:2:6: note: protocol requires function 'count()' with type '() -> Int32'",
+              "1 | protocol Repository {",
+              "2 | func count() -> Int32}",
+              "  |      `- note: protocol requires function 'count()' with type '() -> Int32'",
+              "3 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Repository.count() has been added as a protocol requirement"
+      ]
+    },
+    {
+      "id": "superclass-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.437
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.195
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.68
+        },
+        "headerSha256": "e54e301c2cfc193d5e36a3d31d88ecf0f186ff339bd5bb24ca36cee699bf0ac2",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.063
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.113
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.112
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.15,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.13,
+            "diagnostics": [
+              "<MATRIX>/superclass-removed/fixtures/usage.swift:4:46: error: cannot convert value of type 'Child' to specified type 'Parent'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ child: Child) { let _: Parent = child }",
+              "  |                                              `- error: cannot convert value of type 'Child' to specified type 'Parent'",
+              "5 | "
+            ]
+          }
+        },
+        {
+          "name": "inherited-member",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.122,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.121,
+            "diagnostics": [
+              "<MATRIX>/superclass-removed/fixtures/inherited-member.swift:4:40: error: value of type 'Child' has no member 'inherited'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ child: Child) { _ = child.inherited() }",
+              "  |                                        `- error: value of type 'Child' has no member 'inherited'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.035
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class Child has changed its super class from Shared.Parent to Shared.KotlinBase"
+      ]
+    },
+    {
+      "id": "suspend-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.614
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.241
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.33
+        },
+        "headerSha256": "2c5c434ccef45d2d30844c9f362a295ee8899542aa49a8a6ca2060f06a831e42",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.883
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.102
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.102
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.123,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.117,
+            "diagnostics": [
+              "<MATRIX>/suspend-removed/fixtures/usage.swift:4:81: error: value of type 'Service' has no member 'fetch'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) async throws { let _: Record = try await service.fetch(id: \"one\") }",
+              "  |                                                                                 `- error: value of type 'Service' has no member 'fetch'",
+              "5 | "
+            ]
+          }
+        },
+        {
+          "name": "completion",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.12,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.125,
+            "diagnostics": [
+              "<MATRIX>/suspend-removed/fixtures/completion.swift:4:42: error: value of type 'Service' has no member 'fetch'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { service.fetch(id: \"one\") { record, error in _ = record } }",
+              "  |                                          `- error: value of type 'Service' has no member 'fetch'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.034
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.fetch(id:) has been removed",
+        "(Shared.h): Func Service.fetch(id:completionHandler:) has been removed"
+      ]
+    },
+    {
+      "id": "suspend-to-sync",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.573
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.238
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.235
+        },
+        "headerSha256": "f3eedac543d1d650d2c1c09a4c7997fb43fc4007e50d8c5696ae74c0843c0e51",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.982
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.103
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.105
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.145,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.124,
+            "diagnostics": [
+              "<MATRIX>/suspend-to-sync/fixtures/usage.swift:4:59: error: extra trailing closure passed in call",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { service.fetch(id: \"one\") { record, error in _ = record } }",
+              "  |                                                           `- error: extra trailing closure passed in call",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.035
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.fetch(id:completionHandler:) has been removed",
+        "(Shared.h): Func Service.fetch(id:) has ObjC name change from fetchId:completionHandler: to fetchId:"
+      ]
+    },
+    {
+      "id": "swift-name-rename",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.066
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.209
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.134
+        },
+        "headerSha256": "5b513358243198646f18c1741b9c55b2c242bd27e4cd8f969cb05b630331f408",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.979
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.134
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.121
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.175,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.149,
+            "diagnostics": [
+              "<MATRIX>/swift-name-rename/fixtures/usage.swift:4:46: error: 'explicit()' has been renamed to 'revised()'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.explicit() }",
+              "  |                                              `- error: 'explicit()' has been renamed to 'revised()'",
+              "5 | ",
+              "",
+              "Shared.Service.explicit:3:13: note: 'explicit()' was obsoleted in Swift 3",
+              "1 | class Service {",
+              "2 | @available(swift, obsoleted: 3, renamed: \"revised()\")",
+              "3 |   open func explicit() -> String}",
+              "  |             `- note: 'explicit()' was obsoleted in Swift 3",
+              "4 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.038
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.explicit() has been renamed to Func revised()"
+      ]
+    },
+    {
+      "id": "throws-added",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.606
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.214
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 12.526
+        },
+        "headerSha256": "682c840c8b3016206acee0c07f8daca1a7f6142305460b5ba8afba527468a04f",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.099
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.126
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.108
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.16,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.142,
+            "diagnostics": [
+              "<MATRIX>/throws-added/fixtures/usage.swift:4:38: error: call can throw, but it is not marked with 'try' and the error is not handled",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                      `- error: call can throw, but it is not marked with 'try' and the error is not handled",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.migrate() has ObjC name change from migrate to migrateAndReturnError:",
+        "(Shared.h): Func Service.migrate() is now throwing"
+      ]
+    },
+    {
+      "id": "throws-removed",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.244
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.24
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 13.549
+        },
+        "headerSha256": "495e292f8a9e9bdf725717fc9575dad0cb80680ef3ddc0cdffc4eab1f30049c7",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.957
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.113
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.116
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.146,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.123,
+            "diagnostics": [
+              "<MATRIX>/throws-removed/fixtures/usage.swift:4:45: warning: no calls to throwing functions occur within 'try' expression",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) throws { _ = try service.throwsMe() }",
+              "  |                                             `- warning: no calls to throwing functions occur within 'try' expression",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.037
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class KotlinIllegalArgumentException has been removed",
+        "(Shared.h): Func Service.throwsMe() has ObjC name change from throwsMeAndReturnError: to throwsMe"
+      ]
+    },
+    {
+      "id": "top-level-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.538
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.283
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 15.78
+        },
+        "headerSha256": "babb760c13299ea235ad31a08839ce769b55ae0fd6d49bf2f998a410aa906069",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.235
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.12
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.142
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.154,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.147,
+            "diagnostics": [
+              "<MATRIX>/top-level-removed/fixtures/usage.swift:4:20: error: cannot find 'ApiKt' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = ApiKt.topLevel(id: \"one\") }",
+              "  |                    `- error: cannot find 'ApiKt' in scope",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.047
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class ApiKt has been removed"
+      ]
+    },
+    {
+      "id": "unchanged",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.504
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.187
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.693
+        },
+        "headerSha256": "bba9e0732ad4943b7d4ccbb8177f27a4681ea4ff641a36c3312287007cb5dd07",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.956
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.111
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.108
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.181,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.137,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.04
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "underscore-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.391
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.212
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.217
+        },
+        "headerSha256": "990fbbfa04cb1dd18ec234bbfb65fbbc13f717632378590a14f75bfdb67ecf26",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.989
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.114
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.11
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.148,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.129,
+            "diagnostics": [
+              "<MATRIX>/underscore-removed/fixtures/usage.swift:4:46: error: value of type 'Service' has no member '_internalSpelling'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._internalSpelling() }",
+              "  |                                              `- error: value of type 'Service' has no member '_internalSpelling'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.043
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._internalSpelling() has been removed"
+      ]
+    },
+    {
+      "id": "underscore-suspend-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.272
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.209
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.128
+        },
+        "headerSha256": "93155ae4bafdb893193f6a345ce91d834706c70e01b7e050ed28b7faff5120d9",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.953
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.112
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.11
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "usage",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.15,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.129,
+            "diagnostics": [
+              "<MATRIX>/underscore-suspend-removed/fixtures/usage.swift:4:69: error: value of type 'Service' has no member '_hiddenLooking'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) async throws { _ = try await service._hiddenLooking(id: \"one\") }",
+              "  |                                                                     `- error: value of type 'Service' has no member '_hiddenLooking'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.066
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenLooking(id:) has been removed",
+        "(Shared.h): Func Service._hiddenLooking(id:completionHandler:) has been removed"
+      ]
+    }
+  ]
+}

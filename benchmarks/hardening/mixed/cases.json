@@ -1,0 +1,459 @@
+[
+  {
+    "id": "unchanged",
+    "replacement": {
+      "old": "fun removeMe(): String = \"present\"",
+      "new": "fun removeMe(): String = \"changed body\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.label }",
+        "expectedCandidateExit": 0
+      }
+    ],
+    "structuralPolicyExpectation": "OBSERVED_PASS"
+  },
+  {
+    "id": "method-added",
+    "replacement": {
+      "old": "fun removeMe(): String = \"present\"",
+      "new": "fun removeMe(): String = \"present\"\n    fun added(): String = \"new\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.label }",
+        "expectedCandidateExit": 0
+      }
+    ],
+    "structuralPolicyExpectation": "OBSERVED_PASS"
+  },
+  {
+    "id": "class-added",
+    "replacement": {
+      "old": "class Obsolete(val name: String)",
+      "new": "class Obsolete(val name: String)\nclass Added(val name: String)"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.label }",
+        "expectedCandidateExit": 0
+      }
+    ],
+    "structuralPolicyExpectation": "OBSERVED_PASS"
+  },
+  {
+    "id": "method-removed",
+    "replacement": {
+      "old": "    fun removeMe(): String = \"present\"\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: String = service.removeMe() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "class-removed",
+    "replacement": {
+      "old": "class Obsolete(val name: String)\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ value: Obsolete) {}",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "initializer-removed",
+    "replacement": {
+      "old": "    constructor() : this(\"default\")\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage() { _ = Constructible() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "ordinary-method-rename",
+    "replacement": {
+      "old": "fun read(): String",
+      "new": "fun lookup(): String"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { _ = service.read() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "ordinary-class-rename",
+    "replacement": {
+      "old": "class Obsolete(val name: String)",
+      "new": "class Revised(val name: String)"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ value: Obsolete) {}",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "swift-name-rename",
+    "replacement": {
+      "old": "fun explicit(): String",
+      "new": "@ObjCName(swiftName = \"revised\")\n    fun explicit(): String"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { _ = service.explicit() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "nullable-return",
+    "replacement": {
+      "old": "fun maybeRecord(): Record",
+      "new": "fun maybeRecord(): Record?"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: Record = service.maybeRecord() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "required-member",
+    "replacement": {
+      "old": "fun find(id: String): Record\n}",
+      "new": "fun find(id: String): Record\n    fun count(): Int = 0\n}"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "final class ClientRepo: NSObject, Repository { func find(id: String) -> Record { Record(id: id, count: 0) } }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "enum-case-removed",
+    "replacement": {
+      "old": "enum class Mode { ACTIVE, INACTIVE }",
+      "new": "enum class Mode { ACTIVE }"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage() { let _: Mode = .inactive }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "enum-case-added",
+    "replacement": {
+      "old": "enum class Mode { ACTIVE, INACTIVE }",
+      "new": "enum class Mode { ACTIVE, INACTIVE, PENDING }"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage() { let _: Mode = .inactive }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "superclass-removed",
+    "replacement": {
+      "old": "class Child : Parent(), Marked",
+      "new": "class Child : Marked"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ child: Child) { let _: Parent = child }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "inherited-member",
+        "source": "func usage(_ child: Child) { _ = child.inherited() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "conformance-removed",
+    "replacement": {
+      "old": "class Child : Parent(), Marked {\n    override fun marker()",
+      "new": "class Child : Parent() {\n    fun marker()"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ child: Child) { let _: any Marked = child }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "suspend-removed",
+    "replacement": {
+      "old": "    suspend fun fetch(id: String): Record = Record(id, 1)\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) async throws { let _: Record = try await service.fetch(id: \"one\") }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "completion",
+        "source": "func usage(_ service: Service) { service.fetch(id: \"one\") { record, error in _ = record } }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "suspend-to-sync",
+    "replacement": {
+      "old": "suspend fun fetch(id: String): Record",
+      "new": "fun fetch(id: String): Record"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { service.fetch(id: \"one\") { record, error in _ = record } }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "nested-collision",
+    "replacement": {
+      "old": "class First {\n    class Entry(val label: String) {\n        fun detail(): String = label\n    }\n}",
+      "new": "class First {\n    class Entry(val label: String)\n}"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ entry: First.Entry) { _ = entry.detail() }",
+        "expectedCandidateExit": 1
+      },
+      {
+        "name": "other-entry",
+        "source": "func usage(_ entry: Second.Entry) { _ = entry.detail() }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "underscore-removed",
+    "replacement": {
+      "old": "    fun _internalSpelling(): String = \"exported\"\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { _ = service._internalSpelling() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "underscore-suspend-removed",
+    "replacement": {
+      "old": "    suspend fun _hiddenLooking(id: String): Record = Record(id, 1)\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) async throws { _ = try await service._hiddenLooking(id: \"one\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "numeric-type",
+    "replacement": {
+      "old": "fun number(): Int = 1",
+      "new": "fun number(): Long = 1"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: Int32 = service.number() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "collection-type",
+    "replacement": {
+      "old": "fun items(): List<String> = listOf(\"one\")",
+      "new": "fun items(): List<Int> = listOf(1)"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: [String] = service.items() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "generic-type",
+    "replacement": {
+      "old": "fun boxed(): Box<String> = Box(\"one\")",
+      "new": "fun boxed(): Box<Record> = Box(Record(\"one\", 1))"
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { let _: Box<NSString> = service.boxed() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "throws-added",
+    "replacement": {
+      "old": "fun migrate(): String = \"yes\"",
+      "new": "@Throws(IllegalArgumentException::class)\n    fun migrate(): String = \"yes\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { _ = service.migrate() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "throws-removed",
+    "replacement": {
+      "old": "    @Throws(IllegalArgumentException::class)\n    fun throwsMe(): String = \"ok\"",
+      "new": "    fun throwsMe(): String = \"ok\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) throws { _ = try service.throwsMe() }",
+        "expectedCandidateExit": 0
+      },
+      {
+        "name": "exception-type",
+        "source": "func usage(_ exception: KotlinIllegalArgumentException) {}",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "deprecation-warning",
+    "replacement": {
+      "old": "fun migrate(): String = \"yes\"",
+      "new": "@Deprecated(\"use read\")\n    fun migrate(): String = \"yes\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { _ = service.migrate() }",
+        "expectedCandidateExit": 0
+      }
+    ]
+  },
+  {
+    "id": "deprecation-error",
+    "replacement": {
+      "old": "fun migrate(): String = \"yes\"",
+      "new": "@Deprecated(\"use read\", level = DeprecationLevel.ERROR)\n    fun migrate(): String = \"yes\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { _ = service.migrate() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "deprecation-hidden",
+    "replacement": {
+      "old": "fun migrate(): String = \"yes\"",
+      "new": "@Deprecated(\"use read\", level = DeprecationLevel.HIDDEN)\n    fun migrate(): String = \"yes\""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ service: Service) { _ = service.migrate() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "companion-removed",
+    "replacement": {
+      "old": "        fun defaultRecord(): Record = Record(\"default\", 1)\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage() { _ = Service.companion.defaultRecord() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "top-level-removed",
+    "replacement": {
+      "old": "fun topLevel(id: String): Record = Record(id, 1)\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage() { _ = ApiKt.topLevel(id: \"one\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "extension-removed",
+    "replacement": {
+      "old": "fun Record.decorated(): String = \"record: \" + id\n",
+      "new": ""
+    },
+    "fixtures": [
+      {
+        "name": "usage",
+        "source": "func usage(_ record: Record) { _ = record.decorated() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  }
+]

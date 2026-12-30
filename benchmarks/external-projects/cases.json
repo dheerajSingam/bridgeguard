@@ -164,6 +164,30 @@
           "swiftUsage": "_ = value.requestPipeline"
         }
       ]
+    },
+    {
+      "id": "coroutines-patch",
+      "project": "Kotlin/kotlinx.coroutines",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "baseline": "1.10.1",
+      "candidate": "1.10.2",
+      "upstream": "https://github.com/Kotlin/kotlinx.coroutines/releases/tag/1.10.2",
+      "evidence": "Compare two pinned published coroutine library releases through an exported Job interface and its actual Swift importer.",
+      "kotlinType": "kotlinx.coroutines.Job",
+      "swiftType": "Job",
+      "swiftUsage": "_ = value.isActive",
+      "expectedContract": null,
+      "labelRationale": "Verify the imported protocol spelling and usage against both compilers before assigning an observed source result.",
+      "extendedSwiftUsages": [
+        {
+          "id": "completed",
+          "swiftUsage": "_ = value.isCompleted"
+        },
+        {
+          "id": "cancelled",
+          "swiftUsage": "_ = value.isCancelled"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "scope": "v0.2.1 universal simulator and unsupported additional Swift modules. Actual compiled Kotlin/Native frameworks; metadata and additional module map modifications are controlled adversarial fixtures. Actual SKIE plugin output was not built.",
+  "commands": {
+    "simulator-klib": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "library",
+        "-target",
+        "ios_simulator_arm64",
+        "-Xmulti-platform",
+        "-Xcommon-sources=examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt",
+        "-module-name",
+        "Shared",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/simulator/SharedKlib",
+        "examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.064
+    },
+    "simulator-static": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "framework",
+        "-target",
+        "ios_simulator_arm64",
+        "-opt",
+        "-Xstatic-framework",
+        "-Xinclude=build/verification/v021-artifacts/rebuilt/simulator/SharedKlib.klib",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/simulator/static/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 14.945
+    },
+    "simulator-dynamic": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "framework",
+        "-target",
+        "ios_simulator_arm64",
+        "-opt",
+        "-Xinclude=build/verification/v021-artifacts/rebuilt/simulator/SharedKlib.klib",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/simulator/dynamic/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 17.303
+    },
+    "device-klib": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "library",
+        "-target",
+        "ios_arm64",
+        "-Xmulti-platform",
+        "-Xcommon-sources=examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt",
+        "-module-name",
+        "Shared",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/device/SharedKlib",
+        "examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.261
+    },
+    "device-static": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "framework",
+        "-target",
+        "ios_arm64",
+        "-opt",
+        "-Xstatic-framework",
+        "-Xinclude=build/verification/v021-artifacts/rebuilt/device/SharedKlib.klib",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/device/static/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 10.418
+    },
+    "device-dynamic": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "framework",
+        "-target",
+        "ios_arm64",
+        "-opt",
+        "-Xinclude=build/verification/v021-artifacts/rebuilt/device/SharedKlib.klib",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/device/dynamic/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 11.522
+    },
+    "static-xcframework": {
+      "command": [
+        "xcodebuild",
+        "-create-xcframework",
+        "-framework",
+        "build/verification/v021-artifacts/rebuilt/simulator/static/Shared.framework",
+        "-framework",
+        "build/verification/v021-artifacts/rebuilt/device/static/Shared.framework",
+        "-output",
+        "build/verification/v021-artifacts/rebuilt/static/Shared.xcframework"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.485
+    },
+    "static-file": {
+      "command": [
+        "file",
+        "build/verification/v021-artifacts/rebuilt/simulator/static/Shared.framework/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.007
+    },
+    "static-architecture": {
+      "command": [
+        "xcrun",
+        "lipo",
+        "-info",
+        "build/verification/v021-artifacts/rebuilt/simulator/static/Shared.framework/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.011
+    },
+    "dynamic-xcframework": {
+      "command": [
+        "xcodebuild",
+        "-create-xcframework",
+        "-framework",
+        "build/verification/v021-artifacts/rebuilt/simulator/dynamic/Shared.framework",
+        "-framework",
+        "build/verification/v021-artifacts/rebuilt/device/dynamic/Shared.framework",
+        "-output",
+        "build/verification/v021-artifacts/rebuilt/dynamic/Shared.xcframework"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.715
+    },
+    "dynamic-file": {
+      "command": [
+        "file",
+        "build/verification/v021-artifacts/rebuilt/simulator/dynamic/Shared.framework/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.004
+    },
+    "dynamic-architecture": {
+      "command": [
+        "xcrun",
+        "lipo",
+        "-info",
+        "build/verification/v021-artifacts/rebuilt/simulator/dynamic/Shared.framework/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.011
+    },
+    "simulator-x64-klib": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "library",
+        "-target",
+        "ios_x64",
+        "-Xmulti-platform",
+        "-Xcommon-sources=examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt",
+        "-module-name",
+        "Shared",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/simulator-x64/SharedKlib",
+        "examples/kmp/src/commonMain/kotlin/bridgeguard/sample/Api.kt"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.313
+    },
+    "simulator-x64-static": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "framework",
+        "-target",
+        "ios_x64",
+        "-opt",
+        "-Xstatic-framework",
+        "-Xinclude=build/verification/v021-artifacts/rebuilt/simulator-x64/SharedKlib.klib",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/simulator-x64/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 11.133
+    },
+    "universal-lipo": {
+      "command": [
+        "xcrun",
+        "lipo",
+        "-create",
+        "build/verification/v021-artifacts/rebuilt/simulator/static/Shared.framework/Shared",
+        "build/verification/v021-artifacts/rebuilt/simulator-x64/Shared.framework/Shared",
+        "-output",
+        "build/verification/v021-artifacts/rebuilt/universal/Shared.framework/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.014
+    },
+    "universal-xcframework": {
+      "command": [
+        "xcodebuild",
+        "-create-xcframework",
+        "-framework",
+        "build/verification/v021-artifacts/rebuilt/universal/Shared.framework",
+        "-output",
+        "build/verification/v021-artifacts/rebuilt/universal/Shared.xcframework"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.702
+    },
+    "universal-architectures": {
+      "command": [
+        "xcrun",
+        "lipo",
+        "-archs",
+        "build/verification/v021-artifacts/rebuilt/universal/Shared.framework/Shared"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.012
+    },
+    "dependency-framework": {
+      "command": [
+        "xcrun",
+        "clang",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-fobjc-arc",
+        "-dynamiclib",
+        "-framework",
+        "Foundation",
+        "-install_name",
+        "@rpath/DependencyKit.framework/DependencyKit",
+        "fixtures/hardening-artifacts/DependencyKit.m",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/dependencies/DependencyKit.framework/DependencyKit"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.408
+    },
+    "cinterop": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/cinterop",
+        "-def",
+        "build/verification/v021-artifacts/rebuilt/dependency.def",
+        "-target",
+        "ios_simulator_arm64",
+        "-compiler-option",
+        "-Fbuild/verification/v021-artifacts/rebuilt/dependencies",
+        "-linker-option",
+        "-Fbuild/verification/v021-artifacts/rebuilt/dependencies",
+        "-linker-option",
+        "-framework",
+        "-linker-option",
+        "DependencyKit",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/DependencyInterop"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.219
+    },
+    "dependent-framework": {
+      "command": [
+        "<KONAN_DATA_DIR>/kotlin-native-prebuilt-macos-aarch64-2.3.21/bin/konanc",
+        "-p",
+        "framework",
+        "-target",
+        "ios_simulator_arm64",
+        "-opt",
+        "-library",
+        "build/verification/v021-artifacts/rebuilt/DependencyInterop.klib",
+        "-linker-option",
+        "-Fbuild/verification/v021-artifacts/rebuilt/dependencies",
+        "-linker-option",
+        "-framework",
+        "-linker-option",
+        "DependencyKit",
+        "-o",
+        "build/verification/v021-artifacts/rebuilt/dependent/Shared",
+        "fixtures/hardening-artifacts/Dependent.kt"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 18.231
+    },
+    "with-dependency": {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "build/verification/v021-artifacts/rebuilt/dependent",
+        "-module-cache-path",
+        "build/verification/v021-artifacts/rebuilt/with-dependency-cache",
+        "-F",
+        "build/verification/v021-artifacts/rebuilt/dependencies",
+        "build/verification/v021-artifacts/rebuilt/dependent/fixtures/Consumer.swift"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.179
+    },
+    "missing-dependency": {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios15.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "-F",
+        "build/verification/v021-artifacts/rebuilt/dependent",
+        "-module-cache-path",
+        "build/verification/v021-artifacts/rebuilt/missing-dependency-cache",
+        "build/verification/v021-artifacts/rebuilt/dependent/fixtures/Consumer.swift"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.058
+    }
+  },
+  "environment": {
+    "macOS": "15.7.9",
+    "architecture": "arm64",
+    "Xcode": "26.3 (17C529)",
+    "swift": "6.2.4",
+    "iOSSimulatorSDK": "26.2",
+    "kotlinNative": "2.3.21",
+    "java": "JBR 21.0.5"
+  },
+  "buildExitCode": 0,
+  "universalArchitectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "before": {
+    "sourceCommit": "7f1d20a4bb7d2017564a59856a5e44dbbf4a43ee",
+    "resolverTests": 24,
+    "cases": [
+      {
+        "case": "unchanged genuine universal simulator artifact",
+        "command": [
+          "artifact-resolver/test.sh",
+          "build/verification/v021-artifacts/before/Shared.xcframework",
+          "Shared"
+        ],
+        "exitCode": 0
+      },
+      {
+        "case": "same actual universal artifact with stale inner device platform metadata",
+        "command": [
+          "artifact-resolver/test.sh",
+          "build/verification/v021-artifacts/before/stale.xcframework",
+          "Shared"
+        ],
+        "exitCode": 1,
+        "diagnostic": "Framework DTPlatformName does not indicate an iOS simulator"
+      },
+      {
+        "case": "same actual universal artifact with controlled additional top-level Swift module map entry",
+        "command": [
+          "artifact-resolver/test.sh",
+          "build/verification/v021-artifacts/before/multi.xcframework",
+          "Shared"
+        ],
+        "exitCode": 1,
+        "diagnostic": "Expected exactly one top-level module"
+      }
+    ]
+  },
+  "after": {
+    "command": [
+      "artifact-resolver/test.sh",
+      "--universal",
+      "build/verification/v021-artifacts/rebuilt/universal/Shared.xcframework",
+      "build/verification/v021-artifacts/rebuilt/simulator/static/Shared.framework",
+      "build/verification/v021-artifacts/rebuilt/device/static/Shared.framework"
+    ],
+    "exitCode": 0,
+    "portableScenariosPassed": 29,
+    "actualBinaryScenariosPassed": [
+      "clean actual universal simulator bundle",
+      "same binary with controlled stale embedded device platform metadata (warning)",
+      "thin binary falsely advertised as universal rejected",
+      "actual ARM64 iOS device + x86_64 simulator binary rejected despite matching architecture metadata",
+      "controlled extra top-level Swift module map entry rejected (SKIE-specific diagnostic)"
+    ],
+    "additionalPortableGuard": "Multi-architecture XCFramework metadata with no binary is rejected even when CFBundleExecutable and BinaryPath are absent."
+  },
+  "swiftConsumerAgainstStaleBundle": {
+    "command": [
+      "xcrun",
+      "swiftc",
+      "-typecheck",
+      "-target",
+      "arm64-apple-ios15.0-simulator",
+      "-sdk",
+      "<iOS_SIMULATOR_SDK_PATH>",
+      "-F",
+      "build/verification/v021-artifacts/before/stale.xcframework/ios-arm64_x86_64-simulator",
+      "-module-cache-path",
+      "build/verification/v021-artifacts/before/swift-cache",
+      "examples/kmp/swift-contract-tests/*.swift"
+    ],
+    "exitCode": 0,
+    "stderr": ""
+  },
+  "actualMissingDependencyDiagnostic": "error: no such module 'DependencyKit'",
+  "limitations": [
+    "No actual SKIE-generated artifact or direct Swift-export artifact was obtained; simulated additional module map and Swift module layout tests cover explicit rejection only.",
+    "Consumer analysis remains ARM64 simulator only. Building the x86_64 simulator slice verifies universal binary metadata, not Intel-target API compatibility.",
+    "Legacy Mach-O without LC_BUILD_VERSION may be rejected because simulator platform cannot be established."
+  ],
+  "multiArchitectureWithoutBinary": {
+    "scope": "Controlled header-only copy of actual universal framework, top plist advertises arm64 and x86_64, neither CFBundleExecutable nor BinaryPath recorded.",
+    "command": [
+      "bridgeguard",
+      "snapshot",
+      "--framework",
+      "build/verification/v0.2.1/universal-without-binary.xcframework",
+      "--output",
+      "<snapshot>"
+    ],
+    "unguardedCandidate": {
+      "sha256": "354a072113921566ed2c34308f0a58e25d381d55a8d58fd418e3dfb57ba7295f",
+      "exitCode": 0,
+      "stdout": "Snapshot saved (83 supported declarations; coverage is provisional)"
+    },
+    "guardedCandidate": {
+      "sha256": "1d59503f0a6add688e1b7d4b5b0f549aca16402d91c9e75267cfa3e3e1d6d96d",
+      "exitCode": 2,
+      "snapshotProduced": false,
+      "diagnostic": "Multi-architecture XCFramework slice requires an actual framework binary to verify architecture and platform"
+    }
+  },
+  "unsupportedAdditionalSwiftModuleFinalCli": {
+    "sha256": "1d59503f0a6add688e1b7d4b5b0f549aca16402d91c9e75267cfa3e3e1d6d96d",
+    "command": [
+      "bridgeguard",
+      "snapshot",
+      "--framework",
+      "build/verification/v021-artifacts/before/multi.xcframework",
+      "--output",
+      "<snapshot>"
+    ],
+    "exitCode": 2,
+    "snapshotProduced": false,
+    "diagnostic": "Multiple top-level modules are unsupported, including SKIE-generated Swift modules. BridgeGuard requires a conventional Kotlin/Native Objective-C module map",
+    "fixture": "controlled addition of a second top-level module in actual compiler-built universal framework, not actual SKIE output"
+  },
+  "integratedLocalCandidateReplay": {
+    "scope": "Local integrated candidate before multi-architecture no-binary guard; final guard checked independently.",
+    "command": [
+      "scripts/verify-hardening-artifacts.sh",
+      "<development CLI>",
+      "build/verification/v021-artifacts/rebuilt",
+      "build/hardening-matrix"
+    ],
+    "log": "build/verification/v0.2.1/artifact-check.log",
+    "allAssertionsPassed": true,
+    "checks": [
+      {
+        "case": "configured-dependency",
+        "exitCode": 0,
+        "policyVerdict": "PASS",
+        "structuralStatus": "INCONCLUSIVE",
+        "overallStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "baselineCompileExitCode": 0,
+        "candidateCompileExitCode": 0
+      },
+      {
+        "case": "malformed-metadata",
+        "exitCode": 2,
+        "policyVerdict": null,
+        "structuralStatus": null,
+        "overallStatus": null,
+        "contractStatus": null,
+        "baselineCompileExitCode": null,
+        "candidateCompileExitCode": null,
+        "diagnostic": "AvailableLibraries must be a nonempty array"
+      },
+      {
+        "case": "missing-dependency",
+        "exitCode": 2,
+        "policyVerdict": "FAIL",
+        "structuralStatus": "INCONCLUSIVE",
+        "overallStatus": "EXECUTION_ERROR",
+        "contractStatus": "MISSING_DEPENDENCIES",
+        "baselineCompileExitCode": 0,
+        "candidateCompileExitCode": 1,
+        "compilerDiagnostic": "error: no such module 'DependencyKit'"
+      },
+      {
+        "case": "missing-slice",
+        "exitCode": 1,
+        "policyVerdict": "FAIL",
+        "structuralStatus": "BREAKING",
+        "overallStatus": "BREAKING",
+        "contractStatus": null,
+        "baselineCompileExitCode": null,
+        "candidateCompileExitCode": null
+      },
+      {
+        "case": "removed-version",
+        "exitCode": 1,
+        "policyVerdict": "FAIL",
+        "structuralStatus": "BREAKING",
+        "overallStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+        "baselineCompileExitCode": 0,
+        "candidateCompileExitCode": 1,
+        "compilerDiagnostic": "error: value of type 'Service' has no member 'removeMe'"
+      },
+      {
+        "case": "stale-universal",
+        "exitCode": 0,
+        "policyVerdict": "PASS",
+        "structuralStatus": "INCONCLUSIVE",
+        "overallStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "baselineCompileExitCode": 0,
+        "candidateCompileExitCode": 0,
+        "diagnostic": "Embedded framework Info.plist has conflicting platform metadata; the XCFramework metadata and both actual binary architectures establish iOS simulator support."
+      },
+      {
+        "case": "static-to-dynamic",
+        "exitCode": 0,
+        "policyVerdict": "PASS",
+        "structuralStatus": "INCONCLUSIVE",
+        "overallStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "baselineCompileExitCode": 0,
+        "candidateCompileExitCode": 0
+      },
+      {
+        "case": "universal",
+        "exitCode": 0,
+        "policyVerdict": "PASS",
+        "structuralStatus": "INCONCLUSIVE",
+        "overallStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED",
+        "baselineCompileExitCode": 0,
+        "candidateCompileExitCode": 0
+      }
+    ]
+  }
+}

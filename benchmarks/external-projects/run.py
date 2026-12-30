@@ -88,6 +88,38 @@ def independent_swift_check(folder, name, framework, fixtures, timeout):
     return {"sdk": sdk, "import": imported, "compile": compiled, "status": status}
 
 
+
+def digester_comparison(folder, baseline, candidate, timeout):
+    """Observe Apple's independent structural diagnostics on the exact same frameworks."""
+    result = {"observation": "INCONCLUSIVE"}
+    sdk = run_command(folder, "digester-sdk", ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"], timeout)
+    sdk_path = (folder / "digester-sdk.stdout").read_text().strip()
+    result["sdk"] = sdk
+    if sdk["exitCode"] != 0 or not Path(sdk_path).is_dir():
+        return result
+    dumps = []
+    for side, framework in (("baseline", baseline), ("candidate", candidate)):
+        digest = folder / f"{side}-digest.json"
+        result[side] = run_command(folder, f"{side}-digester", [
+            "xcrun", "swift-api-digester", "-dump-sdk", "-module", "ExternalProbe",
+            "-target", "arm64-apple-ios15.0-simulator", "-sdk", sdk_path, "-F", framework.parent,
+            "-module-cache-path", folder / f"{side}-digester-cache", "-o", digest,
+        ], timeout)
+        if result[side]["exitCode"] != 0 or not digest.is_file():
+            return result
+        dumps.append(digest)
+    diagnostics = folder / "digester-diagnostics.txt"
+    result["diagnose"] = run_command(folder, "digester-compare", [
+        "xcrun", "swift-api-digester", "-diagnose-sdk", "-input-paths", dumps[0],
+        "-input-paths", dumps[1], "-o", diagnostics,
+    ], timeout)
+    if result["diagnose"]["exitCode"] == 0 and diagnostics.is_file():
+        result["observation"] = "OBSERVED"
+        result["diagnostics"] = [line for line in diagnostics.read_text().splitlines()
+                                 if line.strip() and not line.startswith("/*")]
+    return result
+
+
 def compare(folder, cli, name, old, new, fixtures, timeout):
     report_path = folder / f"{name}.json"
     result = run_command(folder, name, [
@@ -248,6 +280,7 @@ def main():
                 continue
             baseline = folder / "baseline" / FRAMEWORK
             candidate = folder / "candidate" / FRAMEWORK
+            record["digester"] = digester_comparison(folder, baseline, candidate, args.timeout)
             record["independentSwift"] = {
                 "baseline": independent_swift_check(folder, "baseline-direct", baseline, fixtures, args.timeout),
                 "candidate": independent_swift_check(folder, "candidate-direct", candidate, fixtures, args.timeout),
@@ -288,6 +321,7 @@ def main():
         "observedExternalProjects": len(projects),
         "inconclusiveCases": len(cases) - observed,
         "hypothesisMismatches": mismatches,
+        "digesterObservedCases": sum(c.get("digester", {}).get("observation") == "OBSERVED" for c in evidence["cases"]),
     }
     extended_inconclusive = 0
     if args.extended_usage:
@@ -306,7 +340,8 @@ def main():
     save()
     print(json.dumps(evidence["summary"], indent=2), flush=True)
     print(f"Evidence: {out / 'results.json'}", flush=True)
-    return 2 if observed != len(cases) or extended_inconclusive else 1 if mismatches else 0
+    digester_inconclusive = evidence["summary"]["digesterObservedCases"] != len(cases)
+    return 2 if observed != len(cases) or extended_inconclusive or digester_inconclusive else 1 if mismatches else 0
 
 
 if __name__ == "__main__":

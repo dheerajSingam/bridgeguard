@@ -24,6 +24,33 @@ class ExternalRunnerTest(unittest.TestCase):
                         comparison = run.compare(folder, 'cli', 'test', 'old', 'new', 'fixtures', 15)
                     self.assertEqual(comparison['observation'], expected)
 
+    def test_digester_report_requires_both_successful_real_dump_commands(self):
+        with tempfile.TemporaryDirectory() as path:
+            folder = Path(path)
+            sdk = folder / "sdk"
+            sdk.mkdir()
+            old = folder / "old/ExternalProbe.framework"
+            new = folder / "new/ExternalProbe.framework"
+            old.mkdir(parents=True)
+            new.mkdir(parents=True)
+
+            def command(_, name, args, timeout):
+                if name == "digester-sdk":
+                    (folder / "digester-sdk.stdout").write_text(str(sdk))
+                elif name == "baseline-digester":
+                    self.assertEqual(args[args.index("-F") + 1], old.parent)
+                    Path(args[-1]).write_text("{}")
+                elif name == "candidate-digester":
+                    self.assertEqual(args[args.index("-F") + 1], new.parent)
+                    return {"exitCode": 1}
+                else:
+                    self.fail("Digester diagnosis must not run against an unavailable dump")
+                return {"exitCode": 0}
+            with patch.object(run, "run_command", side_effect=command):
+                result = run.digester_comparison(folder, old, new, 15)
+                self.assertEqual(result["observation"], "INCONCLUSIVE")
+                self.assertNotIn("diagnostics", result)
+
     def test_only_valid_baseline_probes_participate_in_aggregate(self):
         case = {'swiftType': 'Service', 'extendedSwiftUsages': [
             {'id': 'pass', 'swiftUsage': '_ = value.kept()'},

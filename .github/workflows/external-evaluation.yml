@@ -21,7 +21,7 @@ permissions:
   contents: read
 jobs:
   external:
-    # Reuse one SDK and Kotlin/Native cache for all six release-pair evaluations.
+    # Reuse one SDK and Kotlin/Native cache for the release-pair evaluations.
     runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 120
     env:
@@ -67,5 +67,7 @@ jobs:
             benchmarks/external-projects/build/ci/**/*.stdout
             benchmarks/external-projects/build/ci/**/*.stderr
             benchmarks/external-projects/build/ci/**/*report.json
+            benchmarks/external-projects/build/ci/**/digester-diagnostics.txt
+            benchmarks/external-projects/build/ci/**/*-digest.json
             benchmarks/external-projects/build/ci/**/extended-usage/**/*.swift
           if-no-files-found: warn

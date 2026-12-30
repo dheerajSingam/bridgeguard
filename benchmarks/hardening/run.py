@@ -140,12 +140,14 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--case', action='append')
+    parser.add_argument('--baseline-source', type=Path, default=HERE / 'Baseline.kt')
+    parser.add_argument('--cases', type=Path, default=HERE / 'cases.json')
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error('--jobs must be positive')
     compiler = args.konanc.resolve()
     output = args.output.resolve()
-    cases = json.loads((HERE / 'cases.json').read_text())
+    cases = json.loads(args.cases.read_text())
     if args.case:
         if not set(args.case).issubset({item['id'] for item in cases}):
             parser.error('Unknown case')
@@ -159,7 +161,7 @@ def main():
                'swift': subprocess.check_output(['xcrun', 'swiftc', '--version'], text=True).strip(),
                'sdk': subprocess.check_output(['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-version'], text=True).strip(),
                'scenarios': []}
-    source = (HERE / 'Baseline.kt').read_text()
+    source = args.baseline_source.read_text()
     baseline = output / 'baseline'
     results['baseline'] = build(baseline, source, compiler, sdk)
     def save():

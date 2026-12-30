@@ -119,6 +119,16 @@ jobs:
               if case['id'] in compatible_controls and case['compilerStatus'] == 'PASSING_USAGE':
                   assert case['command']['exitCode'] == 0
           PY
+      - name: Verify complex mixed Kotlin declarations and adversarial policy cases
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        run: |
+          python3 benchmarks/hardening/run.py --konanc "$BRIDGEGUARD_KONANC" \
+            --baseline-source benchmarks/hardening/mixed/Baseline.kt \
+            --cases benchmarks/hardening/mixed/cases.json \
+            --output benchmarks/build/ci-mixed-native --jobs 3
+          python3 benchmarks/hardening/mixed/verify.py --matrix benchmarks/build/ci-mixed-native \
+            --cli cli/build/install/bridgeguard/bin/bridgeguard \
+            --output benchmarks/build/ci-mixed-replay --jobs 3
       - name: Measure Gradle Kotlin ABI validator on authored native cases
         if: ${{ !cancelled() && steps.native.outcome == 'success' }}
         shell: bash
@@ -177,6 +187,16 @@ jobs:
             benchmarks/build/ci-hardening-replay/results.json
             benchmarks/build/ci-hardening-replay/**/bridgeguard.json
             benchmarks/build/ci-hardening-replay/**/*.stderr
+            benchmarks/build/ci-mixed-native/results.json
+            benchmarks/build/ci-mixed-native/observations.json
+            benchmarks/build/ci-mixed-native/**/*.stdout
+            benchmarks/build/ci-mixed-native/**/*.stderr
+            benchmarks/build/ci-mixed-native/**/Api.kt
+            benchmarks/build/ci-mixed-native/**/fixtures/*.swift
+            benchmarks/build/ci-mixed-native/**/digest-diagnostics.txt
+            benchmarks/build/ci-mixed-replay/results.json
+            benchmarks/build/ci-mixed-replay/**/*.json
+            benchmarks/build/ci-mixed-replay/**/*.stderr
             benchmarks/build/ci-hardening-abi/results.json
             benchmarks/build/ci-hardening-abi/**/*.stdout
             benchmarks/build/ci-hardening-abi/**/*.stderr
@@ -202,6 +222,9 @@ jobs:
           path: |
             benchmarks/build/ci-hardening-matrix/**/Shared.framework/**
             benchmarks/build/ci-hardening-matrix/**/*.klib
+            benchmarks/build/ci-mixed-native/**/Shared.framework/**
+            benchmarks/build/ci-mixed-native/**/*.klib
+            benchmarks/build/ci-hardening-artifacts/universal/Shared.xcframework/**
             benchmarks/build/ci-hardening-artifacts/static/Shared.xcframework/**
             benchmarks/build/ci-hardening-artifacts/dynamic/Shared.xcframework/**
             benchmarks/build/ci-hardening-artifacts/dependent/Shared.framework/**

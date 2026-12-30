@@ -1,0 +1,205 @@
+{
+  "scope": "Pinned published external KMP libraries exported through independent local Kotlin/Native umbrella frameworks",
+  "host": "Darwin arm64",
+  "kotlinVersion": "2.3.21",
+  "target": "ios-simulator-arm64",
+  "summary": {
+    "caseCount": 8,
+    "observedCases": 0,
+    "observedExternalProjects": 0,
+    "inconclusiveCases": 8,
+    "hypothesisMismatches": 0,
+    "digesterObservedCases": 0,
+    "extendedUsagePlanned": 14,
+    "extendedUsageObserved": 0,
+    "extendedUsageInconclusive": 14,
+    "extendedCaseAggregatesInconclusive": 8
+  },
+  "bridgeguard": "0.2.0",
+  "cases": [
+    {
+      "id": "datetime-day-rename",
+      "project": "Kotlin/kotlinx-datetime",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-datetime",
+      "baseline": "0.6.2",
+      "candidate": "0.7.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.494,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.458,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    },
+    {
+      "id": "serialization-patch",
+      "project": "Kotlin/kotlinx.serialization",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "baseline": "1.8.0",
+      "candidate": "1.8.1",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.454,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.506,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    },
+    {
+      "id": "okio-patch",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.9.0",
+      "candidate": "3.9.1",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.505,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.519,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    },
+    {
+      "id": "kermit-patch",
+      "project": "touchlab/Kermit",
+      "coordinate": "co.touchlab:kermit",
+      "baseline": "2.0.4",
+      "candidate": "2.0.6",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.556,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.512,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    },
+    {
+      "id": "koin-minor",
+      "project": "InsertKoinIO/koin",
+      "coordinate": "io.insert-koin:koin-core",
+      "baseline": "4.0.0",
+      "candidate": "4.1.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.4,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.454,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "project": "square/okio",
+      "coordinate": "com.squareup.okio:okio",
+      "baseline": "3.17.0",
+      "candidate": "3.18.0",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.462,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.673,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    },
+    {
+      "id": "ktor-client-patch",
+      "project": "ktorio/ktor",
+      "coordinate": "io.ktor:ktor-client-core",
+      "baseline": "3.1.2",
+      "candidate": "3.1.3",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.568,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.582,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    },
+    {
+      "id": "coroutines-patch",
+      "project": "Kotlin/kotlinx.coroutines",
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "baseline": "1.10.1",
+      "candidate": "1.10.2",
+      "observation": "INCONCLUSIVE",
+      "reason": "One or both real framework builds did not succeed",
+      "builds": {
+        "baseline": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.502,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        },
+        "candidate": {
+          "exitCode": 1,
+          "elapsedSeconds": 0.511,
+          "frameworkPresent": false,
+          "stderr": "FAILURE: Build failed with an exception.\n\n* What went wrong:\nGradle could not start your build.\n> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().\n   > java.net.SocketException: Operation not permitted\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org."
+        }
+      }
+    }
+  ]
+}

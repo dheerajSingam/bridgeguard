@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "bridgeguard": "BridgeGuard 0.2.1",
+  "packageSha256": "354a072113921566ed2c34308f0a58e25d381d55a8d58fd418e3dfb57ba7295f",
+  "scope": "Earlier authored native matrices retained from v0.2.0 qualification; fresh live CLI check and previously measured compiler usage.",
+  "expectedCaseCount": 25,
+  "cases": [
+    {
+      "matrix": "original",
+      "id": "class-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 113.636,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG008",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "collection-element-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 113.499,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "generic-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 161.909,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "method-added",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 0,
+      "elapsedSeconds": 163.301,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "method-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 164.988,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "objcname-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 165.014,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING",
+          "message": "Exported name changed for the same stable identity"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "ordinary-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 123.529,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "overload-added",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "typed-argument",
+      "exitCode": 1,
+      "elapsedSeconds": 123.338,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG010",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Additional overload may affect resolution of existing calls"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "extra",
+      "id": "class-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 113.647,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG008",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "extra",
+      "id": "kotlin-rename-swift-stable",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 0,
+      "elapsedSeconds": 163.221,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "matchesCompiler": true,
+      "rules": [],
+      "extractionError": null
+    },
+    {
+      "matrix": "extra",
+      "id": "property-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 165.41,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "extra",
+      "id": "protocol-requirement-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "caller",
+      "exitCode": 1,
+      "elapsedSeconds": 122.08,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "overload",
+      "id": "overload-explicit-name",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "nil-argument",
+      "exitCode": 3,
+      "elapsedSeconds": 113.366,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "PASSED",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG010",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Additional overload may affect resolution of existing calls"
+        }
+      ],
+      "extractionError": null
+    }
+  ],
+  "summary": {
+    "observedCases": 13,
+    "matchingCompiler": 13,
+    "structuralCounts": {
+      "BREAKING": 7,
+      "POTENTIAL_BREAKING": 4,
+      "INCONCLUSIVE": 2
+    },
+    "exits": {
+      "1": 10,
+      "0": 2,
+      "3": 1
+    }
+  },
+  "replayCompleted": false
+}

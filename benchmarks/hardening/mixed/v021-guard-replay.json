@@ -1,0 +1,1103 @@
+{
+  "schemaVersion": 1,
+  "bridgeguard": "BridgeGuard 0.2.1",
+  "packageSha256": "1d59503f0a6add688e1b7d4b5b0f549aca16402d91c9e75267cfa3e3e1d6d96d",
+  "expectedCaseCount": 31,
+  "expectedControlledCount": 8,
+  "replayCompleted": false,
+  "summary": {
+    "structuralCounts": {
+      "INCONCLUSIVE": 3,
+      "BREAKING": 11,
+      "POTENTIAL_BREAKING": 5
+    },
+    "caseCount": 19,
+    "violations": 0
+  },
+  "cases": [
+    {
+      "id": "class-added",
+      "compilerStatus": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "class-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "collection-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "companion-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "conformance-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "deprecation-error",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "deprecation-hidden",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "deprecation-warning",
+      "compilerStatus": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "enum-case-added",
+      "compilerStatus": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "enum-case-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "extension-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "generic-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "initializer-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "method-added",
+      "compilerStatus": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "overallStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": true,
+          "contracts": "PASSED"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "method-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "nested-collision",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "nullable-return",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "numeric-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "ordinary-class-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "snapshotExit": 0,
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": null
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "PASSED"
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "overallStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "coverageOnly": false,
+          "contracts": "CONFIRMED_INCOMPATIBILITY"
+        }
+      },
+      "violations": []
+    }
+  ],
+  "controlled": []
+}
