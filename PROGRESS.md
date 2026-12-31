@@ -1,3 +1,11 @@
+# Current progress — v0.2.2 candidate
+
+- Reopening release qualification after reported v0.2.1 false negatives. See [the v0.2.2 qualification record](docs/hardening/v0.2.2-readiness.md).
+- Implemented independent API Digester diagnosis, versioned declaration evidence reconciliation, safe acceptance and complete validated XCFramework target inventory in source commit `00c5e44`. Local core 56 checks, extractor, consumer and resolver tests passed; critical before/after and intermediate 31-case replay evidence recorded. The final local candidate ZIP passed clean CLI, bash/zsh quick start, archive integrity and migration probes.
+- Final native replay, staged Gradle and hosted verification remain pending due to local compiler resource saturation and managed Gradle/network restrictions. No publication or tag has been created.
+
+The following v0.2.1 evidence records what passed in that release's tested matrix. It does not establish current launch readiness.
+
 # Current progress — published v0.2.1
 
 - Phases 1–2: reproduced and fixed inventory, relaxed policy, provenance, consumer diagnostics and universal simulator defects within the verified source-compatibility scope.

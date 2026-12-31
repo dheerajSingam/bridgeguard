@@ -1,5 +1,7 @@
 # Troubleshooting
 
+The public installation version is 0.2.1. The 0.2.2 candidate reopens verification safety after reported false negatives. See the [candidate readiness report](hardening/v0.2.2-readiness.md) and [schema 2 migration guide](baseline-migration.md).
+
 ## Swift or SDK missing
 
 Run `bridgeguard doctor`. Use `xcode-select -p`, `xcodebuild -version` and `xcrun --sdk iphonesimulator --show-sdk-path` to verify Xcode and its iOS simulator SDK. Complete Xcode first-launch setup if `xcodebuild -checkFirstLaunchStatus` reports it is incomplete. Source type-checking requires the SDK and does not launch a simulator device.
@@ -32,7 +34,7 @@ The normal Gradle check requires a successful `bridgeGuardDump`. When extraction
 
 ## No observed changes but exit code 3
 
-The default observed-coverage policy accepts identical nonempty normalized observations with matching extraction metadata. The report keeps its coverage limitations and records `acceptedUnchangedObservations: true`. Development builds can also accept corroborated compatible additions when all previous observations are preserved and requested contracts pass. The report records `acceptedConfirmedAdditions: true` in that case.
+In the 0.2.2 candidate, equal incomplete inventories alone require REVIEW. Observed policy accepts unchanged or corroborated ordinary additions only when independent signatures, verified target evidence and sufficient comparable coverage are established, with no unresolved findings and passing configured contracts. The report records `acceptedConfirmedAdditions: true` in that case.
 
 An exit code 3 indicates potential or inconclusive analysis, including unresolved disappearances, changed provenance, baseline consumer failure or strict structural coverage. Ordinary additions can be inconclusive in the published 0.1.0 release. Read the report's findings and coverage flags. `failOnInconclusive=false` in published 0.2.0 permits exit 3. In 0.2.1 it permits only harmless coverage limitations with positive evidence, no unresolved changes and satisfied contracts. Both policy settings reject suspected removals and potential breaks. The 0.2.0 version always fails confirmed breaks, even if the legacy breaking policy is disabled. Keep `failOnBreakingChanges=true` when using 0.1.0.
 
@@ -54,7 +56,7 @@ Review both snapshots, report warnings and any unchanged Swift consumer usage be
 
 Verify that the approved framework and its dependencies expose the expected module. Correct the baseline artifact or fixture independently of the candidate. Only unchanged source that succeeds against the baseline can establish a newly introduced candidate source failure.
 
-The published plugin's separate `bridgeGuardConsumerCheck` requires the historical framework and fixture directory. The development plugin integrated check can attempt candidate-only fixture compilation when the historical framework is unavailable. It retains the diagnostic and reports inconclusive contract coverage. Acquire or reproduce the actual approved artifact to verify a regression.
+The integrated `bridgeGuardCheck` can attempt candidate-only fixture compilation when the historical framework is unavailable. It retains the diagnostic and reports inconclusive contract coverage. Acquire or reproduce the actual approved artifact to verify a regression.
 
 ## KGP ABI DSL script compilation
 

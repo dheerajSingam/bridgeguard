@@ -40,3 +40,7 @@ See the [CLI reference](cli-reference.md), [extractor design](extractor-design.m
 ## 0.2.1 refinements
 
 Coverage may be established for an exact `(declaration kind, owner identity)` instead of an entire kind. A removed owner whose disappearance is corroborated can also establish the absence of its previously observed members. Missing inventory remains UNKNOWN, and unrelated passing Swift fixtures do not change its decision. Callable throwing and asynchronous effects, supported availability changes, and observed inheritance/conformance changes receive explicit findings when the extractor has evidence. Type changes and relationship changes with unresolved Swift semantics remain potential or unknown pending compiler evidence. Version-only provenance mismatches retain declaration comparisons and warning-guided migration.
+
+## 0.2.2 candidate evidence rules
+
+BG016 tracks missing, conflicting or changed independent declaration evidence. BG017 records independent API Digester diagnostics or a comparison that needs review. BG014 compares complete validated distribution target sets. Source incompatibility is confirmed by reliable structural evidence or compiler failure on a previously passing unchanged fixture. Digester-only findings remain potential until reconciled. Equal partial snapshots cannot establish safety. See [migration](baseline-migration.md) and [candidate qualification](hardening/v0.2.2-readiness.md).

@@ -1,6 +1,6 @@
 # Getting started
 
-BridgeGuard helps maintainers of Kotlin Multiplatform libraries identify Swift-facing API regressions before releasing an Apple framework. Use it alongside Kotlin ABI validation and unchanged Swift consumer fixtures.
+BridgeGuard helps maintainers of Kotlin Multiplatform libraries identify Swift-facing API regressions before releasing an Apple framework. Use it alongside Kotlin ABI validation and unchanged Swift consumer fixtures. The published 0.2.1 release has reported false negatives; the 0.2.2 candidate is undergoing [qualification](hardening/v0.2.2-readiness.md). Existing live baselines may require [reviewed schema 2 migration](baseline-migration.md).
 
 ## 1. Try the published CLI
 

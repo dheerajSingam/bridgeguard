@@ -134,7 +134,7 @@ export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repos
 ./gradlew -p examples/kmp bridgeGuardUpdateBaseline
 ```
 
-The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.1`).
+The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.2` candidate).
 
 ```kotlin
 // settings.gradle.kts for the staged development build
@@ -153,7 +153,7 @@ pluginManagement {
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.1"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.2"
 }
 ```
 
@@ -166,3 +166,7 @@ In historical release testing, three TestKit tests passed on macOS. TestKit and 
 Portal [validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52081442929/attempts/2) and [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52083788480) succeeded for 0.1.0 in December 2026. The [0.2.0 validate-only run](https://github.com/dheerajSingam/bridgeguard/actions/runs/52618415722/attempts/3) and [submission run](https://github.com/dheerajSingam/bridgeguard/actions/runs/52721539791) also succeeded. Future publication uses the version in `VERSION`, the [release checklist](release-checklist.md) and the separate manually dispatched [Plugin Portal workflow](../.github/workflows/publish-gradle-plugin.yml). Validation and submission require the owner's configured `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` credentials. Complete qualification and obtain approval before enabling submission. See [Gradle’s publication instructions](https://plugins.gradle.org/docs/publish-plugin).
 
 The published 0.2.1 release passed [Portal validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52849294692/attempts/2), [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52906871208) and a fresh isolated public installation. See [publication evidence](hardening/v0.2.1-publication.json).
+
+## 0.2.2 candidate policy
+
+Both supported verification policies require positive evidence that previous declarations and verified targets are retained. `failOnInconclusive=false` cannot accept unresolved independent signature or coverage differences, a potential Digester break, or compiler-confirmed failure. A legacy live baseline may require [explicit migration](baseline-migration.md). The staged example pins 0.2.2; the public examples remain on 0.2.1 until publication and clean installation verification.

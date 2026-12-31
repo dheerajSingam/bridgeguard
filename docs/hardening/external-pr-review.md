@@ -23,3 +23,13 @@ Reviewed both open PRs against the hardened development commit `79cbab7`. GitHub
 The cached PR patches were reassessed against the candidate on 30 December. `git apply --check` returned 1 for PR #4 because `Reports.kt` was substantially revised for bounded output and policy verdicts. The Markdown formatting issue remains relevant and the earlier isolated rebase test passed. PR #5 returned 0 against the current working tree and its test-only coverage remains relevant after binary verification changes. Keep both PRs separate pending maintainer decision. A new network-enabled PR status check is pending; the recorded heads are from the previous qualification. Neither was merged or commented on.
 
 The final read-only PR refresh verified both heads remained open at qualification time. The hosted final package reproduced the unescaped Markdown span in PR #4 and both missing-slice verdicts in PR #5. Neither PR was merged or commented upon.
+
+## v0.2.2 candidate review
+
+The last network-enabled v0.2.1 refresh recorded PR #4 open at `2d67e4512712a22d1bcf05e3599e03973af12e20` and PR #5 open at `1c98790d0a6e0fff3182ca067a1cbbaaa962a200`. Current network refresh is pending. Neither is merged.
+
+- PR #4's Markdown literal formatting remains a relevant independent display fix. Candidate report formatting and evidence fields have changed, so a rebase and re-run would be required before approval.
+- PR #5 adds a valuable distinction between verified target disappearance and unverified metadata. The candidate now requires actual binary evidence before confirming loss; a metadata-only synthetic baseline must REVIEW. Rebase/update the assertion to reflect that safety contract, and keep the new compiler-built XCFramework target tests.
+- The CLI help issue's requested subcommand help was introduced in 0.2.1. The 0.2.2 candidate adds `-h`, `help COMMAND`, and `version` aliases and corresponding CLI regression checks. Review the issue status when network access is available; closure remains a maintainer decision.
+- `SECURITY.md` directs users to private vulnerability reporting when enabled. The previously verified repository setting was disabled. Enabling GitHub private vulnerability reporting is recommended subject to maintainer approval; no setting has been changed.
+- Prior hosted macOS runner allocation cancellations were resolved by retry. The current local compiler concurrency/timeouts are separately recorded in [v0.2.2 qualification](v0.2.2-readiness.md). Current hosted CI results require an exact candidate commit and a network-enabled run.

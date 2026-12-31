@@ -6,7 +6,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Gradle 8.14.3](https://img.shields.io/badge/Gradle-8.14.3-02303A?logo=gradle)](gradle/wrapper/gradle-wrapper.properties)
 
-BridgeGuard helps Kotlin Multiplatform library authors identify Swift consumer code that API changes could break before release, with compiler-backed evidence when Swift fixtures are configured. It integrates with Gradle and CI using explicitly approved API baselines.
+BridgeGuard brings Swift-facing API compatibility verification into the Kotlin Multiplatform release workflow. It combines compiler-derived API analysis with real Swift consumer tests, explicitly approved baselines and Gradle/CI integration.
 
 If you distribute KMP Apple frameworks, BridgeGuard complements Kotlin ABI validation by examining what Swift callers actually import. It is intended for library maintainers who want to identify public API regressions before publishing a framework.
 
@@ -33,7 +33,7 @@ BridgeGuard returned exit 1 with BG002 and confirmed the compiler failure. Swift
 
 ## Quick start
 
-The current published version is [**0.2.1**](docs/releases/v0.2.1.md).
+The current published version is [**0.2.1**](docs/releases/v0.2.1.md). Version 0.2.2 is undergoing safety qualification after reported false-negative results in 0.2.1. See the [candidate readiness report](docs/hardening/v0.2.2-readiness.md).
 
 ### Try a real regression in under five minutes
 
@@ -50,14 +50,13 @@ unzip -q bridgeguard-0.2.1.zip
 unzip -q bridgeguard-sample.zip
 export PATH="$PWD/bridgeguard-0.2.1/bin:$PATH"
 bridgeguard --version
-bridgeguard compare --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json
 rc=0
 bridgeguard compare --baseline bridgeguard-sample/baseline.json \
   --candidate bridgeguard-sample/candidate.json --report comparison.txt || rc=$?
 test "$rc" -eq 1
 ```
 
-The first comparison passes (exit 0). The second reports `BG002 [BREAKING]`, an exported method rename from `getUser` to `lookupUser`, and returns exit 1. See `comparison.txt` for details. The sample uses compiler-derived snapshots from an actual Kotlin/Native build and runs without Xcode or Gradle.
+The comparison reports `BG002 [BREAKING]`, an exported method rename from `getUser` to `lookupUser`, and returns exit 1. See `comparison.txt` for details. The sample uses compiler-derived snapshots from an actual Kotlin/Native build and runs without Xcode or Gradle.
 
 [Sample sources and reproduction](examples/quick-start/README.md) · [Published installation evidence](docs/release-checklist.md).
 

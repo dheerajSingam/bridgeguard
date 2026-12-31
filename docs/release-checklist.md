@@ -1,6 +1,6 @@
 # Release qualification checklist
 
-**Current release: [v0.2.1 qualification and readiness](hardening/v0.2.1-readiness.md) — GO for early public testing on documented supported configurations.** All ten hosted qualification workflows passed, publication was approved and both clean public installations passed. [GitHub release](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.1) · [Plugin Portal](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.1) · [Machine-readable publication](hardening/v0.2.1-publication.json).
+**Current candidate: [v0.2.2 qualification](hardening/v0.2.2-readiness.md) — NO-GO pending behavioral regression and hosted validation.** Published v0.2.1 remains available. Reported false-negative regressions supersede its earlier launch assessment. The [historical v0.2.1 qualification](hardening/v0.2.1-readiness.md) records the exact successfully tested cohorts and publication.
 
 ## Historical v0.2.0 qualification
 

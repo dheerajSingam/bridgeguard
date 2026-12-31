@@ -47,3 +47,7 @@ See the [mixed native experiment](hardening/v0.2.1-validation.md) for separate a
 The [v0.2.1 repeated Objective-C overload control](../benchmarks/hardening/objc-overload-v0.2.1-results.json) returned harness exit 0. The unchanged nil call failed on the candidate (BridgeGuard 1), while the typed call compiled on both (BridgeGuard 3, potential review). Digester emitted no change diagnostics. This remains separate from Kotlin/Native-generated cases.
 
 Published v0.2.1 completed full hosted and local native cohorts, plus eight external pairs and 14 additional usage probes. The [final release report](hardening/v0.2.1-readiness.md) has separate structural and consumer counts, and links to actual measured evidence.
+
+## 0.2.2 audit regression cohort
+
+The [audit fixture matrix](../benchmarks/hardening/audit-022/README.md) records authored actual Kotlin/Native reproductions of observed v0.2.1 false negatives separately from the model and previous external cohorts. For each case preserve old/new Swift compiler exits, Digester diagnostics, original release verdict and candidate verdict under both policies. A compatible usage blocked for review is a review result, not a successful compatibility classification. Prior release results are historical; see [current qualification](hardening/v0.2.2-readiness.md).
