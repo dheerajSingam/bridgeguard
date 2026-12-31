@@ -43,6 +43,52 @@ separately exercise device, simulator and Intel architecture removals using
 compiler-produced frameworks. These validate the distribution's target
 inventory while the analyzed target remains ARM64 iOS Simulator.
 
-## Replay archived importer evidence
+## Archived evidence replay
 
-`CoreArchived.kt` and `CrossCaptured.kt` are the exact local replay scripts retained with their measured reports. Compile the scripts against the candidate CLI implementation and its Kotlin serialization runtime (see `cli/build.sh` for the pinned compiler classpath). Invoke `CoreArchivedKt` with the directory produced by the previous `benchmarks/external-projects/run.py` evaluation and a fresh output directory. It uses the previous normalized importer snapshots, saved Digester dumps and original generated headers. `CrossCapturedKt` takes a folder containing `hosted` and `local` subdirectories, each with `baseline`, `exported-name` and `hidden-export` scenario folders containing `graphs/`, `digest.json` and `Shared.h`. See the archived [cross-toolchain report](cross-captured-observations.json) and [external core result](external-archived-core-observations.json) for exact provenance, scope and outcomes. They are evidence replays, with full fresh artifact/CI verification still required.
+[`external-archived-core-observations.json`](external-archived-core-observations.json)
+records an offline replay of eight pinned external version pairs. It reads the
+published v0.2.1 normalized API observations, the original saved Swift API
+Digester dumps and headers from the previously built Kotlin/Native frameworks.
+The replay rebuilds schema-2 evidence without approving a baseline. Recorded
+Swift compiler diagnostics remain separate from the core structural policy
+outcomes. The source commit and replay JAR SHA-256 identify the code used.
+
+Recreate the external artifacts with `benchmarks/external-projects/run.py` using
+the published v0.2.1 CLI, the pinned versions in its `cases.json`, and the
+`--include-regressions --include-large-library --extended-usage` options. Keep
+the resulting output directory, including `upgrade.json`, `results.json`,
+`baseline-digest.json`, `candidate-digest.json` and compiled framework headers.
+To compile and execute the same offline replay, point `GRADLE_LIB_DIR` and
+`JAVA_HOME` at Gradle 8.14.3's library directory and a JDK, respectively.
+
+```bash
+lib="$GRADLE_LIB_DIR"
+cp="$lib/kotlin-stdlib-2.0.21.jar:$lib/kotlinx-serialization-core-jvm-1.6.2.jar:$lib/kotlinx-serialization-json-jvm-1.6.2.jar"
+mkdir -p build/audit-022/archived
+"$JAVA_HOME/bin/java" -cp "$lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
+  -no-stdlib -no-reflect -jvm-target 17 -classpath "$cp" \
+  -d build/audit-022/archived-replay.jar \
+  core/src/main/kotlin/io/bridgeguard/core/{Model,SnapshotJson,CompatibilityEngine}.kt \
+  extractors/swift/src/main/kotlin/io/bridgeguard/extractors/swift/SymbolGraphExtractor.kt \
+  benchmarks/hardening/audit-022/CoreArchived.kt
+"$JAVA_HOME/bin/java" -Xmx2g -cp "build/audit-022/archived-replay.jar:$cp" \
+  CoreArchivedKt /path/to/previous/external/results build/audit-022/archived
+```
+
+[`cross-captured-observations.json`](cross-captured-observations.json) records
+saved-snapshot CLI comparisons on genuine Xcode 26.0.1 and 26.3 compiler output.
+The artifact ZIP checksum, source paths, original toolchain provenance and
+header hashes are included. `CrossCaptured.kt` converts the archived graphs,
+Digester dumps and generated headers into evaluation snapshots. Arrange the
+inputs beneath the replay directory as `hosted/{baseline,exported-name,hidden-export}`
+and `local/{baseline,exported-name,hidden-export}`, with each directory
+containing the captured `Shared.h`, a `graphs/` directory of captured symbol
+graphs, and `digest.json` from the original `digester.json`. Remap only the
+Digester nodes' `location` values ending in `Shared.framework/Headers/Shared.h`
+to the corresponding archived `Shared.h` path, preserving line and column
+numbers. The generated headers match across both toolchains byte-for-byte.
+Compile `CrossCaptured.kt` against the staged CLI JAR and Kotlin dependencies,
+then run `CrossCapturedKt /path/to/replay` and compare the emitted
+`snapshot.json` files with `bridgeguard compare --baseline FILE --candidate FILE`
+under both coverage policies. These archives do not retain verified binary
+target inventories for the cross-toolchain replay.
