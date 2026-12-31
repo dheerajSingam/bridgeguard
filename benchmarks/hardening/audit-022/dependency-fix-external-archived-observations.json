@@ -1,0 +1,627 @@
+{
+  "scope": "Revised package core archived replay of 8 pinned external library artifacts, using prior normalized graph observations, original digester dumps and generated headers. No fresh Apple compiler process in this replay.",
+  "sourceCommit": "4761c10752e23d9c216f4acdf38d476654d58181",
+  "candidateJarSHA256": "23c5cd15cceedb6acaa2dd18dd6452c3eb60f3664aefeac3e72a1f77c200242c",
+  "cases": [
+    {
+      "id": "coroutines-patch",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "coverageOnly": true,
+        "counts": {},
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 5 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 5 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "coverageOnly": false,
+        "counts": {
+          "COMPATIBLE": 1,
+          "UNKNOWN": 2
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 5 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 5 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 989,
+        "PARTIAL": 233
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 990,
+        "PARTIAL": 235
+      },
+      "priorDigesterDiagnostics": []
+    },
+    {
+      "id": "datetime-day-rename",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "coverageOnly": true,
+        "counts": {},
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 1 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 1 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 1,
+        "strictPolicyExit": 1,
+        "coverageOnly": false,
+        "counts": {
+          "BREAKING": 91,
+          "COMPATIBLE": 259,
+          "INFORMATIONAL": 6,
+          "POTENTIAL_BREAKING": 123,
+          "UNKNOWN": 69
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 1 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 1 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 908,
+        "PARTIAL": 180
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 1133,
+        "PARTIAL": 207
+      },
+      "priorDigesterDiagnostics": [
+        "(ExternalProbe.h): Func Clock.now() has generic signature change from <Self where Self : ExternalProbe.Clock> to <Self where Self : ExternalProbe.KotlinClock>",
+        "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDate has generic signature change from <Self : ExternalProbe.DateTimeFormatBuilder> to <Self : ExternalProbe.DateTimeFormatBuilderWithYearMonth>",
+        "(ExternalProbe.h): Class ClockCompanion has been removed",
+        "(ExternalProbe.h): Class ClockSystem has been removed",
+        "(ExternalProbe.h): Class InstantComponentSerializer has been removed",
+        "(ExternalProbe.h): Class InstantIso8601Serializer has been removed",
+        "(ExternalProbe.h): Class InstantKt has been removed",
+        "(ExternalProbe.h): Constructor LocalDate.init(year:month:dayOfMonth:) has been removed",
+        "(ExternalProbe.h): Constructor LocalDate.init(year:monthNumber:dayOfMonth:) has been removed",
+        "(ExternalProbe.h): Constructor LocalDateTime.init(year:month:dayOfMonth:hour:minute:second:nanosecond:) has been removed",
+        "(ExternalProbe.h): Constructor LocalDateTime.init(year:monthNumber:dayOfMonth:hour:minute:second:nanosecond:) has been removed",
+        "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.monthName(names:) has been removed",
+        "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.monthNumber(padding:) has been removed",
+        "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.year(padding:) has been removed",
+        "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.yearTwoDigits(baseYear:) has been removed",
+        "(ExternalProbe.h): Func Instant.Companion.serializer() has been removed",
+        "(ExternalProbe.h): Var Instant.isDistantFuture has been removed",
+        "(ExternalProbe.h): Var Instant.isDistantPast has been removed",
+        "(ExternalProbe.h): Class Instant has ObjC name change from ExternalProbeInstant to ExternalProbeKotlinInstant",
+        "(ExternalProbe.h): Class Instant has been renamed to Class KotlinInstant",
+        "(ExternalProbe.h): Class Instant.Companion has ObjC name change from ExternalProbeInstantCompanion to ExternalProbeKotlinInstantCompanion",
+        "(ExternalProbe.h): Func ConvertersKt.toKotlinInstant(_:) has ObjC name change from toKotlinInstant: to toKotlinInstant:youShallNotPass:",
+        "(ExternalProbe.h): Func ConvertersKt.toKotlinInstant(_:) has been renamed to Func toKotlinInstant(_:youShallNotPass:)",
+        "(ExternalProbe.h): Func DateTimeComponents.toInstantUsingOffset() has ObjC name change from toInstantUsingOffset to toInstantUsingOffsetYouShallNotPass:",
+        "(ExternalProbe.h): Func DateTimeComponents.toInstantUsingOffset() has been renamed to Func toInstantUsingOffset(youShallNotPass:)",
+        "(ExternalProbe.h): Func LocalDate.atStartOfDayIn(timeZone:) has ObjC name change from atStartOfDayInTimeZone: to atStartOfDayInTimeZone:youShallNotPass:",
+        "(ExternalProbe.h): Func LocalDate.atStartOfDayIn(timeZone:) has been renamed to Func atStartOfDayIn(timeZone:youShallNotPass:)",
+        "(ExternalProbe.h): Func LocalDateTime.toInstant(offset:) has ObjC name change from toInstantOffset: to toInstantOffset:youShallNotPass:",
+        "(ExternalProbe.h): Func LocalDateTime.toInstant(offset:) has been renamed to Func toInstant(offset:youShallNotPass:)",
+        "(ExternalProbe.h): Func LocalDateTime.toInstant(timeZone:) has ObjC name change from toInstantTimeZone: to toInstantTimeZone:youShallNotPass:",
+        "(ExternalProbe.h): Func LocalDateTime.toInstant(timeZone:) has been renamed to Func toInstant(timeZone:youShallNotPass:)",
+        "(ExternalProbe.h): Func LocalTime.atDate(year:month:dayOfMonth:) has ObjC name change from atDateYear:month:dayOfMonth: to atDateYear:month:day_:",
+        "(ExternalProbe.h): Func LocalTime.atDate(year:month:dayOfMonth:) has been renamed to Func atDate(year:month:day_:)",
+        "(ExternalProbe.h): Func LocalTime.atDate(year:monthNumber:dayOfMonth:) has ObjC name change from atDateYear:monthNumber:dayOfMonth: to atDateYear:month:day:",
+        "(ExternalProbe.h): Func LocalTime.atDate(year:monthNumber:dayOfMonth:) has been renamed to Func atDate(year:month:day:)",
+        "(ExternalProbe.h): Func TimeZone.toInstant(_:) has ObjC name change from toInstant: to toInstant:youShallNotPass:",
+        "(ExternalProbe.h): Func TimeZone.toInstant(_:) has been renamed to Func toInstant(_:youShallNotPass:)",
+        "(ExternalProbe.h): Protocol Clock has ObjC name change from ExternalProbeClock to ExternalProbeKotlinClock",
+        "(ExternalProbe.h): Protocol Clock has been renamed to Protocol KotlinClock",
+        "(ExternalProbe.h): Accessor Instant.Companion.DISTANT_FUTURE.Get() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Accessor Instant.Companion.DISTANT_PAST.Get() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Clock.now() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func ClockKt.asClock(_:origin:) has parameter 1 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func ClockKt.asClock(_:origin:) has return type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+        "(ExternalProbe.h): Func ClockKt.asTimeSource(_:) has parameter 0 type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+        "(ExternalProbe.h): Func ClockKt.todayAt(_:timeZone:) has parameter 0 type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+        "(ExternalProbe.h): Func ClockKt.todayIn(_:timeZone:) has parameter 0 type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+        "(ExternalProbe.h): Func ConvertersKt.toKotlinInstant(_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func DateTimeComponents.setDateTimeOffset(instant:utcOffset:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func DateTimeComponents.toInstantUsingOffset() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.Companion.fromEpochMilliseconds(epochMilliseconds:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.Companion.fromEpochSeconds(epochSeconds:nanosecondAdjustment:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.Companion.fromEpochSeconds(epochSeconds:nanosecondAdjustment_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.Companion.parse(input:format:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.compareTo(other:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.daysUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(duration:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(other:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(other:unit:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(other:unit:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(period:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(value:unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(value:unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(value:unit:timeZone_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.minus(value:unit_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.monthsUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.periodUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(duration:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(period:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(value:unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(value:unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(value:unit:timeZone_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.plus(value:unit_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.until(other:unit:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.until(other:unit:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func Instant.yearsUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func LocalDate.atStartOfDayIn(timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func LocalDate.toEpochDays() has return type change from Swift.Int32 to Swift.Int64",
+        "(ExternalProbe.h): Func LocalDate.until(other:unit:) has return type change from Swift.Int32 to Swift.Int64",
+        "(ExternalProbe.h): Func LocalDateTime.toInstant(offset:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func LocalDateTime.toInstant(timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func TimeZone.offsetAt(instant:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func TimeZone.toInstant(_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Func TimeZone.toLocalDateTime(_:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Var Instant.Companion.DISTANT_FUTURE has declared type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Var Instant.Companion.DISTANT_PAST has declared type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+        "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDate has added inherited protocol DateTimeFormatBuilderWithYearMonth",
+        "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDateTime has added inherited protocol DateTimeFormatBuilderWithYearMonth",
+        "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDateTimeComponents has added inherited protocol DateTimeFormatBuilderWithYearMonth",
+        "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.day(padding:) has been added as a protocol requirement"
+      ]
+    },
+    {
+      "id": "kermit-patch",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "coverageOnly": false,
+        "counts": {
+          "UNKNOWN": 1
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "coverageOnly": false,
+        "counts": {
+          "UNKNOWN": 1
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 186,
+        "CONFLICTING": 1,
+        "PARTIAL": 50
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 186,
+        "CONFLICTING": 1,
+        "PARTIAL": 50
+      },
+      "priorDigesterDiagnostics": []
+    },
+    {
+      "id": "koin-minor",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "coverageOnly": true,
+        "counts": {},
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 14 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 14 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 1,
+        "strictPolicyExit": 1,
+        "coverageOnly": false,
+        "counts": {
+          "BREAKING": 6,
+          "COMPATIBLE": 54,
+          "POTENTIAL_BREAKING": 17,
+          "UNKNOWN": 4
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 14 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 16 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 677,
+        "PARTIAL": 141
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 732,
+        "PARTIAL": 156
+      },
+      "priorDigesterDiagnostics": [
+        "(ExternalProbe.h): Constructor Scope.init(scopeQualifier:id:isRoot:_koin:) has been removed",
+        "(ExternalProbe.h): Func Koin.createScope(scopeId:qualifier:source:) has ObjC name change from createScopeScopeId:qualifier:source: to createScopeScopeId:qualifier:source:scopeArchetype:",
+        "(ExternalProbe.h): Func Koin.createScope(scopeId:qualifier:source:) has been renamed to Func createScope(scopeId:qualifier:source:scopeArchetype:)",
+        "(ExternalProbe.h): Func Koin.createScope(scopeId:source:) has ObjC name change from createScopeScopeId:source: to createScopeScopeId:source:scopeArchetype:",
+        "(ExternalProbe.h): Func Koin.createScope(scopeId:source:) has been renamed to Func createScope(scopeId:source:scopeArchetype:)",
+        "(ExternalProbe.h): Func KoinScopeComponentKt.createScope(_:scopeId:source:) has ObjC name change from createScope:scopeId:source: to createScope:scopeId:source:scopeArchetype:",
+        "(ExternalProbe.h): Func KoinScopeComponentKt.createScope(_:scopeId:source:) has been renamed to Func createScope(_:scopeId:source:scopeArchetype:)",
+        "(ExternalProbe.h): Func Scope.declare(instance:qualifier:secondaryTypes:allowOverride:) has ObjC name change from declareInstance:qualifier:secondaryTypes:allowOverride: to declareInstance:qualifier:secondaryTypes:allowOverride:holdInstance:",
+        "(ExternalProbe.h): Func Scope.declare(instance:qualifier:secondaryTypes:allowOverride:) has been renamed to Func declare(instance:qualifier:secondaryTypes:allowOverride:holdInstance:)"
+      ]
+    },
+    {
+      "id": "ktor-client-patch",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "coverageOnly": false,
+        "counts": {
+          "UNKNOWN": 1
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 3 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 3 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "coverageOnly": false,
+        "counts": {
+          "UNKNOWN": 1
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 3 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 3 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 2170,
+        "PARTIAL": 401
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 2170,
+        "PARTIAL": 401
+      },
+      "priorDigesterDiagnostics": []
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "coverageOnly": true,
+        "counts": {},
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type, subclassability."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 1,
+        "strictPolicyExit": 1,
+        "coverageOnly": false,
+        "counts": {
+          "BREAKING": 2,
+          "COMPATIBLE": 17,
+          "POTENTIAL_BREAKING": 7,
+          "UNKNOWN": 1
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type, subclassability."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 621,
+        "PARTIAL": 95
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 639,
+        "PARTIAL": 95
+      },
+      "priorDigesterDiagnostics": [
+        "(ExternalProbe.h): Func ByteString.base64() has ObjC name change from base64 to base64IncludePadding:",
+        "(ExternalProbe.h): Func ByteString.base64() has been renamed to Func base64(includePadding:)",
+        "(ExternalProbe.h): Func ByteString.base64Url() has ObjC name change from base64Url to base64UrlIncludePadding:",
+        "(ExternalProbe.h): Func ByteString.base64Url() has been renamed to Func base64Url(includePadding:)"
+      ]
+    },
+    {
+      "id": "okio-patch",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "coverageOnly": true,
+        "counts": {},
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type, subclassability."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "coverageOnly": true,
+        "counts": {},
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Swift API Digester exposed 2 underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type, subclassability."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 615,
+        "PARTIAL": 93
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 615,
+        "PARTIAL": 93
+      },
+      "priorDigesterDiagnostics": []
+    },
+    {
+      "id": "serialization-patch",
+      "unchanged": {
+        "structuralStatus": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "coverageOnly": false,
+        "counts": {
+          "UNKNOWN": 1
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "upgrade": {
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "coverageOnly": false,
+        "counts": {
+          "POTENTIAL_BREAKING": 2,
+          "UNKNOWN": 4
+        },
+        "warnings": [
+          "Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.",
+          "Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.",
+          "Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.",
+          "Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.",
+          "Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.",
+          "Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.",
+          "Some matched declarations have unknown fields: availability, parameters, property type, return type."
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 429,
+        "PARTIAL": 86
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 429,
+        "PARTIAL": 86
+      },
+      "priorDigesterDiagnostics": [
+        "(ExternalProbe.h): Func JsonTransformingSerializer.deserialize(decoder:) has return type change from T to T?",
+        "(ExternalProbe.h): Func JsonTransformingSerializer.serialize(encoder:value:) has parameter 1 type change from T to T?"
+      ]
+    }
+  ]
+}
