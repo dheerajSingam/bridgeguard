@@ -1,0 +1,2101 @@
+{
+  "scope": "All 73 actual captured framework scenarios replayed against the final dependency-corrobation fix. No live extraction or new Swift compiler calls in this replay.",
+  "sourceCommit": "4761c10752e23d9c216f4acdf38d476654d58181",
+  "candidateJarSHA256": "23c5cd15cceedb6acaa2dd18dd6452c3eb60f3664aefeac3e72a1f77c200242c",
+  "cohorts": [
+    {
+      "cohort": "audit",
+      "caseCount": 17,
+      "summary": {
+        "portable": {
+          "structuralCounts": {
+            "BREAKING": 7,
+            "INCONCLUSIVE": 8,
+            "POTENTIAL_BREAKING": 2
+          },
+          "observedPolicyCounts": {
+            "0": 2,
+            "1": 7,
+            "3": 8
+          },
+          "strictPolicyCounts": {
+            "1": 7,
+            "3": 10
+          },
+          "breakingUsagePasses": 0
+        },
+        "withCapturedDiagnostics": {
+          "structuralCounts": {
+            "BREAKING": 7,
+            "INCONCLUSIVE": 7,
+            "POTENTIAL_BREAKING": 3
+          },
+          "observedPolicyCounts": {
+            "0": 2,
+            "1": 7,
+            "3": 8
+          },
+          "strictPolicyCounts": {
+            "1": 7,
+            "3": 10
+          },
+          "breakingUsagePasses": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "addition",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "6e9373792fbbdd9134f476463bddafba66a088c366a6ea07367b3dc54a0ea89e",
+            "digesterSHA256": "1ff69fe1ea5dbe3b07ca7f3d664d47da9e3f32553f9b16a01c176ddcb5ec94e2",
+            "symbolGraphs": {
+              "Shared.symbols.json": "ba0892a87f773a55c32e5647145a8e46401f4e8f58fddb320721d523ad05ddcd",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "find-removed-plus-addition",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "609da44451566a2eab62c68c88fdad3c198e93977814df0617581755be6d99f0",
+            "digesterSHA256": "7bb2afc21d18f2698de45cb22eee7f6c907b8f754ce99340957b8152b481f0ba",
+            "symbolGraphs": {
+              "Shared.symbols.json": "ba0892a87f773a55c32e5647145a8e46401f4e8f58fddb320721d523ad05ddcd",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "hidden-conformance",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "09bb4db51590a7510aea20412fbee7dc900b8ce9000fe945bbdbf71b6fd6599e",
+            "digesterSHA256": "03dd06f9dd7f5088fd9be2ad80b1cdc3450b18e5c8ab37c4831e91ef8cb70d6e",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "hidden-method-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "be60c2b5a06092dbd836d6665ef3b7cb9ef4ed4158c0cfb6d8ec05ec6a3dfa78",
+            "digesterSHA256": "955d57adaa64d663ab25c74d8122702cd160f3ca4de130aca318eca8483d53ef",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "hidden-mutability",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "7db47e7e6350a26254dc041d4556eb6dff3ce01542c8f7dc48718894dd8ec81f",
+            "digesterSHA256": "1f19d9fc6f84e489fa7c5dadaa8a25b718abd9652e6da05b23f7d8e316ab7bdb",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "hidden-parameter",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "734cf92f67dafd1ff80b22b636cf7a181fd17fdb8e6fe74ce3b8f95f7947a41e",
+            "digesterSHA256": "a03cfb0d90d9158ff532009c3ed78de1e367eeac87816d2de12f15ed5c0420d9",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "hidden-return",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "83fd3f707bc7a614e7ccdec3773f77cdece94486f99d93ecd420df61fdebeb82",
+            "digesterSHA256": "df7046682667e05b23214c38cf71c7f6eb935382467e7ec58eff9abcacaafd36",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "order-required-field",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "14a5b16e4c6f177b2471656a474307b323a3befc9b6f9886913965f1414aabee",
+            "digesterSHA256": "15a31c5d6743bbdf53f8db58a4efbec3a015d650762dab26a92d5874f538cf7b",
+            "symbolGraphs": {
+              "Shared.symbols.json": "175bc0772e5f73f72f6aea2d90fd3af2159d0d74f4047d9591876ed74e516d81",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "parameter-label",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "23fdca6efeb500da757b72b9706baaed3b8da132eff9963bb034044fb022d5e0",
+            "digesterSHA256": "fca44f45e7a8260e85cfdd65c6ceb9435c7ee845d6c2e43802c59a0ea7a33b80",
+            "symbolGraphs": {
+              "Shared.symbols.json": "6ff20e657a2fec0177229db800767cff54553f928787dc22469ccf91bc014b5f",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "refined-nullable",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "60ff4b2419f6b51c8d7ccfcb5d6975dc2d3f6026a6f7182918790030f6f9d0c3",
+            "digesterSHA256": "62014d1220c5eb62dc18f407878d32de61a7c7a214730ed1baa7ca867aeca8e2",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "refined-parameter",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "6520da994c7f27adfb2b14741964bd29677b8cad8e46799bd45dc2b6d2d60cab",
+            "digesterSHA256": "c3f69fb26d8a735e98f67f46599a7bcb68ee934440052471ae10c8e36e1a3f06",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "refined-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "91430f9c8218eccfce8d3604362cbbdc0c05e6893835f2699d219deac03dd1df",
+            "digesterSHA256": "f2b5d9c7ed0ec55247ee69e82560e15a08df0588d3f862955cacd5c97f858595",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "refined-return",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "356583d25cc35f15c3471f16ada24ce50f7e414989d670727fd090a5ae9d11dd",
+            "digesterSHA256": "d33352596bd84e3f53362b176ac3b93cbbb658ebdb94d0bd94e392687af4e653",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "refinement-added",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "6bc20b55bc916a3016402c4c0eb41eef57f85906f832012f99ee0d35fdf8f63c",
+            "digesterSHA256": "787052861b9953281aecf8a66fb051824dc82c3628f9f9dcfae0152afabe1e23",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "refinement-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "3f0ce977c8142c97cc504e5cbfddfd2763cc35f63c10784110c89c4d286091bf",
+            "digesterSHA256": "95648e5993cff9d93b3abf9b3fe477f2266e04f4dc9417838a95e7096c79b3e4",
+            "symbolGraphs": {
+              "Shared.symbols.json": "d43fd732c5ecce13885af4cf9bfbbceafbfc4686fb9466e0dba6a27ccbc4b869",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "typename-nullable",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "fdc739e607f30d668dd1a593a249994aae08b88ef72090d9d4a93032229b4fd0",
+            "digesterSHA256": "52ef120b236c9b406e33df51d770b3f470d1e6148654922c1cd74753419ffe83",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "unchanged",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "30cd4dc19e7ce079e6a7ddc88d8f8a4159ba28d5b7b5e9eb2bcc230c57f379e8",
+            "digesterSHA256": "a5becd73740b0cede637407f0efcd865ae1d127afe8ab1832bf2a299fec00df5",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3c0d19da31fed310e78065db31502e2df3076427d1bbef16441b4a53d151ba54",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "mixed",
+      "caseCount": 31,
+      "summary": {
+        "portable": {
+          "structuralCounts": {
+            "BREAKING": 21,
+            "INCONCLUSIVE": 5,
+            "POTENTIAL_BREAKING": 5
+          },
+          "observedPolicyCounts": {
+            "0": 5,
+            "1": 21,
+            "3": 5
+          },
+          "strictPolicyCounts": {
+            "1": 21,
+            "3": 10
+          },
+          "breakingUsagePasses": 0
+        },
+        "withCapturedDiagnostics": {
+          "structuralCounts": {
+            "BREAKING": 21,
+            "INCONCLUSIVE": 5,
+            "POTENTIAL_BREAKING": 5
+          },
+          "observedPolicyCounts": {
+            "0": 5,
+            "1": 21,
+            "3": 5
+          },
+          "strictPolicyCounts": {
+            "1": 21,
+            "3": 10
+          },
+          "breakingUsagePasses": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "class-added",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "4b69ad99fddb5f943e6befcd7df2be4c37c43989707614159bdc8f6440d1e899",
+            "digesterSHA256": "b2fbdab9ecae6923c95567d0beb0dca9be15729932fb803c6e89b41a9365ee70",
+            "symbolGraphs": {
+              "Shared.symbols.json": "fb0486d62e429639d1a74084e7c9bb87875d3cc803976b4c517dbc0738b1ae3b",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "class-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "b7d3eddad43d58d1fc3ed0f3d7b829db9f29a3876f3fb7654d12ee5d3437996b",
+            "digesterSHA256": "f53593d8d41c7aaf4c7be5a0c795b59711b4f418839cd239ce21116b112c2af1",
+            "symbolGraphs": {
+              "Shared.symbols.json": "48a6d256a689c249784ef7cb7c39b1518988335be7565e87818b30635fff26a6",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "collection-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "8b5aafc040b26039003fd6a8722b854dbf9eeaa8b209d4e138391943ff8504a8",
+            "digesterSHA256": "e80871387af8017ca8a2643d538f30faa64ba4c8dad72c7449f2aa6311c75168",
+            "symbolGraphs": {
+              "Shared.symbols.json": "f9e0d195b38f7c45108f0ea10e16a1b208c8df6b22f5d43387ad80e0fd5b4978",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "companion-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "76bebd1413305e3a6aaa41944a212a4dbb49abd8f8d8ae378f32430503b7a168",
+            "digesterSHA256": "b43f08d7d2e524a4900de216aa60e9fe13183d8919185d856e7ec6dfbb6e3884",
+            "symbolGraphs": {
+              "Shared.symbols.json": "027543848c2625ccfa7cd949f09872dc01616651d5dc0efaa88cbf274aff0c23",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "conformance-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "dc1339118b9e9bfcbcab7114da77153db775b7d6317ca87cfaac5af9b8ed598e",
+            "digesterSHA256": "1e18cf7fad7c35625ca661afaf3789813e5c2c6020ae27c5d74685e07c04f962",
+            "symbolGraphs": {
+              "Shared.symbols.json": "93b1790e0b2e2d9ab5e430aefe1d2313834786099aa8c5b25a4ca19410c54641",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "deprecation-error",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "4d5388f4f12685ff2f938fdf996b50a76d36faf320f449eeb6b2639c302769c7",
+            "digesterSHA256": "5da730201e24a427fc74a2ca1b51e527f42e651160356bcb55e0a8f914f5b743",
+            "symbolGraphs": {
+              "Shared.symbols.json": "90cb1ac30344bf33e6c294d4cd60a7593a01d016340be0819809b047343220d9",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "deprecation-hidden",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "7a1101829613e725ae05a66b93fcf92ab8e2c52d857afe05d35964bf3ba22b49",
+            "digesterSHA256": "ca257de051405766f90e214f853ccf0cb455c1cff32cfb8b7b8772f769ceecaa",
+            "symbolGraphs": {
+              "Shared.symbols.json": "90cb1ac30344bf33e6c294d4cd60a7593a01d016340be0819809b047343220d9",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "deprecation-warning",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "8e9f3f722d774b568307d74f7ed0700e782a1a9469b0c5c44dd2c764630223ae",
+            "digesterSHA256": "27443db2f42b6e611525467990a58bd822b472be40466beda22d3ef09ed423ce",
+            "symbolGraphs": {
+              "Shared.symbols.json": "aef3c7835348a19d64d2b9662d7cd8a9cd9bd566b1151a938cc54ce2d62752a3",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "enum-case-added",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "aac44e540378e78361dfd985d7cb45f322bbc01595184f8341e5e5a298daceea",
+            "digesterSHA256": "533f0c833beef724133d514aad7b45073a805fe59c276e596f6dcba7ca5eb0a1",
+            "symbolGraphs": {
+              "Shared.symbols.json": "1276298481ff48f3ab66ee2ebc9fd90e36b3535db121f64d3b63cf28c845264c",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "enum-case-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "edada66c81d00b98149d3b4e21f2424cd814c17b00631cc73c99efab5a42e50a",
+            "digesterSHA256": "02b18839aa1f0ec499862532aa245c991edfcb29619fb98db922faa993436381",
+            "symbolGraphs": {
+              "Shared.symbols.json": "786657919438f2c427a6e38e5f36f2dd376b7c9f57ceee2b686e9ce3b881e8a0",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "extension-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "0f3c6ae3cfb6e8fb2fc0516ee1c2c66f6fb3e64622b84feec4ef6081a34feda3",
+            "digesterSHA256": "2bb6d83e06d187a966c77a6ec45cbf8013a999f10ae6195110e97f9ca5a9fc33",
+            "symbolGraphs": {
+              "Shared.symbols.json": "6d2375a3d6dd43c8b996d82c5a40220fdd37a4582850a5a08e15345acc8e75c5",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "generic-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "3a25283e51c4ded57a1fe9bb00103d1c12e8dd054267707e6e2aa35caa170184",
+            "digesterSHA256": "86aa1cf06415c4e6ca893a369dcb5ea221bbf8092616d66819a0dfc04096233b",
+            "symbolGraphs": {
+              "Shared.symbols.json": "655d7016af3e57d86f1435fdcbf88d5f0be862e630e37f89dfd059d4902c9d85",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "initializer-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "8f5b60c34cdef9d3dd48d22f5f69723641878577f8e6e0e87b91ee76e19ee8c1",
+            "digesterSHA256": "28355d723f0251bd549fbc5c4bb6d07ae3d41d7151561093e5bcedcdfaac695e",
+            "symbolGraphs": {
+              "Shared.symbols.json": "dae9be23513a0e5950d9624ab41266da21dd50adcbced0b4302f787ea4116e11",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "method-added",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "6dcea1e93dbc8101625d9ab75670f02fdfceefb2edd6de4253488a95c8d27d04",
+            "digesterSHA256": "72b2451a9840187f3b0b3693d8f435d4ef40b99e641fd10107a1d445998c3285",
+            "symbolGraphs": {
+              "Shared.symbols.json": "07593c3009ef1c1b74d3f9e235f8f9331f8b04ad91d7c8a4a8ae428ee4e0291b",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "method-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "6db5fb30db713fa160961eaff5b2ffe92aa8ebae4a03f17a8c1b141de4e2b7ae",
+            "digesterSHA256": "4ab8c2c0cc49e712616c40253862299114bbfa205edd8b1f627c96063dc77284",
+            "symbolGraphs": {
+              "Shared.symbols.json": "ff776e4c1d3b15dbb953ab2529e1771ccaa9de1ecd32389390afea0353f951c8",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "nested-collision",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "96998c25c4532e7afb1c64f4070369ded0b2a014b7d33735b2b9e9f61c0f6409",
+            "digesterSHA256": "14de274598cbeb5f01fff34e90c9bedc132e205ef69e3ecb2f79e5ec852c2fe6",
+            "symbolGraphs": {
+              "Shared.symbols.json": "4905de2e9e6891ec718300e7b9b4af084615e20230f957c3c706874ec43e9066",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "nullable-return",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "28ae5904f26fe3807fefd3817b8c7c9bd7381d4ca06da57c540191e0e1a29581",
+            "digesterSHA256": "478c5e621688060123fbf134a272544d70e63b591f7fd1befb19905c335db92c",
+            "symbolGraphs": {
+              "Shared.symbols.json": "25f28f7dc8eae061d9a309d589d69adbc07055c3f628fb06f4c2a36fe7617f0a",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "numeric-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "557bd1197bb540fac516e10570ac923608f3782b7a08d7c81bf76c16af28d70e",
+            "digesterSHA256": "77792e0c4023fce0fa0cb055b5a5271331b39e8caf739dfce5490d1778370607",
+            "symbolGraphs": {
+              "Shared.symbols.json": "8cfe04bc127ba39bbb948b2f71039829f309c9e8a7f0c5b3a0f12b67f2a336f4",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "ordinary-class-rename",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "6c4e0a8f9cc9c4655ee8ff1dfc0d331d46b9f9e90b985f489df641d4e5da04eb",
+            "digesterSHA256": "c1c3ecc975143ad9b634766c4814e98188273f2b767404def0d61fbfae705f51",
+            "symbolGraphs": {
+              "Shared.symbols.json": "313897b4a89a2a373fdada59fe599452a30ccead40faa469f48f3c44265ff0fb",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "ordinary-method-rename",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "a7a5326f3850b89974d9701ee266ae2c65c087395ac0d7573c2a4d44209fcb5c",
+            "digesterSHA256": "7e7e7bdbe4ee76cba169c7b82ce967ab742683cf9c5763c1950871b88ed57815",
+            "symbolGraphs": {
+              "Shared.symbols.json": "01964ed5f24e66f50cae268a676beaefd1677ef7e750ec9fd1969ee8b4dede6c",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "required-member",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "58a9dbe34ed80982678af924ac703fad5caecc81f546d2dc59cba932f44cf721",
+            "digesterSHA256": "53c273a450325d082ed8482261dfc49df49be469e274c40b20ea2ff06da8f865",
+            "symbolGraphs": {
+              "Shared.symbols.json": "0d2d81f1c9fcbd7e4fa55dd236a170dd5afb7ae95dc4b6f7622e7a4373b23edd",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "superclass-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "e54e301c2cfc193d5e36a3d31d88ecf0f186ff339bd5bb24ca36cee699bf0ac2",
+            "digesterSHA256": "2cd14b26cb3995ea5ea98e25b7b9ee6e5583aeda40922e86d674988c3b3fa333",
+            "symbolGraphs": {
+              "Shared.symbols.json": "3f42ab40f6f62fe55002596645dd9ebb8d61fbc9bd389c8a07c194ee4c37e7ce",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "suspend-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "2c5c434ccef45d2d30844c9f362a295ee8899542aa49a8a6ca2060f06a831e42",
+            "digesterSHA256": "5eeabaf49115356935c637f41074743e72e95b3e83019e079692b7644cfb1a96",
+            "symbolGraphs": {
+              "Shared.symbols.json": "34fdfab65dafd0c5a0b2c90ec16ddc468cffa2d9dc4a342abc9fedb43b6140be",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "suspend-to-sync",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "f3eedac543d1d650d2c1c09a4c7997fb43fc4007e50d8c5696ae74c0843c0e51",
+            "digesterSHA256": "eb6b4e64fccf2f5af973bfcf658cc711fc34d696d0bdc56fba67c396fdb6e414",
+            "symbolGraphs": {
+              "Shared.symbols.json": "d5fc3c4fb2a8078083e19e16f0f8d015dad94d6681d46807c5605059778d71a6",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "swift-name-rename",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "5b513358243198646f18c1741b9c55b2c242bd27e4cd8f969cb05b630331f408",
+            "digesterSHA256": "d0e34df972cd3402cced2df6a2f7996928f57760efab9cbea0e6c45b43467d2c",
+            "symbolGraphs": {
+              "Shared.symbols.json": "8ff3ed3126d817f4b768557508c543c587380b6c5a8e5705191a83223a7b6a9b",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "throws-added",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "682c840c8b3016206acee0c07f8daca1a7f6142305460b5ba8afba527468a04f",
+            "digesterSHA256": "2b425c29571135162b47e1c6a40cab0f898364644eafe4688ede67e79c5b90ee",
+            "symbolGraphs": {
+              "Shared.symbols.json": "10f32cf95096b2a9cab6483976129295ec0598d21e4501a061bd6b86ad27ffb6",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "throws-removed",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "495e292f8a9e9bdf725717fc9575dad0cb80680ef3ddc0cdffc4eab1f30049c7",
+            "digesterSHA256": "b6d48aa670aef731c5222cdde4fb7fdac47c2b427b002db34d451e9f0096c645",
+            "symbolGraphs": {
+              "Shared.symbols.json": "75f0d79018b18bd62315d5940e950dcf40e16c3cd46fbfab8bdd340b564726dc",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "top-level-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "babb760c13299ea235ad31a08839ce769b55ae0fd6d49bf2f998a410aa906069",
+            "digesterSHA256": "54a3e4cc672fee089c2068aa5e6fa9741661bf3c41a7b1148882f89d1fc0ced9",
+            "symbolGraphs": {
+              "Shared.symbols.json": "e350aa7a407d93299840c575a09353a14978c9f2a0337cff2789058741476786",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "unchanged",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "bba9e0732ad4943b7d4ccbb8177f27a4681ea4ff641a36c3312287007cb5dd07",
+            "digesterSHA256": "fce6b1cf606b5e33899a090eadd349bf943203ff012794d434f60fe0285e20f6",
+            "symbolGraphs": {
+              "Shared.symbols.json": "05715af0490be8aa058f3d2a3740278e110511b82289a4471bbe90f93c47c964",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "underscore-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "990fbbfa04cb1dd18ec234bbfb65fbbc13f717632378590a14f75bfdb67ecf26",
+            "digesterSHA256": "d256d60179ebe7ce1da291d5af7940d0999352c608f4a86185bc39fefe1810e6",
+            "symbolGraphs": {
+              "Shared.symbols.json": "05715af0490be8aa058f3d2a3740278e110511b82289a4471bbe90f93c47c964",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "underscore-suspend-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "93155ae4bafdb893193f6a345ce91d834706c70e01b7e050ed28b7faff5120d9",
+            "digesterSHA256": "875eaf17531b14af6e0f4cb55b562a872a3e1ee4cae3edfd8c28b60fb96e180c",
+            "symbolGraphs": {
+              "Shared.symbols.json": "05715af0490be8aa058f3d2a3740278e110511b82289a4471bbe90f93c47c964",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "original",
+      "caseCount": 20,
+      "summary": {
+        "portable": {
+          "structuralCounts": {
+            "BREAKING": 9,
+            "INCONCLUSIVE": 3,
+            "POTENTIAL_BREAKING": 8
+          },
+          "observedPolicyCounts": {
+            "0": 3,
+            "1": 9,
+            "3": 8
+          },
+          "strictPolicyCounts": {
+            "1": 9,
+            "3": 11
+          },
+          "breakingUsagePasses": 0
+        },
+        "withCapturedDiagnostics": {
+          "structuralCounts": {
+            "BREAKING": 9,
+            "INCONCLUSIVE": 3,
+            "POTENTIAL_BREAKING": 8
+          },
+          "observedPolicyCounts": {
+            "0": 3,
+            "1": 9,
+            "3": 8
+          },
+          "strictPolicyCounts": {
+            "1": 9,
+            "3": 11
+          },
+          "breakingUsagePasses": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "class-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "73c0558b5b3220bc39fec45c2cb6bb5c0b45884c741fb11217d4caee497c69b0",
+            "digesterSHA256": "7185ee0b28fcbedbd3899a4c7e24004bf27bbefe240cf0000932c7b6e44cd391",
+            "symbolGraphs": {
+              "Shared.symbols.json": "e0332d8d1adfcd1ed495eab0c11628cff60e6380c8b23d2a04eca0bd954e6706",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "collection-element-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "b889825fe46b48b84df7768ae700900cdc95d723bafa7a20fa822597d915bb1d",
+            "digesterSHA256": "b2fbf1c382fe17e9e3c94149c34301ec34cf0a2e3a2a304fd064ae7ec2bb8b8e",
+            "symbolGraphs": {
+              "Shared.symbols.json": "553dfb468672f8c04baba99f9d719209bd475c3a240d67c98b87102b2e3c3d58",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "generic-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "70c68849ccdcc8fbbb6ded5eb502ab9006b5100677fc44ce2b05217e6d57aa25",
+            "digesterSHA256": "6bbd7688745064a43e7c3ffba7bbce477d2ba4e5d8088f6e1e51b9981c24e7eb",
+            "symbolGraphs": {
+              "Shared.symbols.json": "82c4b99832aa83edcd9076265ce1699b1e9c1b0e81801c8d2c15a6b37abd86b7",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "method-added",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "6d3793cc4d0f68bbfca87fd26f9a39d33071f4ab1aa5b5ca33ee9f4c863877ca",
+            "digesterSHA256": "40e0703d3d944d1aa3850253743ae82e4b2415161b762d7235be7a0befcf89fc",
+            "symbolGraphs": {
+              "Shared.symbols.json": "fa6dd48d96f76b23367ed37c2209e59b5543c0ef9e7ff9eb1a70c53f6c51bd04",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "method-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "a384f58d6a69b923231a322ea0cd6aa7a143523d8cf931b16bc3bd0dc412129a",
+            "digesterSHA256": "29de95139c65e589a848e0f602955bd356d55350742d4b13061ff26b458345de",
+            "symbolGraphs": {
+              "Shared.symbols.json": "b4353c2bd36ea5e15eb6393251dfb39e38b663f6d3d39c192b242a4a19e12433",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "objcname-rename",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "6f80f9654a5781c83be2796e6342c44e1e3f366be5116bf118ad839f7437bd92",
+            "digesterSHA256": "294b30bb10cfdfc8a410e658790db82e009c1d60c5acaf8843d231129ccb1dad",
+            "symbolGraphs": {
+              "Shared.symbols.json": "89c2e91d7525060b9f357759db998587de01232d8397ebcdbd06b7f9a94cce44",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "ordinary-rename",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "e615b75d0b602677da9d21df0bea3f43fd08086e752f9be0363f578ede2cea7c",
+            "digesterSHA256": "c2d8e8bb25d5fa6d01081c0863adeca0256c063e6c7cd39b61d737160cf67849",
+            "symbolGraphs": {
+              "Shared.symbols.json": "a525f4d859d7a218e1c13fe93f18ffd04ca68f72ff8562d0e7402054322d9146",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "overload-added",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "31c30fe138834c62c8a70af4e4c0e918b7af70568973f10de9eb7ded273f1cd3",
+            "digesterSHA256": "abce24c3068b039f8da82126fd502583b1234c5feae02148a33d740951be6632",
+            "symbolGraphs": {
+              "Shared.symbols.json": "11f53183851d1c018f52a7b37f0b426d900956fc53cf58c4a3d749435ea52607",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "parameter-nonnull-to-nullable",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "323be5824f0e74e8a39656dea4591c31dc72d941550ca4a179486298f9c5b2f4",
+            "digesterSHA256": "e88a07be3c7b4c07f77603a4c7f766e8663780bc77c0b9d32c6406553a5f5b78",
+            "symbolGraphs": {
+              "Shared.symbols.json": "e803411da3cd7017850feb25e0858e8702a06a973e182490b17f0c6d0478d214",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "parameter-nullable-to-nonnull",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "af5ae08a51334b1187a2aff006b3d03bb6984baffc96fbcbc86d0bf048c1235d",
+            "digesterSHA256": "362dbb79d3cec14e2699a5fd3958e17acb384728c3da38f98b09975cf37c5096",
+            "symbolGraphs": {
+              "Shared.symbols.json": "94a718de87aa521517a831215cbaa5af591e4445809ef21a4ef9c25b5d890149",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "parameter-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "c881677e8cfa661bebe7fa11397054a4af102b8c8fc5edeab044f903d4357845",
+            "digesterSHA256": "914084537229109e2694388a671c2e543559f37857c1df23311d30cb468a1fef",
+            "symbolGraphs": {
+              "Shared.symbols.json": "bb8cd22df62cc0b7d1a16c48fd703ee045e35ba8caf26570e9c16343e87639f4",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "property-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "9af6de350c81ad3c2b27f4fab5809187c61ce95713549a65d5611a8d59c3b246",
+            "digesterSHA256": "cde904b412bd06580c80909b52bc6ae4e7ef692328cdcfdbe5518a5667ab0693",
+            "symbolGraphs": {
+              "Shared.symbols.json": "f101117eada861668aca28110d1ff15d7c4f1b9d2329e558f78df43029440f89",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "property-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "fd37f84523c464065d20b1eb745c353a3afcbb87bc64f5ea7cae0b1a6f31a766",
+            "digesterSHA256": "c6def1590b155b06723904416e8aad32880085b19fc0f7855821be4c715bce99",
+            "symbolGraphs": {
+              "Shared.symbols.json": "9f1eb5b95b8047303955c0cf2737e43f1ec59a1d0cc12a1a1e8350ffc5819ae1",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "protocol-default",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "70ba90be85b0f8b095e735bc3f476d6591c45e181246c58c1371db036687e917",
+            "digesterSHA256": "2c74bfdf74288276646ecf5be2323be6a61438f1f4f09aea59b64b08e08e745e",
+            "symbolGraphs": {
+              "Shared.symbols.json": "589338f29c5217db383de40e83c250255d8e5dd7111ded1f5c44ec40ec278e7c",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "protocol-extension",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "c013df46a6de2667cb639333a31ed789cfadc36a9189148fbd17030090aedcf4",
+            "digesterSHA256": "d80a931ce5917e696d742a9ff05549ce6b55af29c79034c2f6dfc7d231f8f922",
+            "symbolGraphs": {
+              "Shared.symbols.json": "26e2a60554698520ae33d249101f1f421e70d1951144874a62bb8f2fdefe0ad5",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "protocol-required",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "70ba90be85b0f8b095e735bc3f476d6591c45e181246c58c1371db036687e917",
+            "digesterSHA256": "11b2aa1db8d2e1af7eef998e5e674986b1759e058a531f3a20b65e6a37782a12",
+            "symbolGraphs": {
+              "Shared.symbols.json": "589338f29c5217db383de40e83c250255d8e5dd7111ded1f5c44ec40ec278e7c",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "return-nonnull-to-nullable",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "f2628b27d408f58c88cce11ff2e039bc15772f8584dd7eefe76f751e88f9873a",
+            "digesterSHA256": "60e10a1199a56c26a56b898f8ebd939a30e4780b713a7154fd9be9c1bfb4c46f",
+            "symbolGraphs": {
+              "Shared.symbols.json": "32b57bbc62a04f7eb3b2928029b3b5553b77ab65d9e3e8a16943a0b68655d835",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "return-nullable-to-nonnull",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "42c811fb3dbb7108418b4a144546dc861bcb72a7f68593139f04f05ffc6d8348",
+            "digesterSHA256": "a982de25001e0ad3082029b230663720fee935768701bd51f48baebbf8053cfb",
+            "symbolGraphs": {
+              "Shared.symbols.json": "628609fc44d024fe3d91bac9e5ae804f8e695d29df01bdbaf0d1e5b0c00f1a68",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "return-type",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "94f3d58963eba3afa89fb107489b4cf311b8bb12574e6f06bfdeab9731ec47ba",
+            "digesterSHA256": "f1ec916fc86ff2454478a2438ff88c2f7b298d44ff52e44ba991c69aa76efd00",
+            "symbolGraphs": {
+              "Shared.symbols.json": "e9f5b7ae5de9b24a9a7f0b108770528f9a33472ae241155ac7b9bca1e16a44f1",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "unchanged",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "9b3cfc1f2157ad16054afc2b037dcb45617183640c3255f8d9c97926c664b739",
+            "digesterSHA256": "f2dd8038f099ebe4e1463db685f69de952e36b13b4cfe4d7b25cc10afdebdb44",
+            "symbolGraphs": {
+              "Shared.symbols.json": "41dff3a68edb1c6ba1db6644e9769c4ceb5790c39d4becb279a6dcaf9a37d819",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "extra",
+      "caseCount": 4,
+      "summary": {
+        "portable": {
+          "structuralCounts": {
+            "BREAKING": 3,
+            "INCONCLUSIVE": 1
+          },
+          "observedPolicyCounts": {
+            "0": 1,
+            "1": 3
+          },
+          "strictPolicyCounts": {
+            "1": 3,
+            "3": 1
+          },
+          "breakingUsagePasses": 0
+        },
+        "withCapturedDiagnostics": {
+          "structuralCounts": {
+            "BREAKING": 3,
+            "INCONCLUSIVE": 1
+          },
+          "observedPolicyCounts": {
+            "0": 1,
+            "1": 3
+          },
+          "strictPolicyCounts": {
+            "1": 3,
+            "3": 1
+          },
+          "breakingUsagePasses": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "class-rename",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "c5b76b5cac7022c1810b86e537012e68ef59c0feb09f594165ba3ee93bcaf225",
+            "digesterSHA256": "f7f600e7b03051d61d6f2b1d3b65dead244cf517c8db81ccb36667b1d8c06ddc",
+            "symbolGraphs": {
+              "Shared.symbols.json": "5e773f5dea59b9a40f15473980612d9ea8d55f5656d94c0bcba9d6609af42de6",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "kotlin-rename-swift-stable",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "INCONCLUSIVE",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 0,
+            "sufficientEvidence": true,
+            "coverageOnly": true
+          },
+          "capture": {
+            "headerSHA256": "ecfd4e844ab2aab01cbfde32b375a565a1e8b744df2bfcef9246985d21ff8031",
+            "digesterSHA256": "9aa91884d7cfaaab13b8141a7e95e62a4c98a115aebef50d4ee3ca81c65cb8e2",
+            "symbolGraphs": {
+              "Shared.symbols.json": "e1c13e83c0c98fd27beab59125fc08678552d4d9c450d970d101137d39ee87b3",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "property-rename",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "09eeed91b76c273c2815aa836a6191eab731626e4da42d39d8fe7cb11db00c1e",
+            "digesterSHA256": "1b10f3b2bad7d2dbdf8c72e3fa38b92f2d24aec337be1eff41a0d0864b7cb825",
+            "symbolGraphs": {
+              "Shared.symbols.json": "1e4c808f2c42dbeff8752493e55c7207cb652aeb840f2cf275f8d25c2789b544",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        },
+        {
+          "id": "protocol-requirement-removed",
+          "capturedSwiftStatus": "BREAKING_USAGE",
+          "portable": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "BREAKING",
+            "strictPolicyDecision": 1,
+            "observedPolicyDecision": 1,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "f5e1d68879ff5f89d60fb0266116b15b7989e80f4fc109a5e5568707f676d824",
+            "digesterSHA256": "e4a82f3c3b3a36b5127890fcdaa7f3bd577ea0d4a810f5f6e1e6756feeb77d00",
+            "symbolGraphs": {
+              "Shared.symbols.json": "0045b5a9ad89d2abe94871bb2d828ba6745534b36b710ad21028d39b5915c100",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "overload",
+      "caseCount": 1,
+      "summary": {
+        "portable": {
+          "structuralCounts": {
+            "POTENTIAL_BREAKING": 1
+          },
+          "observedPolicyCounts": {
+            "3": 1
+          },
+          "strictPolicyCounts": {
+            "3": 1
+          },
+          "breakingUsagePasses": 0
+        },
+        "withCapturedDiagnostics": {
+          "structuralCounts": {
+            "POTENTIAL_BREAKING": 1
+          },
+          "observedPolicyCounts": {
+            "3": 1
+          },
+          "strictPolicyCounts": {
+            "3": 1
+          },
+          "breakingUsagePasses": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "overload-explicit-name",
+          "capturedSwiftStatus": "PASSING_USAGE",
+          "portable": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "withCapturedDiagnostics": {
+            "structuralStatus": "POTENTIAL_BREAKING",
+            "strictPolicyDecision": 3,
+            "observedPolicyDecision": 3,
+            "sufficientEvidence": false,
+            "coverageOnly": false
+          },
+          "capture": {
+            "headerSHA256": "45a7804aa2f73e54ea2a0e7c5d4a9ea71df29d46f8a726386e3b320b8e4a6193",
+            "digesterSHA256": "1796f0e7b7d9a03792a839a97f27f3f393666bc1292d83d2b5d83fce9f643e77",
+            "symbolGraphs": {
+              "Shared.symbols.json": "2bf7fa74b5a9594a3aed8d7e0c6906ea1d96effa501ffe7433b9201e83f04db7",
+              "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
