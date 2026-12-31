@@ -1,0 +1,1679 @@
+{
+    "scope": "Portable replay of captured symbol graphs, digester dumps and generated headers. No compiler, digester diagnosis, binary target validation, or consumer compilation was performed during this replay. Policy decisions derive from final packaged core reports; captured Swift results are prior independent observations.",
+    "sourceCommit": "6d6ddb336086eb6316759ce6390fdce3876aaa70",
+    "candidateJarSHA256": "b0921009fcf3c90b056bae5d818ff95f359cbe509fa45f0f3db49aef90beeafd",
+    "captureDirectory": "build/verification/v0.2.1/mixed-native",
+    "target": "arm64-apple-ios15.0-simulator",
+    "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.5+8-b631.30)",
+    "xcode": "Xcode 26.3\nBuild version 17C529",
+    "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+    "sdk": "26.2",
+    "baseline": {
+        "declarations": 187,
+        "independentObservations": {
+            "CONFIRMED": 243,
+            "PARTIAL": 60
+        },
+        "complete": true,
+        "capture": {
+            "headerSHA256": "bba9e0732ad4943b7d4ccbb8177f27a4681ea4ff641a36c3312287007cb5dd07",
+            "digesterSHA256": "a2151c7bc40a3d03a986fc07b0802c41c5fe7eef610511d9fed823f13163e79b",
+            "symbolGraphs": {
+                "Shared.symbols.json": "05715af0490be8aa058f3d2a3740278e110511b82289a4471bbe90f93c47c964",
+                "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+            }
+        }
+    },
+    "caseCount": 31,
+    "summary": {
+        "portable": {
+            "structuralCounts": {
+                "BREAKING": 21,
+                "INCONCLUSIVE": 5,
+                "POTENTIAL_BREAKING": 5
+            },
+            "observedPolicyCounts": {
+                "0": 5,
+                "1": 21,
+                "3": 5
+            },
+            "strictPolicyCounts": {
+                "1": 21,
+                "3": 10
+            },
+            "breakingUsagePasses": 0
+        },
+        "withCapturedDiagnostics": {
+            "structuralCounts": {
+                "BREAKING": 21,
+                "INCONCLUSIVE": 5,
+                "POTENTIAL_BREAKING": 5
+            },
+            "observedPolicyCounts": {
+                "0": 5,
+                "1": 21,
+                "3": 5
+            },
+            "strictPolicyCounts": {
+                "1": 21,
+                "3": 10
+            },
+            "breakingUsagePasses": 0
+        }
+    },
+    "cases": [
+        {
+            "id": "class-added",
+            "capturedSwiftStatus": "PASSING_USAGE",
+            "capture": {
+                "headerSHA256": "4b69ad99fddb5f943e6befcd7df2be4c37c43989707614159bdc8f6440d1e899",
+                "digesterSHA256": "b2fbdab9ecae6923c95567d0beb0dca9be15729932fb803c6e89b41a9365ee70",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "fb0486d62e429639d1a74084e7c9bb87875d3cc803976b4c517dbc0738b1ae3b",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 190,
+            "independentObservations": {
+                "CONFIRMED": 246,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+            ],
+            "portable": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true,
+                "findings": [
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedAdded",
+                        "message": "Public declaration added"
+                    },
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedAdded(im)initWithName:",
+                        "message": "Public declaration added"
+                    },
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedAdded(py)name",
+                        "message": "Public declaration added"
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true
+            }
+        },
+        {
+            "id": "class-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "b7d3eddad43d58d1fc3ed0f3d7b829db9f29a3876f3fb7654d12ee5d3437996b",
+                "digesterSHA256": "f53593d8d41c7aaf4c7be5a0c795b59711b4f418839cd239ce21116b112c2af1",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "48a6d256a689c249784ef7cb7c39b1518988335be7565e87818b30635fff26a6",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 184,
+            "independentObservations": {
+                "CONFIRMED": 240,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Class Obsolete has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedObsolete",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedObsolete(py)name",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG008",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedObsolete(im)initWithName:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "collection-type",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "8b5aafc040b26039003fd6a8722b854dbf9eeaa8b209d4e138391943ff8504a8",
+                "digesterSHA256": "e80871387af8017ca8a2643d538f30faa64ba4c8dad72c7449f2aa6311c75168",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "f9e0d195b38f7c45108f0ea10e16a1b208c8df6b22f5d43387ad80e0fd5b4978",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.items() has return type change from [Swift.String] to [Shared.KotlinInt]"
+            ],
+            "portable": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG004",
+                        "severity": "POTENTIAL_BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)items",
+                        "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "companion-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "76bebd1413305e3a6aaa41944a212a4dbb49abd8f8d8ae378f32430503b7a168",
+                "digesterSHA256": "b43f08d7d2e524a4900de216aa60e9fe13183d8919185d856e7ec6dfbb6e3884",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "027543848c2625ccfa7cd949f09872dc01616651d5dc0efaa88cbf274aff0c23",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.Companion.defaultRecord() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedServiceCompanion(im)defaultRecord",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "conformance-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "dc1339118b9e9bfcbcab7114da77153db775b7d6317ca87cfaac5af9b8ed598e",
+                "digesterSHA256": "1e18cf7fad7c35625ca661afaf3789813e5c2c6020ae27c5d74685e07c04f962",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "93b1790e0b2e2d9ab5e430aefe1d2313834786099aa8c5b25a4ca19410c54641",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Class Child has removed conformance to Marked"
+            ],
+            "portable": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG004",
+                        "severity": "POTENTIAL_BREAKING",
+                        "identity": "c:objc(cs)SharedChild",
+                        "message": "Observed protocol conformance removed; verify inherited conformances and generic constraints"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "deprecation-error",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "4d5388f4f12685ff2f938fdf996b50a76d36faf320f449eeb6b2639c302769c7",
+                "digesterSHA256": "5da730201e24a427fc74a2ca1b51e527f42e651160356bcb55e0a8f914f5b743",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "90cb1ac30344bf33e6c294d4cd60a7593a01d016340be0819809b047343220d9",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 61
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.migrate() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)migrate",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG016",
+                        "severity": "UNKNOWN",
+                        "identity": "header:Shared.h:c:objc(cs)SharedService:615c2b9dd35da9ef46e8d4a1879452d064f236107d292982527be82b9d51b42d",
+                        "message": "New independent declaration lacks a corroborated compatible structural addition"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "deprecation-hidden",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "7a1101829613e725ae05a66b93fcf92ab8e2c52d857afe05d35964bf3ba22b49",
+                "digesterSHA256": "ca257de051405766f90e214f853ccf0cb455c1cff32cfb8b7b8772f769ceecaa",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "90cb1ac30344bf33e6c294d4cd60a7593a01d016340be0819809b047343220d9",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.migrate() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)migrate",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "deprecation-warning",
+            "capturedSwiftStatus": "PASSING_USAGE",
+            "capture": {
+                "headerSHA256": "8e9f3f722d774b568307d74f7ed0700e782a1a9469b0c5c44dd2c764630223ae",
+                "digesterSHA256": "27443db2f42b6e611525467990a58bd822b472be40466beda22d3ef09ed423ce",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "aef3c7835348a19d64d2b9662d7cd8a9cd9bd566b1151a938cc54ce2d62752a3",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+            ],
+            "portable": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true,
+                "findings": [
+                    {
+                        "ruleId": "BG012",
+                        "severity": "INFORMATIONAL",
+                        "identity": "c:objc(cs)SharedService(im)migrate",
+                        "message": "Declaration is now marked deprecated; warnings-as-errors consumers may be affected"
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true
+            }
+        },
+        {
+            "id": "enum-case-added",
+            "capturedSwiftStatus": "PASSING_USAGE",
+            "capture": {
+                "headerSHA256": "aac44e540378e78361dfd985d7cb45f322bbc01595184f8341e5e5a298daceea",
+                "digesterSHA256": "533f0c833beef724133d514aad7b45073a805fe59c276e596f6dcba7ca5eb0a1",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "1276298481ff48f3ab66ee2ebc9fd90e36b3535db121f64d3b63cf28c845264c",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 188,
+            "independentObservations": {
+                "CONFIRMED": 244,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+            ],
+            "portable": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true,
+                "findings": [
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedMode(cpy)pending",
+                        "message": "Public declaration added"
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true
+            }
+        },
+        {
+            "id": "enum-case-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "edada66c81d00b98149d3b4e21f2424cd814c17b00631cc73c99efab5a42e50a",
+                "digesterSHA256": "02b18839aa1f0ec499862532aa245c991edfcb29619fb98db922faa993436381",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "786657919438f2c427a6e38e5f36f2dd376b7c9f57ceee2b686e9ce3b881e8a0",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Var Mode.inactive has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedMode(cpy)inactive",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "extension-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "0f3c6ae3cfb6e8fb2fc0516ee1c2c66f6fb3e64622b84feec4ef6081a34feda3",
+                "digesterSHA256": "2bb6d83e06d187a966c77a6ec45cbf8013a999f10ae6195110e97f9ca5a9fc33",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "6d2375a3d6dd43c8b996d82c5a40220fdd37a4582850a5a08e15345acc8e75c5",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 59
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Record.decorated() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedRecord(im)decorated",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG016",
+                        "severity": "UNKNOWN",
+                        "identity": "header:Shared.h:c:objc(cs)SharedRecord:ad029f2b4fe9935302b7f16ed72bc280d8556e27fa3cbaf71ec12a4ddddf2682",
+                        "message": "Previously observed independent declaration is absent"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "generic-type",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "3a25283e51c4ded57a1fe9bb00103d1c12e8dd054267707e6e2aa35caa170184",
+                "digesterSHA256": "86aa1cf06415c4e6ca893a369dcb5ea221bbf8092616d66819a0dfc04096233b",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "655d7016af3e57d86f1435fdcbf88d5f0be862e630e37f89dfd059d4902c9d85",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.boxed() has return type change from Shared.Box<Foundation.NSString> to Shared.Box<Shared.Record>"
+            ],
+            "portable": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG004",
+                        "severity": "POTENTIAL_BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)boxed",
+                        "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "initializer-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "8f5b60c34cdef9d3dd48d22f5f69723641878577f8e6e0e87b91ee76e19ee8c1",
+                "digesterSHA256": "28355d723f0251bd549fbc5c4bb6d07ae3d41d7151561093e5bcedcdfaac695e",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "dae9be23513a0e5950d9624ab41266da21dd50adcbced0b4302f787ea4116e11",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 59
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Constructor Constructible.init() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG008",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedConstructible(im)init",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG016",
+                        "severity": "UNKNOWN",
+                        "identity": "header:Shared.h:c:objc(cs)SharedConstructible:932d11bc08f31387518f83f9b89e69a58f73c2a77d32dc987cc5dc4e5fcf7c62",
+                        "message": "Previously observed independent declaration is absent"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "method-added",
+            "capturedSwiftStatus": "PASSING_USAGE",
+            "capture": {
+                "headerSHA256": "6dcea1e93dbc8101625d9ab75670f02fdfceefb2edd6de4253488a95c8d27d04",
+                "digesterSHA256": "72b2451a9840187f3b0b3693d8f435d4ef40b99e641fd10107a1d445998c3285",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "07593c3009ef1c1b74d3f9e235f8f9331f8b04ad91d7c8a4a8ae428ee4e0291b",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 188,
+            "independentObservations": {
+                "CONFIRMED": 244,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+            ],
+            "portable": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true,
+                "findings": [
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedService(im)added",
+                        "message": "Public declaration added"
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true
+            }
+        },
+        {
+            "id": "method-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "6db5fb30db713fa160961eaff5b2ffe92aa8ebae4a03f17a8c1b141de4e2b7ae",
+                "digesterSHA256": "4ab8c2c0cc49e712616c40253862299114bbfa205edd8b1f627c96063dc77284",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "ff776e4c1d3b15dbb953ab2529e1771ccaa9de1ecd32389390afea0353f951c8",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.removeMe() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)removeMe",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "nested-collision",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "96998c25c4532e7afb1c64f4070369ded0b2a014b7d33735b2b9e9f61c0f6409",
+                "digesterSHA256": "14de274598cbeb5f01fff34e90c9bedc132e205ef69e3ecb2f79e5ec852c2fe6",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "4905de2e9e6891ec718300e7b9b4af084615e20230f957c3c706874ec43e9066",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func First.Entry.detail() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedFirstEntry(im)detail",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "nullable-return",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "28ae5904f26fe3807fefd3817b8c7c9bd7381d4ca06da57c540191e0e1a29581",
+                "digesterSHA256": "478c5e621688060123fbf134a272544d70e63b591f7fd1befb19905c335db92c",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "25f28f7dc8eae061d9a309d589d69adbc07055c3f628fb06f4c2a36fe7617f0a",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.maybeRecord() has return type change from Shared.Record to Shared.Record?"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG005",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)maybeRecord",
+                        "message": "Return type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "numeric-type",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "557bd1197bb540fac516e10570ac923608f3782b7a08d7c81bf76c16af28d70e",
+                "digesterSHA256": "77792e0c4023fce0fa0cb055b5a5271331b39e8caf739dfce5490d1778370607",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "8cfe04bc127ba39bbb948b2f71039829f309c9e8a7f0c5b3a0f12b67f2a336f4",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.number() has return type change from Swift.Int32 to Swift.Int64"
+            ],
+            "portable": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG004",
+                        "severity": "POTENTIAL_BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)number",
+                        "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "ordinary-class-rename",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "6c4e0a8f9cc9c4655ee8ff1dfc0d331d46b9f9e90b985f489df641d4e5da04eb",
+                "digesterSHA256": "c1c3ecc975143ad9b634766c4814e98188273f2b767404def0d61fbfae705f51",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "313897b4a89a2a373fdada59fe599452a30ccead40faa469f48f3c44265ff0fb",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Class Obsolete has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedObsolete",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedObsolete(py)name",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG008",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedObsolete(im)initWithName:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedRevised",
+                        "message": "Public declaration added"
+                    },
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedRevised(im)initWithName:",
+                        "message": "Public declaration added"
+                    },
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedRevised(py)name",
+                        "message": "Public declaration added"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "ordinary-method-rename",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "a7a5326f3850b89974d9701ee266ae2c65c087395ac0d7573c2a4d44209fcb5c",
+                "digesterSHA256": "7e7e7bdbe4ee76cba169c7b82ce967ab742683cf9c5763c1950871b88ed57815",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "01964ed5f24e66f50cae268a676beaefd1677ef7e750ec9fd1969ee8b4dede6c",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.read() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)read",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG015",
+                        "severity": "COMPATIBLE",
+                        "identity": "c:objc(cs)SharedService(im)lookup",
+                        "message": "Public declaration added"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "required-member",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "58a9dbe34ed80982678af924ac703fad5caecc81f546d2dc59cba932f44cf721",
+                "digesterSHA256": "53c273a450325d082ed8482261dfc49df49be469e274c40b20ea2ff06da8f865",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "0d2d81f1c9fcbd7e4fa55dd236a170dd5afb7ae95dc4b6f7622e7a4373b23edd",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 188,
+            "independentObservations": {
+                "CONFIRMED": 244,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Repository.count() has been added as a protocol requirement"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG007",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(pl)SharedRepository(im)count",
+                        "message": "New required protocol member"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "superclass-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "e54e301c2cfc193d5e36a3d31d88ecf0f186ff339bd5bb24ca36cee699bf0ac2",
+                "digesterSHA256": "2cd14b26cb3995ea5ea98e25b7b9ee6e5583aeda40922e86d674988c3b3fa333",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "3f42ab40f6f62fe55002596645dd9ebb8d61fbc9bd389c8a07c194ee4c37e7ce",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Class Child has changed its super class from Shared.Parent to Shared.KotlinBase"
+            ],
+            "portable": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG004",
+                        "severity": "POTENTIAL_BREAKING",
+                        "identity": "c:objc(cs)SharedChild",
+                        "message": "Superclass or inherited protocol changed; inherited conversions and members may be affected"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "POTENTIAL_BREAKING",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 3,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "suspend-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "2c5c434ccef45d2d30844c9f362a295ee8899542aa49a8a6ca2060f06a831e42",
+                "digesterSHA256": "5eeabaf49115356935c637f41074743e72e95b3e83019e079692b7644cfb1a96",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "34fdfab65dafd0c5a0b2c90ec16ddc468cffa2d9dc4a342abc9fedb43b6140be",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 185,
+            "independentObservations": {
+                "CONFIRMED": 241,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.fetch(id:) has been removed",
+                "(Shared.h): Func Service.fetch(id:completionHandler:) has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)fetchId:completionHandler:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)fetchId:completionHandler:#swift-projection:async",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "suspend-to-sync",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "f3eedac543d1d650d2c1c09a4c7997fb43fc4007e50d8c5696ae74c0843c0e51",
+                "digesterSHA256": "eb6b4e64fccf2f5af973bfcf658cc711fc34d696d0bdc56fba67c396fdb6e414",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "d5fc3c4fb2a8078083e19e16f0f8d015dad94d6681d46807c5605059778d71a6",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.fetch(id:completionHandler:) has been removed",
+                "(Shared.h): Func Service.fetch(id:) has ObjC name change from fetchId:completionHandler: to fetchId:"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)fetchId:completionHandler:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)fetchId:completionHandler:#swift-projection:async",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG010",
+                        "severity": "POTENTIAL_BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)fetchId:",
+                        "message": "Additional overload may affect resolution of existing calls"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "swift-name-rename",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "5b513358243198646f18c1741b9c55b2c242bd27e4cd8f969cb05b630331f408",
+                "digesterSHA256": "d0e34df972cd3402cced2df6a2f7996928f57760efab9cbea0e6c45b43467d2c",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "8ff3ed3126d817f4b768557508c543c587380b6c5a8e5705191a83223a7b6a9b",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.explicit() has been renamed to Func revised()"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG002",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)explicit",
+                        "message": "Exported name changed for the same stable identity"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "throws-added",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "682c840c8b3016206acee0c07f8daca1a7f6142305460b5ba8afba527468a04f",
+                "digesterSHA256": "2b425c29571135162b47e1c6a40cab0f898364644eafe4688ede67e79c5b90ee",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "10f32cf95096b2a9cab6483976129295ec0598d21e4501a061bd6b86ad27ffb6",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service.migrate() has ObjC name change from migrate to migrateAndReturnError:",
+                "(Shared.h): Func Service.migrate() is now throwing"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG004",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)migrate",
+                        "message": "Observed replacement Swift callable now throws; previous calls may require try and error handling"
+                    },
+                    {
+                        "ruleId": "BG010",
+                        "severity": "UNKNOWN",
+                        "identity": "c:objc(cs)SharedService(im)migrateAndReturnError:",
+                        "message": "New compiler identity exposes the same observed Swift signature as an absent declaration; verify source compatibility."
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "throws-removed",
+            "capturedSwiftStatus": "PASSING_USAGE",
+            "capture": {
+                "headerSHA256": "495e292f8a9e9bdf725717fc9575dad0cb80680ef3ddc0cdffc4eab1f30049c7",
+                "digesterSHA256": "b6d48aa670aef731c5222cdde4fb7fdac47c2b427b002db34d451e9f0096c645",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "75f0d79018b18bd62315d5940e950dcf40e16c3cd46fbfab8bdd340b564726dc",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 182,
+            "independentObservations": {
+                "CONFIRMED": 238,
+                "PARTIAL": 59
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Class KotlinIllegalArgumentException has been removed",
+                "(Shared.h): Func Service.throwsMe() has ObjC name change from throwsMeAndReturnError: to throwsMe"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedKotlinIllegalArgumentException",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG004",
+                        "severity": "POTENTIAL_BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)throwsMeAndReturnError:",
+                        "message": "Observed replacement Swift callable no longer throws; error-handling and protocol signatures may be affected"
+                    },
+                    {
+                        "ruleId": "BG008",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedKotlinIllegalArgumentException(im)init",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG008",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedKotlinIllegalArgumentException(im)initWithCause:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG008",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedKotlinIllegalArgumentException(im)initWithMessage:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG008",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedKotlinIllegalArgumentException(im)initWithMessage:cause:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG010",
+                        "severity": "UNKNOWN",
+                        "identity": "c:objc(cs)SharedService(im)throwsMe",
+                        "message": "New compiler identity exposes the same observed Swift signature as an absent declaration; verify source compatibility."
+                    },
+                    {
+                        "ruleId": "BG016",
+                        "severity": "UNKNOWN",
+                        "identity": "header:Shared.h:c:objc(cs)SharedKotlinIllegalArgumentException:932d11bc08f31387518f83f9b89e69a58f73c2a77d32dc987cc5dc4e5fcf7c62",
+                        "message": "Previously observed independent declaration is absent"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "top-level-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "babb760c13299ea235ad31a08839ce769b55ae0fd6d49bf2f998a410aa906069",
+                "digesterSHA256": "54a3e4cc672fee089c2068aa5e6fa9741661bf3c41a7b1148882f89d1fc0ced9",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "e350aa7a407d93299840c575a09353a14978c9f2a0337cff2789058741476786",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 185,
+            "independentObservations": {
+                "CONFIRMED": 241,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Class ApiKt has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedApiKt",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedApiKt(cm)topLevelId:",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "unchanged",
+            "capturedSwiftStatus": "PASSING_USAGE",
+            "capture": {
+                "headerSHA256": "bba9e0732ad4943b7d4ccbb8177f27a4681ea4ff641a36c3312287007cb5dd07",
+                "digesterSHA256": "fce6b1cf606b5e33899a090eadd349bf943203ff012794d434f60fe0285e20f6",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "05715af0490be8aa058f3d2a3740278e110511b82289a4471bbe90f93c47c964",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 187,
+            "independentObservations": {
+                "CONFIRMED": 243,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+            ],
+            "portable": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true,
+                "findings": [
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "INCONCLUSIVE",
+                "strictPolicyDecision": 3,
+                "observedPolicyDecision": 0,
+                "sufficientEvidence": true,
+                "coverageOnly": true
+            }
+        },
+        {
+            "id": "underscore-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "990fbbfa04cb1dd18ec234bbfb65fbbc13f717632378590a14f75bfdb67ecf26",
+                "digesterSHA256": "d256d60179ebe7ce1da291d5af7940d0999352c608f4a86185bc39fefe1810e6",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "05715af0490be8aa058f3d2a3740278e110511b82289a4471bbe90f93c47c964",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 186,
+            "independentObservations": {
+                "CONFIRMED": 242,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service._internalSpelling() has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)_internalSpelling",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        },
+        {
+            "id": "underscore-suspend-removed",
+            "capturedSwiftStatus": "BREAKING_USAGE",
+            "capture": {
+                "headerSHA256": "93155ae4bafdb893193f6a345ce91d834706c70e01b7e050ed28b7faff5120d9",
+                "digesterSHA256": "875eaf17531b14af6e0f4cb55b562a872a3e1ee4cae3edfd8c28b60fb96e180c",
+                "symbolGraphs": {
+                    "Shared.symbols.json": "05715af0490be8aa058f3d2a3740278e110511b82289a4471bbe90f93c47c964",
+                    "Shared@Foundation.symbols.json": "2fe1ff5004cd5669b30228b47c957441824a4294a55c7adc0fbd7c14fb24a52c"
+                }
+            },
+            "declarations": 185,
+            "independentObservations": {
+                "CONFIRMED": 241,
+                "PARTIAL": 60
+            },
+            "complete": true,
+            "capturedDigesterDiagnostics": [
+                "(Shared.h): Func Service._hiddenLooking(id:) has been removed",
+                "(Shared.h): Func Service._hiddenLooking(id:completionHandler:) has been removed"
+            ],
+            "portable": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false,
+                "findings": [
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)_hiddenLookingId:completionHandler:#swift-projection:digester:_hiddenLooking(id:)",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG001",
+                        "severity": "BREAKING",
+                        "identity": "c:objc(cs)SharedService(im)_hiddenLookingId:completionHandler:#swift-projection:digester:_hiddenLooking(id:completionHandler:)",
+                        "message": "Public declaration removed"
+                    },
+                    {
+                        "ruleId": "BG017",
+                        "severity": "UNKNOWN",
+                        "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+                    }
+                ]
+            },
+            "withCapturedDiagnostics": {
+                "structuralStatus": "BREAKING",
+                "strictPolicyDecision": 1,
+                "observedPolicyDecision": 1,
+                "sufficientEvidence": false,
+                "coverageOnly": false
+            }
+        }
+    ]
+}
