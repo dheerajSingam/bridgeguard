@@ -19,6 +19,8 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import java.nio.file.Files
 import java.nio.file.Path
 import java.security.MessageDigest
@@ -188,7 +190,15 @@ class SymbolGraphExtractor {
                     observed.copy(sources = observed.sources + "swift-symbolgraph-extract") else observed
             }
             val observedIdentities = evidence.map { it.identity }.toSet()
-            evidence += allDeclarations.filterNot { it.identity in observedIdentities }.map(::graphObservation)
+            for (declaration in allDeclarations.filterNot { it.identity in observedIdentities }) {
+                // Digester can omit declarations that reference a separately imported module.
+                // An exact, unique owner/selector/Swift-name match still preserves the full
+                // generated header signature alongside the typed Swift graph observation.
+                // This is bounded signature evidence, not a claim of complete inventory.
+                val header = headers.filter { it !in matchedHeaderRecords && matchesGraphCallable(declaration, it) }.singleOrNull()
+                if (header != null) matchedHeaderRecords += header
+                evidence += graphObservation(declaration, header)
+            }
             val unmatchedHeaders = headers.filter { it !in matchedHeaderRecords || "swift_private" in it.signature }
             // A header can export a callable omitted by both Swift inventories (e.g. swift_private).
             // Such an owner/kind cannot be advertised as complete, even if the two Swift views agree.
@@ -319,13 +329,22 @@ class SymbolGraphExtractor {
             signatureComplete = state == EvidenceState.CONFIRMED || state == EvidenceState.PARTIAL && header?.known == true)
     }
 
-    private fun graphObservation(declaration: Declaration): DeclarationEvidence {
+    private fun graphObservation(declaration: Declaration, header: HeaderRecord? = null): DeclarationEvidence {
         val complete = when (declaration.kind) {
             DeclarationKind.METHOD, DeclarationKind.FUNCTION, DeclarationKind.INITIALIZER ->
                 declaration.parameters != null && declaration.parameters.all { it.type != null && it.label != null } &&
                     (declaration.kind == DeclarationKind.INITIALIZER || declaration.returnType != null)
             DeclarationKind.PROPERTY -> declaration.propertyType != null && declaration.writable != null
             else -> true
+        }
+        if (complete && header != null) {
+            val signature = buildJsonObject {
+                put("graph", declaration.normalized().toString())
+                put("header", header.sourceSignature)
+            }.toString()
+            return DeclarationEvidence(declaration.identity, signature, setOf("swift-symbolgraph-extract", "objc-header"),
+                EvidenceState.PARTIAL, "Typed Swift graph and exact generated header signature; no matching API Digester observation.",
+                signatureComplete = true)
         }
         return DeclarationEvidence(declaration.identity, if (complete) declaration.toString() else null,
             setOf("swift-symbolgraph-extract"), if (complete) EvidenceState.PARTIAL else EvidenceState.MISSING_SIGNATURE,
@@ -344,6 +363,24 @@ class SymbolGraphExtractor {
     private fun headerScope(record: HeaderRecord): InventoryScope? = record.kind?.let {
         // Nested nominal types use Swift lexical owners, which cannot safely be decoded from the header alone.
         if (it in nominalKinds) null else InventoryScope(it, record.owner)
+    }
+
+    private fun matchesGraphCallable(declaration: Declaration, record: HeaderRecord): Boolean {
+        if (declaration.kind !in setOf(DeclarationKind.METHOD, DeclarationKind.INITIALIZER) ||
+            declaration.selector == null || declaration.owner != record.owner || declaration.kind != record.kind ||
+            !record.known || explicitlyUnavailable(record) || "swift_private" in record.signature) return false
+        val title = exportedTitle(declaration) ?: return false
+        if (headerSwiftName.find(record.signature)?.groupValues?.get(1) != title) return false
+        val marker = when {
+            "(im)" in baseIdentity(declaration.identity) -> "-"
+            "(cm)" in baseIdentity(declaration.identity) -> "+"
+            else -> return false
+        }
+        if (headerMethodMarker.find(record.signature)?.groupValues?.get(1) != marker) return false
+        // A parameterized ObjC selector is a sequence of identifier pieces followed by
+        // a colon and a typed argument. Require the complete ordered sequence.
+        val selector = headerSelectorPart.findAll(record.signature).joinToString("") { "${it.groupValues[1]}:" }
+        return selector.isNotEmpty() && selector == declaration.selector
     }
 
     private fun conflictingHeader(entry: InventoryEntry, header: HeaderRecord, node: JsonObject): Boolean {
@@ -466,7 +503,7 @@ class SymbolGraphExtractor {
     private fun baseIdentity(identity: String): String = identity.substringBefore("#swift-projection:")
 
     private fun limitedInventory(snapshot: ApiSnapshot, message: String, headers: List<HeaderRecord> = emptyList()): ApiSnapshot = snapshot.copy(
-        evidence = ArtifactEvidence(declarations = (snapshot.declarations.map(::graphObservation) + headers.map(::headerObservation))
+        evidence = ArtifactEvidence(declarations = (snapshot.declarations.map { graphObservation(it) } + headers.map(::headerObservation))
             .groupBy { it.identity }.map { (id, observations) -> observations.singleOrNull() ?: DeclarationEvidence(
                 id, null, observations.flatMap { it.sources }.toSet(), EvidenceState.CONFLICTING, "Multiple observations share this identity.") },
             complete = false, limitations = listOf(message)),
@@ -760,6 +797,8 @@ class SymbolGraphExtractor {
         val sourceLocation = Regex("(.+):([0-9]+):([0-9]+)")
         val headerNominal = Regex("^@(interface|protocol)\\s+([A-Za-z_][A-Za-z0-9_]*)")
         val headerSwiftName = Regex("swift_name\\(\"([^\"]+)\"\\)")
+        val headerSelectorPart = Regex("\\b([A-Za-z_][A-Za-z0-9_]*):\\s*\\(")
+        val headerMethodMarker = Regex("(?:^|\\s)([-+])\\s*\\(")
         val headerCategory = Regex("^@interface\\s+[A-Za-z_][A-Za-z0-9_]*\\s*\\([A-Za-z_][A-Za-z0-9_]*\\)")
         val nominalKinds = setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL)
         val callableKinds = setOf(DeclarationKind.FUNCTION, DeclarationKind.METHOD, DeclarationKind.INITIALIZER)

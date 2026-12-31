@@ -182,6 +182,42 @@ fun main(args: Array<String>) {
         val matchingLabel = extractor.corroborateLiveInventory(alteredGraph, alteredDigest, listOf(labelHeader))
         check(matchingLabel.evidence?.declarations?.single { it.identity == hiddenLabelId }?.state == EvidenceState.CONFIRMED)
 
+        // Some dependency-facing methods are omitted by Digester even though the graph
+        // contains a typed signature and the generated header preserves the exact callable.
+        fun withoutCallable(node: JsonObject): JsonObject {
+            if (node["kind"]?.jsonPrimitive?.content !in setOf("TypeDecl", "Root")) return node
+            val children = node["children"]?.jsonArray ?: return node
+            return node.replacing("children", JsonArray(children.map { it.jsonObject }
+                .filterNot { it["usr"]?.jsonPrimitive?.content == hiddenLabelId }
+                .map(::withoutCallable)))
+        }
+        val omittedDigest = temp.resolve("omitted-callable.json").also { path ->
+            Files.writeString(path, labelDump.replacing("ABIRoot", withoutCallable(labelDump.getValue("ABIRoot").jsonObject)).toString())
+        }
+        val graphAndHeader = extractor.corroborateLiveInventory(kmpBaseline, omittedDigest, listOf(header))
+        val fallback = graphAndHeader.evidence!!.declarations.single { it.identity == hiddenLabelId }
+        check(fallback.state == EvidenceState.PARTIAL && fallback.signatureComplete)
+        check(fallback.sources == setOf("swift-symbolgraph-extract", "objc-header"))
+        check(fallback.signature!!.contains("getUserId:"))
+        check(userServiceScope !in graphAndHeader.extraction.completeScopes)
+        val wrongSelector = temp.resolve("WrongSelector.h")
+        Files.writeString(wrongSelector, Files.readString(header).replace("getUserId:", "differentId:"))
+        val conflictingGraphAndHeader = extractor.corroborateLiveInventory(kmpBaseline, omittedDigest, listOf(wrongSelector))
+        check(!conflictingGraphAndHeader.evidence!!.declarations.single { it.identity == hiddenLabelId }.signatureComplete)
+        check(!CompatibilityEngine.compare(graphAndHeader, conflictingGraphAndHeader).coverageOnly)
+        val wrongMethodKind = temp.resolve("WrongMethodKind.h")
+        Files.writeString(wrongMethodKind, Files.readString(header).lineSequence().joinToString("\n") { line ->
+            if ("getUserId:" in line) line.replaceFirst("- (", "+ (") else line
+        })
+        val conflictingMethodKind = extractor.corroborateLiveInventory(kmpBaseline, omittedDigest, listOf(wrongMethodKind))
+        check(!conflictingMethodKind.evidence!!.declarations.single { it.identity == hiddenLabelId }.signatureComplete)
+        val removedHeader = temp.resolve("RemovedCallable.h")
+        Files.writeString(removedHeader, Files.readString(header).lineSequence().filterNot { "getUserId:" in it }.joinToString("\n"))
+        val removedFallback = extractor.corroborateLiveInventory(alteredGraph, omittedDigest, listOf(removedHeader))
+        val removalReport = CompatibilityEngine.compare(graphAndHeader, removedFallback)
+        check(removalReport.status != ComparisonStatus.COMPATIBLE && !removalReport.coverageOnly)
+        check(removalReport.findings.any { it.identity == hiddenLabelId && it.severity in setOf(Severity.BREAKING, Severity.UNKNOWN) })
+
         // A refined declaration may be omitted by both Swift outputs. Its generated header is
         // retained even when the digester cannot run. Type/attribute changes alter the evidence.
         val refinedHeader = temp.resolve("Refined.h")
