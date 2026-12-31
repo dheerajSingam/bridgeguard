@@ -282,7 +282,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "CLEAN",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executionError": null
+      }
     },
     {
       "id": "find-removed-plus-addition",
@@ -651,7 +660,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "hidden-conformance",
@@ -948,7 +966,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "hidden-method-removed",
@@ -1245,7 +1272,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "hidden-mutability",
@@ -1542,7 +1578,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "hidden-parameter",
@@ -1839,7 +1884,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "hidden-return",
@@ -2136,7 +2190,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "order-required-field",
@@ -2651,7 +2714,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "parameter-label",
@@ -3021,7 +3093,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "refined-nullable",
@@ -3280,7 +3361,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "CLEAN",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executionError": null
+      }
     },
     {
       "id": "refined-parameter",
@@ -3539,7 +3629,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "CLEAN",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executionError": null
+      }
     },
     {
       "id": "refined-removed",
@@ -3762,7 +3861,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "CLEAN",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executionError": null
+      }
     },
     {
       "id": "refined-return",
@@ -4021,7 +4129,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "CLEAN",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executionError": null
+      }
     },
     {
       "id": "refinement-added",
@@ -4354,7 +4471,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "refinement-removed",
@@ -4613,7 +4739,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "CLEAN",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executionError": null
+      }
     },
     {
       "id": "typename-nullable",
@@ -5020,7 +5155,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "DIAGNOSTICS",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "<unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]\n",
+        "executionError": null
+      }
     },
     {
       "id": "unchanged",
@@ -5201,7 +5345,16 @@
           ]
         }
       },
-      "violations": []
+      "violations": [],
+      "candidateDigesterDiagnosis": {
+        "status": "CLEAN",
+        "swiftVersion": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15",
+        "xcodeVersion": "Xcode 26.3\nBuild version 17C529",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executionError": null
+      }
     }
   ]
 }
