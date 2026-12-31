@@ -1,0 +1,852 @@
+{
+  "scope": "Offline core policy replay; previously compiled framework headers, archived v0.2.1 normalized graph observations, preserved real Swift API Digester dumps, prior separately observed direct Swift diagnostics. No fresh full LLVM/framework extraction or candidate CLI contract verdict claimed. Schema2 evidence rebuilt for evaluation only, not baseline approval. Target inventory not asserted from this replay. Legacy label-only supplements removed before re-corroboration.",
+  "sourceCommit": "00c5e44",
+  "coreReplayJarSHA256": "a073301dbc372c6a4a5ba509464056e483c8d72332d5975c8a59ccb0c9016287",
+  "sourceSHA256": {
+    "Model.kt": "6f4f332a514f25ba54a9df4a5577d8f867f95f02642f8f87b02ddcc879b43da8",
+    "SnapshotJson.kt": "b7a60bc3dddb19f5bd2fec3190ad19141af00f1c451de8f22aab8a8e8c77eb1b",
+    "CompatibilityEngine.kt": "e8d00e91b34a16678fc2c4243d56a56879c5a58bf0a29b75605592239d9ffe56",
+    "SymbolGraphExtractor.kt": "335cbbdce63ec135619aa73ba52b71dbe6b2e3c5120eafb7f803c5e3a1891ab3",
+    "CoreArchived.kt": "11838e6c8f8ed1e087ffe1e0982c61303e3aef9fc401aa78efa0fe49f18ad85f"
+  },
+  "frozenEarlierCLIJarSHA256": "264fe7d46a471bb9d65e5cdc8ea2df6ae536f904a767153e7b8e1016e5d4f68f",
+  "toolchain": {
+    "host": "Darwin arm64",
+    "kotlin": "2.3.21",
+    "gradle": "8.14.3",
+    "xcode": "Xcode 26.3\nBuild version 17C529",
+    "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+    "sdk": "iPhoneSimulator 26.2",
+    "target": "ios-simulator-arm64"
+  },
+  "cases": [
+    {
+      "id": "coroutines-patch",
+      "project": "Kotlin/kotlinx.coroutines",
+      "baselineVersion": "1.10.1",
+      "candidateVersion": "1.10.2",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 0,
+        "extended": [
+          {
+            "id": "completed",
+            "baselineExit": 0,
+            "candidateExit": 0
+          },
+          {
+            "id": "cancelled",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": []
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 989,
+        "PARTIAL": 233
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 990,
+        "PARTIAL": 235
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "severityCounts": {},
+        "representativeFindings": []
+      },
+      "upgradeCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "severityCounts": {
+          "COMPATIBLE": 1,
+          "UNKNOWN": 2
+        },
+        "representativeFindings": [
+          {
+            "id": "BG015",
+            "severity": "COMPATIBLE",
+            "identity": "c:objc(cs)ExternalProbeGuidanceKt",
+            "message": "Public declaration added"
+          },
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "header:ExternalProbe.h:c:objc(cs)ExternalProbeGuidanceKt:3e66d15771a3163fc1ffad7b996947357dd53cbf2e8af5bd761faf0e7ceef2d7",
+            "message": "New independent declaration lacks a corroborated compatible structural addition"
+          },
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "header:ExternalProbe.h:c:objc(cs)ExternalProbeGuidanceKt:78dc5168ce4fea18535ec87d68ed27b860329b730475ebaeee3e7203c0dcede3",
+            "message": "New independent declaration lacks a corroborated compatible structural addition"
+          }
+        ]
+      },
+      "freshDirectSwift": [
+        {
+          "probe": "primary-0",
+          "baselineExit": 0,
+          "candidateExit": 0
+        },
+        {
+          "probe": "extended-Probe0",
+          "baselineExit": 0,
+          "candidateExit": 0
+        },
+        {
+          "probe": "extended-Probe1",
+          "baselineExit": 0,
+          "candidateExit": 0
+        }
+      ]
+    },
+    {
+      "id": "datetime-day-rename",
+      "project": "Kotlin/kotlinx-datetime",
+      "baselineVersion": "0.6.2",
+      "candidateVersion": "0.7.0",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 0,
+        "extended": [
+          {
+            "id": "year",
+            "baselineExit": 0,
+            "candidateExit": 0
+          },
+          {
+            "id": "old-month-number",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": [
+          "(ExternalProbe.h): Func Clock.now() has generic signature change from <Self where Self : ExternalProbe.Clock> to <Self where Self : ExternalProbe.KotlinClock>",
+          "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDate has generic signature change from <Self : ExternalProbe.DateTimeFormatBuilder> to <Self : ExternalProbe.DateTimeFormatBuilderWithYearMonth>",
+          "(ExternalProbe.h): Class ClockCompanion has been removed",
+          "(ExternalProbe.h): Class ClockSystem has been removed",
+          "(ExternalProbe.h): Class InstantComponentSerializer has been removed",
+          "(ExternalProbe.h): Class InstantIso8601Serializer has been removed",
+          "(ExternalProbe.h): Class InstantKt has been removed",
+          "(ExternalProbe.h): Constructor LocalDate.init(year:month:dayOfMonth:) has been removed",
+          "(ExternalProbe.h): Constructor LocalDate.init(year:monthNumber:dayOfMonth:) has been removed",
+          "(ExternalProbe.h): Constructor LocalDateTime.init(year:month:dayOfMonth:hour:minute:second:nanosecond:) has been removed",
+          "(ExternalProbe.h): Constructor LocalDateTime.init(year:monthNumber:dayOfMonth:hour:minute:second:nanosecond:) has been removed",
+          "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.monthName(names:) has been removed",
+          "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.monthNumber(padding:) has been removed",
+          "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.year(padding:) has been removed",
+          "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.yearTwoDigits(baseYear:) has been removed",
+          "(ExternalProbe.h): Func Instant.Companion.serializer() has been removed",
+          "(ExternalProbe.h): Var Instant.isDistantFuture has been removed",
+          "(ExternalProbe.h): Var Instant.isDistantPast has been removed",
+          "(ExternalProbe.h): Class Instant has ObjC name change from ExternalProbeInstant to ExternalProbeKotlinInstant",
+          "(ExternalProbe.h): Class Instant has been renamed to Class KotlinInstant",
+          "(ExternalProbe.h): Class Instant.Companion has ObjC name change from ExternalProbeInstantCompanion to ExternalProbeKotlinInstantCompanion",
+          "(ExternalProbe.h): Func ConvertersKt.toKotlinInstant(_:) has ObjC name change from toKotlinInstant: to toKotlinInstant:youShallNotPass:",
+          "(ExternalProbe.h): Func ConvertersKt.toKotlinInstant(_:) has been renamed to Func toKotlinInstant(_:youShallNotPass:)",
+          "(ExternalProbe.h): Func DateTimeComponents.toInstantUsingOffset() has ObjC name change from toInstantUsingOffset to toInstantUsingOffsetYouShallNotPass:",
+          "(ExternalProbe.h): Func DateTimeComponents.toInstantUsingOffset() has been renamed to Func toInstantUsingOffset(youShallNotPass:)",
+          "(ExternalProbe.h): Func LocalDate.atStartOfDayIn(timeZone:) has ObjC name change from atStartOfDayInTimeZone: to atStartOfDayInTimeZone:youShallNotPass:",
+          "(ExternalProbe.h): Func LocalDate.atStartOfDayIn(timeZone:) has been renamed to Func atStartOfDayIn(timeZone:youShallNotPass:)",
+          "(ExternalProbe.h): Func LocalDateTime.toInstant(offset:) has ObjC name change from toInstantOffset: to toInstantOffset:youShallNotPass:",
+          "(ExternalProbe.h): Func LocalDateTime.toInstant(offset:) has been renamed to Func toInstant(offset:youShallNotPass:)",
+          "(ExternalProbe.h): Func LocalDateTime.toInstant(timeZone:) has ObjC name change from toInstantTimeZone: to toInstantTimeZone:youShallNotPass:",
+          "(ExternalProbe.h): Func LocalDateTime.toInstant(timeZone:) has been renamed to Func toInstant(timeZone:youShallNotPass:)",
+          "(ExternalProbe.h): Func LocalTime.atDate(year:month:dayOfMonth:) has ObjC name change from atDateYear:month:dayOfMonth: to atDateYear:month:day_:",
+          "(ExternalProbe.h): Func LocalTime.atDate(year:month:dayOfMonth:) has been renamed to Func atDate(year:month:day_:)",
+          "(ExternalProbe.h): Func LocalTime.atDate(year:monthNumber:dayOfMonth:) has ObjC name change from atDateYear:monthNumber:dayOfMonth: to atDateYear:month:day:",
+          "(ExternalProbe.h): Func LocalTime.atDate(year:monthNumber:dayOfMonth:) has been renamed to Func atDate(year:month:day:)",
+          "(ExternalProbe.h): Func TimeZone.toInstant(_:) has ObjC name change from toInstant: to toInstant:youShallNotPass:",
+          "(ExternalProbe.h): Func TimeZone.toInstant(_:) has been renamed to Func toInstant(_:youShallNotPass:)",
+          "(ExternalProbe.h): Protocol Clock has ObjC name change from ExternalProbeClock to ExternalProbeKotlinClock",
+          "(ExternalProbe.h): Protocol Clock has been renamed to Protocol KotlinClock",
+          "(ExternalProbe.h): Accessor Instant.Companion.DISTANT_FUTURE.Get() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Accessor Instant.Companion.DISTANT_PAST.Get() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Clock.now() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func ClockKt.asClock(_:origin:) has parameter 1 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func ClockKt.asClock(_:origin:) has return type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+          "(ExternalProbe.h): Func ClockKt.asTimeSource(_:) has parameter 0 type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+          "(ExternalProbe.h): Func ClockKt.todayAt(_:timeZone:) has parameter 0 type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+          "(ExternalProbe.h): Func ClockKt.todayIn(_:timeZone:) has parameter 0 type change from any ExternalProbe.Clock to any ExternalProbe.KotlinClock",
+          "(ExternalProbe.h): Func ConvertersKt.toKotlinInstant(_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func DateTimeComponents.setDateTimeOffset(instant:utcOffset:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func DateTimeComponents.toInstantUsingOffset() has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.Companion.fromEpochMilliseconds(epochMilliseconds:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.Companion.fromEpochSeconds(epochSeconds:nanosecondAdjustment:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.Companion.fromEpochSeconds(epochSeconds:nanosecondAdjustment_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.Companion.parse(input:format:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.compareTo(other:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.daysUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(duration:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(other:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(other:unit:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(other:unit:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(period:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(value:unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(value:unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(value:unit:timeZone_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.minus(value:unit_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.monthsUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.periodUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(duration:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(period:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(value:unit:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(value:unit:timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(value:unit:timeZone_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.plus(value:unit_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.until(other:unit:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.until(other:unit:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func Instant.yearsUntil(other:timeZone:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func LocalDate.atStartOfDayIn(timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func LocalDate.toEpochDays() has return type change from Swift.Int32 to Swift.Int64",
+          "(ExternalProbe.h): Func LocalDate.until(other:unit:) has return type change from Swift.Int32 to Swift.Int64",
+          "(ExternalProbe.h): Func LocalDateTime.toInstant(offset:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func LocalDateTime.toInstant(timeZone:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func TimeZone.offsetAt(instant:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func TimeZone.toInstant(_:) has return type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Func TimeZone.toLocalDateTime(_:) has parameter 0 type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Var Instant.Companion.DISTANT_FUTURE has declared type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Var Instant.Companion.DISTANT_PAST has declared type change from ExternalProbe.Instant to ExternalProbe.KotlinInstant",
+          "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDate has added inherited protocol DateTimeFormatBuilderWithYearMonth",
+          "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDateTime has added inherited protocol DateTimeFormatBuilderWithYearMonth",
+          "(ExternalProbe.h): Protocol DateTimeFormatBuilderWithDateTimeComponents has added inherited protocol DateTimeFormatBuilderWithYearMonth",
+          "(ExternalProbe.h): Func DateTimeFormatBuilderWithDate.day(padding:) has been added as a protocol requirement"
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 908,
+        "PARTIAL": 180
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 1133,
+        "PARTIAL": 207
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "severityCounts": {},
+        "representativeFindings": []
+      },
+      "upgradeCore": {
+        "status": "BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 1,
+        "strictPolicyExit": 1,
+        "severityCounts": {
+          "BREAKING": 91,
+          "COMPATIBLE": 259,
+          "INFORMATIONAL": 6,
+          "POTENTIAL_BREAKING": 123,
+          "UNKNOWN": 69
+        },
+        "representativeFindings": [
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeClockCompanion",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeClockCompanion(cpy)shared",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeClockSystem",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeClockSystem(cpy)shared",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeClockSystem(im)now",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeConvertersKt(cm)toKotlinInstant:",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeDateTimeComponents(im)toInstantUsingOffset",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeInstant",
+            "message": "Public declaration removed"
+          }
+        ]
+      },
+      "priorAdditionalSwift": {
+        "id": "datetime-instant",
+        "baselineSwiftExit": 0,
+        "candidateSwiftExit": 1,
+        "bridgeguardExit": 1,
+        "diagnostic": "/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/qualification-0.2.1/external-added-probes/datetime-instant.swift:2:21: error: cannot find type 'Instant' in scope"
+      }
+    },
+    {
+      "id": "kermit-patch",
+      "project": "touchlab/Kermit",
+      "baselineVersion": "2.0.4",
+      "candidateVersion": "2.0.6",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 0,
+        "extended": [
+          {
+            "id": "tagged-logger",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": []
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 186,
+        "CONFLICTING": 1,
+        "PARTIAL": 50
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 186,
+        "CONFLICTING": 1,
+        "PARTIAL": 50
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "severityCounts": {
+          "UNKNOWN": 1
+        },
+        "representativeFindings": [
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeLoggerCompanion(cm)companion",
+            "message": "Baseline independent observation is conflicting or lacks sufficient signature information"
+          }
+        ]
+      },
+      "upgradeCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "severityCounts": {
+          "UNKNOWN": 1
+        },
+        "representativeFindings": [
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeLoggerCompanion(cm)companion",
+            "message": "Baseline independent observation is conflicting or lacks sufficient signature information"
+          }
+        ]
+      }
+    },
+    {
+      "id": "koin-minor",
+      "project": "InsertKoinIO/koin",
+      "baselineVersion": "4.0.0",
+      "candidateVersion": "4.1.0",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 0,
+        "extended": [
+          {
+            "id": "contained-koin",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": [
+          "(ExternalProbe.h): Constructor Scope.init(scopeQualifier:id:isRoot:_koin:) has been removed",
+          "(ExternalProbe.h): Func Koin.createScope(scopeId:qualifier:source:) has ObjC name change from createScopeScopeId:qualifier:source: to createScopeScopeId:qualifier:source:scopeArchetype:",
+          "(ExternalProbe.h): Func Koin.createScope(scopeId:qualifier:source:) has been renamed to Func createScope(scopeId:qualifier:source:scopeArchetype:)",
+          "(ExternalProbe.h): Func Koin.createScope(scopeId:source:) has ObjC name change from createScopeScopeId:source: to createScopeScopeId:source:scopeArchetype:",
+          "(ExternalProbe.h): Func Koin.createScope(scopeId:source:) has been renamed to Func createScope(scopeId:source:scopeArchetype:)",
+          "(ExternalProbe.h): Func KoinScopeComponentKt.createScope(_:scopeId:source:) has ObjC name change from createScope:scopeId:source: to createScope:scopeId:source:scopeArchetype:",
+          "(ExternalProbe.h): Func KoinScopeComponentKt.createScope(_:scopeId:source:) has been renamed to Func createScope(_:scopeId:source:scopeArchetype:)",
+          "(ExternalProbe.h): Func Scope.declare(instance:qualifier:secondaryTypes:allowOverride:) has ObjC name change from declareInstance:qualifier:secondaryTypes:allowOverride: to declareInstance:qualifier:secondaryTypes:allowOverride:holdInstance:",
+          "(ExternalProbe.h): Func Scope.declare(instance:qualifier:secondaryTypes:allowOverride:) has been renamed to Func declare(instance:qualifier:secondaryTypes:allowOverride:holdInstance:)"
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 677,
+        "PARTIAL": 141
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 732,
+        "PARTIAL": 156
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "severityCounts": {},
+        "representativeFindings": []
+      },
+      "upgradeCore": {
+        "status": "BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 1,
+        "strictPolicyExit": 1,
+        "severityCounts": {
+          "BREAKING": 6,
+          "COMPATIBLE": 54,
+          "POTENTIAL_BREAKING": 17,
+          "UNKNOWN": 4
+        },
+        "representativeFindings": [
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeKoin(im)createScopeScopeId:qualifier:source:",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeKoin(im)createScopeScopeId:source:",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeKoinScopeComponentKt(cm)createScope:scopeId:source:",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeScope(im)declareInstance:qualifier:secondaryTypes:allowOverride:",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG008",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeScope(im)initWithScopeQualifier:id:isRoot:_koin:",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG008",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeScopedInstanceFactory(im)initWithBeanDefinition:",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG010",
+            "severity": "POTENTIAL_BREAKING",
+            "identity": "c:objc(cs)ExternalProbeDefaultContextExtKt(cm)startKoinAppConfiguration:",
+            "message": "Additional overload may affect resolution of existing calls"
+          },
+          {
+            "id": "BG010",
+            "severity": "POTENTIAL_BREAKING",
+            "identity": "c:objc(cs)ExternalProbeKoin(im)createScopeScopeId:qualifier:source:scopeArchetype:",
+            "message": "Additional overload may affect resolution of existing calls"
+          }
+        ]
+      },
+      "priorAdditionalSwift": {
+        "id": "koin-scope",
+        "baselineSwiftExit": 0,
+        "candidateSwiftExit": 1,
+        "bridgeguardExit": 1,
+        "diagnostic": "/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/qualification-0.2.1/external-added-probes/koin-scope.swift:2:80: error: missing argument for parameter 'scopeArchetype' in call"
+      }
+    },
+    {
+      "id": "ktor-client-patch",
+      "project": "ktorio/ktor",
+      "baselineVersion": "3.1.2",
+      "candidateVersion": "3.1.3",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 0,
+        "extended": [
+          {
+            "id": "engine-property",
+            "baselineExit": 0,
+            "candidateExit": 0
+          },
+          {
+            "id": "request-pipeline",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": []
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 2170,
+        "PARTIAL": 401
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 2170,
+        "PARTIAL": 401
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "severityCounts": {
+          "UNKNOWN": 1
+        },
+        "representativeFindings": [
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeKtor_httpURLBuilder(im)initWithProtocol:host:port:user:password:pathSegments:parameters:fragment:trailingQuery:::SYNTHESIZED::c:objc(cs)ExternalProbeKtor_httpURLBuilder",
+            "message": "Baseline independent observation is partial or lacks sufficient signature information"
+          }
+        ]
+      },
+      "upgradeCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "severityCounts": {
+          "UNKNOWN": 1
+        },
+        "representativeFindings": [
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeKtor_httpURLBuilder(im)initWithProtocol:host:port:user:password:pathSegments:parameters:fragment:trailingQuery:::SYNTHESIZED::c:objc(cs)ExternalProbeKtor_httpURLBuilder",
+            "message": "Baseline independent observation is partial or lacks sufficient signature information"
+          }
+        ]
+      },
+      "freshDirectSwift": [
+        {
+          "probe": "primary-0",
+          "baselineExit": 0,
+          "candidateExit": 0
+        },
+        {
+          "probe": "extended-Probe0",
+          "baselineExit": 0,
+          "candidateExit": 0
+        },
+        {
+          "probe": "extended-Probe1",
+          "baselineExit": 0,
+          "candidateExit": 0
+        }
+      ]
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "project": "square/okio",
+      "baselineVersion": "3.17.0",
+      "candidateVersion": "3.18.0",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 1,
+        "extended": [
+          {
+            "id": "utf8",
+            "baselineExit": 0,
+            "candidateExit": 0
+          },
+          {
+            "id": "hex",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": [
+          "(ExternalProbe.h): Func ByteString.base64() has ObjC name change from base64 to base64IncludePadding:",
+          "(ExternalProbe.h): Func ByteString.base64() has been renamed to Func base64(includePadding:)",
+          "(ExternalProbe.h): Func ByteString.base64Url() has ObjC name change from base64Url to base64UrlIncludePadding:",
+          "(ExternalProbe.h): Func ByteString.base64Url() has been renamed to Func base64Url(includePadding:)"
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 621,
+        "PARTIAL": 95
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 639,
+        "PARTIAL": 95
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "severityCounts": {},
+        "representativeFindings": []
+      },
+      "upgradeCore": {
+        "status": "BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 1,
+        "strictPolicyExit": 1,
+        "severityCounts": {
+          "BREAKING": 2,
+          "COMPATIBLE": 17,
+          "POTENTIAL_BREAKING": 7,
+          "UNKNOWN": 1
+        },
+        "representativeFindings": [
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeByteString(im)base64",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG001",
+            "severity": "BREAKING",
+            "identity": "c:objc(cs)ExternalProbeByteString(im)base64Url",
+            "message": "Public declaration removed"
+          },
+          {
+            "id": "BG010",
+            "severity": "POTENTIAL_BREAKING",
+            "identity": "c:objc(cs)ExternalProbeByteString(im)base64IncludePadding:",
+            "message": "Additional overload may affect resolution of existing calls"
+          },
+          {
+            "id": "BG010",
+            "severity": "POTENTIAL_BREAKING",
+            "identity": "c:objc(cs)ExternalProbeByteString(im)base64UrlIncludePadding:",
+            "message": "Additional overload may affect resolution of existing calls"
+          },
+          {
+            "id": "BG010",
+            "severity": "POTENTIAL_BREAKING",
+            "identity": "c:objc(cs)ExternalProbeByteStringCompanion(im)decodeHex:ignoreWhitespace:",
+            "message": "Additional overload may affect resolution of existing calls"
+          },
+          {
+            "id": "BG015",
+            "severity": "COMPATIBLE",
+            "identity": "c:objc(cs)ExternalProbeByteString(im)equalsOther:constantTime:",
+            "message": "Public declaration added"
+          },
+          {
+            "id": "BG015",
+            "severity": "COMPATIBLE",
+            "identity": "c:objc(cs)ExternalProbeOkioKt(cm)limit:byteCount:throwIfSourceIsLonger:",
+            "message": "Public declaration added"
+          },
+          {
+            "id": "BG015",
+            "severity": "COMPATIBLE",
+            "identity": "c:objc(cs)ExternalProbeUnsignedKt",
+            "message": "Public declaration added"
+          }
+        ]
+      }
+    },
+    {
+      "id": "okio-patch",
+      "project": "square/okio",
+      "baselineVersion": "3.9.0",
+      "candidateVersion": "3.9.1",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 0,
+        "extended": [
+          {
+            "id": "utf8",
+            "baselineExit": 0,
+            "candidateExit": 0
+          },
+          {
+            "id": "hex",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": []
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 615,
+        "PARTIAL": 93
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 615,
+        "PARTIAL": 93
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "severityCounts": {},
+        "representativeFindings": []
+      },
+      "upgradeCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": true,
+        "observedPolicyExit": 0,
+        "strictPolicyExit": 3,
+        "severityCounts": {},
+        "representativeFindings": []
+      }
+    },
+    {
+      "id": "serialization-patch",
+      "project": "Kotlin/kotlinx.serialization",
+      "baselineVersion": "1.8.0",
+      "candidateVersion": "1.8.1",
+      "priorSwift": {
+        "baselineExit": 0,
+        "candidateExit": 0,
+        "extended": [
+          {
+            "id": "parse-json-element",
+            "baselineExit": 0,
+            "candidateExit": 0
+          },
+          {
+            "id": "serializers-module",
+            "baselineExit": 0,
+            "candidateExit": 0
+          }
+        ]
+      },
+      "priorDigester": {
+        "exitCode": 0,
+        "diagnostics": [
+          "(ExternalProbe.h): Func JsonTransformingSerializer.deserialize(decoder:) has return type change from T to T?",
+          "(ExternalProbe.h): Func JsonTransformingSerializer.serialize(encoder:value:) has parameter 1 type change from T to T?"
+        ]
+      },
+      "baselineEvidenceStates": {
+        "CONFIRMED": 429,
+        "PARTIAL": 86
+      },
+      "candidateEvidenceStates": {
+        "CONFIRMED": 429,
+        "PARTIAL": 86
+      },
+      "unchangedCore": {
+        "status": "INCONCLUSIVE",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "severityCounts": {
+          "UNKNOWN": 1
+        },
+        "representativeFindings": [
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeJsonTransformingSerializer(im)initWithTSerializer:::SYNTHESIZED::c:objc(cs)ExternalProbeJsonTransformingSerializer",
+            "message": "Baseline independent observation is partial or lacks sufficient signature information"
+          }
+        ]
+      },
+      "upgradeCore": {
+        "status": "POTENTIAL_BREAKING",
+        "sufficientEvidence": false,
+        "observedPolicyExit": 3,
+        "strictPolicyExit": 3,
+        "severityCounts": {
+          "POTENTIAL_BREAKING": 2,
+          "UNKNOWN": 4
+        },
+        "representativeFindings": [
+          {
+            "id": "BG005",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeJsonTransformingSerializer(im)deserializeDecoder:",
+            "message": "Return type nullability cannot be compared because one observation is unknown"
+          },
+          {
+            "id": "BG005",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeJsonTransformingSerializer(im)serializeEncoder:value:",
+            "message": "Parameter 2 type nullability cannot be compared because one observation is unknown"
+          },
+          {
+            "id": "BG016",
+            "severity": "UNKNOWN",
+            "identity": "c:objc(cs)ExternalProbeJsonTransformingSerializer(im)initWithTSerializer:::SYNTHESIZED::c:objc(cs)ExternalProbeJsonTransformingSerializer",
+            "message": "Baseline independent observation is partial or lacks sufficient signature information"
+          },
+          {
+            "id": "BG017",
+            "severity": "POTENTIAL_BREAKING",
+            "message": "Archived Apple API Digester: (ExternalProbe.h): Func JsonTransformingSerializer.deserialize(decoder:) has return type change from T to T?"
+          },
+          {
+            "id": "BG017",
+            "severity": "POTENTIAL_BREAKING",
+            "message": "Archived Apple API Digester: (ExternalProbe.h): Func JsonTransformingSerializer.serialize(encoder:value:) has parameter 1 type change from T to T?"
+          },
+          {
+            "id": "BG017",
+            "severity": "UNKNOWN",
+            "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+          }
+        ]
+      }
+    }
+  ],
+  "liveCandidateCLI": "Partial live check attempt blocked with EXECUTION_ERROR / Operation not permitted in sandbox. No complete candidate CLI external qualification claimed.",
+  "knownReviews": {
+    "coroutines-patch": "Two newly emitted methods are explicitly unavailable with diagnostic messages. Header matcher conservatively preserves these as unresolved additions.",
+    "kermit-patch": "Header swift_name init() and imported companion() differ, preserved as conflicting.",
+    "ktor-client-patch": "A synthesized initializer has only partially observed signature, preserved as unresolved even when inventories appear equal.",
+    "serialization-patch": "Synthetic initializer coverage gap and two generic nullability change diagnostics."
+  }
+}

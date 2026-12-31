@@ -42,3 +42,7 @@ The real-artifact resolver and CLI matrix (`scripts/verify-hardening-artifacts.s
 separately exercise device, simulator and Intel architecture removals using
 compiler-produced frameworks. These validate the distribution's target
 inventory while the analyzed target remains ARM64 iOS Simulator.
+
+## Replay archived importer evidence
+
+`CoreArchived.kt` and `CrossCaptured.kt` are the exact local replay scripts retained with their measured reports. Compile the scripts against the candidate CLI implementation and its Kotlin serialization runtime (see `cli/build.sh` for the pinned compiler classpath). Invoke `CoreArchivedKt` with the directory produced by the previous `benchmarks/external-projects/run.py` evaluation and a fresh output directory. It uses the previous normalized importer snapshots, saved Digester dumps and original generated headers. `CrossCapturedKt` takes a folder containing `hosted` and `local` subdirectories, each with `baseline`, `exported-name` and `hidden-export` scenario folders containing `graphs/`, `digest.json` and `Shared.h`. See the archived [cross-toolchain report](cross-captured-observations.json) and [external core result](external-archived-core-observations.json) for exact provenance, scope and outcomes. They are evidence replays, with full fresh artifact/CI verification still required.

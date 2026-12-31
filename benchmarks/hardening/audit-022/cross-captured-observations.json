@@ -1,0 +1,416 @@
+{
+  "scope": "Genuine historical graph, API Digester and generated-header captures. Converted to schema2 using a frozen development candidate and replayed via saved-snapshot CLI on Xcode 26.3. No fresh Xcode 26.0.1 extraction or archived binary target verification. Absolute digester source locations remapped only to byte-identical captured headers. Strict REVIEW for unchanged is intentional.",
+  "frozenCLIJarSHA256": "264fe7d46a471bb9d65e5cdc8ea2df6ae536f904a767153e7b8e1016e5d4f68f",
+  "hostedArtifact": {
+    "workflow": "https://github.com/dheerajSingam/bridgeguard/actions/runs/52746977742",
+    "name": "kmp-feasibility-evidence",
+    "zipSHA256": "406e1be9d9d5d8962f7bbb1a566519ef8b34819ac64f69dc1e41a4950a4d499d",
+    "capturePath": "fixtures/feasibility/build/ci/extraction"
+  },
+  "localCapturePaths": [
+    "fixtures/feasibility/evidence/kmp-exported-name/extraction",
+    "fixtures/feasibility/evidence/kmp-additional-variants/extraction"
+  ],
+  "toolchains": {
+    "hosted": {
+      "xcode": "26.0.1 (17A400)",
+      "swift": "6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)",
+      "sdk": "26.0"
+    },
+    "local": {
+      "xcode": "26.3 (17C529)",
+      "swift": "6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+      "sdk": "26.2"
+    },
+    "kotlin": "2.3.21",
+    "target": "ios-simulator-arm64"
+  },
+  "identicalHeaderHashes": [
+    {
+      "scenario": "baseline",
+      "byteIdentical": true,
+      "sha256": "7db7d43cabb4530d1894aa3c4694d566a138c70957465e97eb51687fe858cdbf"
+    },
+    {
+      "scenario": "exported-name",
+      "byteIdentical": true,
+      "sha256": "657405e8e72998cc693dbdca73bb88e849b9298da406146c8deb805ed58f3fe2"
+    },
+    {
+      "scenario": "hidden-export",
+      "byteIdentical": true,
+      "sha256": "327f362c184e80b4be2a638c1e6b435f53b7b874983dbab121d479c92e1dcfb5"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "hosted-baseline-to-local-baseline-observed",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "hosted-baseline-to-local-baseline-strict",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "local-baseline-to-hosted-baseline-observed",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "local-baseline-to-hosted-baseline-strict",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "hosted-baseline-to-local-exported-name-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING",
+          "message": "Exported name changed for the same stable identity"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "hosted-baseline-to-local-exported-name-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING",
+          "message": "Exported name changed for the same stable identity"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "local-baseline-to-hosted-exported-name-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING",
+          "message": "Exported name changed for the same stable identity"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "local-baseline-to-hosted-exported-name-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING",
+          "message": "Exported name changed for the same stable identity"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 83
+    },
+    {
+      "comparison": "hosted-baseline-to-local-hidden-export-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 82
+    },
+    {
+      "comparison": "hosted-baseline-to-local-hidden-export-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 82
+    },
+    {
+      "comparison": "local-baseline-to-hosted-hidden-export-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 82
+    },
+    {
+      "comparison": "local-baseline-to-hosted-hidden-export-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps differ beyond verified additions, or contain unsupported evidence. Apple's compatibility comparison is required to reconcile them."
+        }
+      ],
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func UserService.visibleFeature() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ],
+      "baselineDeclarationCount": 83,
+      "candidateDeclarationCount": 82
+    }
+  ],
+  "coverage": "The old/new baseline each converted to 83 declarations, 121 scopes, 139 confirmed and 43 partial records. No cross-Xcode harmless addition or Xcode 27.x pair verified."
+}
