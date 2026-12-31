@@ -1,0 +1,66 @@
+{
+  "scope": "Actual unchanged Swift consumer checks through final packaged CLI using schema 2 snapshots converted from actual saved graph, Digester and header evidence. Both artifact versions supplied.",
+  "candidateJarSHA256": "b0921009fcf3c90b056bae5d818ff95f359cbe509fa45f0f3db49aef90beeafd",
+  "cases": [
+    {
+      "case": "hidden-conformance-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineExit": 0,
+      "candidateExit": 1,
+      "candidateDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-13036454206378540918/fixtures/affected.swift:4:46: error: return expression of type 'Marked' does not conform to '_Marker'\n2 | import Shared\n3 | \n4 | func usage(_ value: Marked) -> any _Marker { value }\n  |                                              `- error: return expression of type 'Marked' does not conform to '_Marker'\n5 | \n"
+    },
+    {
+      "case": "hidden-conformance-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineExit": 0,
+      "candidateExit": 1,
+      "candidateDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-12374050160356101549/fixtures/affected.swift:4:46: error: return expression of type 'Marked' does not conform to '_Marker'\n2 | import Shared\n3 | \n4 | func usage(_ value: Marked) -> any _Marker { value }\n  |                                              `- error: return expression of type 'Marked' does not conform to '_Marker'\n5 | \n"
+    },
+    {
+      "case": "hidden-return-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineExit": 0,
+      "candidateExit": 1,
+      "candidateDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-1235816494779062065/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) -> String { service._hiddenReturn() }\n  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n"
+    },
+    {
+      "case": "hidden-return-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineExit": 0,
+      "candidateExit": 1,
+      "candidateDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-1803762924201638788/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) -> String { service._hiddenReturn() }\n  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n"
+    },
+    {
+      "case": "refined-return-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineExit": 0,
+      "candidateExit": 1,
+      "candidateDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-16311905901318380287/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) -> String { service.__refinedValue(\"x\") }\n  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n"
+    },
+    {
+      "case": "refined-return-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineExit": 0,
+      "candidateExit": 1,
+      "candidateDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-8646973869883444819/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) -> String { service.__refinedValue(\"x\") }\n  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "scope": "Final packaged CLI actual compiler extraction and verified XCFramework target checks. Sequential retry after prior timeout.",
+  "candidateJarSHA256": "b0921009fcf3c90b056bae5d818ff95f359cbe509fa45f0f3db49aef90beeafd",
+  "cases": [
+    {
+      "case": "addition-observed",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "COMPATIBLE",
+          "message": "Candidate artifact supports an additional verified target ios-simulator-x86_64"
+        }
+      ]
+    },
+    {
+      "case": "intel-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "message": "Candidate artifact no longer supports the verified baseline target ios-simulator-x86_64"
+        }
+      ]
+    },
+    {
+      "case": "unchanged-observed",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "findings": []
+    }
+  ]
+}
