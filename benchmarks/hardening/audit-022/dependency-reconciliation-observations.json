@@ -1,0 +1,256 @@
+{
+  "scope": "Actual compiler-built K/N cinterop framework and real dependency framework; previous candidate false REVIEW, revised candidate PASS and missing dependency execution failure.",
+  "cases": [
+    {
+      "case": "before-fix",
+      "candidateJarSHA256": "b0921009fcf3c90b056bae5d818ff95f359cbe509fa45f0f3db49aef90beeafd",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "sufficientEvidence": false,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateImportStderr": "",
+      "methodEvidence": [
+        {
+          "identity": "c:objc(cs)SharedRecordService(im)createIdentifier:",
+          "signature": "Declaration(identity=c:objc(cs)SharedRecordService(im)createIdentifier:, kind=METHOD, name=create, owner=c:objc(cs)SharedRecordService, parameters=[Parameter(label=identifier, type=ApiType(spelling=String, nullability=NON_NULL))], returnType=ApiType(spelling=DependencyRecord, nullability=NON_NULL), propertyType=null, writable=null, required=null, open=null, availability=null, selector=createIdentifier:, genericParameters=null, inheritance=null, conformances=null, isThrowing=false, isAsync=false)",
+          "sources": [
+            "swift-symbolgraph-extract"
+          ],
+          "state": "PARTIAL",
+          "detail": "No matching Swift API Digester observation."
+        },
+        {
+          "identity": "c:objc(cs)SharedRecordService(im)readRecord:",
+          "signature": "Declaration(identity=c:objc(cs)SharedRecordService(im)readRecord:, kind=METHOD, name=read, owner=c:objc(cs)SharedRecordService, parameters=[Parameter(label=record, type=ApiType(spelling=DependencyRecord, nullability=NON_NULL))], returnType=ApiType(spelling=String, nullability=NON_NULL), propertyType=null, writable=null, required=null, open=null, availability=null, selector=readRecord:, genericParameters=null, inheritance=null, conformances=null, isThrowing=false, isAsync=false)",
+          "sources": [
+            "swift-symbolgraph-extract"
+          ],
+          "state": "PARTIAL",
+          "detail": "No matching Swift API Digester observation."
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "BG016",
+          "severity": "UNKNOWN",
+          "identity": "c:objc(cs)SharedRecordService(im)createIdentifier:",
+          "message": "Baseline independent observation is partial or lacks sufficient signature information",
+          "before": {
+            "identity": "c:objc(cs)SharedRecordService(im)createIdentifier:",
+            "kind": "METHOD",
+            "name": "create",
+            "owner": "c:objc(cs)SharedRecordService",
+            "parameters": [
+              {
+                "label": "identifier",
+                "type": {
+                  "spelling": "String",
+                  "nullability": "NON_NULL"
+                }
+              }
+            ],
+            "returnType": {
+              "spelling": "DependencyRecord",
+              "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "createIdentifier:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null,
+            "isThrowing": false,
+            "isAsync": false
+          },
+          "after": {
+            "identity": "c:objc(cs)SharedRecordService(im)createIdentifier:",
+            "kind": "METHOD",
+            "name": "create",
+            "owner": "c:objc(cs)SharedRecordService",
+            "parameters": [
+              {
+                "label": "identifier",
+                "type": {
+                  "spelling": "String",
+                  "nullability": "NON_NULL"
+                }
+              }
+            ],
+            "returnType": {
+              "spelling": "DependencyRecord",
+              "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "createIdentifier:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null,
+            "isThrowing": false,
+            "isAsync": false
+          },
+          "evidence": [
+            "No matching Swift API Digester observation."
+          ],
+          "remediation": "Re-extract the approved historical framework and candidate using the same supported toolchain, review the differences, and explicitly approve a migrated baseline."
+        },
+        {
+          "ruleId": "BG016",
+          "severity": "UNKNOWN",
+          "identity": "c:objc(cs)SharedRecordService(im)readRecord:",
+          "message": "Baseline independent observation is partial or lacks sufficient signature information",
+          "before": {
+            "identity": "c:objc(cs)SharedRecordService(im)readRecord:",
+            "kind": "METHOD",
+            "name": "read",
+            "owner": "c:objc(cs)SharedRecordService",
+            "parameters": [
+              {
+                "label": "record",
+                "type": {
+                  "spelling": "DependencyRecord",
+                  "nullability": "NON_NULL"
+                }
+              }
+            ],
+            "returnType": {
+              "spelling": "String",
+              "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "readRecord:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null,
+            "isThrowing": false,
+            "isAsync": false
+          },
+          "after": {
+            "identity": "c:objc(cs)SharedRecordService(im)readRecord:",
+            "kind": "METHOD",
+            "name": "read",
+            "owner": "c:objc(cs)SharedRecordService",
+            "parameters": [
+              {
+                "label": "record",
+                "type": {
+                  "spelling": "DependencyRecord",
+                  "nullability": "NON_NULL"
+                }
+              }
+            ],
+            "returnType": {
+              "spelling": "String",
+              "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "readRecord:",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null,
+            "isThrowing": false,
+            "isAsync": false
+          },
+          "evidence": [
+            "No matching Swift API Digester observation."
+          ],
+          "remediation": "Re-extract the approved historical framework and candidate using the same supported toolchain, review the differences, and explicitly approve a migrated baseline."
+        }
+      ]
+    },
+    {
+      "case": "after-fix",
+      "candidateJarSHA256": "23c5cd15cceedb6acaa2dd18dd6452c3eb60f3664aefeac3e72a1f77c200242c",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "sufficientEvidence": true,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "extractionError": null,
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateImportStderr": "",
+      "methodEvidence": [
+        {
+          "identity": "c:objc(cs)SharedRecordService(im)createIdentifier:",
+          "signature": "{\"graph\":\"Declaration(identity=c:objc(cs)SharedRecordService(im)createIdentifier:, kind=METHOD, name=create, owner=c:objc(cs)SharedRecordService, parameters=[Parameter(label=identifier, type=ApiType(spelling=String, nullability=NON_NULL))], returnType=ApiType(spelling=DependencyRecord, nullability=NON_NULL), propertyType=null, writable=null, required=null, open=null, availability=null, selector=createIdentifier:, genericParameters=null, inheritance=null, conformances=null, isThrowing=false, isAsync=false)\",\"header\":\"NS_ASSUME_NONNULL\\n- (DependencyRecord *)createIdentifier:(NSString *)identifier __attribute__((swift_name(\\\"create(identifier:)\\\")));\"}",
+          "sources": [
+            "objc-header",
+            "swift-symbolgraph-extract"
+          ],
+          "state": "PARTIAL",
+          "detail": "Typed Swift graph and exact generated header signature; no matching API Digester observation.",
+          "signatureComplete": true
+        },
+        {
+          "identity": "c:objc(cs)SharedRecordService(im)readRecord:",
+          "signature": "{\"graph\":\"Declaration(identity=c:objc(cs)SharedRecordService(im)readRecord:, kind=METHOD, name=read, owner=c:objc(cs)SharedRecordService, parameters=[Parameter(label=record, type=ApiType(spelling=DependencyRecord, nullability=NON_NULL))], returnType=ApiType(spelling=String, nullability=NON_NULL), propertyType=null, writable=null, required=null, open=null, availability=null, selector=readRecord:, genericParameters=null, inheritance=null, conformances=null, isThrowing=false, isAsync=false)\",\"header\":\"NS_ASSUME_NONNULL\\n- (NSString *)readRecord:(DependencyRecord *)record __attribute__((swift_name(\\\"read(record:)\\\")));\"}",
+          "sources": [
+            "objc-header",
+            "swift-symbolgraph-extract"
+          ],
+          "state": "PARTIAL",
+          "detail": "Typed Swift graph and exact generated header signature; no matching API Digester observation.",
+          "signatureComplete": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "case": "missing-dependency",
+      "candidateJarSHA256": "23c5cd15cceedb6acaa2dd18dd6452c3eb60f3664aefeac3e72a1f77c200242c",
+      "exitCode": 2,
+      "policyVerdict": "FAIL",
+      "sufficientEvidence": true,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "MISSING_DEPENDENCIES",
+      "extractionError": null,
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateImportStderr": "",
+      "methodEvidence": [
+        {
+          "identity": "c:objc(cs)SharedRecordService(im)createIdentifier:",
+          "signature": "{\"graph\":\"Declaration(identity=c:objc(cs)SharedRecordService(im)createIdentifier:, kind=METHOD, name=create, owner=c:objc(cs)SharedRecordService, parameters=[Parameter(label=identifier, type=ApiType(spelling=String, nullability=NON_NULL))], returnType=ApiType(spelling=DependencyRecord, nullability=NON_NULL), propertyType=null, writable=null, required=null, open=null, availability=null, selector=createIdentifier:, genericParameters=null, inheritance=null, conformances=null, isThrowing=false, isAsync=false)\",\"header\":\"NS_ASSUME_NONNULL\\n- (DependencyRecord *)createIdentifier:(NSString *)identifier __attribute__((swift_name(\\\"create(identifier:)\\\")));\"}",
+          "sources": [
+            "objc-header",
+            "swift-symbolgraph-extract"
+          ],
+          "state": "PARTIAL",
+          "detail": "Typed Swift graph and exact generated header signature; no matching API Digester observation.",
+          "signatureComplete": true
+        },
+        {
+          "identity": "c:objc(cs)SharedRecordService(im)readRecord:",
+          "signature": "{\"graph\":\"Declaration(identity=c:objc(cs)SharedRecordService(im)readRecord:, kind=METHOD, name=read, owner=c:objc(cs)SharedRecordService, parameters=[Parameter(label=record, type=ApiType(spelling=DependencyRecord, nullability=NON_NULL))], returnType=ApiType(spelling=String, nullability=NON_NULL), propertyType=null, writable=null, required=null, open=null, availability=null, selector=readRecord:, genericParameters=null, inheritance=null, conformances=null, isThrowing=false, isAsync=false)\",\"header\":\"NS_ASSUME_NONNULL\\n- (NSString *)readRecord:(DependencyRecord *)record __attribute__((swift_name(\\\"read(record:)\\\")));\"}",
+          "sources": [
+            "objc-header",
+            "swift-symbolgraph-extract"
+          ],
+          "state": "PARTIAL",
+          "detail": "Typed Swift graph and exact generated header signature; no matching API Digester observation.",
+          "signatureComplete": true
+        }
+      ],
+      "findings": []
+    }
+  ]
+}
