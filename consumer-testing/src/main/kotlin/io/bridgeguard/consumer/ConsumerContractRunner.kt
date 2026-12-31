@@ -213,11 +213,12 @@ class ConsumerContractRunner {
     private fun sourceApiError(diagnostic: String): Boolean = listOf(
         "has no member", "incorrect argument label", "missing argument for parameter", "extra argument",
         "extra trailing closure passed in call", "call can throw, but it is not marked with 'try'",
-        "cannot convert value of type", "cannot assign value of type", "get-only property", "is inaccessible due to",
+        "cannot convert value of type", "cannot convert return expression of type", "cannot assign value of type", "get-only property", "is inaccessible due to",
         "ambiguous use of", "does not conform to protocol", "does not conform to specified type", "cannot find type", "cannot find '", "is unavailable",
         "value of optional type", "cannot use optional chaining", "requires that", "has been renamed to",
         "is not compatible with expected argument type"
-    ).any { diagnostic.contains(it) }
+    ).any { diagnostic.contains(it) } ||
+        Regex("return expression of type .+ does not conform to .+").containsMatchIn(diagnostic)
 
     private fun run(command: List<String>, work: Path, name: String, timeout: Long): CompilerEvidence {
         val stdout = work.resolve("$name.stdout")
@@ -225,8 +226,8 @@ class ConsumerContractRunner {
         return try {
             val process = ProcessBuilder(command).directory(work.toFile()).redirectOutput(stdout.toFile()).redirectError(stderr.toFile()).start()
             if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
-                process.descendants().forEach { it.destroyForcibly() }
-                process.destroyForcibly()
+                runCatching { process.descendants().use { descendants -> descendants.forEach { it.destroyForcibly() } } }
+                runCatching { process.destroyForcibly() }
                 CompilerEvidence(command, null, read(stdout), read(stderr), "Compiler timed out after $timeout seconds")
             } else CompilerEvidence(command, process.exitValue(), read(stdout), read(stderr))
         } catch (error: IOException) {

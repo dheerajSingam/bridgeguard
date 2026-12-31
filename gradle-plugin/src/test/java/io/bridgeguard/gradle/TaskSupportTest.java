@@ -76,14 +76,14 @@ public class TaskSupportTest {
         }
     }
 
-    @Test public void relaxedPolicyAcceptsOnlyHarmlessCoverage() throws Exception {
+    @Test public void equalIncompleteCoverageRequiresReviewUnderBothPolicies() throws Exception {
         String unchanged = snapshot("", declaration("1", "Before"));
         for (boolean failOnInconclusive : new boolean[]{false, true}) {
             String report = Files.readString(compare(unchanged, unchanged, TaskSupport.Mode.CHECK,
-                    failOnInconclusive, failOnInconclusive));
+                    failOnInconclusive, true));
             assertTrue(report.contains("\"structuralStatus\": \"INCONCLUSIVE\""));
-            assertTrue(report.contains("\"coverageOnly\": true"));
-            assertTrue(report.contains("\"policyVerdict\": \"" + (failOnInconclusive ? "REVIEW" : "PASS") + "\""));
+            assertTrue(report.contains("\"coverageOnly\": false"));
+            assertTrue(report.contains("\"policyVerdict\": \"REVIEW\""));
         }
     }
 

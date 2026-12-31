@@ -1,6 +1,7 @@
 package io.bridgeguard.core
 
 import java.math.BigInteger
+import kotlinx.serialization.json.*
 
 enum class Severity { BREAKING, POTENTIAL_BREAKING, COMPATIBLE, INFORMATIONAL, UNKNOWN }
 enum class ComparisonStatus { BREAKING, POTENTIAL_BREAKING, COMPATIBLE, INCONCLUSIVE }
@@ -23,6 +24,8 @@ data class ComparisonReport(
     val findings: List<Finding>,
     val coverageWarnings: List<String>,
     val comparableProvenance: Boolean = true,
+    val sufficientEvidence: Boolean = false,
+    val digesterComparisonClean: Boolean = false,
 ) {
     /**
      * Equality of the normalized, nonempty observations, including extractor provenance.
@@ -33,47 +36,56 @@ data class ComparisonReport(
 
     /** Version-only changes can be accepted with warnings when both compilers independently corroborate observations. */
     val comparableObservationsUnchanged: Boolean
-        get() = comparableProvenance && baseline.declarations.isNotEmpty() &&
+        get() = sufficientEvidence && comparableProvenance && baseline.declarations.isNotEmpty() &&
             baseline.declarations == candidate.declarations && baseline.availableTargets == candidate.availableTargets &&
-            baseline.declarations.all { baseline.extraction.covers(it) && candidate.extraction.covers(it) }
+            findings.none { it.severity in setOf(Severity.BREAKING, Severity.POTENTIAL_BREAKING, Severity.UNKNOWN) }
 
     /** A live binary-backed graph-only result can miss actual public exports, including underscores. */
     val unchangedCoverageAcceptable: Boolean
-        get() = comparableObservationsUnchanged || (observationsUnchanged &&
-            !candidate.extraction.uncorroboratedLiveArtifact)
+        get() = comparableObservationsUnchanged
 
     /** Only corroborated additions, with all previous observations preserved. */
     val onlyConfirmedAdditions: Boolean
-        get() = baseline.declarations.isNotEmpty() && comparableProvenance &&
-            baseline.extraction.toolchain == candidate.extraction.toolchain &&
-            baseline.extraction.method == candidate.extraction.method &&
-            baseline.availableTargets == candidate.availableTargets &&
-            findings.isNotEmpty() && findings.all { it.ruleId == "BG015" && it.severity == Severity.COMPATIBLE } &&
+        get() = sufficientEvidence && baseline.declarations.isNotEmpty() && comparableProvenance &&
+            findings.isNotEmpty() && findings.all { it.severity == Severity.COMPATIBLE && it.ruleId in setOf("BG015", "BG014") } &&
             candidate.declarations.toSet().containsAll(baseline.declarations)
+
+    /** Warning-only deprecation can be bounded-compatible when the independent interface
+     * change is fully reconciled. Warnings-as-errors can still fail a configured contract. */
+    val onlyInformationalChanges: Boolean
+        get() = sufficientEvidence && comparableProvenance && findings.isNotEmpty() &&
+            findings.all { it.ruleId == "BG012" && it.severity == Severity.INFORMATIONAL }
 
     /** Only these review outcomes have positive evidence and no unresolved API changes. */
     val coverageOnly: Boolean
         get() = status == ComparisonStatus.INCONCLUSIVE &&
-            ((findings.isEmpty() && unchangedCoverageAcceptable) || onlyConfirmedAdditions)
+            ((findings.isEmpty() && unchangedCoverageAcceptable) || onlyConfirmedAdditions || onlyInformationalChanges)
 }
 
 /** Compares structured source API observations. It never assumes unrelated IDs are a rename. */
 object CompatibilityEngine {
-    fun compare(baseline: ApiSnapshot, candidate: ApiSnapshot): ComparisonReport {
+    @JvmOverloads
+    fun compare(baseline: ApiSnapshot, candidate: ApiSnapshot, independentFindings: List<Finding> = emptyList(),
+                digesterComparisonClean: Boolean = false): ComparisonReport {
         val old = baseline.normalized()
         val new = candidate.normalized()
-        val findings = mutableListOf<Finding>()
+        val findings = independentFindings.toMutableList()
         val warnings = mutableListOf<String>()
         var comparableProvenance = true
+        var sufficientEvidence = false
         fun result(): ComparisonReport {
             val ordered = findings.sortedWith(compareBy<Finding>({ it.ruleId }, { it.identity ?: "" }, { it.message }))
+            if (!sufficientEvidence && warnings.isEmpty() && ordered.none { it.severity in setOf(Severity.BREAKING, Severity.POTENTIAL_BREAKING, Severity.UNKNOWN) }) {
+                warnings += "The comparison lacks sufficient positive evidence to establish compatibility. Review the recorded observations and re-extract the historical and candidate artifacts when possible."
+            }
             val status = when {
                 ordered.any { it.severity == Severity.BREAKING } -> ComparisonStatus.BREAKING
                 ordered.any { it.severity == Severity.POTENTIAL_BREAKING } -> ComparisonStatus.POTENTIAL_BREAKING
-                warnings.isNotEmpty() || ordered.any { it.severity == Severity.UNKNOWN } -> ComparisonStatus.INCONCLUSIVE
+                !sufficientEvidence || warnings.isNotEmpty() || ordered.any { it.severity == Severity.UNKNOWN } -> ComparisonStatus.INCONCLUSIVE
                 else -> ComparisonStatus.COMPATIBLE
             }
-            return ComparisonReport(status, old, new, ordered, warnings.distinct().sorted(), comparableProvenance)
+            return ComparisonReport(status, old, new, ordered, warnings.distinct(), comparableProvenance,
+                sufficientEvidence, digesterComparisonClean)
         }
         if (old.module != new.module) {
             findings += Finding("BG013", Severity.BREAKING, null, null, null,
@@ -81,9 +93,32 @@ object CompatibilityEngine {
                 "Continue exposing the previous public module name.")
             return result()
         }
+        val oldTargets = old.availableTargets
+        val newTargets = new.availableTargets
+        if (oldTargets != null && newTargets != null) {
+            for (removed in (oldTargets - newTargets).sortedBy { it.toString() }) {
+                findings += Finding("BG014", Severity.BREAKING, null, null, null,
+                    "Candidate artifact no longer supports the verified baseline target $removed", listOf(removed.toString()),
+                    "Ship the required platform and architecture slice.")
+            }
+            for (added in (newTargets - oldTargets).sortedBy { it.toString() }) {
+                findings += Finding("BG014", Severity.COMPATIBLE, null, null, null,
+                    "Candidate artifact supports an additional verified target $added")
+            }
+        } else if (oldTargets != newTargets) {
+            findings += Finding("BG014", Severity.UNKNOWN, null, null, null,
+                "Complete validated target evidence is missing from one artifact; target retention cannot be established.",
+                remediation = "Re-extract both artifacts with validated binary and XCFramework target metadata.")
+        } else if (old.extraction.toolchain["artifactObservation"] == "binary-backed" ||
+            new.extraction.toolchain["artifactObservation"] == "binary-backed") {
+            warnings += "Neither snapshot establishes the complete validated binary target inventory."
+        }
         if (old.target != new.target) {
             comparableProvenance = false
-            if (new.availableTargets != null && old.target !in new.availableTargets) {
+            if (oldTargets == null && newTargets != null && old.target !in newTargets) {
+                // A selected target alone is insufficient proof that the old binary supported it.
+                warnings += "The selected baseline target ${old.target} is absent from the candidate target inventory; validated baseline target evidence is missing."
+            } else if (newTargets != null && old.target !in newTargets && oldTargets != null && findings.none { it.ruleId == "BG014" && it.severity == Severity.BREAKING }) {
                 findings += Finding("BG014", Severity.BREAKING, null, null, null,
                     "Candidate artifact no longer advertises the baseline target", listOf(old.target.toString()),
                     "Ship the required platform and architecture slice.")
@@ -97,7 +132,7 @@ object CompatibilityEngine {
             warnings += "Declaration identity schemes differ; matching would be unreliable."
             return result()
         }
-        val versionKeys = setOf("swift", "swiftVersion", "xcodeVersion", "sdkVersion", "kotlinVersion", "kotlinCompilerVersion")
+        val versionKeys = setOf("swift", "swiftVersion", "xcodeVersion", "sdkVersion", "kotlinVersion", "kotlinCompilerVersion", "digesterVersion")
         val provenance = old.extraction.toolchain.keys + new.extraction.toolchain.keys
         val changedKeys = provenance.filter { old.extraction.toolchain[it] != new.extraction.toolchain[it] }
         val mismatches = changedKeys.sorted().map { key ->
@@ -112,7 +147,9 @@ object CompatibilityEngine {
             warnings += mismatches.map { "Extraction provenance mismatch ($it)." }
             warnings += "Observed imported APIs may differ across extraction environments. These findings compare the recorded Swift interfaces; they do not identify whether Kotlin source or importer behavior caused the change. Re-extract the approved artifact using the candidate toolchain, review the differences, and explicitly approve a migrated baseline."
             comparableProvenance = old.extraction.method == new.extraction.method && changedKeys.all {
-                it in versionKeys && old.extraction.toolchain[it] != null && new.extraction.toolchain[it] != null
+                (it in versionKeys && old.extraction.toolchain[it] != null && new.extraction.toolchain[it] != null) ||
+                    (it == "targetEvidence" && oldTargets != null && newTargets != null && old.target == new.target &&
+                        old.extraction.toolchain[it] != null && new.extraction.toolchain[it] != null)
             }
         }
         for (key in listOf("inventoryMechanism", "digesterFormat")) {
@@ -134,6 +171,12 @@ object CompatibilityEngine {
         }
         val before = old.declarations.associateBy { it.identity }
         val after = new.declarations.associateBy { it.identity }
+        val coverageShrank = (old.extraction.completeKinds - new.extraction.completeKinds).isNotEmpty() ||
+            old.extraction.completeScopes.any { scope -> scope.kind !in new.extraction.completeKinds &&
+                (scope.owner == null || scope.owner in after) && scope !in new.extraction.completeScopes }
+        if (coverageShrank) {
+            warnings += "Candidate declaration inventory coverage shrank; review the extraction differences before approving a new baseline."
+        }
         // A changed Objective-C identity can still expose the same Swift source signature.
         // An exact alternate signature is evidence against declaring the old Swift entry point removed.
         fun swiftShape(declaration: Declaration, inventory: Map<String, Declaration>): SwiftShape {
@@ -154,11 +197,13 @@ object CompatibilityEngine {
         val removedShapes = before.values.filter { it.identity !in after }.map { swiftShape(it, before) }.toSet()
         val addedByShape = after.values.filter { it.identity !in before }.groupBy { swiftShape(it, after) }
         val addedShapes = addedByShape.keys
+        val independence = independentAbsences(old, new)
         // A removed owner also establishes the absence of its previously exported members,
         // provided the owner's own absence is corroborated and no equivalent Swift shape remains.
         fun removedWithCoverage(declaration: Declaration, visited: MutableSet<String>): Boolean {
             if (!visited.add(declaration.identity) || declaration.identity in after || swiftShape(declaration, before) in addedShapes) return false
-            if (new.extraction.covers(declaration)) return true
+            if (declaration.identity in independence.retained) return false
+            if (new.extraction.covers(declaration) || declaration.identity in independence.confirmed) return true
             return declaration.owner?.let(before::get)?.let { removedWithCoverage(it, visited) } ?: false
         }
         val unobservedFields = mutableSetOf<String>()
@@ -188,6 +233,7 @@ object CompatibilityEngine {
                     identity, declaration, null,
                     when {
                         equivalent -> "Previous compiler identity absent, but an added declaration exposes the same observed Swift signature; verify source compatibility."
+                        identity in independence.retained -> "Declaration absent from the symbol graph, but independent compiler or header evidence retains the previous observation; review the conflicting evidence."
                         confirmed -> "Public declaration removed"
                         else -> "Declaration absent from a potentially incomplete candidate inventory"
                     },
@@ -235,8 +281,252 @@ object CompatibilityEngine {
             }
             findings += Finding(rule, severity, identity, null, declaration, message)
         }
+        sufficientEvidence = reconcileEvidence(old, new, findings, warnings, unobservedFields, coverageShrank,
+            digesterComparisonClean) && !(oldTargets == null && newTargets == null &&
+            (old.extraction.toolchain["artifactObservation"] == "binary-backed" || new.extraction.toolchain["artifactObservation"] == "binary-backed"))
         return result()
     }
+
+    /** A direct compiler declaration and its generated header text provide corroboration
+     * for absence even when unrelated inherited declarations leave the owner scope incomplete.
+     * Retained compiler identities, alternative same-owner spellings, and retained header
+     * declarations prevent classifying a graph disappearance as independently confirmed. */
+    private fun independentAbsences(old: ApiSnapshot, new: ApiSnapshot): IndependentAbsences {
+        val oldEvidence = old.evidence ?: return IndependentAbsences()
+        val newEvidence = new.evidence ?: return IndependentAbsences()
+        if (oldEvidence.digesterDump == null || newEvidence.digesterDump == null) return IndependentAbsences()
+        fun declarations(dump: String): List<RawDeclaration> {
+            val nodes = mutableListOf<RawDeclaration>()
+            fun visit(node: JsonObject, owner: String?) {
+                val identity = node["usr"]?.jsonPrimitive?.contentOrNull
+                val name = node["printedName"]?.jsonPrimitive?.contentOrNull
+                val kind = node["declKind"]?.jsonPrimitive?.contentOrNull
+                if (identity != null && name != null && kind != null) nodes += RawDeclaration(owner, identity, name, kind)
+                if (owner == null && kind == null || node["kind"]?.jsonPrimitive?.contentOrNull == "TypeDecl") {
+                    node["children"]?.jsonArray?.forEach { visit(it.jsonObject, identity) }
+                }
+            }
+            visit(digesterRoot(dump), null)
+            return nodes
+        }
+        fun header(record: DeclarationEvidence): String? = if (record.identity.startsWith("header:")) record.signature else
+            runCatching { Json.parseToJsonElement(record.signature ?: "").jsonObject["header"]?.jsonPrimitive?.contentOrNull }.getOrNull()
+        return try {
+            val previous = declarations(oldEvidence.digesterDump).groupBy { it.identity }
+            val replacement = declarations(newEvidence.digesterDump)
+            val currentDeclarations = new.declarations.associateBy { it.identity }
+            val currentHeaders = newEvidence.declarations.mapNotNull { record -> header(record)?.let { record.identity to it } }
+            val confirmed = mutableSetOf<String>()
+            val retained = mutableSetOf<String>()
+            for (record in oldEvidence.declarations) {
+                if (record.identity in currentDeclarations || record.state != EvidenceState.CONFIRMED ||
+                    "swift-api-digester" !in record.sources) continue
+                val usr = record.identity.substringBefore("#swift-projection:")
+                val declaration = previous[usr]?.singleOrNull() ?: continue
+                val oldHeader = header(record)
+                val sameHeader = oldHeader != null && currentHeaders.any { (identity, text) ->
+                    text == oldHeader && (declaration.owner == null || identity == record.identity ||
+                        currentDeclarations[identity]?.owner == declaration.owner || ":${declaration.owner}:" in identity)
+                }
+                val sameCompilerDeclaration = replacement.any { it == declaration }
+                val alternativeSpelling = replacement.any { it.owner == declaration.owner && it.name == declaration.name && it.kind == declaration.kind }
+                if (sameHeader || sameCompilerDeclaration) {
+                    retained += record.identity
+                } else if (newEvidence.complete && "objc-header" in record.sources && oldHeader != null &&
+                    !alternativeSpelling && replacement.none { it.identity == usr }) {
+                    confirmed += record.identity
+                }
+            }
+            IndependentAbsences(confirmed, retained)
+        } catch (_: IllegalArgumentException) {
+            IndependentAbsences()
+        } catch (_: NoSuchElementException) {
+            IndependentAbsences()
+        }
+    }
+
+    private data class RawDeclaration(val owner: String?, val identity: String, val name: String, val kind: String)
+    private data class IndependentAbsences(val confirmed: Set<String> = emptySet(), val retained: Set<String> = emptySet())
+
+    private fun digesterRoot(text: String): JsonObject {
+        val document = Json.parseToJsonElement(text).jsonObject
+        require(document.keys == setOf("ABIRoot")) { "Unsupported Swift API Digester document" }
+        val root = document.getValue("ABIRoot").jsonObject
+        require(root["json_format_version"]?.jsonPrimitive?.intOrNull == 8 && root["children"] is JsonArray) {
+            "Missing or unsupported Swift API Digester declaration inventory"
+        }
+        return root
+    }
+
+    /** Independently observed signatures must be retained and reconciled even where the
+     * symbol graph has no corresponding declaration. A clean Digester invocation alone
+     * cannot establish the integrity of omitted or conflicting observations. */
+    private fun reconcileEvidence(old: ApiSnapshot, new: ApiSnapshot, findings: MutableList<Finding>,
+                                  warnings: MutableList<String>, unobservedFields: Set<String>, coverageShrank: Boolean,
+                                  digesterComparisonClean: Boolean): Boolean {
+        val oldEvidence = old.evidence
+        val newEvidence = new.evidence
+        val evidenceRequired = listOf(old, new).any {
+            "artifactObservation" in it.extraction.toolchain ||
+                "targetEvidence" in it.extraction.toolchain || it.evidence != null
+        }
+        val migration = "Re-extract the approved historical framework and candidate using the same supported toolchain, review the differences, and explicitly approve a migrated baseline."
+        if (oldEvidence == null || newEvidence == null) {
+            if (evidenceRequired) {
+                findings += Finding("BG016", Severity.UNKNOWN, null, null, null,
+                    "Independent declaration evidence is missing from ${if (oldEvidence == null && newEvidence == null) "both snapshots" else if (oldEvidence == null) "the baseline" else "the candidate"}.",
+                    remediation = migration)
+                return false
+            }
+            if (listOf(old, new).any { it.extraction.method == "swift-symbolgraph-extract" }) {
+                warnings += "Saved symbol graphs alone do not establish a complete declaration inventory; independent evidence is required to accept unchanged or additive observations."
+                return false
+            }
+            // Authored, complete saved inventories can establish compatibility without an Apple tool.
+            return !coverageShrank && unobservedFields.isEmpty() &&
+                listOf(old, new).all { it.extraction.completeKinds.containsAll(DeclarationKind.entries) }
+        }
+        val before = oldEvidence.declarations.associateBy { it.identity }
+        val after = newEvidence.declarations.associateBy { it.identity }
+        val oldDeclarations = old.declarations.associateBy { it.identity }
+        val newDeclarations = new.declarations.associateBy { it.identity }
+        warnings += oldEvidence.limitations.map { "Baseline evidence: $it" }
+        warnings += newEvidence.limitations.map { "Candidate evidence: $it" }
+        val incomplete = !oldEvidence.complete || !newEvidence.complete || oldEvidence.digesterDump == null || newEvidence.digesterDump == null
+        if (incomplete) {
+            warnings += "Independent declaration evidence is incomplete; compatibility cannot be established solely from the observed inventories."
+        }
+        val irrelevantTargetMetadata = if (old.availableTargets != null && new.availableTargets != null && old.target == new.target) setOf("targetEvidence") else emptySet()
+        val changedToolchain = old.extraction.toolchain.filterKeys { it !in irrelevantTargetMetadata } !=
+            new.extraction.toolchain.filterKeys { it !in irrelevantTargetMetadata }
+        val confirmedNewOwners = findings.filter { it.ruleId == "BG015" && it.severity == Severity.COMPATIBLE &&
+            it.after?.kind in setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL, DeclarationKind.STRUCT, DeclarationKind.ENUM) }
+            .mapNotNull { it.identity }.toSet()
+        var fullyObserved = !incomplete && !coverageShrank
+        fun explicitlyUnavailable(record: DeclarationEvidence): Boolean = record.detail == "Explicitly unavailable Objective-C declaration"
+        fun stableHeaderContext(record: DeclarationEvidence): Boolean = explicitlyUnavailable(record) ||
+            record.detail == "Generated header context (directive or forward declaration)"
+        fun knownNewOwner(record: DeclarationEvidence): Boolean = confirmedNewOwners.any { owner ->
+            ((record.identity.startsWith("header:") && explicitlyUnavailable(record)) ||
+                record.identity.startsWith("digester-inherited:")) && ":$owner:" in record.identity
+        }
+        fun unresolved(record: DeclarationEvidence): Boolean = record.signature == null ||
+            record.state !in setOf(EvidenceState.CONFIRMED, EvidenceState.PARTIAL) ||
+            (record.state == EvidenceState.PARTIAL && (!record.signatureComplete || "objc-header" !in record.sources)) ||
+            (record.state == EvidenceState.PARTIAL && changedToolchain && !stableHeaderContext(record))
+        for (identity in (oldDeclarations.keys - before.keys) + (newDeclarations.keys - after.keys)) {
+            fullyObserved = false
+            findings += Finding("BG016", Severity.UNKNOWN, identity, oldDeclarations[identity], newDeclarations[identity],
+                "Independent signature evidence is missing for the observed declaration", remediation = migration)
+        }
+        for (identity in (before.keys + after.keys).sorted()) {
+            val previous = before[identity]
+            val replacement = after[identity]
+            val declarationFindings = findings.filter { it.identity == identity }
+            val alreadyUnsafe = declarationFindings.any { it.severity in setOf(Severity.BREAKING, Severity.POTENTIAL_BREAKING, Severity.UNKNOWN) }
+            val warningOnly = previous != null && replacement != null && declarationFindings.isNotEmpty() &&
+                declarationFindings.all { it.ruleId == "BG012" && it.severity == Severity.INFORMATIONAL } &&
+                warningOnlyDeprecationSignature(previous.signature, replacement.signature)
+            val problem = when {
+                previous != null && unresolved(previous) -> "Baseline independent observation is ${previous.state.name.lowercase()} or lacks sufficient signature information"
+                replacement != null && unresolved(replacement) -> "Candidate independent observation is ${replacement.state.name.lowercase()} or lacks sufficient signature information"
+                previous != null && replacement == null -> "Previously observed independent declaration is absent"
+                previous != null && replacement != null && !replacement.sources.containsAll(previous.sources) -> "Independent declaration evidence sources were lost"
+                previous != null && replacement != null && previous.state == EvidenceState.CONFIRMED && replacement.state != EvidenceState.CONFIRMED -> "Previously confirmed independent observation became partial"
+                previous != null && replacement != null && previous.signature != replacement.signature && !warningOnly -> "Independent compiler/header signature changed"
+                previous == null && replacement != null && !knownNewOwner(replacement) &&
+                    declarationFindings.none { it.ruleId == "BG015" && it.severity == Severity.COMPATIBLE } -> "New independent declaration lacks a corroborated compatible structural addition"
+                else -> null
+            }
+            if (problem != null) {
+                fullyObserved = false
+                if (!alreadyUnsafe) findings += Finding("BG016", Severity.UNKNOWN, identity,
+                    oldDeclarations[identity], newDeclarations[identity], problem,
+                    listOfNotNull(previous?.detail, replacement?.detail,
+                        previous?.signature?.takeIf { identity.startsWith("header:") },
+                        replacement?.signature?.takeIf { identity.startsWith("header:") }).distinct(), migration)
+            }
+        }
+        val alreadyUnsafe = findings.any { it.severity in setOf(Severity.BREAKING, Severity.POTENTIAL_BREAKING, Severity.UNKNOWN) }
+        if (oldEvidence.digesterDump != null && newEvidence.digesterDump != null && (!digesterComparisonClean || !alreadyUnsafe) &&
+            !portableDumpComparison(oldEvidence.digesterDump, newEvidence.digesterDump, findings)) {
+            fullyObserved = false
+            findings += Finding("BG017", Severity.UNKNOWN, null, null, null,
+                "Saved API Digester dumps contain unexplained differences or unsupported evidence.",
+                remediation = if (digesterComparisonClean) "Review the changed compiler observations and re-extract both artifacts using the same supported toolchain; compile affected unchanged Swift usages."
+                else "Run the comparison on macOS with a supported Xcode so swift-api-digester can diagnose the saved dumps.")
+        }
+        return fullyObserved
+    }
+
+    private fun withoutWarningDeprecation(node: JsonObject): JsonObject {
+        if (node["deprecated"]?.jsonPrimitive?.booleanOrNull != true) return node
+        return JsonObject(node.filterKeys { it != "deprecated" }.mapValues { (key, value) ->
+            if (key == "declAttributes") JsonArray(value.jsonArray.filter { it.jsonPrimitive.content != "Available" }) else value
+        })
+    }
+
+    private fun warningOnlyDeprecationSignature(old: String?, new: String?): Boolean {
+        if (old == null || new == null) return false
+        // Kotlin/Native's warning-only annotation is emitted as an Objective-C deprecated
+        // attribute. A different attribute (unavailable, availability etc.) is not erased.
+        val attribute = Regex("\\s+__attribute__\\(\\(deprecated(?:\\(\"(?:\\\\.|[^\"\\\\])*\"\\))?\\)\\)")
+        fun normalize(signature: String): JsonObject {
+            val node = Json.parseToJsonElement(signature).jsonObject
+            val digester = node["digester"]?.jsonObject ?: return withoutWarningDeprecation(node)
+            val header = node["header"]?.jsonPrimitive?.contentOrNull ?: return node
+            return JsonObject(node + mapOf("digester" to withoutWarningDeprecation(digester),
+                "header" to JsonPrimitive(header.replace(attribute, ""))))
+        }
+        return try { normalize(old) == normalize(new) } catch (_: IllegalArgumentException) { false }
+    }
+
+    /** Compare complete saved dumps conservatively without an Apple executable. Preserve every
+     * field except diagnostic source locations and invocation arguments. Only the order of
+     * declarations in the root or a nominal type is ignored; type arguments remain ordered. */
+    private fun portableDumpComparison(old: String, new: String, findings: List<Finding>): Boolean {
+        val warningOnlyIds = findings.filter { it.ruleId == "BG012" && it.severity == Severity.INFORMATIONAL }
+            .mapNotNull { it.identity?.substringBefore("#swift-projection:") }.toSet()
+        fun stripLocations(element: JsonElement): JsonElement = when (element) {
+            is JsonObject -> JsonObject(element.filterKeys { it != "location" }.mapValues { stripLocations(it.value) })
+            is JsonArray -> JsonArray(element.map(::stripLocations))
+            else -> element
+        }
+        fun parse(text: String): List<DumpNode> {
+            val root = digesterRoot(text)
+            val result = mutableListOf<DumpNode>()
+            fun visit(node: JsonObject, owners: List<String>, declarationContainer: Boolean) {
+                val usr = node["usr"]?.jsonPrimitive?.contentOrNull
+                val original = if (usr in warningOnlyIds) withoutWarningDeprecation(node) else node
+                val normalized = stripLocations(JsonObject(original.filterKeys {
+                    (!declarationContainer || it != "children") && (owners.isNotEmpty() || it != "tool_arguments")
+                })).jsonObject
+                result += DumpNode(owners, usr, normalized)
+                if (declarationContainer) {
+                    val identity = usr ?: node["printedName"]?.jsonPrimitive?.contentOrNull ?: "ABIRoot"
+                    node["children"]?.jsonArray?.forEach { child ->
+                        visit(child.jsonObject, owners + identity, child.jsonObject["kind"]?.jsonPrimitive?.contentOrNull == "TypeDecl")
+                    }
+                }
+            }
+            visit(root, emptyList(), true)
+            return result
+        }
+        return try {
+            val oldNodes = parse(old).groupingBy { it }.eachCount()
+            val newNodes = parse(new).groupingBy { it }.eachCount()
+            val safeAdditionIds = findings.filter { it.ruleId == "BG015" && it.severity == Severity.COMPATIBLE }
+                .mapNotNull { it.identity?.substringBefore("#swift-projection:") }.toSet()
+            oldNodes.all { (node, count) -> newNodes.getOrDefault(node, 0) >= count } &&
+                newNodes.all { (node, count) -> oldNodes.getOrDefault(node, 0) >= count || node.usr in safeAdditionIds }
+        } catch (_: IllegalArgumentException) {
+            false
+        } catch (_: NoSuchElementException) {
+            false
+        }
+    }
+
+    private data class DumpNode(val owners: List<String>, val usr: String?, val observation: JsonObject)
 
     private fun compareDeclaration(before: Declaration, after: Declaration): List<Finding> {
         val findings = mutableListOf<Finding>()
@@ -305,7 +595,7 @@ object CompatibilityEngine {
             val old = before.availability
             val new = after.availability
             if (old == null && new?.deprecated == true && new.introduced == null && new.obsoleted == null && new.unavailable != true) {
-                finding("BG012", Severity.POTENTIAL_BREAKING, "Declaration is now marked deprecated; warnings-as-errors consumers may be affected")
+                finding("BG012", Severity.INFORMATIONAL, "Declaration is now marked deprecated; warnings-as-errors consumers may be affected")
             } else if (old == null || new == null) uncertainty("BG012", "Availability")
             else {
                 if (old.unavailable == false && new.unavailable == true) finding("BG012", Severity.BREAKING, "Declaration became unavailable on the target")

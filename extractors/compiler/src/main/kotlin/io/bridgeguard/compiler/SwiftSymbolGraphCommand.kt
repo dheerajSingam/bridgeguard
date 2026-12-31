@@ -67,14 +67,12 @@ class SwiftSymbolGraphCommand {
             if (outputs.isEmpty()) throw ExtractionException("Symbol graph extraction returned no graph files", result)
             val digest = temporary.resolve("digester.json")
             var digesterFile: Path? = null
-            val inventoryDiagnostic = if (!Files.isRegularFile(framework.framework().resolve(framework.moduleName()))) {
-                "Framework binary unavailable; declaration inventory was not corroborated."
-            } else if (result.stderr.isNotBlank()) {
+            val inventoryDiagnostic = if (result.stderr.isNotBlank()) {
                 "Symbol graph extraction emitted diagnostics; declaration inventory was not corroborated."
             } else if (includePaths.isNotEmpty() || compilerArguments.isNotEmpty()) {
                 "Swift API Digester does not support the configured compiler/include arguments; declaration inventory was not corroborated."
             } else {
-                val digester = listOf("xcrun", "swift-api-digester", "-dump-sdk", "-abort-on-module-fail", "-module", framework.moduleName(),
+                val digester = listOf("xcrun", "swift-api-digester", "-dump-sdk", "-abort-on-module-fail", "-avoid-tool-args", "-module", framework.moduleName(),
                     "-target", "arm64-apple-ios$deploymentTarget-simulator", "-sdk", sdk,
                     "-module-cache-path", cache.toString(), "-o", digest.toString()) + frameworkArgs + moduleArgs
                 try {
@@ -82,9 +80,12 @@ class SwiftSymbolGraphCommand {
                     if (dump.stderr.isBlank() && digest.isRegularFile()) {
                         digesterFile = digest
                         null
-                    } else "Swift API Digester emitted diagnostics or did not produce an inventory."
-                } catch (_: ExtractionException) {
-                    "Swift API Digester could not corroborate the declaration inventory."
+                    } else "Swift API Digester emitted diagnostics or did not produce an inventory. " +
+                        dump.stderr.trim().lineSequence().take(4).joinToString("\n").replace(temporary.toString(), "<working-directory>")
+                } catch (error: ExtractionException) {
+                    val detail = error.evidence?.error ?: error.evidence?.stderr?.trim()?.lineSequence()?.take(4)?.joinToString("\n")
+                    "Swift API Digester could not corroborate the declaration inventory (exit ${error.evidence?.exitCode ?: "unavailable"}). ${detail.orEmpty()}"
+                        .replace(temporary.toString(), "<working-directory>")
                 }
             }
             return Output(temporary, outputs, (version.stdout + version.stderr).trim(), sdk, sdkVersion, xcode, result, digesterFile, inventoryDiagnostic)
@@ -94,15 +95,59 @@ class SwiftSymbolGraphCommand {
         }
     }
 
+    /** Diagnose two saved compiler dumps. Diagnostic exit status alone is not a source-compatibility verdict. */
+    fun diagnose(baselineDump: String, candidateDump: String, timeoutSeconds: Long = 120): DigestComparison {
+        if (!System.getProperty("os.name").startsWith("Mac")) {
+            return DigestComparison(DigestStatus.UNAVAILABLE, null, null, null,
+                "Apple API Digester is unavailable on this host; compare preserved evidence or run on a supported macOS toolchain.")
+        }
+        val directory = Files.createTempDirectory("bridgeguard-digester-")
+        try {
+            val old = directory.resolve("baseline.json")
+            val new = directory.resolve("candidate.json")
+            Files.writeString(old, baselineDump)
+            Files.writeString(new, candidateDump)
+            val swift = invoke(listOf("xcrun", "swiftc", "--version"), directory, "version", timeoutSeconds)
+            val xcode = invoke(listOf("xcodebuild", "-version"), directory, "xcode", timeoutSeconds)
+            val tool = invoke(listOf("xcrun", "--find", "swift-api-digester"), directory, "digester-path", timeoutSeconds)
+            if (swift.exitCode != 0 || xcode.exitCode != 0 || tool.exitCode != 0) {
+                val failed = listOf(swift, xcode, tool).first { it.exitCode != 0 }
+                return DigestComparison(DigestStatus.UNAVAILABLE, failed,
+                    swift.takeIf { it.exitCode == 0 }?.let { (it.stdout + it.stderr).trim() },
+                    xcode.takeIf { it.exitCode == 0 }?.stdout?.trim(),
+                    "Apple API Digester toolchain is unavailable; saved independent evidence will determine whether comparison can proceed. Select a supported Xcode to diagnose changed dumps.")
+            }
+            val result = invoke(listOf("xcrun", "swift-api-digester", "-diagnose-sdk", "-input-paths", old.toString(),
+                "-input-paths", new.toString(), "-compiler-style-diags", "-error-on-abi-breakage"), directory, "diagnose", timeoutSeconds)
+            return interpretDigester(result, swift.takeIf { it.exitCode == 0 }?.let { (it.stdout + it.stderr).trim() },
+                xcode.takeIf { it.exitCode == 0 }?.stdout?.trim())
+        } finally {
+            deleteDirectory(directory)
+        }
+    }
+
+    enum class DigestStatus { CLEAN, DIAGNOSTICS, FAILED, UNAVAILABLE }
+
+    data class DigestComparison(val status: DigestStatus, val invocation: Evidence?, val swiftVersion: String?,
+        val xcodeVersion: String?, val explanation: String)
+
     private fun successful(command: List<String>, directory: Path, name: String, timeout: Long): Evidence {
+        val result = invoke(command, directory, name, timeout)
+        if (result.exitCode != 0) throw ExtractionException("Compiler command failed: ${result.error ?: result.stderr.trim()}", result)
+        return result
+    }
+
+    private fun invoke(command: List<String>, directory: Path, name: String, timeout: Long): Evidence {
         val stdout = directory.resolve("$name.stdout")
         val stderr = directory.resolve("$name.stderr")
         fun read(path: Path) = if (Files.exists(path)) path.readText() else ""
         val result = try {
             val process = ProcessBuilder(command).directory(directory.toFile()).redirectOutput(stdout.toFile()).redirectError(stderr.toFile()).start()
             if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
-                process.descendants().forEach { it.destroyForcibly() }
-                process.destroyForcibly()
+                // Process enumeration can itself be prohibited by a managed macOS environment.
+                // Preserve the original timeout diagnostic and still terminate the direct child.
+                runCatching { process.descendants().use { descendants -> descendants.forEach { it.destroyForcibly() } } }
+                runCatching { process.destroyForcibly() }
                 Evidence(command, null, read(stdout), read(stderr), "Timed out after $timeout seconds")
             } else Evidence(command, process.exitValue(), read(stdout), read(stderr))
         } catch (error: IOException) {
@@ -111,11 +156,28 @@ class SwiftSymbolGraphCommand {
             Thread.currentThread().interrupt()
             Evidence(command, null, read(stdout), read(stderr), "Interrupted")
         }
-        if (result.exitCode != 0) throw ExtractionException("Compiler command failed: ${result.error ?: result.stderr.trim()}", result)
         return result
     }
 
     companion object {
+        internal fun interpretDigester(result: Evidence, swift: String?, xcode: String?): DigestComparison {
+            val lines = (result.stdout.lineSequence() + result.stderr.lineSequence()).filter { it.isNotBlank() }.toList()
+            val apiDiagnostic = Regex(".*\\[#api-digester-[^]]+].*")
+            val status = when {
+                result.error != null || result.exitCode !in setOf(0, 1) || swift == null || xcode == null -> DigestStatus.FAILED
+                result.exitCode == 0 && lines.isEmpty() -> DigestStatus.CLEAN
+                lines.isNotEmpty() && lines.all { apiDiagnostic.matches(it) } -> DigestStatus.DIAGNOSTICS
+                else -> DigestStatus.FAILED
+            }
+            val explanation = when (status) {
+                DigestStatus.CLEAN -> "API Digester emitted no compatibility diagnostics."
+                DigestStatus.DIAGNOSTICS -> "API Digester reported potentially incompatible API changes; Swift source impact requires reconciliation."
+                DigestStatus.FAILED -> "API Digester comparison could not establish a result: ${result.error ?: "exit ${result.exitCode}"}."
+                DigestStatus.UNAVAILABLE -> "API Digester is unavailable."
+            }
+            return DigestComparison(status, result, swift, xcode, explanation)
+        }
+
         private fun deleteDirectory(directory: Path) {
             Files.walk(directory).use { paths -> paths.sorted(Comparator.reverseOrder()).forEach { Files.deleteIfExists(it) } }
         }

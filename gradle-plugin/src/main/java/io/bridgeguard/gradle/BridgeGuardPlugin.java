@@ -12,7 +12,8 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
     @Override public void apply(Project project) {
         ProjectLayout layout = project.getLayout();
         var extension = project.getExtensions().create("bridgeGuard", BridgeGuardExtension.class);
-        extension.getModuleName().convention(project.getName());
+        // Kotlin/Native framework base names use identifier-safe module spelling.
+        extension.getModuleName().convention(project.getName().replace('-', '_'));
         extension.getFrameworkBuildTask().convention("linkReleaseFrameworkIosSimulatorArm64");
         extension.getFramework().convention(layout.getBuildDirectory().dir(extension.getModuleName().map(name ->
                 "bin/iosSimulatorArm64/releaseFramework/" + name + ".framework")));

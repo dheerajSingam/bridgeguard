@@ -23,7 +23,7 @@ import java.util.List;
 
 @DisableCachingByDefault(because = "Reports are verification results, not build outputs intended for remote cache reuse")
 public abstract class CompareTask extends DefaultTask {
-    @InputFile @PathSensitive(PathSensitivity.NONE)
+    @InputFiles @PathSensitive(PathSensitivity.NONE)
     public abstract RegularFileProperty getBaseline();
 
     @InputFile @PathSensitive(PathSensitivity.NONE)

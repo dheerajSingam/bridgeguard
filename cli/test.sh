@@ -10,10 +10,15 @@ if [[ -z "${BRIDGEGUARD_CLI:-}" ]]; then
 fi
 test -x "$cli"
 "$cli" --version
+test "$("$cli" version)" = "$("$cli" --version)"
 "$cli" --help > "$work/help.txt"
+"$cli" -h > "$work/short-help.txt"
+cmp "$work/help.txt" "$work/short-help.txt"
 for command in snapshot compare check doctor; do
     "$cli" "$command" --help > "$work/$command-help.txt"
     test -s "$work/$command-help.txt"
+    "$cli" help "$command" > "$work/$command-alias.txt"
+    cmp "$work/$command-help.txt" "$work/$command-alias.txt"
 done
 for variant in baseline candidate; do
     "$cli" snapshot --graphs "$probe/evidence/ios-simulator/$variant/graphs" --module BridgeSample --output "$work/$variant.json"
@@ -54,8 +59,10 @@ assert b'\x1b[31m' in Path(sys.argv[1]).read_bytes()
 assert b'\x1b[' not in Path(sys.argv[2]).read_bytes()
 PYTEST
 printf 'PASS optional console color; saved report has no escape sequences\n'
-# The default practical policy accepts equal supported observations without asserting full coverage.
-"$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --format json > "$work/unchanged.json"
+# Equal partial graph observations are insufficient to establish unchanged API.
+status=0
+"$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --format json > "$work/unchanged.json" || status=$?
+test "$status" = 3
 status=0
 "$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --coverage strict --format json > "$work/strict.json" || status=$?
 test "$status" = 3
@@ -68,9 +75,9 @@ strict=json.loads((work/'strict.json').read_text())
 for r in (observed,strict):
     assert r['structuralStatus']=='INCONCLUSIVE'
     assert r['observationsUnchanged'] is True and r['coverageWarnings']
-assert observed['acceptedUnchangedObservations'] is True
+assert observed['acceptedUnchangedObservations'] is False
 assert strict['acceptedUnchangedObservations'] is False
-assert observed['policyVerdict']=='PASS' and strict['policyVerdict']=='REVIEW'
+assert observed['policyVerdict']=='REVIEW' and strict['policyVerdict']=='REVIEW'
 changed=json.loads((work/'baseline.json').read_text())
 changed['extraction']['toolchain']['testCompiler']='different'
 (work/'different-toolchain.json').write_text(json.dumps(changed))
@@ -92,7 +99,7 @@ for name in ('toolchain','empty-report'):
     assert r['observationsUnchanged'] is False
     assert r['acceptedUnchangedObservations'] is False
 PYTEST
-printf 'PASS identical observations exit 0, strict/changed provenance/empty inventory exit 3\n'
+printf 'PASS equal incomplete observations, changed provenance and empty inventory require review\n'
 python3 - "$work" <<'PYTEST'
 import json,sys
 from pathlib import Path
@@ -126,7 +133,9 @@ candidate['declarations'].append(added)
 (work/'scoped-base.json').write_text(json.dumps(base))
 (work/'scoped-addition.json').write_text(json.dumps(candidate))
 PYTEST
-"$cli" compare --baseline "$work/scoped-base.json" --candidate "$work/scoped-addition.json" --format json > "$work/confirmed-addition.json"
+status=0
+"$cli" compare --baseline "$work/scoped-base.json" --candidate "$work/scoped-addition.json" --format json > "$work/confirmed-addition.json" || status=$?
+test "$status" = 3
 status=0
 "$cli" compare --baseline "$work/scoped-base.json" --candidate "$work/scoped-addition.json" --coverage strict --format json > "$work/strict-addition.json" || status=$?
 test "$status" = 3
@@ -140,16 +149,26 @@ work=Path(sys.argv[1])
 addition=json.loads((work/'confirmed-addition.json').read_text())
 strict=json.loads((work/'strict-addition.json').read_text())
 removal=json.loads((work/'confirmed-removal.json').read_text())
-assert addition['structuralStatus']=='INCONCLUSIVE' and addition['acceptedConfirmedAdditions'] is True
+assert addition['structuralStatus']=='INCONCLUSIVE' and addition['acceptedConfirmedAdditions'] is False
 assert strict['structuralStatus']=='INCONCLUSIVE' and strict['acceptedConfirmedAdditions'] is False
 assert removal['structuralStatus']=='BREAKING' and not removal['acceptedConfirmedAdditions']
 PYTEST
-printf 'PASS confirmed addition observed/strict policies and removal exit 1\n'
+printf 'PASS scoped addition with incomplete unrelated evidence requires review; removal exits 1\n'
 status=0
 "$cli" snapshot --framework "$work/missing.framework" --output "$work/invalid.json" > "$work/invalid.stdout" 2> "$work/invalid.stderr" || status=$?
 test "$status" = 2
 test ! -f "$work/invalid.json"
 printf 'PASS missing artifact exits 2 without snapshot\n'
+status=0
+"$cli" compare --baseline "$work/missing-baseline.json" --candidate "$work/candidate.json" > "$work/missing-baseline.stdout" 2> "$work/missing-baseline.stderr" || status=$?
+test "$status" = 2
+grep -F 'Approved baseline is missing or unreadable' "$work/missing-baseline.stderr"
+printf '{invalid' > "$work/corrupt-baseline.json"
+status=0
+"$cli" compare --baseline "$work/corrupt-baseline.json" --candidate "$work/candidate.json" > "$work/corrupt.stdout" 2> "$work/corrupt.stderr" || status=$?
+test "$status" = 2
+grep -F 'Approved baseline is invalid' "$work/corrupt.stderr"
+printf 'PASS missing and corrupt baseline diagnostics\n'
 python3 - "$work" "$probe" <<'PYTHON'
 import plistlib, pathlib, shutil, sys
 root, probe = map(pathlib.Path, sys.argv[1:])
@@ -166,14 +185,14 @@ for variant, identifier, device in [('old', 'ios-arm64-simulator', False), ('new
 PYTHON
 status=0
 "$cli" check --old "$work/old.xcframework" --new "$work/new.xcframework" --format json > "$work/slice.json" || status=$?
-test "$status" = 1
+test "$status" = 3
 python3 - "$work/slice.json" <<'PYTHON'
 import json,sys
 report=json.load(open(sys.argv[1]))
-assert report['structuralStatus']=='BREAKING'
+assert report['structuralStatus']=='INCONCLUSIVE'
 assert report['findings'][0]['ruleId']=='BG014'
 PYTHON
-printf 'PASS authoritative missing simulator slice exits 1 with BG014\n'
+printf 'PASS metadata-only missing simulator slice requires review with BG014\n'
 if [[ "$(uname -s)" == Darwin ]]; then
     "$cli" snapshot --header "$probe/baseline/BridgeSample.h" --module BridgeSample --output "$work/header.json"
     python3 - "$work/header.json" <<'PYTHON'

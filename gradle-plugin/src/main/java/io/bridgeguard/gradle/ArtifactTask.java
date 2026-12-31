@@ -54,7 +54,12 @@ public abstract class ArtifactTask extends DefaultTask {
             throw new GradleException("Framework build task '" + getFrameworkBuildTask().get()
                     + "' is missing or declares no outputs. Configure bridgeGuard.frameworkBuildTask to a producer task.");
         }
-        Path artifact = getFramework().get().getAsFile().toPath().toRealPath();
+        Path configured = getFramework().get().getAsFile().toPath();
+        if (!java.nio.file.Files.isDirectory(configured)) {
+            throw new GradleException("Framework directory missing: " + configured
+                    + ". Configure bridgeGuard.framework and frameworkBuildTask to the linked framework output.");
+        }
+        Path artifact = configured.toRealPath();
         boolean declaredOutput = getProducerOutputs().getFiles().stream()
                 .map(file -> file.toPath().toAbsolutePath().normalize())
                 .anyMatch(path -> artifact.startsWith(path));
@@ -66,7 +71,7 @@ public abstract class ArtifactTask extends DefaultTask {
             var resolved = new ArtifactResolver().resolve(artifact, ArtifactResolver.Target.IOS_SIMULATOR_ARM64);
             if (!getModuleName().get().equals(resolved.moduleName())) {
                 throw new GradleException("Expected module '" + getModuleName().get() + "', but framework exports '"
-                        + resolved.moduleName() + "'.");
+                        + resolved.moduleName() + "'. Set bridgeGuard.moduleName to the framework's exported Swift module name.");
             }
         }
         return artifact;

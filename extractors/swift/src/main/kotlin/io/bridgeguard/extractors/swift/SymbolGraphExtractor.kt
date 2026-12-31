@@ -1,5 +1,8 @@
 package io.bridgeguard.extractors.swift
 
+import io.bridgeguard.core.ArtifactEvidence
+import io.bridgeguard.core.DeclarationEvidence
+import io.bridgeguard.core.EvidenceState
 import io.bridgeguard.core.ApiSnapshot
 import io.bridgeguard.core.ApiTarget
 import io.bridgeguard.core.ApiType
@@ -13,10 +16,12 @@ import io.bridgeguard.core.Parameter
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import java.nio.file.Files
 import java.nio.file.Path
+import java.security.MessageDigest
 
 class SymbolGraphException(message: String, cause: Throwable? = null) : IllegalArgumentException(message, cause)
 
@@ -26,11 +31,18 @@ class SymbolGraphExtractor {
      * A successful digester dump is required from the same live compiler invocation environment.
      * Saved graphs cannot establish this coverage by themselves.
      */
-    fun corroborateLiveInventory(snapshot: ApiSnapshot, digesterFile: Path, publicHeaders: List<Path>): ApiSnapshot {
+    fun corroborateLiveInventory(snapshot: ApiSnapshot, digesterFile: Path?, publicHeaders: List<Path>): ApiSnapshot {
+        val headers = try { publicHeaders.flatMap(::readHeader) } catch (_: Exception) {
+            return limitedInventory(snapshot, "Unable to read generated public headers.")
+        }
+        if (digesterFile == null) return limitedInventory(snapshot, "Swift API Digester evidence unavailable.", headers)
         try {
-            val root = (Json.parseToJsonElement(Files.readString(digesterFile)) as JsonObject).obj("ABIRoot")
-            if (root.integer("json_format_version") != 8) return limitedInventory(snapshot, "Unsupported Swift API Digester inventory format.")
+            val dump = Json.parseToJsonElement(Files.readString(digesterFile)) as JsonObject
+            val root = dump.obj("ABIRoot")
+            if (root.integer("json_format_version") != 8) return limitedInventory(snapshot, "Unsupported Swift API Digester inventory format.", headers)
             val headerPaths = publicHeaders.map { it.toRealPath() }.toSet()
+            val evidence = mutableListOf<DeclarationEvidence>()
+            val matchedHeaderRecords = mutableSetOf<HeaderRecord>()
             val inventory = mutableMapOf<InventoryScope, MutableSet<InventoryEntry>>()
             val uncertain = mutableSetOf<InventoryScope>()
             val nodes = mutableMapOf<InventoryEntry, JsonObject>()
@@ -50,7 +62,7 @@ class SymbolGraphExtractor {
                         "Constructor" -> DeclarationKind.INITIALIZER
                         "Var" -> DeclarationKind.PROPERTY
                         "TypeAlias", "Enum", "EnumElement", "Struct", "AssociatedType", "Subscript" -> null
-                        else -> throw SymbolGraphException("Unrecognized digester declaration shape")
+                        else -> null
                     }
                     if (kind in corroboratableKinds && kind != null) {
                         val scope = InventoryScope(kind, owner)
@@ -61,11 +73,13 @@ class SymbolGraphExtractor {
                             node.boolOrNull("overriding") == true && node.boolOrNull("isFromExtension") != true
                         if (inheritedConstructor) {
                             uncertain += scope
+                            evidence += digesterObservation(node, "digester-inherited:${owner}:${identity}:${printedName}", null, inherited = true)
                         } else {
                             val location = node.textOrNull("location")?.let { sourceLocation.matchEntire(it)?.groupValues?.get(1) }
                             val ownHeader = location?.let { runCatching { Path.of(it).toRealPath() }.getOrNull() in headerPaths } == true
                             if (!ownHeader || identity == null || !identity.startsWith("c:objc(") || printedName.isNullOrBlank()) {
                                 uncertain += scope
+                                evidence += digesterObservation(node, "digester-unmatched:${owner}:${identity}:${printedName}", null, inherited = true)
                             } else {
                                 // Graph type titles are fully qualified. Digester gives the short title
                                 // beneath its lexical container. Preserve the complete path on both sides.
@@ -78,6 +92,8 @@ class SymbolGraphExtractor {
                                 nodes[entry] = node
                             }
                         }
+                    } else {
+                        evidence += digesterObservation(node, "digester-unsupported:${owner}:${identity}:${printedName}", null, unsupported = true)
                     }
                 }
                 // External type containers are included for module-owned extension members.
@@ -118,16 +134,12 @@ class SymbolGraphExtractor {
                     val partial = absent.mapNotNull { entry ->
                         val node = nodes.getValue(entry)
                         val name = node.text("name")
-                        val hiddenName = name.startsWith('_') || ownerPaths[entry.owner].orEmpty().any { it.startsWith('_') }
+                        val hiddenName = name.startsWith('_') || ownerPaths[entry.owner].orEmpty().any { it.startsWith('_') } ||
+                            parameterLabels(entry.name).any { it.startsWith('_') && it != "_" }
                         if (!hiddenName || entry.identity in graphIdentities || entry in ambiguousEntries) return@mapNotNull null
                         val distinctProjection = groups.getValue(entry.identity).size > 1
                         val identity = if (distinctProjection) "${entry.identity}#swift-projection:digester:${entry.name}" else entry.identity
-                        val parameters = if (scope.kind in callableKinds) {
-                            entry.name.substringAfter('(', "").removeSuffix(")").split(':').dropLast(1).map { Parameter(it, null) }
-                        } else null
-                        Declaration(identity = identity, kind = scope.kind,
-                            name = if (scope.kind in nominalKinds) entry.name else name,
-                            owner = entry.owner, parameters = parameters)
+                        supplementalDeclaration(entry, node, scope.kind, identity)
                     }
                     supplements += partial
                     if (consistent && partial.size == absent.size) coveredScopes += scope
@@ -148,7 +160,7 @@ class SymbolGraphExtractor {
                 }
             } else {
                 coveredScopes.clear()
-                if (supplements.isEmpty()) return limitedInventory(snapshot, "Swift API Digester and the symbol graph did not establish a matching supported declaration inventory.")
+                if (supplements.isEmpty() && nodes.isEmpty()) return limitedInventory(snapshot, "Swift API Digester and the symbol graph did not establish a matching supported declaration inventory.", headers)
             }
             // A compiler identifier repeated under distinct containers is ambiguous; keep those
             // scopes uncovered and avoid constructing a snapshot with duplicate observations.
@@ -157,11 +169,47 @@ class SymbolGraphExtractor {
             supplements.filter { it.identity in duplicateSupplements }.forEach {
                 coveredScopes -= InventoryScope(it.kind, it.owner)
             }
+            val allDeclarations = snapshot.declarations + validSupplements
+            val byEntry = allDeclarations.mapNotNull { declaration ->
+                exportedTitle(declaration)?.let { InventoryEntry(baseIdentity(declaration.identity), declaration.owner, it) to declaration }
+            }.groupBy({ it.first }, { it.second })
+            for ((entry, node) in nodes) {
+                val matches = byEntry[entry].orEmpty()
+                val header = headerAt(node, headers)
+                if (header != null) matchedHeaderRecords += header
+                val id = matches.singleOrNull()?.identity ?: "digester:${entry.owner}:${entry.identity}:${entry.name}"
+                val headerConflict = header != null && conflictingHeader(entry, header, node)
+                if (headerConflict) {
+                    val kind = allDeclarations.firstOrNull { it.identity == id }?.kind
+                    if (kind != null) coveredScopes -= InventoryScope(kind, entry.owner)
+                }
+                val observed = digesterObservation(node, id, header, conflict = entry in ambiguousEntries || matches.size > 1 || headerConflict)
+                evidence += if (snapshot.declarations.any { it.identity == id })
+                    observed.copy(sources = observed.sources + "swift-symbolgraph-extract") else observed
+            }
+            val observedIdentities = evidence.map { it.identity }.toSet()
+            evidence += allDeclarations.filterNot { it.identity in observedIdentities }.map(::graphObservation)
+            val unmatchedHeaders = headers.filter { it !in matchedHeaderRecords || "swift_private" in it.signature }
+            // A header can export a callable omitted by both Swift inventories (e.g. swift_private).
+            // Such an owner/kind cannot be advertised as complete, even if the two Swift views agree.
+            unmatchedHeaders.filter { !explicitlyUnavailable(it) && ("swift_private" in it.signature || headerSwiftName.containsMatchIn(it.signature)) }
+                .mapNotNull(::headerScope).forEach { coveredScopes -= it }
+            evidence += unmatchedHeaders.map(::headerObservation)
+            val duplicateEvidence = evidence.groupBy { it.identity }.filterValues { it.size > 1 }.keys
+            val reconciled = evidence.filterNot { it.identity in duplicateEvidence } + duplicateEvidence.map {
+                DeclarationEvidence(it, null, setOf("swift-api-digester", "objc-header"), EvidenceState.CONFLICTING, "Multiple observations share this identity.")
+            }
             val limitations = snapshot.extraction.limitations - incompleteInventory +
                 "Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete." +
-                if (validSupplements.isNotEmpty()) listOf("Swift API Digester exposed ${validSupplements.size} underscore-prefixed declaration observations absent from the symbol graph. Their source signatures are incomplete; disappearance is checked against the candidate inventory.") else emptyList()
+                if (validSupplements.isNotEmpty()) listOf("Swift API Digester exposed ${validSupplements.size} underscore-prefixed declaration observations absent from the symbol graph. Their available compiler-derived source signatures are recorded; remaining gaps are evaluated during comparison.") else emptyList()
             return snapshot.copy(
-                declarations = snapshot.declarations + validSupplements,
+                declarations = allDeclarations,
+                evidence = ArtifactEvidence(
+                    digesterDump = canonicalJson(dump).toString(),
+                    declarations = reconciled.sortedBy { it.identity },
+                    complete = hasIndependentMatch && headers.isNotEmpty(),
+                    limitations = if (hasIndependentMatch) emptyList() else listOf("No independently matched public declarations.")
+                ),
                 extraction = snapshot.extraction.copy(
                     completeKinds = emptySet(),
                     completeScopes = coveredScopes,
@@ -170,13 +218,258 @@ class SymbolGraphExtractor {
                 )
             ).normalized()
         } catch (_: Exception) {
-            return limitedInventory(snapshot, "Swift API Digester returned an unsupported or malformed declaration inventory.")
+            return limitedInventory(snapshot, "Swift API Digester returned an unsupported or malformed declaration inventory.", headers)
         }
+    }
+
+    /** Strip invocation-local paths only; retain Apple's full declaration and type tree for replay. */
+    private fun canonicalJson(value: JsonElement): JsonElement = when (value) {
+        is JsonObject -> JsonObject(value.filterKeys { it !in setOf("location", "tool_arguments") }
+            .toSortedMap().mapValues { canonicalJson(it.value) })
+        is JsonArray -> JsonArray(value.map(::canonicalJson))
+        else -> value
+    }
+
+    private fun nodeSignature(node: JsonObject): String {
+        // Descendant declarations have independent records; adding one must not change its owner's signature.
+        val own = if (node.textOrNull("kind") == "TypeDecl") JsonObject(node - "children") else node
+        return canonicalJson(own).toString()
+    }
+
+    private fun parameterLabels(title: String): List<String> = title.substringAfter('(', "")
+        .removeSuffix(")").split(':').dropLast(1)
+
+    private fun digesterType(node: JsonObject): ApiType? {
+        val printed = node.textOrNull("printedName") ?: return null
+        if (printed.isBlank()) return null
+        val spelling = printed.replace(Regex("\\bSwift\\."), "")
+        if (node.textOrNull("kind") == "TypeFunc") return ApiType(spelling, Nullability.UNKNOWN)
+        if (spelling.endsWith('?')) return ApiType(spelling.dropLast(1), Nullability.NULLABLE)
+        if (spelling.endsWith('!')) return ApiType(spelling.dropLast(1), Nullability.UNKNOWN)
+        return ApiType(spelling, Nullability.NON_NULL)
+    }
+
+    private fun supplementalDeclaration(entry: InventoryEntry, node: JsonObject, kind: DeclarationKind, identity: String): Declaration {
+        val children = node.arrayOrNull("children")?.map { it as JsonObject }.orEmpty()
+        val labels = parameterLabels(entry.name)
+        val parameters = if (kind in callableKinds) labels.mapIndexed { index, label ->
+            Parameter(label, children.getOrNull(index + 1)?.let(::digesterType))
+        } else null
+        val accessorKinds = node.arrayOrNull("accessors")?.mapNotNull { (it as JsonObject).textOrNull("accessorKind") }
+        val conformances = node.arrayOrNull("conformances")?.mapNotNull { (it as JsonObject).textOrNull("usr") }
+        return Declaration(
+            identity = identity, kind = kind,
+            name = if (kind in nominalKinds) entry.name else node.text("name"),
+            owner = entry.owner, parameters = parameters,
+            returnType = if (kind == DeclarationKind.METHOD || kind == DeclarationKind.FUNCTION) children.firstOrNull()?.let(::digesterType) else null,
+            propertyType = if (kind == DeclarationKind.PROPERTY) children.firstOrNull()?.let(::digesterType) else null,
+            writable = if (kind == DeclarationKind.PROPERTY && accessorKinds != null) "set" in accessorKinds else null,
+            required = if (entry.owner?.startsWith("c:objc(pl)") == true) node.boolOrNull("protocolReq") else null,
+            open = if (kind == DeclarationKind.CLASS) node.boolOrNull("isOpen") else null,
+            selector = if (kind in callableKinds) node.textOrNull("objc_name") else null,
+            inheritance = node.textOrNull("superclassUsr")?.let(::listOf),
+            conformances = conformances,
+            isThrowing = if (kind in callableKinds && children.isNotEmpty()) node.boolOrNull("throwing") ?: false else null
+        )
+    }
+
+    private fun digesterHasSignature(node: JsonObject): Boolean {
+        val kind = node.textOrNull("declKind")
+        if (node.textOrNull("printedName").isNullOrBlank()) return false
+        if (kind in setOf("Class", "Protocol", "Enum", "Struct")) {
+            // A nominal name without the declaration's metadata does not establish its signature.
+            return node.arrayOrNull("declAttributes") != null || node.arrayOrNull("conformances") != null
+        }
+        val children = node.arrayOrNull("children")?.map { it as JsonObject }.orEmpty()
+        val expected = when (kind) {
+            "Func", "Constructor" -> parameterLabels(node.text("printedName")).size + 1
+            "Var" -> 1
+            else -> return false
+        }
+        return children.size == expected && children.all { digesterType(it) != null } &&
+            (kind != "Var" || node.arrayOrNull("accessors") != null)
+    }
+
+    private fun digesterObservation(node: JsonObject, id: String, header: HeaderRecord?,
+                                    inherited: Boolean = false, unsupported: Boolean = false,
+                                    conflict: Boolean = false): DeclarationEvidence {
+        val typed = digesterHasSignature(node)
+        val sources = if (header != null) setOf("swift-api-digester", "objc-header") else setOf("swift-api-digester")
+        // Preserve the original header signature alongside compiler-derived types. A change to
+        // attributes, inheritance or other header metadata omitted from both Swift views still matters.
+        val signature = if (typed) JsonObject(buildMap {
+            put("digester", Json.parseToJsonElement(nodeSignature(node)))
+            if (header != null) put("header", JsonPrimitive(header.sourceSignature))
+        }).toString() else header?.sourceSignature
+        val state = when {
+            conflict -> EvidenceState.CONFLICTING
+            unsupported -> EvidenceState.UNSUPPORTED
+            typed -> EvidenceState.CONFIRMED
+            signature != null -> EvidenceState.PARTIAL
+            else -> EvidenceState.MISSING_SIGNATURE
+        }
+        val detail = when {
+            conflict -> "Conflicting compiler or generated header observations for this declaration identity."
+            unsupported -> "Unsupported Swift API Digester declaration shape."
+            inherited -> "Compiler-observed inherited or external declaration."
+            !typed -> "Swift API Digester omitted complete type or declaration metadata."
+            else -> null
+        }
+        return DeclarationEvidence(id, signature, sources, state, detail,
+            signatureComplete = state == EvidenceState.CONFIRMED || state == EvidenceState.PARTIAL && header?.known == true)
+    }
+
+    private fun graphObservation(declaration: Declaration): DeclarationEvidence {
+        val complete = when (declaration.kind) {
+            DeclarationKind.METHOD, DeclarationKind.FUNCTION, DeclarationKind.INITIALIZER ->
+                declaration.parameters != null && declaration.parameters.all { it.type != null && it.label != null } &&
+                    (declaration.kind == DeclarationKind.INITIALIZER || declaration.returnType != null)
+            DeclarationKind.PROPERTY -> declaration.propertyType != null && declaration.writable != null
+            else -> true
+        }
+        return DeclarationEvidence(declaration.identity, if (complete) declaration.toString() else null,
+            setOf("swift-symbolgraph-extract"), if (complete) EvidenceState.PARTIAL else EvidenceState.MISSING_SIGNATURE,
+            "No matching Swift API Digester observation.")
+    }
+
+    private data class HeaderRecord(val file: Path, val firstLine: Int, val lastLine: Int,
+                                    val owner: String, val signature: String, val known: Boolean,
+                                    val kind: DeclarationKind? = null, val context: String = "") {
+        val sourceSignature: String get() = if (context.isEmpty()) signature else "$context\n$signature"
+    }
+
+    private fun explicitlyUnavailable(record: HeaderRecord): Boolean =
+        record.signature.contains("__attribute__((unavailable))") || record.signature.contains("availability(swift, unavailable")
+
+    private fun headerScope(record: HeaderRecord): InventoryScope? = record.kind?.let {
+        // Nested nominal types use Swift lexical owners, which cannot safely be decoded from the header alone.
+        if (it in nominalKinds) null else InventoryScope(it, record.owner)
+    }
+
+    private fun conflictingHeader(entry: InventoryEntry, header: HeaderRecord, node: JsonObject): Boolean {
+        val explicitName = headerSwiftName.find(header.signature)?.groupValues?.get(1) ?: return false
+        if (explicitName == entry.name || "swift_private" in header.signature) return false
+        // The async projection is imported from the same ObjC completion-handler declaration.
+        val asyncProjection = (node.textOrNull("objc_name") ?: entry.identity).endsWith("completionHandler:", ignoreCase = true) &&
+            explicitName.substringBefore('(') == entry.name.substringBefore('(') &&
+            parameterLabels(explicitName) == parameterLabels(entry.name) + "completionHandler"
+        return !asyncProjection
+    }
+
+    /** Kotlin/Native emits Objective-C declarations in a stable header layout. Preserve the full
+     * declaration text, not guessed Swift types. Unrecognized text is retained as unsupported evidence.
+     * The source locations remain local to this invocation and are never written into the snapshot.
+     */
+    private fun readHeader(path: Path): List<HeaderRecord> {
+        val file = path.toRealPath()
+        val content = Files.readString(file).replace(Regex("/\\*.*?\\*/", RegexOption.DOT_MATCHES_ALL)) { comment ->
+            comment.value.map { if (it == '\n') '\n' else ' ' }.joinToString("")
+        }
+        val records = mutableListOf<HeaderRecord>()
+        var owner = "module"
+        var requirement = ""
+        var attributes = mutableListOf<String>()
+        var firstAttribute = 0
+        val directives = mutableListOf<String>()
+        val conditions = mutableListOf<String>()
+        var nonnull = false
+        val lines = content.lines()
+        var i = 0
+        while (i < lines.size) {
+            val line = lines[i].trim()
+            val lineNumber = i + 1
+            i++
+            if (line.isEmpty() || line.startsWith("//")) continue
+            if (line.startsWith("#") || line.startsWith("NS_ASSUME_NONNULL_")) {
+                directives += line
+                when {
+                    line.startsWith("#if") -> conditions += line
+                    line.startsWith("#elif") || line.startsWith("#else") -> if (conditions.isNotEmpty()) {
+                        conditions[conditions.lastIndex] += " $line"
+                    }
+                    line.startsWith("#endif") -> if (conditions.isNotEmpty()) conditions.removeAt(conditions.lastIndex)
+                    line == "NS_ASSUME_NONNULL_BEGIN" -> nonnull = true
+                    line == "NS_ASSUME_NONNULL_END" -> nonnull = false
+                }
+                continue
+            }
+            if (line.startsWith("@class ") || (line.startsWith("@protocol ") && line.endsWith(';'))) continue
+            if (line.startsWith("__attribute__")) {
+                if (attributes.isEmpty()) firstAttribute = lineNumber
+                attributes += line
+                continue
+            }
+            if (line == "@end") {
+                owner = "module"
+                requirement = ""
+                continue
+            }
+            if (line in setOf("@required", "@optional")) {
+                requirement = line
+                continue
+            }
+            val nominal = headerNominal.find(line)
+            if (nominal != null) {
+                owner = "c:objc(${if (nominal.groupValues[1] == "interface") "cs" else "pl"})${nominal.groupValues[2]}"
+                requirement = if (nominal.groupValues[1] == "protocol") "@required" else ""
+            }
+            val member = line.startsWith("- (") || line.startsWith("+ (") || line.startsWith("@property ")
+            val statement = mutableListOf(line)
+            if (member) {
+                while (!statement.last().endsWith(';') && i < lines.size && !lines[i].trim().startsWith('@')) {
+                    statement += lines[i++].trim()
+                }
+            }
+            val first = if (attributes.isEmpty()) lineNumber else firstAttribute
+            val signature = (attributes + listOf(requirement).filter { member && it.isNotEmpty() } + statement)
+                .joinToString(" ").trim()
+            attributes = mutableListOf()
+            val kind = when {
+                nominal?.groupValues?.get(1) == "interface" -> DeclarationKind.CLASS
+                nominal != null -> DeclarationKind.PROTOCOL
+                line.startsWith("@property ") -> DeclarationKind.PROPERTY
+                member && headerSwiftName.find(signature)?.groupValues?.get(1)?.startsWith("init(") == true -> DeclarationKind.INITIALIZER
+                member -> DeclarationKind.METHOD
+                else -> null
+            }
+            val context = (conditions + if (nonnull) listOf("NS_ASSUME_NONNULL") else emptyList()).joinToString(" ")
+            records += HeaderRecord(file, first, i, owner, signature, nominal != null || member && statement.last().endsWith(';'), kind, context)
+        }
+        if (attributes.isNotEmpty()) records += HeaderRecord(file, firstAttribute, lines.size, owner, attributes.joinToString(" "), false)
+        if (directives.isNotEmpty()) records += HeaderRecord(file, 0, 0, "module", directives.joinToString("\n"), true)
+        return records
+    }
+
+    private fun headerAt(node: JsonObject, headers: List<HeaderRecord>): HeaderRecord? {
+        val location = node.textOrNull("location")?.let(sourceLocation::matchEntire) ?: return null
+        val path = runCatching { Path.of(location.groupValues[1]).toRealPath() }.getOrNull() ?: return null
+        val line = location.groupValues[2].toIntOrNull() ?: return null
+        return headers.singleOrNull { it.file == path && line in it.firstLine..it.lastLine }
+    }
+
+    private fun headerObservation(record: HeaderRecord): DeclarationEvidence {
+        val digest = MessageDigest.getInstance("SHA-256").digest(record.sourceSignature.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        val unavailable = explicitlyUnavailable(record)
+        val detail = when {
+            !record.known -> "Unsupported generated header declaration."
+            unavailable -> "Explicitly unavailable Objective-C declaration"
+            "swift_private" in record.signature -> "Refined Swift declaration (swift_private) absent or incomplete in compiler inventory."
+            record.firstLine == 0 || headerCategory.containsMatchIn(record.signature) -> "Generated header context (directive or forward declaration)"
+            else -> "Generated header declaration without a matching compiler observation."
+        }
+        return DeclarationEvidence("header:${record.file.fileName}:${record.owner}:$digest", record.sourceSignature,
+            setOf("objc-header"), if (record.known) EvidenceState.PARTIAL else EvidenceState.UNSUPPORTED, detail,
+            signatureComplete = record.known)
     }
 
     private fun baseIdentity(identity: String): String = identity.substringBefore("#swift-projection:")
 
-    private fun limitedInventory(snapshot: ApiSnapshot, message: String): ApiSnapshot = snapshot.copy(
+    private fun limitedInventory(snapshot: ApiSnapshot, message: String, headers: List<HeaderRecord> = emptyList()): ApiSnapshot = snapshot.copy(
+        evidence = ArtifactEvidence(declarations = (snapshot.declarations.map(::graphObservation) + headers.map(::headerObservation))
+            .groupBy { it.identity }.map { (id, observations) -> observations.singleOrNull() ?: DeclarationEvidence(
+                id, null, observations.flatMap { it.sources }.toSet(), EvidenceState.CONFLICTING, "Multiple observations share this identity.") },
+            complete = false, limitations = listOf(message)),
         extraction = snapshot.extraction.copy(completeKinds = emptySet(), completeScopes = emptySet(),
             limitations = snapshot.extraction.limitations + message)
     ).normalized()
@@ -464,7 +757,10 @@ class SymbolGraphExtractor {
 
     private companion object {
         const val incompleteInventory = "Complete symbol graph inventory coverage is not established for generated KMP artifacts; absent declarations are inconclusive."
-        val sourceLocation = Regex("(.+):[0-9]+:[0-9]+")
+        val sourceLocation = Regex("(.+):([0-9]+):([0-9]+)")
+        val headerNominal = Regex("^@(interface|protocol)\\s+([A-Za-z_][A-Za-z0-9_]*)")
+        val headerSwiftName = Regex("swift_name\\(\"([^\"]+)\"\\)")
+        val headerCategory = Regex("^@interface\\s+[A-Za-z_][A-Za-z0-9_]*\\s*\\([A-Za-z_][A-Za-z0-9_]*\\)")
         val nominalKinds = setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL)
         val callableKinds = setOf(DeclarationKind.FUNCTION, DeclarationKind.METHOD, DeclarationKind.INITIALIZER)
         val corroboratableKinds = setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL, DeclarationKind.METHOD, DeclarationKind.INITIALIZER, DeclarationKind.PROPERTY)

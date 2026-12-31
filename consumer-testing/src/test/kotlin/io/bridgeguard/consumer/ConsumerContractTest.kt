@@ -89,6 +89,27 @@ fun main(args: Array<String>) {
                 conformance.baselineCompile?.exitCode == 0 && conformance.candidateCompile?.exitCode == 1 &&
                 conformance.candidateCompile.stderr.contains("does not conform to specified type")) { conformance.toString() }
             println("PASS attributable Swift protocol conversion diagnostic")
+            conformanceFixture.resolve("Conformance.swift").writeText(
+                "import BridgeSample\nfunc use(_ service: UserService) -> any Marked { service }\n")
+            val returned = runner.check(config.copy(fixtures = conformanceFixture))
+            check(returned.status == ContractStatus.CONFIRMED_INCOMPATIBILITY &&
+                returned.baselineCompile?.exitCode == 0 && returned.candidateCompile?.exitCode == 1 &&
+                returned.candidateCompile.stderr.contains("return expression of type")) { returned.toString() }
+            println("PASS attributable Swift return expression conformance diagnostic")
+        } finally {
+            oldHeader.writeText(oldText)
+            renameHeader.writeText(newText)
+        }
+        val returnFixture = Files.createDirectories(work.resolve("return fixture"))
+        returnFixture.resolve("Return.swift").writeText("import BridgeSample\nfunc use(_ service: UserService) -> String { service.hiddenValue() }\n")
+        try {
+            oldHeader.writeText(oldText.replace("@end", "- (NSString *)hiddenValue;\n@end"))
+            renameHeader.writeText(newText.replace("@end", "- (int)hiddenValue;\n@end"))
+            val returned = runner.check(config.copy(fixtures = returnFixture))
+            check(returned.status == ContractStatus.CONFIRMED_INCOMPATIBILITY &&
+                returned.baselineCompile?.exitCode == 0 && returned.candidateCompile?.exitCode == 1 &&
+                returned.candidateCompile.stderr.contains("cannot convert return expression of type")) { returned.toString() }
+            println("PASS attributable Swift return type conversion diagnostic")
         } finally {
             oldHeader.writeText(oldText)
             renameHeader.writeText(newText)

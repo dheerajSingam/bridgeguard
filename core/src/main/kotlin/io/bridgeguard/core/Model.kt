@@ -1,9 +1,49 @@
 package io.bridgeguard.core
 
-const val SNAPSHOT_SCHEMA_VERSION = 1
+const val SNAPSHOT_SCHEMA_VERSION = 2
 
 enum class DeclarationKind { CLASS, PROTOCOL, ENUM, ENUM_CASE, FUNCTION, METHOD, INITIALIZER, PROPERTY, STRUCT, TYPE_ALIAS }
 enum class Nullability { NON_NULL, NULLABLE, UNKNOWN }
+
+/** Independent observations can expose declarations or signature changes absent from a graph. */
+enum class EvidenceState { CONFIRMED, PARTIAL, MISSING_SIGNATURE, CONFLICTING, UNSUPPORTED }
+
+data class DeclarationEvidence(
+    val identity: String,
+    val signature: String?,
+    val sources: Set<String>,
+    val state: EvidenceState,
+    val detail: String? = null,
+    /** A partial observation may retain exact, complete independent source declaration text.
+     * Label-only or otherwise incomplete signatures must leave this false. */
+    val signatureComplete: Boolean = false,
+) {
+    init {
+        require(identity.isNotBlank() && sources.isNotEmpty() && sources.none { it.isBlank() })
+        require(signature == null || signature.isNotBlank())
+        require(state != EvidenceState.CONFIRMED || signature != null)
+        require(!signatureComplete || signature != null)
+    }
+}
+
+/** The saved compiler dump enables a subsequent Apple-tool comparison; stable declaration
+ * signatures enable conservative portable comparisons without requiring Xcode. */
+data class ArtifactEvidence(
+    val digesterDump: String? = null,
+    val declarations: List<DeclarationEvidence> = emptyList(),
+    val complete: Boolean = false,
+    val limitations: List<String> = emptyList(),
+) {
+    init {
+        require(digesterDump == null || digesterDump.isNotBlank())
+        require(declarations.map { it.identity }.toSet().size == declarations.size) { "Duplicate independent declaration evidence identities" }
+    }
+
+    fun normalized(): ArtifactEvidence = copy(
+        declarations = declarations.sortedBy { it.identity },
+        limitations = limitations.distinct().sorted(),
+    )
+}
 
 /** Complete inventory of a declaration kind within one exact Swift owner (null for module scope). */
 data class InventoryScope(val kind: DeclarationKind, val owner: String?)
@@ -101,9 +141,11 @@ data class ApiSnapshot(
     val declarations: List<Declaration>,
     val schemaVersion: Int = SNAPSHOT_SCHEMA_VERSION,
     val availableTargets: Set<ApiTarget>? = null,
+    val evidence: ArtifactEvidence? = null,
 ) {
     init {
-        require(schemaVersion == SNAPSHOT_SCHEMA_VERSION) { "Unsupported snapshot schema: $schemaVersion" }
+        require(schemaVersion in 1..SNAPSHOT_SCHEMA_VERSION) { "Unsupported snapshot schema: $schemaVersion" }
+        require(schemaVersion >= 2 || evidence == null) { "Independent evidence requires snapshot schema 2" }
         require(module.isNotBlank()) { "Module must be nonblank" }
         require(declarations.map { it.identity }.toSet().size == declarations.size) { "Duplicate declaration identities" }
         require(availableTargets == null || target in availableTargets) { "Snapshot target must be included in known artifact targets" }
@@ -112,5 +154,6 @@ data class ApiSnapshot(
     fun normalized(): ApiSnapshot = copy(
         declarations = declarations.map { it.normalized() }.sortedBy { it.identity },
         extraction = extraction.copy(limitations = extraction.limitations.distinct().sorted()),
+        evidence = evidence?.normalized(),
     )
 }

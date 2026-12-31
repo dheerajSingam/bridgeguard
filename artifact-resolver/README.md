@@ -36,14 +36,18 @@ println(artifact.moduleName())
 println(artifact.publicHeaders())
 println(artifact.frameworkSearchPath())
 println(artifact.targetEvidence())
+println(artifact.availableTargets())
 ```
 
-`TargetEvidence` records what the metadata establishes. For standalone
-frameworks the architecture is unverified. The platform is also unverified
-if framework metadata does not identify it. Validation of Mach-O or static
-archive contents, transitive dependencies, Swift-only interfaces, Clang
-declaration semantics and the actual Swift import requires subsequent
-compiler tooling. Header entry point discovery is a structural operation.
+`TargetEvidence` records the metadata claim for the selected slice.
+`availableTargets()` is a complete set of platform, variant and architecture
+combinations only when the actual binaries of all advertised slices agree with
+that inventory. Xcode `lipo` and `otool` verify Mach-O objects, including
+members of static archives. A missing or unsupported alternate slice leaves
+the set unknown and supplies a warning, while an invalid selected binary
+prevents extraction. A binary-backed standalone framework records its
+verified architectures. Header-only inputs retain an unknown target set.
+Only iOS Simulator ARM64 is supported for declaration extraction.
 
 ## Run tests
 

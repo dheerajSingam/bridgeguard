@@ -6,6 +6,7 @@ import io.bridgeguard.core.CompatibilityEngine
 import io.bridgeguard.core.ComparisonStatus
 import io.bridgeguard.core.Severity
 import io.bridgeguard.core.DeclarationKind
+import io.bridgeguard.core.EvidenceState
 import io.bridgeguard.core.InventoryScope
 import io.bridgeguard.core.Nullability
 import io.bridgeguard.core.SnapshotJson
@@ -141,6 +142,64 @@ fun main(args: Array<String>) {
         check(InventoryScope(DeclarationKind.INITIALIZER, "c:objc(cs)SharedBoolean") !in corroborated.extraction.completeScopes)
         check(InventoryScope(DeclarationKind.METHOD, "c:objc(cs)UnobservedType") !in corroborated.extraction.completeScopes)
         check(corroborated.extraction.toolchain["digesterFormat"] == "8")
+        val independent = checkNotNull(corroborated.evidence)
+        check(independent.complete)
+        val getUserEvidence = independent.declarations.single { it.identity == "c:objc(cs)SharedUserService(im)getUserId:" }
+        check(getUserEvidence.state == EvidenceState.CONFIRMED)
+        check(getUserEvidence.sources == setOf("swift-symbolgraph-extract", "swift-api-digester", "objc-header"))
+        check(getUserEvidence.signature?.contains("Swift.String") == true)
+        check(getUserEvidence.signature?.contains("swift_name") == true)
+        check(!checkNotNull(independent.digesterDump).contains("tool_arguments"))
+        check(!checkNotNull(independent.digesterDump).contains(header.toString()))
+        check(SnapshotJson.decode(SnapshotJson.encode(corroborated)) == corroborated)
+
+        // Exercise a missing graph declaration with a leading underscore in its parameter label,
+        // rather than the method name. Start from real compiler type nodes; the changed label is authored.
+        val hiddenLabelId = "c:objc(cs)SharedUserService(im)getUserId:"
+        fun hiddenLabel(node: JsonObject): JsonObject {
+            val renamed = if (node["usr"]?.jsonPrimitive?.content == hiddenLabelId)
+                node.replacing("printedName", JsonPrimitive("getUser(_id:)")) else node
+            return if (renamed["kind"]?.jsonPrimitive?.content == "TypeDecl" || renamed["kind"]?.jsonPrimitive?.content == "Root") {
+                renamed["children"]?.jsonArray?.let { children ->
+                    renamed.replacing("children", JsonArray(children.map { hiddenLabel(it.jsonObject) }))
+                } ?: renamed
+            } else renamed
+        }
+        val labelDump = Json.parseToJsonElement(remapped).jsonObject
+        val alteredDigest = temp.resolve("hidden-label.json").also { path ->
+            Files.writeString(path, labelDump.replacing("ABIRoot", hiddenLabel(labelDump.getValue("ABIRoot").jsonObject)).toString())
+        }
+        val alteredGraph = kmpBaseline.copy(declarations = kmpBaseline.declarations.filterNot { it.identity == hiddenLabelId })
+        val labelObservation = extractor.corroborateLiveInventory(alteredGraph, alteredDigest, listOf(header))
+        val recovered = labelObservation.declarations.single { it.identity == hiddenLabelId }
+        check(recovered.parameters?.single()?.label == "_id")
+        check(recovered.parameters?.single()?.type == ApiType("String", Nullability.NON_NULL))
+        check(recovered.returnType == ApiType("Shared.User", Nullability.NON_NULL))
+        check(labelObservation.evidence?.declarations?.single { it.identity == hiddenLabelId }?.state == EvidenceState.CONFLICTING)
+        val labelHeader = temp.resolve("SharedLabel.h")
+        Files.writeString(labelHeader, Files.readString(header).replace("swift_name(\"getUser(id:)\")", "swift_name(\"getUser(_id:)\")"))
+        Files.writeString(alteredDigest, Files.readString(alteredDigest).replace(header.toString(), labelHeader.toString()))
+        val matchingLabel = extractor.corroborateLiveInventory(alteredGraph, alteredDigest, listOf(labelHeader))
+        check(matchingLabel.evidence?.declarations?.single { it.identity == hiddenLabelId }?.state == EvidenceState.CONFIRMED)
+
+        // A refined declaration may be omitted by both Swift outputs. Its generated header is
+        // retained even when the digester cannot run. Type/attribute changes alter the evidence.
+        val refinedHeader = temp.resolve("Refined.h")
+        fun refined(type: String): io.bridgeguard.core.DeclarationEvidence {
+            Files.writeString(refinedHeader, """@interface SharedUserService : NSObject
+- ($type)refinedId:(NSString *)identifier __attribute__((swift_private));
+@end
+""")
+            val snapshot = extractor.corroborateLiveInventory(kmpBaseline, null, listOf(refinedHeader))
+            check(snapshot.evidence?.complete == false)
+            return checkNotNull(snapshot.evidence).declarations.single { it.detail?.startsWith("Refined Swift declaration") == true }
+        }
+        val refinedString = refined("NSString *")
+        val refinedInteger = refined("int32_t")
+        check(refinedString.state == EvidenceState.PARTIAL && refinedString.signature?.contains("refinedId:") == true)
+        check(refinedString.identity != refinedInteger.identity && refinedString.signature != refinedInteger.signature)
+        println("PASS retained typed digester evidence, underscore argument labels, canonical saved dumps and refined header-only signatures")
+
         val incompleteGraph = kmpBaseline.copy(declarations = kmpBaseline.declarations.filterNot { it.identity == "c:objc(cs)SharedUserService(im)visibleFeature" })
         val incomplete = extractor.corroborateLiveInventory(incompleteGraph, digestFile, listOf(header))
         check(userServiceScope !in incomplete.extraction.completeScopes)
@@ -184,6 +243,33 @@ fun main(args: Array<String>) {
         check(InventoryScope(DeclarationKind.METHOD, "c:objc(cs)SharedSecondEntry") in incompleteMixed.extraction.completeScopes)
         check(methodScope in incompleteMixed.extraction.completeScopes)
         // Missing visible projections cannot be recovered by the underscore-specific supplemental path.
+        // Kotlin's zero-argument suspend export uses the Objective-C selector suffix
+        // WithCompletionHandler: (uppercase C). Its async Swift projection legitimately
+        // removes the completion-handler label. Reconcile both projections independently.
+        val zeroArgFetch = "$serviceId(im)fetchWithCompletionHandler:"
+        val zeroHeader = temp.resolve("ZeroArgument.h")
+        Files.writeString(zeroHeader, Files.readString(mixedHeader)
+            .replace("fetchId:(NSString *)id completionHandler:", "fetchWithCompletionHandler:")
+            .replace("fetch(id:completionHandler:)", "fetch(completionHandler:)"))
+        val zeroDigest = temp.resolve("zero-argument.json")
+        Files.writeString(zeroDigest, Files.readString(mixedDigest)
+            .replace(mixedHeader.toString(), zeroHeader.toString())
+            .replace(fetch, zeroArgFetch)
+            .replace("fetch(id:completionHandler:)", "fetch(completionHandler:)")
+            .replace("fetch(id:)", "fetch()"))
+        val zeroGraph = mixedRaw.copy(declarations = mixedRaw.declarations.map { declaration ->
+            if (declaration.identity == fetch || declaration.identity == "$fetch#swift-projection:async") {
+                declaration.copy(identity = declaration.identity.replace(fetch, zeroArgFetch),
+                    selector = "fetchWithCompletionHandler:", parameters = declaration.parameters?.drop(1))
+            } else declaration
+        })
+        val zeroArgument = extractor.corroborateLiveInventory(zeroGraph, zeroDigest, listOf(zeroHeader))
+        check(methodScope in zeroArgument.extraction.completeScopes)
+        val zeroObservations = checkNotNull(zeroArgument.evidence).declarations.filter {
+            it.identity == zeroArgFetch || it.identity == "$zeroArgFetch#swift-projection:async"
+        }
+        check(zeroObservations.size == 2 && zeroObservations.none { it.state == EvidenceState.CONFLICTING })
+        check(zeroArgument.declarations.single { it.identity == "$zeroArgFetch#swift-projection:async" }.parameters == emptyList<Any>())
         val missingProjection = extractor.corroborateLiveInventory(mixedRaw.copy(declarations = mixedRaw.declarations.filterNot {
             it.identity == "$fetch#swift-projection:async"
         }), mixedDigest, listOf(mixedHeader))
@@ -202,9 +288,11 @@ fun main(args: Array<String>) {
             Files.writeString(path, inventoryRoot.replacing("ABIRoot", abiRoot.replacing("children", JsonArray(inventoryChildren))).toString())
         }
         val removedUnderscore = extractor.corroborateLiveInventory(mixedRaw, digestWithoutUnderscore, listOf(mixedHeader))
-        check(CompatibilityEngine.compare(mixed, removedUnderscore).findings.any {
-            it.identity == "$serviceId(im)_internalSpelling" && it.severity == Severity.BREAKING
-        })
+        // The digest was edited but the generated header still declares this method. Preserve
+        // the conflicting header evidence, and do not claim complete method inventory coverage.
+        check(methodScope !in removedUnderscore.extraction.completeScopes)
+        check(removedUnderscore.evidence?.declarations?.any { it.signature?.contains("_internalSpelling") == true } == true)
+        check(CompatibilityEngine.compare(mixed, removedUnderscore).status != ComparisonStatus.COMPATIBLE)
         check(SnapshotJson.decode(SnapshotJson.encode(mixed)) == mixed)
         println("PASS captured mixed K/N inventory: qualified nested identities, scoped coverage, suspend projections, public underscore observations and callable effects")
         fun write(name: String, graph: JsonObject) = temp.resolve(name).also { Files.writeString(it, graph.toString()) }

@@ -30,13 +30,26 @@ object SnapshotJson {
             })
             put("availableTargets", normalized.availableTargets?.sortedBy { it.toString() }?.map(::target)?.let(::JsonArray) ?: JsonNull)
             put("declarations", JsonArray(normalized.declarations.map(::declaration)))
+            normalized.evidence?.let { evidence -> put("evidence", buildJsonObject {
+                evidence.digesterDump?.let { put("digesterDump", it) }
+                put("complete", evidence.complete)
+                put("limitations", strings(evidence.limitations))
+                put("declarations", JsonArray(evidence.declarations.map { observation -> buildJsonObject {
+                    put("identity", observation.identity)
+                    observation.signature?.let { put("signature", it) }
+                    put("sources", strings(observation.sources.sorted()))
+                    put("state", observation.state.name)
+                    observation.detail?.let { put("detail", it) }
+                    if (observation.signatureComplete) put("signatureComplete", true)
+                } }))
+            }) }
         }) + "\n"
     }
 
     fun decode(text: String): ApiSnapshot {
         val root = json.parseToJsonElement(text).jsonObject
         val schema = root.getValue("schemaVersion").jsonPrimitive.int
-        require(schema == SNAPSHOT_SCHEMA_VERSION) { "Unsupported snapshot schema: $schema" }
+        require(schema in 1..SNAPSHOT_SCHEMA_VERSION) { "Unsupported snapshot schema: $schema" }
         val extraction = root.getValue("extraction").jsonObject
         return ApiSnapshot(
             module = root.string("module"),
@@ -56,6 +69,16 @@ object SnapshotJson {
             declarations = root.getValue("declarations").jsonArray.map(::readDeclaration),
             schemaVersion = schema,
             availableTargets = root.optional("availableTargets")?.jsonArray?.map(::readTarget)?.toSet(),
+            evidence = root.optional("evidence")?.jsonObject?.let { evidence -> ArtifactEvidence(
+                digesterDump = evidence.optionalString("digesterDump"),
+                declarations = evidence.getValue("declarations").jsonArray.map { record -> record.jsonObject.let {
+                    DeclarationEvidence(it.string("identity"), it.optionalString("signature"),
+                        it.stringList("sources")!!.toSet(), EvidenceState.valueOf(it.string("state")), it.optionalString("detail"),
+                        it.optionalBoolean("signatureComplete") ?: false)
+                } },
+                complete = evidence.optionalBoolean("complete") ?: false,
+                limitations = evidence.stringList("limitations").orEmpty(),
+            ) },
         ).normalized()
     }
 

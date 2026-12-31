@@ -8,6 +8,10 @@ private val availability = Availability("15.0", false)
 private val service = Declaration("class", DeclarationKind.CLASS, "Service", open = true, availability = availability)
 private val method = Declaration("method", DeclarationKind.METHOD, "find", owner = "class", parameters = listOf(Parameter("id", string)), returnType = string, availability = availability)
 private fun snapshot(vararg declarations: Declaration) = ApiSnapshot("Shared", simulator, extraction, declarations.toList(), availableTargets = setOf(simulator))
+private fun withEvidence(value: ApiSnapshot, extra: List<DeclarationEvidence> = emptyList(), complete: Boolean = true): ApiSnapshot =
+    value.copy(evidence = ArtifactEvidence("""{"ABIRoot":{"children":[],"json_format_version":8}}""",
+        value.declarations.map { DeclarationEvidence(it.identity, "signature:${it.identity}", setOf("digester"), EvidenceState.CONFIRMED) } + extra,
+        complete))
 private fun report(before: Declaration, after: Declaration) = CompatibilityEngine.compare(snapshot(before), snapshot(after))
 private fun assertRule(report: ComparisonReport, id: String, severity: Severity) {
     check(report.findings.any { it.ruleId == id && it.severity == severity }) { "Expected $id $severity; got ${report.findings}" }
@@ -44,7 +48,7 @@ fun main() {
             check(!CompatibilityEngine.compare(old, snapshot(service.copy(name = "Renamed"))).observationsUnchanged)
         },
         "unsupported schema rejected" to {
-            expectFailure { SnapshotJson.decode(SnapshotJson.encode(snapshot()).replace("\"schemaVersion\": 1", "\"schemaVersion\": 99")) }
+            expectFailure { SnapshotJson.decode(SnapshotJson.encode(snapshot()).replace("\"schemaVersion\": $SNAPSHOT_SCHEMA_VERSION", "\"schemaVersion\": 99")) }
         },
         "duplicate IDs rejected" to { expectFailure { snapshot(method, method.copy(name = "other")) } },
         "removed declaration" to {
@@ -107,8 +111,8 @@ fun main() {
         },
         "corroborated ordinary addition supports observed policy with partial inventory" to {
             val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS, DeclarationKind.METHOD))
-            val old = snapshot(service).copy(extraction = scoped)
-            val new = snapshot(service, method).copy(extraction = scoped)
+            val old = withEvidence(snapshot(service).copy(extraction = scoped))
+            val new = withEvidence(snapshot(service, method).copy(extraction = scoped))
             val comparison = CompatibilityEngine.compare(old, new)
             check(comparison.status == ComparisonStatus.INCONCLUSIVE && comparison.onlyConfirmedAdditions)
             val overload = method.copy(identity = "overload", parameters = listOf(Parameter("id", ApiType("Int"))))
@@ -137,7 +141,9 @@ fun main() {
             val legacy = graphOnly.copy(extraction = graphOnly.extraction.copy(toolchain = mapOf("targetEvidence" to "XCFRAMEWORK_METADATA")))
             check(!CompatibilityEngine.compare(legacy, legacy).coverageOnly)
             val header = graphOnly.copy(extraction = graphOnly.extraction.copy(toolchain = mapOf("artifactObservation" to "header-only")))
-            check(CompatibilityEngine.compare(header, header).coverageOnly)
+            check(!CompatibilityEngine.compare(header, header).coverageOnly)
+            val evidencedHeader = withEvidence(header)
+            check(CompatibilityEngine.compare(evidencedHeader, evidencedHeader).coverageOnly)
         },
         "property becomes read-only" to {
             val property = Declaration("property", DeclarationKind.PROPERTY, "name", writable = true, propertyType = string)
@@ -249,6 +255,160 @@ fun main() {
             val a = CompatibilityEngine.compare(snapshot(service, method), snapshot(method.copy(name = "lookup"), service.copy(open = false)))
             val b = CompatibilityEngine.compare(snapshot(method, service), snapshot(service.copy(open = false), method.copy(name = "lookup")))
             check(a.findings == b.findings)
+        },
+        "legacy live baseline requires explicit migration while portable complete fixtures stay readable" to {
+            val legacy = snapshot(service, method).copy(schemaVersion = 1,
+                extraction = extraction.copy(method = "swift-symbolgraph-extract", toolchain = mapOf("artifactObservation" to "binary-backed")))
+            check(SnapshotJson.decode(SnapshotJson.encode(legacy)) == legacy.normalized())
+            val comparison = CompatibilityEngine.compare(legacy, withEvidence(legacy.copy(schemaVersion = 2)))
+            assertRule(comparison, "BG016", Severity.UNKNOWN)
+            check(!comparison.coverageOnly && comparison.findings.any { "explicitly approve" in (it.remediation ?: "") })
+        },
+        "equal incomplete inventories and unknown independent signatures cannot be accepted" to {
+            val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS))
+            val unknown = DeclarationEvidence("hidden", null, setOf("header"), EvidenceState.MISSING_SIGNATURE)
+            val old = withEvidence(snapshot(service).copy(extraction = scoped), listOf(unknown))
+            val report = CompatibilityEngine.compare(old, old)
+            assertRule(report, "BG016", Severity.UNKNOWN)
+            check(report.observationsUnchanged && !report.coverageOnly && !report.unchangedCoverageAcceptable)
+            val partial = withEvidence(snapshot(service).copy(extraction = scoped), complete = false)
+            check(!CompatibilityEngine.compare(partial, partial).coverageOnly)
+            val noIndependentEvidence = snapshot(service).copy(extraction = scoped)
+            check(!CompatibilityEngine.compare(noIndependentEvidence, noIndependentEvidence).coverageOnly)
+        },
+        "independent signature changes cannot be hidden by identical graph declarations" to {
+            val hidden = DeclarationEvidence("hidden", "nullable=false", setOf("digester", "header"), EvidenceState.CONFIRMED)
+            val old = withEvidence(snapshot(service, method), listOf(hidden))
+            for (replacement in listOf(hidden.copy(signature = "nullable=true"), hidden.copy(state = EvidenceState.CONFLICTING),
+                hidden.copy(sources = setOf("header")), hidden.copy(state = EvidenceState.PARTIAL))) {
+                val candidate = withEvidence(snapshot(service, method), listOf(replacement))
+                val comparison = CompatibilityEngine.compare(old, candidate, digesterComparisonClean = true)
+                check(comparison.status == ComparisonStatus.INCONCLUSIVE && !comparison.coverageOnly)
+                assertRule(comparison, "BG016", Severity.UNKNOWN)
+            }
+            val added = withEvidence(snapshot(service, method, service.copy(identity = "new-class", name = "Other")))
+            check(!CompatibilityEngine.compare(old, added).onlyConfirmedAdditions)
+        },
+        "unrelated independent gaps cannot downgrade structural removals" to {
+            val unresolved = DeclarationEvidence("hidden", null, setOf("header"), EvidenceState.PARTIAL)
+            val old = withEvidence(snapshot(service, method), listOf(unresolved))
+            val candidate = withEvidence(snapshot(service, service.copy(identity = "other", name = "Other")), listOf(unresolved))
+            val report = CompatibilityEngine.compare(old, candidate)
+            assertRule(report, "BG001", Severity.BREAKING)
+            check(report.status == ComparisonStatus.BREAKING && !report.coverageOnly)
+        },
+        "independent compiler diagnostic remains review even when inventories match" to {
+            val old = withEvidence(snapshot(service, method))
+            val diagnostic = Finding("BG017", Severity.POTENTIAL_BREAKING, method.identity, method, method, "Digester: signature changed")
+            val report = CompatibilityEngine.compare(old, old, listOf(diagnostic))
+            check(report.status == ComparisonStatus.POTENTIAL_BREAKING && !report.coverageOnly)
+        },
+        "complete target sets compared with unchanged selected slice" to {
+            val intel = ApiTarget("ios", "simulator", "x86_64")
+            val old = snapshot(service).copy(availableTargets = setOf(simulator, device, intel))
+            for (lost in listOf(device, intel)) {
+                val candidate = old.copy(availableTargets = old.availableTargets!! - lost)
+                assertRule(CompatibilityEngine.compare(old, candidate), "BG014", Severity.BREAKING)
+            }
+            val unknown = old.copy(availableTargets = null)
+            val review = CompatibilityEngine.compare(old, unknown)
+            assertRule(review, "BG014", Severity.UNKNOWN)
+            check(!review.coverageOnly)
+            val addition = CompatibilityEngine.compare(snapshot(service), old)
+            assertRule(addition, "BG014", Severity.COMPATIBLE)
+            check(addition.status == ComparisonStatus.COMPATIBLE)
+        },
+        "coverage shrink cannot be accepted despite a clean digester comparison" to {
+            val old = withEvidence(snapshot(service, method))
+            val candidate = old.copy(extraction = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS)))
+            val comparison = CompatibilityEngine.compare(old, candidate, digesterComparisonClean = true)
+            check(!comparison.coverageOnly && comparison.coverageWarnings.any { "coverage shrank" in it })
+        },
+        "portable independent dump comparison notices omitted structural changes" to {
+            val old = withEvidence(snapshot(service))
+            val dump = """{"ABIRoot":{"children":[{"kind":"Function","name":"hidden","usr":"hidden"}],"json_format_version":8}}"""
+            val changed = old.copy(evidence = old.evidence!!.copy(digesterDump = dump))
+            val report = CompatibilityEngine.compare(old, changed)
+            assertRule(report, "BG017", Severity.UNKNOWN)
+            check(!report.coverageOnly)
+            val cleanAppleTool = CompatibilityEngine.compare(old, changed, digesterComparisonClean = true)
+            assertRule(cleanAppleTool, "BG017", Severity.UNKNOWN)
+            check(!cleanAppleTool.coverageOnly && cleanAppleTool.status == ComparisonStatus.INCONCLUSIVE)
+            val malformed = old.copy(evidence = old.evidence!!.copy(digesterDump = """{"ABIRoot":{"json_format_version":8}}"""))
+            val malformedReport = CompatibilityEngine.compare(malformed, malformed, digesterComparisonClean = true)
+            assertRule(malformedReport, "BG017", Severity.UNKNOWN)
+            check(!malformedReport.coverageOnly)
+            val relocated = changed.copy(evidence = changed.evidence!!.copy(digesterDump = dump.replace("\"kind\":\"Function\"", "\"kind\":\"Function\",\"location\":\"temporary/header.h:1:1\"")))
+            check(CompatibilityEngine.compare(changed, relocated).status == ComparisonStatus.COMPATIBLE)
+            check(SnapshotJson.decode(SnapshotJson.encode(changed)) == changed.normalized())
+        },
+        "independent evidence supports unchanged and additions across comparable toolchains" to {
+            val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS, DeclarationKind.METHOD))
+            val old = withEvidence(snapshot(service).copy(extraction = scoped))
+            val newer = old.copy(extraction = scoped.copy(toolchain = mapOf("swift" to "6.3")))
+            check(CompatibilityEngine.compare(old, newer).coverageOnly)
+            val added = withEvidence(snapshot(service, method).copy(extraction = newer.extraction))
+            check(CompatibilityEngine.compare(old, added).onlyConfirmedAdditions)
+        },
+        "partial labels alone cannot pass, complete header signatures may support bounded equality" to {
+            val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS))
+            val partial = DeclarationEvidence("hidden", "label:_id", setOf("objc-header"), EvidenceState.PARTIAL)
+            val labels = withEvidence(snapshot(service).copy(extraction = scoped), listOf(partial))
+            check(!CompatibilityEngine.compare(labels, labels).coverageOnly)
+            val header = withEvidence(snapshot(service).copy(extraction = scoped), listOf(partial.copy(
+                signature = "- (NSString *)find:(NSString *)_id;", signatureComplete = true)))
+            check(CompatibilityEngine.compare(header, header).coverageOnly)
+            val differentToolchain = header.copy(extraction = scoped.copy(toolchain = mapOf("swift" to "6.3")))
+            check(!CompatibilityEngine.compare(header, differentToolchain).coverageOnly)
+        },
+        "independent header and digester prove removal in an otherwise incomplete scope" to {
+            val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS))
+            val hidden = method.copy(identity = "c:objc(cs)Service(im)find:", owner = service.identity)
+            val old = withEvidence(snapshot(service, hidden).copy(extraction = scoped))
+            val record = DeclarationEvidence(hidden.identity,
+                """{"digester":{"printedName":"find(_id:)"},"header":"- (NSString *)find:(NSString *)_id;"}""",
+                setOf("swift-api-digester", "objc-header"), EvidenceState.CONFIRMED)
+            val oldEvidence = old.evidence!!.copy(declarations = old.evidence.declarations.filterNot { it.identity == hidden.identity } + record,
+                digesterDump = """{"ABIRoot":{"children":[{"kind":"TypeDecl","declKind":"Class","usr":"class","printedName":"Service","children":[{"kind":"Function","declKind":"Func","usr":"c:objc(cs)Service(im)find:","printedName":"find(_id:)"}]}],"json_format_version":8}}""")
+            val candidate = withEvidence(snapshot(service).copy(extraction = scoped))
+            val comparison = CompatibilityEngine.compare(old.copy(evidence = oldEvidence), candidate)
+            assertRule(comparison, "BG001", Severity.BREAKING)
+            val retained = candidate.copy(evidence = candidate.evidence!!.copy(digesterDump = oldEvidence.digesterDump))
+            assertRule(CompatibilityEngine.compare(old.copy(evidence = oldEvidence), retained), "BG001", Severity.UNKNOWN)
+            val conflictingScope = retained.copy(extraction = extraction)
+            val contradictory = CompatibilityEngine.compare(old.copy(evidence = oldEvidence), conflictingScope)
+            assertRule(contradictory, "BG001", Severity.UNKNOWN)
+            check(contradictory.findings.any { "conflicting evidence" in it.message } && !contradictory.coverageOnly)
+        },
+        "warning-only deprecation independent signature change is informational" to {
+            val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS, DeclarationKind.METHOD))
+            fun deprecationSnapshot(declaration: Declaration, signature: String): ApiSnapshot {
+                val original = withEvidence(snapshot(service, declaration).copy(extraction = scoped))
+                return original.copy(evidence = original.evidence!!.copy(declarations = original.evidence.declarations.map {
+                    if (it.identity == declaration.identity) it.copy(signature = signature) else it
+                }))
+            }
+            val old = deprecationSnapshot(method, """{"digester":{"declAttributes":["ObjC"],"name":"find"},"header":"- (NSString *)find;"}""")
+            val deprecated = method.copy(availability = availability.copy(deprecated = true))
+            val candidate = deprecationSnapshot(deprecated, """{"digester":{"declAttributes":["Available","ObjC"],"deprecated":true,"name":"find"},"header":"- (NSString *)find __attribute__((deprecated(\"use another method\")));"}""")
+            val comparison = CompatibilityEngine.compare(old, candidate, digesterComparisonClean = true)
+            assertRule(comparison, "BG012", Severity.INFORMATIONAL)
+            check(comparison.onlyInformationalChanges && comparison.coverageOnly)
+            val otherChange = deprecationSnapshot(deprecated, candidate.evidence!!.declarations.single { it.identity == method.identity }.signature!!.replace("NSString", "NSNumber"))
+            check(!CompatibilityEngine.compare(old, otherChange, digesterComparisonClean = true).coverageOnly)
+            val diagnostic = Finding("BG017", Severity.POTENTIAL_BREAKING, method.identity, method, deprecated, "Independent diagnostic")
+            check(!CompatibilityEngine.compare(old, candidate, listOf(diagnostic)).coverageOnly)
+        },
+        "validated packaging target additions can pass despite a target evidence provenance change" to {
+            val scoped = extraction.copy(completeKinds = setOf(DeclarationKind.CLASS), toolchain = mapOf("targetEvidence" to "BINARY"))
+            val old = withEvidence(snapshot(service).copy(extraction = scoped))
+            val candidate = old.copy(availableTargets = setOf(simulator, device),
+                extraction = scoped.copy(toolchain = mapOf("targetEvidence" to "XCFRAMEWORK_METADATA")))
+            val addition = CompatibilityEngine.compare(old, candidate)
+            assertRule(addition, "BG014", Severity.COMPATIBLE)
+            check(addition.comparableProvenance && addition.onlyConfirmedAdditions)
+            val unverified = candidate.copy(availableTargets = null)
+            check(!CompatibilityEngine.compare(old, unverified).coverageOnly)
         },
     )
     for ((name, test) in tests) {

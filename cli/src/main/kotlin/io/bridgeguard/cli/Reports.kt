@@ -3,6 +3,7 @@ package io.bridgeguard.cli
 import io.bridgeguard.consumer.CompilerEvidence
 import io.bridgeguard.consumer.ContractResult
 import io.bridgeguard.consumer.ContractStatus
+import io.bridgeguard.compiler.SwiftSymbolGraphCommand
 import io.bridgeguard.core.*
 import kotlinx.serialization.json.*
 
@@ -22,38 +23,40 @@ private fun typeName(type: ApiType?): String = if (type == null) "unknown" else 
 
 internal data class ArtifactFinding(val ruleId: String, val severity: Severity, val message: String, val evidence: String, val baselineTargetEvidence: String)
 
-internal fun overallStatus(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?): String = when {
+internal fun overallStatus(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, digest: SwiftSymbolGraphCommand.DigestComparison? = null): String = when {
     comparison?.status == ComparisonStatus.BREAKING || contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY ||
         artifactFinding?.severity == Severity.BREAKING -> "BREAKING"
-    error != null || contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE,
+    error != null || digest?.status == SwiftSymbolGraphCommand.DigestStatus.FAILED || contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE,
         ContractStatus.MISSING_DEPENDENCIES, ContractStatus.MODULE_IMPORT_FAILED) -> "EXECUTION_ERROR"
     comparison?.status == ComparisonStatus.POTENTIAL_BREAKING -> "POTENTIAL_BREAKING"
     comparison?.status == ComparisonStatus.COMPATIBLE && (contracts == null || contracts.status == ContractStatus.PASSED) -> "COMPATIBLE"
     else -> "INCONCLUSIVE"
 }
 
-private fun policyVerdict(overall: String, acceptedUnchanged: Boolean, acceptedAdditions: Boolean): String = when {
+private fun policyVerdict(overall: String, acceptedUnchanged: Boolean, acceptedAdditions: Boolean, acceptedInformational: Boolean): String = when {
     overall in setOf("BREAKING", "EXECUTION_ERROR") -> "FAIL"
-    overall == "COMPATIBLE" || acceptedUnchanged || acceptedAdditions -> "PASS"
+    overall == "COMPATIBLE" || acceptedUnchanged || acceptedAdditions || acceptedInformational -> "PASS"
     else -> "REVIEW"
 }
 
-internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false, compact: Boolean = false): String = buildString {
+internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false, compact: Boolean = false, digest: SwiftSymbolGraphCommand.DigestComparison? = null, acceptedInformational: Boolean = false): String = buildString {
     val heading = if (markdown) "# " else ""
     appendLine("${heading}BridgeGuard — Compatibility Check")
-    val overall = overallStatus(comparison, contracts, error, artifactFinding)
-    appendLine("Verification decision: ${policyVerdict(overall, acceptedUnchanged, acceptedAdditions)}")
-    appendLine("Overall result: $overall")
+    val overall = overallStatus(comparison, contracts, error, artifactFinding, digest)
+    val decision = policyVerdict(overall, acceptedUnchanged, acceptedAdditions, acceptedInformational)
+    appendLine("Verification decision: $decision")
+    if (decision != "PASS" || overall == "COMPATIBLE") appendLine("Overall result: $overall")
     if (comparison != null) {
         appendLine("Module: ${comparison.baseline.module}")
         appendLine("Target: ${comparison.baseline.target}")
-        appendLine("Structural result: ${comparison.status}")
+        if (decision != "PASS" || comparison.status == ComparisonStatus.COMPATIBLE) appendLine("Structural result: ${comparison.status}")
         if (acceptedUnchanged) {
-            appendLine("Decision: PASS — observed Swift declarations unchanged; coverage or provenance warnings remain.")
+            appendLine("Observed-policy acceptance: sufficient evidence of unchanged API; bounded coverage or provenance warnings remain.")
         }
         if (acceptedAdditions) {
-            appendLine("Decision: PASS — corroborated compatible additions with previous observations preserved; incomplete coverage remains.")
+            appendLine("Observed-policy acceptance: corroborated compatible additions with previous evidence preserved.")
         }
+        if (acceptedInformational) appendLine("Observed-policy acceptance: corroborated informational changes. Consumers treating warnings as errors should compile with that setting.")
         val confirmed = comparison.findings.count { it.severity == Severity.BREAKING }
         val suspected = comparison.findings.count { it.severity in setOf(Severity.POTENTIAL_BREAKING, Severity.UNKNOWN) }
         appendLine("Confirmed breaking findings: $confirmed; suspected or unresolved findings: $suspected; coverage warnings: ${comparison.coverageWarnings.size}")
@@ -77,11 +80,12 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
         if (displayed.size < comparison.findings.size) appendLine("${comparison.findings.size - displayed.size} additional findings omitted from summary; use --format json for full details.")
         if (comparison.coverageWarnings.isNotEmpty()) {
             appendLine(); appendLine("${if (markdown) "## " else ""}Coverage limitations")
-            val displayedWarnings = if (compact) comparison.coverageWarnings.take(10) else comparison.coverageWarnings
+            val orderedWarnings = comparison.coverageWarnings.sortedBy { if (it.contains("provenance", ignoreCase = true) || it.contains("migrat", ignoreCase = true)) 0 else 1 }
+            val displayedWarnings = if (compact) orderedWarnings.take(if (decision == "PASS") 3 else 10) else orderedWarnings
             displayedWarnings.forEach { appendLine("- $it") }
             if (displayedWarnings.size < comparison.coverageWarnings.size) appendLine("- ${comparison.coverageWarnings.size - displayedWarnings.size} more coverage warnings in the full report.")
         }
-        if (overall in setOf("POTENTIAL_BREAKING", "INCONCLUSIVE") && !acceptedUnchanged && !acceptedAdditions) {
+        if (overall in setOf("POTENTIAL_BREAKING", "INCONCLUSIVE") && !acceptedUnchanged && !acceptedAdditions && !acceptedInformational) {
             appendLine("Review unresolved declarations, compare with matching toolchains, and compile unchanged Swift consumers before approving a new baseline.")
         }
     }
@@ -91,6 +95,16 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
         appendLine("Baseline target evidence: ${artifactFinding.baselineTargetEvidence}")
     }
     if (error != null) appendLine("Extraction failed: $error")
+    digest?.let {
+        appendLine("API Digester: ${it.status} — ${it.explanation}")
+        it.invocation?.let { invocation ->
+            appendLine("Digester comparison exit: ${invocation.exitCode ?: "unavailable"}")
+            if (it.status == SwiftSymbolGraphCommand.DigestStatus.FAILED) {
+                val lines = (invocation.stdout + "\n" + invocation.stderr).lineSequence().filter(String::isNotBlank).toList()
+                (if (compact) lines.take(8) else lines).forEach(::appendLine)
+            }
+        }
+    }
     recommendation?.let {
         appendLine(); appendLine("${if (markdown) "## " else ""}Version recommendation")
         appendLine("Current: ${it.current}"); appendLine("Proposed: ${it.proposed}")
@@ -117,7 +131,7 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
     }
 }
 
-internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false): String {
+internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false, digest: SwiftSymbolGraphCommand.DigestComparison? = null, acceptedInformational: Boolean = false): String {
     val json = Json { prettyPrint = true }
     val baseline = comparison?.let { Json.parseToJsonElement(SnapshotJson.encode(it.baseline)).jsonObject }
     val candidate = comparison?.let { Json.parseToJsonElement(SnapshotJson.encode(it.candidate)).jsonObject }
@@ -125,16 +139,18 @@ internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult
     val after = candidate?.get("declarations")?.jsonArray?.associateBy { it.jsonObject.getValue("identity").jsonPrimitive.content }.orEmpty()
     val data = buildJsonObject {
         put("schemaVersion", 1)
-        val overall = overallStatus(comparison, contracts, error, artifactFinding)
+        val overall = overallStatus(comparison, contracts, error, artifactFinding, digest)
         put("overallStatus", overall)
-        put("policyVerdict", policyVerdict(overall, acceptedUnchanged, acceptedAdditions))
+        put("policyVerdict", policyVerdict(overall, acceptedUnchanged, acceptedAdditions, acceptedInformational))
         put("coverageOnly", comparison?.coverageOnly == true && (contracts == null || contracts.status == ContractStatus.PASSED))
+        put("sufficientEvidence", comparison?.sufficientEvidence?.let(::JsonPrimitive) ?: JsonNull)
         put("structuralStatus", (comparison?.status?.name ?: artifactFinding?.let {
             if (it.severity == Severity.BREAKING) "BREAKING" else "INCONCLUSIVE"
         })?.let(::JsonPrimitive) ?: JsonNull)
         put("observationsUnchanged", comparison?.observationsUnchanged?.let(::JsonPrimitive) ?: JsonNull)
         put("acceptedUnchangedObservations", acceptedUnchanged)
         put("acceptedConfirmedAdditions", acceptedAdditions)
+        put("acceptedInformationalChanges", acceptedInformational)
         put("baseline", baseline ?: JsonNull)
         put("candidate", candidate ?: JsonNull)
         val findings = comparison?.findings.orEmpty().map { finding -> buildJsonObject {
@@ -156,6 +172,19 @@ internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult
         put("findings", JsonArray(findings))
         put("coverageWarnings", JsonArray(comparison?.coverageWarnings.orEmpty().map(::JsonPrimitive)))
         put("extractionError", error?.let(::JsonPrimitive) ?: JsonNull)
+        put("apiDigester", digest?.let { result -> buildJsonObject {
+            put("status", result.status.name)
+            put("explanation", result.explanation)
+            put("swiftVersion", result.swiftVersion?.let(::JsonPrimitive) ?: JsonNull)
+            put("xcodeVersion", result.xcodeVersion?.let(::JsonPrimitive) ?: JsonNull)
+            put("invocation", result.invocation?.let { invocation -> buildJsonObject {
+                put("command", JsonArray(invocation.command.map(::JsonPrimitive)))
+                put("exitCode", invocation.exitCode?.let(::JsonPrimitive) ?: JsonNull)
+                put("stdout", invocation.stdout)
+                put("stderr", invocation.stderr)
+                put("executionError", invocation.error?.let(::JsonPrimitive) ?: JsonNull)
+            } } ?: JsonNull)
+        } } ?: JsonNull)
         put("versionRecommendation", recommendation?.let { version -> buildJsonObject {
             put("current", version.current.toString()); put("proposed", version.proposed.toString())
             put("suggestedMinimum", version.suggestedMinimum?.toString()?.let(::JsonPrimitive) ?: JsonNull)

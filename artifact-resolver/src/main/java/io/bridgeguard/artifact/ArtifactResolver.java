@@ -25,15 +25,29 @@ public final class ArtifactResolver {
     public static final class ResolutionException extends IOException {
         private static final long serialVersionUID = 1L;
         private final Failure failure;
+        private final Set<Target> availableTargets;
 
         public ResolutionException(Failure failure, String message) {
             super(message);
             this.failure = failure;
+            this.availableTargets = null;
         }
 
         public ResolutionException(Failure failure, String message, Throwable cause) {
             super(message, cause);
             this.failure = failure;
+            this.availableTargets = null;
+        }
+
+        private ResolutionException(Failure failure, String message, Set<Target> availableTargets) {
+            super(message);
+            this.failure = failure;
+            this.availableTargets = availableTargets == null ? null : Set.copyOf(availableTargets);
+        }
+
+        /** Complete verified alternate target inventory, if the requested slice is absent. */
+        public Set<Target> availableTargets() {
+            return availableTargets;
         }
 
         public Failure failure() {
@@ -53,8 +67,9 @@ public final class ArtifactResolver {
 
     /**
      * The target is the requested target. TargetEvidence records whether bundle
-     * metadata establishes its availability. Available framework binaries are checked
-     * against the selected architecture and platform using Xcode tools.
+     * metadata claims its availability. availableTargets is a complete set only when
+     * every distributed slice has verified binary platform and architecture evidence.
+     * A null set indicates incomplete or unavailable evidence.
      */
     public record ResolvedFramework(
             Path artifact,
@@ -64,15 +79,22 @@ public final class ArtifactResolver {
             List<Path> publicHeaders,
             Target target,
             TargetEvidence targetEvidence,
-            List<String> warnings) {
+            List<String> warnings,
+            Set<Target> availableTargets) {
         public ResolvedFramework {
             publicHeaders = List.copyOf(publicHeaders);
             warnings = List.copyOf(warnings);
+            availableTargets = availableTargets == null ? null : Set.copyOf(availableTargets);
         }
 
         public ResolvedFramework(Path artifact, Path framework, String moduleName, Path moduleMap,
                                  List<Path> publicHeaders, Target target, TargetEvidence targetEvidence) {
-            this(artifact, framework, moduleName, moduleMap, publicHeaders, target, targetEvidence, List.of());
+            this(artifact, framework, moduleName, moduleMap, publicHeaders, target, targetEvidence, List.of(), null);
+        }
+
+        public ResolvedFramework(Path artifact, Path framework, String moduleName, Path moduleMap,
+                                 List<Path> publicHeaders, Target target, TargetEvidence targetEvidence, List<String> warnings) {
+            this(artifact, framework, moduleName, moduleMap, publicHeaders, target, targetEvidence, warnings, null);
         }
 
         public Path frameworkSearchPath() {
@@ -94,8 +116,7 @@ public final class ArtifactResolver {
                 return resolveFramework(root, root, target, Set.of(), null, false);
             }
             if (fileName.endsWith(".xcframework")) {
-                Slice slice = selectSlice(root, target);
-                return resolveFramework(root, slice.framework(), target, slice.architectures(), slice.binary(), true);
+                return resolveXCFramework(root, target);
             }
             throw new ResolutionException(Failure.UNSUPPORTED_ARTIFACT,
                     "Expected a .framework or .xcframework directory: " + artifact);
@@ -107,15 +128,23 @@ public final class ArtifactResolver {
         }
     }
 
-    private record Slice(Path framework, Set<String> architectures, Path binary) {}
+    private record Slice(String identifier, String platform, String variant, Set<String> architectures,
+                         String libraryPath, String binaryPath) {
+        Set<Target> targets() {
+            var targets = new HashSet<Target>();
+            for (String architecture : architectures) targets.add(new Target(platform, variant, architecture));
+            return targets;
+        }
+    }
 
-    private Slice selectSlice(Path root, Target target) throws IOException {
+    private ResolvedFramework resolveXCFramework(Path root, Target target) throws IOException {
         Path metadata = containedFile(root, "Info.plist", Failure.MALFORMED_METADATA);
         Map<String, Object> plist = XmlPlist.read(metadata);
         if (!(plist.get("AvailableLibraries") instanceof List<?> libraries) || libraries.isEmpty()) {
             throw malformed(metadata, "AvailableLibraries must be a nonempty array");
         }
-        List<Map<?, ?>> matching = new ArrayList<>();
+        List<Slice> slices = new ArrayList<>();
+        var advertisedTargets = new HashSet<Target>();
         var identifiers = new HashSet<String>();
         for (Object entry : libraries) {
             if (!(entry instanceof Map<?, ?> library)) {
@@ -126,7 +155,7 @@ public final class ArtifactResolver {
                     || identifier.equals(".") || identifier.equals("..") || !identifiers.add(identifier)) {
                 throw malformed(metadata, "Invalid or duplicate LibraryIdentifier: " + identifier);
             }
-            requiredString(library, "LibraryPath", metadata);
+            String libraryPath = requiredString(library, "LibraryPath", metadata);
             String platform = requiredString(library, "SupportedPlatform", metadata);
             String variant = library.containsKey("SupportedPlatformVariant")
                     ? requiredString(library, "SupportedPlatformVariant", metadata) : "";
@@ -135,39 +164,100 @@ public final class ArtifactResolver {
                     || architectures.stream().anyMatch(value -> !(value instanceof String string) || string.isBlank())) {
                 throw malformed(metadata, "SupportedArchitectures must be a nonempty string array");
             }
-            if (target.platform().equals(platform) && target.variant().equals(variant)
-                    && architectures.contains(target.architecture())) {
-                matching.add(library);
+            Set<String> advertised = new HashSet<>();
+            for (Object architecture : architectures) {
+                if (!advertised.add((String) architecture)) {
+                    throw malformed(metadata, "Duplicate SupportedArchitectures entry: " + architecture);
+                }
+            }
+            Slice slice = new Slice(identifier, platform, variant, advertised, libraryPath,
+                    library.containsKey("BinaryPath") ? requiredString(library, "BinaryPath", metadata) : null);
+            for (Target advertisedTarget : slice.targets()) {
+                if (!advertisedTargets.add(advertisedTarget)) {
+                    throw malformed(metadata, "Several XCFramework slices match " + advertisedTarget);
+                }
+            }
+            slices.add(slice);
+        }
+        Slice selected = slices.stream().filter(slice -> slice.targets().contains(target)).findFirst().orElse(null);
+        ResolvedFramework framework = null;
+        if (selected != null) {
+            Path directory = sliceFramework(root, selected);
+            framework = resolveFramework(root, directory, target, selected.architectures(),
+                    sliceBinary(root, selected, directory), true);
+        }
+        Set<Target> available = new HashSet<>();
+        var warnings = new ArrayList<String>();
+        boolean complete = true;
+        for (Slice slice : slices) {
+            if (slice == selected) {
+                if (framework.availableTargets() == null) {
+                    complete = false;
+                    warnings.add("Selected XCFramework slice has no binary target evidence; complete distribution target coverage cannot be established.");
+                } else available.addAll(framework.availableTargets());
+                continue;
+            }
+            try {
+                Path directory = sliceFramework(root, slice);
+                Path advertisedBinary = sliceBinary(root, slice, directory);
+                Path innerMetadata = directory.resolve("Info.plist");
+                Map<String, Object> inner = Files.exists(innerMetadata)
+                        ? XmlPlist.read(containedFile(directory, "Info.plist", Failure.MALFORMED_METADATA)) : Map.of();
+                Path binary = frameworkBinary(directory, innerMetadata, inner, advertisedBinary);
+                if (binary == null || !BinaryTarget.supportsPlatform(slice.platform(), slice.variant())) {
+                    complete = false;
+                    warnings.add("Cannot verify advertised XCFramework target inventory for slice " + slice.identifier()
+                            + ": missing binary evidence or unsupported platform. Rebuild or inspect the distribution.");
+                    continue;
+                }
+                BinaryTarget.verify(binary, slice.architectures(), null, slice.platform(), slice.variant());
+                available.addAll(slice.targets());
+            } catch (ResolutionException error) {
+                complete = false;
+                warnings.add("Cannot verify advertised XCFramework slice " + slice.identifier() + ": " + error.getMessage());
             }
         }
-        if (matching.isEmpty()) {
+        Set<Target> completeTargets = complete ? Set.copyOf(available) : null;
+        if (selected == null) {
             throw new ResolutionException(Failure.MISSING_SLICE,
-                    "No XCFramework slice for ios-simulator-arm64: " + root);
+                    "No XCFramework slice for ios-simulator-arm64: " + root
+                            + (warnings.isEmpty() ? "" : ". " + String.join("; ", warnings)), completeTargets);
         }
-        if (matching.size() != 1) {
-            throw malformed(metadata, "Several XCFramework slices match ios-simulator-arm64");
-        }
-        Map<?, ?> library = matching.get(0);
-        Path slice = containedDirectory(root, requiredString(library, "LibraryIdentifier", metadata),
-                Failure.INVALID_ARTIFACT);
-        String libraryPath = requiredString(library, "LibraryPath", metadata);
-        if (!libraryPath.endsWith(".framework")) {
+        warnings.addAll(framework.warnings());
+        return new ResolvedFramework(framework.artifact(), framework.framework(), framework.moduleName(),
+                framework.moduleMap(), framework.publicHeaders(), target, framework.targetEvidence(), warnings, completeTargets);
+    }
+
+    private Path sliceFramework(Path root, Slice slice) throws IOException {
+        Path directory = containedDirectory(root, slice.identifier(), Failure.INVALID_ARTIFACT);
+        if (!slice.libraryPath().endsWith(".framework")) {
             throw new ResolutionException(Failure.UNSUPPORTED_ARTIFACT,
-                    "XCFramework slice is not a .framework: " + libraryPath);
+                    "XCFramework slice is not a .framework: " + slice.libraryPath());
         }
-        Set<String> architectures = new HashSet<>();
-        for (Object architecture : (List<?>) library.get("SupportedArchitectures")) {
-            if (!architectures.add((String) architecture)) {
-                throw malformed(metadata, "Duplicate SupportedArchitectures entry: " + architecture);
-            }
+        return containedDirectory(directory, slice.libraryPath(), Failure.INVALID_ARTIFACT);
+    }
+
+    private Path sliceBinary(Path root, Slice slice, Path framework) throws IOException {
+        if (slice.binaryPath() == null) return null;
+        Path directory = containedDirectory(root, slice.identifier(), Failure.INVALID_ARTIFACT);
+        Path binary = containedFile(directory, slice.binaryPath(), Failure.INVALID_ARTIFACT);
+        if (!binary.startsWith(framework)) {
+            throw malformed(root.resolve("Info.plist"), "BinaryPath does not identify a binary inside the framework");
         }
-        Path framework = containedDirectory(slice, libraryPath, Failure.INVALID_ARTIFACT);
-        Path binary = library.containsKey("BinaryPath")
-                ? containedFile(slice, requiredString(library, "BinaryPath", metadata), Failure.INVALID_ARTIFACT) : null;
-        if (binary != null && !binary.startsWith(framework)) {
-            throw malformed(metadata, "BinaryPath does not identify a binary inside the selected framework");
+        return binary;
+    }
+
+    private Path frameworkBinary(Path framework, Path metadata, Map<String, Object> plist, Path advertisedBinary) throws IOException {
+        String frameworkName = framework.getFileName().toString().replaceFirst("\\.framework$", "");
+        String executable = plist.containsKey("CFBundleExecutable")
+                ? requiredString(plist, "CFBundleExecutable", metadata) : frameworkName;
+        if (!plist.containsKey("CFBundleExecutable") && advertisedBinary == null
+                && !Files.exists(framework.resolve(executable), LinkOption.NOFOLLOW_LINKS)) return null;
+        Path binary = containedFile(framework, executable, Failure.INVALID_ARTIFACT);
+        if (advertisedBinary != null && !binary.equals(advertisedBinary)) {
+            throw malformed(metadata, "XCFramework BinaryPath and framework executable disagree");
         }
-        return new Slice(framework, architectures, binary);
+        return binary;
     }
 
     private ResolvedFramework resolveFramework(
@@ -180,21 +270,11 @@ public final class ArtifactResolver {
             metadata = containedFile(framework, "Info.plist", Failure.MALFORMED_METADATA);
             plist = XmlPlist.read(metadata);
         }
-        String frameworkName = framework.getFileName().toString().replaceFirst("\\.framework$", "");
-        String executable = plist.containsKey("CFBundleExecutable")
-                ? requiredString(plist, "CFBundleExecutable", metadata)
-                : frameworkName;
         // Header-only inputs are retained for structural compiler probes. A declared
         // executable must exist, and a present binary must corroborate its actual target.
-        Set<String> actual = Set.of();
-        if (plist.containsKey("CFBundleExecutable") || advertisedBinary != null
-                || Files.exists(framework.resolve(executable), LinkOption.NOFOLLOW_LINKS)) {
-            Path binary = containedFile(framework, executable, Failure.INVALID_ARTIFACT);
-            if (advertisedBinary != null && !binary.equals(advertisedBinary)) {
-                throw malformed(metadata, "XCFramework BinaryPath and framework executable disagree");
-            }
-            actual = BinaryTarget.verifySimulator(binary, advertised, target.architecture());
-        }
+        Path binary = frameworkBinary(framework, metadata, plist, advertisedBinary);
+        Set<String> actual = binary == null ? Set.of() : BinaryTarget.verify(binary, advertised,
+                target.architecture(), target.platform(), target.variant());
         if (advertised.size() > 1 && actual.isEmpty()) {
             throw new ResolutionException(Failure.INVALID_ARTIFACT,
                     "Multi-architecture XCFramework slice requires an actual framework binary to verify architecture and platform: " + framework);
@@ -247,7 +327,12 @@ public final class ArtifactResolver {
             }
         }
         headers.sort(Path::compareTo);
-        return new ResolvedFramework(artifact, framework, module.name(), moduleMap, headers, target, evidence, warnings);
+        Set<Target> available = null;
+        if (!actual.isEmpty()) {
+            available = new HashSet<>();
+            for (String architecture : actual) available.add(new Target(target.platform(), target.variant(), architecture));
+        }
+        return new ResolvedFramework(artifact, framework, module.name(), moduleMap, headers, target, evidence, warnings, available);
     }
 
     private static String requiredString(Map<?, ?> dictionary, String key, Path source) throws ResolutionException {

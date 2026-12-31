@@ -4,6 +4,7 @@ import io.bridgeguard.artifact.ArtifactResolver
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.writeText
+import kotlin.io.path.isRegularFile
 
 fun main(args: Array<String>) {
     val root = Path.of(args.single())
@@ -19,18 +20,35 @@ fun main(args: Array<String>) {
         moduleMap.writeText("framework module BridgeSample { umbrella header \"BridgeSample.h\" export * }\n")
         val resolved = ArtifactResolver().resolve(framework, target)
         val command = SwiftSymbolGraphCommand()
+        val diagnostic = "<unknown>:0: warning: removed API [#api-digester-breaking-change]"
+        val interpret = { exit: Int, stderr: String -> SwiftSymbolGraphCommand.interpretDigester(
+            SwiftSymbolGraphCommand.Evidence(emptyList(), exit, "", stderr), "Swift test", "Xcode test") }
+        check(interpret(0, diagnostic).status == SwiftSymbolGraphCommand.DigestStatus.DIAGNOSTICS)
+        check(interpret(1, diagnostic).status == SwiftSymbolGraphCommand.DigestStatus.DIAGNOSTICS)
+        check(interpret(1, "file does not exist").status == SwiftSymbolGraphCommand.DigestStatus.FAILED)
+        check(interpret(0, "unexpected output").status == SwiftSymbolGraphCommand.DigestStatus.FAILED)
+        check(interpret(0, "").status == SwiftSymbolGraphCommand.DigestStatus.CLEAN)
         check(runCatching { command.extract(resolved, deploymentTarget = "invalid") }.exceptionOrNull() is SwiftSymbolGraphCommand.ExtractionException)
         if (!System.getProperty("os.name").startsWith("Mac")) {
             check(runCatching { command.extract(resolved) }.exceptionOrNull() is SwiftSymbolGraphCommand.ExtractionException)
             println("PASS unsupported non-macOS compiler invocation; integration skipped")
             return
         }
+        val captures = root.resolve("fixtures/importer-probe/evidence/ios-simulator")
+        val oldDump = Files.readString(captures.resolve("baseline/digester.json"))
+        val newDump = Files.readString(captures.resolve("candidate/digester.json"))
+        check(command.diagnose(oldDump, oldDump).status == SwiftSymbolGraphCommand.DigestStatus.CLEAN)
+        val changed = command.diagnose(oldDump, newDump)
+        check(changed.status == SwiftSymbolGraphCommand.DigestStatus.DIAGNOSTICS) { changed.toString() }
+        check(changed.invocation?.stderr?.contains("lookup") == true)
+        check(command.diagnose(oldDump, "invalid json").status == SwiftSymbolGraphCommand.DigestStatus.FAILED)
+        println("PASS actual API Digester clean, rename, and invalid-input diagnostics")
         command.extract(resolved).use { output ->
             check(output.evidence.exitCode == 0)
             check(output.graphFiles.size == 1)
             check(Files.readString(output.graphFiles.single()).contains("lookup(id:)"))
             check(output.xcodeVersion.isNotBlank())
-            check(output.digesterFile == null && output.inventoryDiagnostic != null)
+            check(output.digesterFile?.isRegularFile() == true && output.inventoryDiagnostic == null)
             println("PASS actual Swift symbol graph extraction with spaces in artifact path")
         }
         val include = work.resolve("extra include path")

@@ -12,7 +12,7 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import kotlin.system.exitProcess
 
-private const val VERSION = "0.2.1"
+private const val VERSION = "0.2.2"
 private val initialTarget = ApiTarget("ios", "simulator", "arm64")
 private val artifactTarget = ArtifactResolver.Target.IOS_SIMULATOR_ARM64
 private val snapshotInputs = setOf("framework-search-path", "module-search-path", "include-path", "compiler-arg", "dependency-artifact")
@@ -28,16 +28,21 @@ fun main(args: Array<String>) {
 
 class BridgeGuardCli(private val concise: Boolean = false, private val allowHarmlessCoverage: Boolean = false) {
     fun run(arguments: List<String>): Int {
-        if (arguments.isEmpty() || arguments == listOf("--help")) {
+        if (arguments.isEmpty() || arguments.singleOrNull() in setOf("--help", "-h", "help")) {
             println(help)
             return 0
         }
-        if (arguments == listOf("--version")) {
+        if (arguments.singleOrNull() in setOf("--version", "version")) {
             println("BridgeGuard $VERSION")
             return 0
         }
-        if (arguments.size == 2 && arguments[1] in setOf("--help", "-h") && arguments[0] in subcommandHelp) {
-            println(subcommandHelp.getValue(arguments[0]))
+        val helpCommand = when {
+            arguments.size == 2 && arguments[1] in setOf("--help", "-h") -> arguments[0]
+            arguments.size == 2 && arguments[0] == "help" -> arguments[1]
+            else -> null
+        }
+        if (helpCommand in subcommandHelp) {
+            println(subcommandHelp.getValue(helpCommand!!))
             return 0
         }
         return try {
@@ -84,9 +89,9 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         strictCoverage(options)
         versionOptions(options)
         validateTarget(options.optional("target"))
-        val baseline = SnapshotJson.decode(Files.readString(Path.of(options.required("baseline"))))
-        val candidate = SnapshotJson.decode(Files.readString(Path.of(options.required("candidate"))))
-        val comparison = CompatibilityEngine.compare(baseline, candidate)
+        val baseline = readSnapshot(Path.of(options.required("baseline")), true)
+        val candidate = readSnapshot(Path.of(options.required("candidate")), false)
+        val (comparison, digest) = compareEvidence(baseline, candidate)
         val fixtures = options.optional("fixtures")
         val contracts = if (fixtures == null) {
             require((contractOptions - "fixtures").none { options.values(it).isNotEmpty() }) { "Contract options require --fixtures" }
@@ -105,7 +110,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
                 ContractResult(ContractStatus.INVALID_CONFIGURATION, error.message ?: "Invalid consumer contract configuration")
             }
         }
-        return report(comparison, contracts, options)
+        return report(comparison, contracts, options, digest)
     }
 
     private fun check(options: Options): Int {
@@ -117,7 +122,8 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             resolve(options.required("new"))
         } catch (error: ArtifactResolver.ResolutionException) {
             if (error.failure() != ArtifactResolver.Failure.MISSING_SLICE) throw error
-            val confirmed = baseline.targetEvidence() == ArtifactResolver.TargetEvidence.XCFRAMEWORK_METADATA
+            val confirmed = baseline.availableTargets()?.contains(artifactTarget) == true &&
+                error.availableTargets()?.contains(artifactTarget) == false
             val finding = ArtifactFinding("BG014", if (confirmed) Severity.BREAKING else Severity.UNKNOWN,
                 "Candidate artifact is missing the requested iOS simulator ARM64 slice", error.message.orEmpty(), baseline.targetEvidence().name)
             emit(null, null, options, artifactFinding = finding)
@@ -136,17 +142,52 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         val contracts = options.optional("fixtures")?.let {
             runContracts(baseline, candidate, Path.of(it), deployment, oldInputs, newInputs)
         }
-        val comparison = try {
-            CompatibilityEngine.compare(withKotlinVersion(extract(baseline, deployment, oldInputs), options.optional("old-kotlin-compiler-version")),
+        val (comparison, digest) = try {
+            compareEvidence(withKotlinVersion(extract(baseline, deployment, oldInputs), options.optional("old-kotlin-compiler-version")),
                 withKotlinVersion(extract(candidate, deployment, newInputs), options.optional("new-kotlin-compiler-version")))
         } catch (error: Exception) {
             emit(null, contracts, options, error.message ?: "Extraction failed")
             return if (contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY) 1 else 2
         }
-        return report(comparison, contracts, options)
+        return report(comparison, contracts, options, digest)
     }
 
-    private fun report(comparison: ComparisonReport, contracts: ContractResult?, options: Options): Int {
+    private fun readSnapshot(path: Path, baseline: Boolean): ApiSnapshot {
+        val role = if (baseline) "Approved baseline" else "Candidate snapshot"
+        require(Files.isRegularFile(path) && Files.isReadable(path)) {
+            "$role is missing or unreadable: $path. " + if (baseline) "Extract the approved historical framework, review its snapshot and explicitly approve it." else "Run snapshot to generate the candidate."
+        }
+        return try {
+            SnapshotJson.decode(Files.readString(path))
+        } catch (error: Exception) {
+            val detail = error.message?.lineSequence()?.firstOrNull()?.take(400) ?: "Invalid snapshot JSON"
+            throw IllegalArgumentException("$role is invalid: $path. $detail")
+        }
+    }
+
+    private fun compareEvidence(baseline: ApiSnapshot, candidate: ApiSnapshot): Pair<ComparisonReport, SwiftSymbolGraphCommand.DigestComparison?> {
+        val old = baseline.evidence?.digesterDump
+        val new = candidate.evidence?.digesterDump
+        val digest = if (old != null && new != null && baseline.module == candidate.module && baseline.target == candidate.target)
+            SwiftSymbolGraphCommand().diagnose(old, new) else null
+        val findings = when (digest?.status) {
+            SwiftSymbolGraphCommand.DigestStatus.DIAGNOSTICS -> {
+                val invocation = requireNotNull(digest.invocation)
+                (invocation.stdout.lineSequence() + invocation.stderr.lineSequence()).filter { it.isNotBlank() }.map { diagnostic ->
+                    Finding("BG017", Severity.POTENTIAL_BREAKING, null, null, null,
+                        "API Digester: $diagnostic", listOf("Independent compiler API comparison"),
+                        "Review the affected Swift interface and compile unchanged consumers against both artifacts.")
+                }.distinct().toList()
+            }
+            SwiftSymbolGraphCommand.DigestStatus.FAILED -> listOf(Finding("BG017", Severity.UNKNOWN, null, null, null,
+                digest.explanation, listOfNotNull(digest.invocation?.stdout, digest.invocation?.stderr).filter { it.isNotBlank() },
+                "Verify the Apple toolchain and re-extract the approved historical artifact if the saved format is incompatible."))
+            else -> emptyList()
+        }
+        return CompatibilityEngine.compare(baseline, candidate, findings, digest?.status == SwiftSymbolGraphCommand.DigestStatus.CLEAN) to digest
+    }
+
+    private fun report(comparison: ComparisonReport, contracts: ContractResult?, options: Options, digest: SwiftSymbolGraphCommand.DigestComparison? = null): Int {
         val versions = versionOptions(options)
         val recommendation = versions?.let { (current, proposed, policy) ->
             SemVerPolicy.recommend(comparison, current, proposed, policy, contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY)
@@ -157,12 +198,15 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             comparison.unchangedCoverageAcceptable && comparison.findings.isEmpty() && contractsSatisfied
         val acceptAdditions = mayAcceptCoverage && comparison.status == ComparisonStatus.INCONCLUSIVE &&
             comparison.onlyConfirmedAdditions && contractsSatisfied
+        val acceptInformational = mayAcceptCoverage && comparison.status == ComparisonStatus.INCONCLUSIVE &&
+            comparison.onlyInformationalChanges && contractsSatisfied
         emit(comparison, contracts, options, recommendation = recommendation, acceptedUnchanged = acceptUnchanged,
-            acceptedAdditions = acceptAdditions)
+            acceptedAdditions = acceptAdditions, acceptedInformational = acceptInformational, digest = digest)
         return when {
             comparison.status == ComparisonStatus.BREAKING || contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY -> 1
+            digest?.status == SwiftSymbolGraphCommand.DigestStatus.FAILED -> 2
             contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE, ContractStatus.MISSING_DEPENDENCIES, ContractStatus.MODULE_IMPORT_FAILED) -> 2
-            acceptUnchanged || acceptAdditions -> 0
+            acceptUnchanged || acceptAdditions || acceptInformational -> 0
             comparison.status != ComparisonStatus.COMPATIBLE || !contractsSatisfied -> 3
             else -> 0
         }
@@ -174,7 +218,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         else -> throw IllegalArgumentException("Invalid --coverage: expected observed or strict")
     }
 
-    private fun emit(comparison: ComparisonReport?, contracts: ContractResult?, options: Options, extractionError: String? = null, artifactFinding: ArtifactFinding? = null, recommendation: VersionRecommendation? = null, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false) {
+    private fun emit(comparison: ComparisonReport?, contracts: ContractResult?, options: Options, extractionError: String? = null, artifactFinding: ArtifactFinding? = null, recommendation: VersionRecommendation? = null, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false, acceptedInformational: Boolean = false, digest: SwiftSymbolGraphCommand.DigestComparison? = null) {
         val format = options.optional("format") ?: "console"
         val color = when (options.optional("color") ?: "never") {
             "never" -> false
@@ -183,16 +227,16 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             else -> throw IllegalArgumentException("Invalid --color: expected never, always or auto")
         }
         val output = when (format) {
-            "console" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false, acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions)
-            "markdown" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = true, acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions)
-            "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation, acceptedUnchanged, acceptedAdditions)
+            "console" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false, acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions, acceptedInformational = acceptedInformational, digest = digest)
+            "markdown" -> humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = true, acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions, acceptedInformational = acceptedInformational, digest = digest)
+            "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation, acceptedUnchanged, acceptedAdditions, digest, acceptedInformational)
             else -> throw IllegalArgumentException("Unknown report format: $format")
         }
         val reportPath = options.optional("report")
         reportPath?.let { write(Path.of(it), output) }
         val display = if (concise || format == "console") {
             humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false,
-                acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions, compact = true) +
+                acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions, acceptedInformational = acceptedInformational, compact = true, digest = digest) +
                 (reportPath?.let { "Detailed report: ${Path.of(it).toAbsolutePath().normalize()}\n" } ?: "")
         } else output
         print(if ((format == "console" || concise) && color) colorReport(display) else display)
@@ -276,13 +320,16 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             includePaths = inputs.includePaths, compilerArguments = inputs.compilerArguments).use { generated ->
             val extractor = SymbolGraphExtractor()
             val graph = extractor.extractFiles(generated.graphFiles, framework.moduleName(), initialTarget)
-            val snapshot = generated.digesterFile?.let { extractor.corroborateLiveInventory(graph, it, framework.publicHeaders()) } ?: graph
+            val snapshot = extractor.corroborateLiveInventory(graph, generated.digesterFile, framework.publicHeaders())
             val metadata = snapshot.extraction.copy(toolchain = snapshot.extraction.toolchain + mapOf(
                 "swiftVersion" to generated.swiftVersion, "sdkVersion" to generated.sdkVersion,
                 "xcodeVersion" to generated.xcodeVersion, "targetEvidence" to framework.targetEvidence().name,
                 "artifactObservation" to if (Files.isRegularFile(framework.framework().resolve(framework.moduleName()))) "binary-backed" else "header-only"
-            ), limitations = snapshot.extraction.limitations + listOfNotNull(generated.inventoryDiagnostic))
-            snapshot.copy(extraction = metadata)
+            ) + (if (generated.digesterFile != null) mapOf("digesterVersion" to generated.swiftVersion) else emptyMap()),
+                limitations = snapshot.extraction.limitations + listOfNotNull(generated.inventoryDiagnostic))
+            snapshot.copy(extraction = metadata, availableTargets = framework.availableTargets()?.map {
+                ApiTarget(it.platform(), it.variant()?.takeIf(String::isNotBlank), it.architecture())
+            }?.toSet())
         }
 
     private fun extractHeader(header: Path, module: String, deployment: String, inputs: CompilerInputs): ApiSnapshot {

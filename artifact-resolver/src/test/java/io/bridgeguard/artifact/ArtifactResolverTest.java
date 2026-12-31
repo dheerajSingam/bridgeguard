@@ -81,6 +81,7 @@ public final class ArtifactResolverTest {
         resolved = resolver.resolve(xc, IOS_SIMULATOR_ARM64);
         equal(simulator.toRealPath(), resolved.framework());
         equal(XCFRAMEWORK_METADATA, resolved.targetEvidence());
+        equal(null, resolved.availableTargets());
         pass("select simulator ARM64 slice from metadata");
 
         Path stale = framework(root.resolve("stale.xcframework/ios-arm64_x86_64-simulator/Shared.framework"));

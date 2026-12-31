@@ -4,8 +4,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Comparator;
+import java.util.Set;
 
 import static io.bridgeguard.artifact.ArtifactResolver.Failure.INVALID_ARTIFACT;
+import static io.bridgeguard.artifact.ArtifactResolver.Failure.MISSING_SLICE;
 import static io.bridgeguard.artifact.ArtifactResolver.Failure.UNSUPPORTED_METADATA;
 import static io.bridgeguard.artifact.ArtifactResolver.Target.IOS_SIMULATOR_ARM64;
 
@@ -22,7 +24,48 @@ public final class UniversalArtifactTest {
         try {
             var clean = RESOLVER.resolve(universal, IOS_SIMULATOR_ARM64);
             check(clean.warnings().isEmpty(), "Expected consistent compiler-built bundle");
+            var intelSimulator = new ArtifactResolver.Target("ios", "simulator", "x86_64");
+            var armDevice = new ArtifactResolver.Target("ios", "", "arm64");
+            check(clean.availableTargets().equals(Set.of(IOS_SIMULATOR_ARM64, intelSimulator)),
+                    "Universal target inventory must contain both verified architectures: " + clean.availableTargets());
             System.out.println("PASS real universal simulator framework");
+
+            Path combined = work.resolve("combined.xcframework");
+            command("xcodebuild", "-create-xcframework", "-framework", universal.resolve(SLICE).toString(),
+                    "-framework", device.toString(), "-output", combined.toString());
+            var all = RESOLVER.resolve(combined, IOS_SIMULATOR_ARM64);
+            check(all.availableTargets().equals(Set.of(IOS_SIMULATOR_ARM64, intelSimulator, armDevice)),
+                    "Device and both simulator architectures must be retained: " + all.availableTargets());
+            System.out.println("PASS complete target inventory includes a verified unselected device slice");
+            Path thinDistribution = work.resolve("thin.xcframework");
+            command("xcodebuild", "-create-xcframework", "-framework", thin.toString(), "-output", thinDistribution.toString());
+            check(RESOLVER.resolve(thinDistribution, IOS_SIMULATOR_ARM64).availableTargets().equals(Set.of(IOS_SIMULATOR_ARM64)),
+                    "Thin distribution must not invent device or Intel support");
+            System.out.println("PASS verified device and Intel target disappearance remains observable without changing selected target");
+
+            Path deviceDistribution = work.resolve("device.xcframework");
+            command("xcodebuild", "-create-xcframework", "-framework", device.toString(), "-output", deviceDistribution.toString());
+            try {
+                RESOLVER.resolve(deviceDistribution, IOS_SIMULATOR_ARM64);
+                throw new AssertionError("Expected missing simulator slice");
+            } catch (ArtifactResolver.ResolutionException error) {
+                check(error.failure() == MISSING_SLICE && Set.of(armDevice).equals(error.availableTargets()),
+                        "Expected validated alternate targets on missing slice: " + error);
+            }
+            System.out.println("PASS missing selected target carries independently verified alternate target inventory");
+
+            Path invalidAlternate = work.resolve("invalid-alternate.xcframework");
+            copyTree(combined, invalidAlternate);
+            Files.copy(thin.resolve("Shared"), invalidAlternate.resolve("ios-arm64/Shared.framework/Shared"),
+                    StandardCopyOption.REPLACE_EXISTING);
+            var incomplete = RESOLVER.resolve(invalidAlternate, IOS_SIMULATOR_ARM64);
+            check(incomplete.availableTargets() == null && incomplete.warnings().stream().anyMatch(w -> w.contains("ios-arm64")),
+                    "Invalid alternate platform must leave coverage unresolved: " + incomplete.warnings());
+            System.out.println("PASS alternate slice with invalid binary platform is not reported as validated support");
+            Files.delete(invalidAlternate.resolve("ios-arm64/Shared.framework/Shared"));
+            check(RESOLVER.resolve(invalidAlternate, IOS_SIMULATOR_ARM64).availableTargets() == null,
+                    "Missing alternate binary must leave coverage unresolved");
+            System.out.println("PASS missing alternate binary cannot prove complete target inventory");
 
             Path stale = work.resolve("stale.xcframework");
             copyTree(universal, stale);
