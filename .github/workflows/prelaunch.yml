@@ -67,7 +67,11 @@ jobs:
           HOME="$RUNNER_TEMP/consumer-home" bash --noprofile --norc -euxo pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
           grep -F 'BridgeGuard 0.2.1' quick-start.log
           grep -F 'BG002 [BREAKING]' comparison.txt
-          grep -F 'Decision: PASS' quick-start.log
+          # Verify the published version's historical unchanged behavior separately
+          # from the portable README example (the next version requires review).
+          HOME="$RUNNER_TEMP/consumer-home" ./bridgeguard-0.2.1/bin/bridgeguard compare \
+            --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt
+          grep -F 'Verification decision: PASS' unchanged.txt
           test -f bridgeguard-0.2.1/LICENSE
           test -f bridgeguard-0.2.1/THIRD_PARTY_NOTICES.md
       - name: Verify published README commands in zsh
@@ -78,7 +82,9 @@ jobs:
           cd "$RUNNER_TEMP/zsh-consumer"
           HOME="$RUNNER_TEMP/zsh-home" zsh -f -eux -o pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
           grep -F 'BG002 [BREAKING]' comparison.txt
-          grep -F 'Decision: PASS' quick-start.log
+          HOME="$RUNNER_TEMP/zsh-home" ./bridgeguard-0.2.1/bin/bridgeguard compare \
+            --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt
+          grep -F 'Verification decision: PASS' unchanged.txt
       - name: Upload clean-install evidence
         if: always()
         uses: actions/upload-artifact@v6
@@ -88,6 +94,8 @@ jobs:
             ${{ runner.temp }}/quick-start.sh
             ${{ runner.temp }}/consumer/quick-start.log
             ${{ runner.temp }}/consumer/comparison.txt
+            ${{ runner.temp }}/consumer/unchanged.txt
             ${{ runner.temp }}/zsh-consumer/quick-start.log
             ${{ runner.temp }}/zsh-consumer/comparison.txt
+            ${{ runner.temp }}/zsh-consumer/unchanged.txt
           if-no-files-found: warn
