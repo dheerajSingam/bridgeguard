@@ -39,7 +39,7 @@ jobs:
 
   kmp-ios:
     runs-on: macos-26
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
     steps:
@@ -129,6 +129,25 @@ jobs:
           python3 benchmarks/hardening/mixed/verify.py --matrix benchmarks/build/ci-mixed-native \
             --cli cli/build/install/bridgeguard/bin/bridgeguard \
             --output benchmarks/build/ci-mixed-replay --jobs 3
+      - name: Verify v0.2.1 audit defect and compatible control matrix
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        run: |
+          python3 benchmarks/hardening/run.py --konanc "$BRIDGEGUARD_KONANC" \
+            --baseline-source benchmarks/hardening/audit-022/Baseline.kt \
+            --cases benchmarks/hardening/audit-022/cases.json \
+            --output benchmarks/build/ci-audit-022-native --jobs 3
+          python3 benchmarks/hardening/mixed/verify.py --matrix benchmarks/build/ci-audit-022-native \
+            --cases benchmarks/hardening/audit-022/cases.json \
+            --cli cli/build/install/bridgeguard/bin/bridgeguard \
+            --output benchmarks/build/ci-audit-022-replay --jobs 3
+      - name: Verify original false-negative reproductions through staged Gradle plugin
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        env:
+          BRIDGEGUARD_LOCAL_REPOSITORY: ${{ runner.temp }}/bridgeguard-audit-staged
+          BRIDGEGUARD_GRADLE_BIN: ${{ github.workspace }}/gradlew
+        run: |
+          gradle-plugin/verify-publication.sh
+          scripts/verify-audit-gradle.sh benchmarks/build/ci-audit-022-native benchmarks/build/ci-audit-022-gradle
       - name: Measure Gradle Kotlin ABI validator on authored native cases
         if: ${{ !cancelled() && steps.native.outcome == 'success' }}
         shell: bash
@@ -197,6 +216,17 @@ jobs:
             benchmarks/build/ci-mixed-replay/results.json
             benchmarks/build/ci-mixed-replay/**/*.json
             benchmarks/build/ci-mixed-replay/**/*.stderr
+            benchmarks/build/ci-audit-022-native/results.json
+            benchmarks/build/ci-audit-022-native/**/*.stderr
+            benchmarks/build/ci-audit-022-native/**/Api.kt
+            benchmarks/build/ci-audit-022-native/**/fixtures/*.swift
+            benchmarks/build/ci-audit-022-native/**/digest-diagnostics.txt
+            benchmarks/build/ci-audit-022-replay/results.json
+            benchmarks/build/ci-audit-022-replay/**/*.json
+            benchmarks/build/ci-audit-022-replay/**/*.stderr
+            benchmarks/build/ci-audit-022-gradle/*.json
+            benchmarks/build/ci-audit-022-gradle/*.log
+            benchmarks/build/ci-audit-022-gradle/*.exit
             benchmarks/build/ci-hardening-abi/results.json
             benchmarks/build/ci-hardening-abi/**/*.stdout
             benchmarks/build/ci-hardening-abi/**/*.stderr

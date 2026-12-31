@@ -34,7 +34,9 @@ run_cli snapshot --graphs 'old graphs' --module Shared --output old.json
 run_cli snapshot --graphs 'old graphs' --module Shared --output same.json
 cmp old.json same.json
 run_cli snapshot --graphs 'new graphs' --module Shared --output new.json
-run_cli compare --baseline old.json --candidate same.json --format json > unchanged.json
+result=0
+run_cli compare --baseline old.json --candidate same.json --format json > unchanged.json || result=$?
+if [[ "$version" == 0.2.0 || "$version" == 0.2.1 ]]; then test "$result" = 0; else test "$result" = 3; fi
 result=0
 run_cli compare --baseline old.json --candidate same.json --coverage strict --format json > strict.json || result=$?
 test "$result" = 3
@@ -45,13 +47,14 @@ cmp report.json stdout.json
 result=0
 run_cli compare --baseline missing.json --candidate new.json --format json > invalid.stdout 2> invalid.stderr || result=$?
 test "$result" = 2
-python3 - <<'PY'
+python3 - "$version" <<'PY'
 import json
+import sys
 from pathlib import Path
 unchanged=json.loads(Path('unchanged.json').read_text())
 strict=json.loads(Path('strict.json').read_text())
 changed=json.loads(Path('report.json').read_text())
-assert unchanged['structuralStatus']=='INCONCLUSIVE' and unchanged['acceptedUnchangedObservations'] is True
+assert unchanged['structuralStatus']=='INCONCLUSIVE' and unchanged['acceptedUnchangedObservations'] is (sys.argv[1] in ('0.2.0','0.2.1'))
 assert unchanged['coverageWarnings'] and strict['acceptedUnchangedObservations'] is False
 assert changed['structuralStatus']=='BREAKING'
 assert any(f['ruleId']=='BG002' for f in changed['findings'])

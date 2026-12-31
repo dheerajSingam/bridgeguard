@@ -1,0 +1,758 @@
+{
+  "scope": "Published 0.2.1 replay against actual compiler-built audit frameworks; original critical cases are recorded separately in critical-replay-observations.json",
+  "bridgeguard": "BridgeGuard 0.2.1",
+  "summary": {
+    "structuralCounts": {
+      "INCONCLUSIVE": 14
+    },
+    "caseCount": 14,
+    "violations": 22
+  },
+  "cases": [
+    {
+      "id": "addition",
+      "compilerStatus": "PASSING_USAGE",
+      "digesterDiagnostics": [],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "hidden-conformance",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [
+        "(Shared.h): Class Marked has removed conformance to _Marker"
+      ],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "INCONCLUSIVE",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "INCONCLUSIVE",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed",
+        "observed-contract: failed to propagate independently established Swift regression",
+        "strict-contract: failed to propagate independently established Swift regression"
+      ]
+    },
+    {
+      "id": "hidden-method-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenRemove() has been removed"
+      ],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "hidden-mutability",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [
+        "(Shared.h): Accessor Service._mutable.Set() has been removed"
+      ],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed"
+      ]
+    },
+    {
+      "id": "hidden-parameter",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32"
+      ],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed"
+      ]
+    },
+    {
+      "id": "hidden-return",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32"
+      ],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "INCONCLUSIVE",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "INCONCLUSIVE",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed",
+        "observed-contract: failed to propagate independently established Swift regression",
+        "strict-contract: failed to propagate independently established Swift regression"
+      ]
+    },
+    {
+      "id": "parameter-label",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.find(_id:) has ObjC name change from find_id: to findId:",
+        "(Shared.h): Func Service.find(_id:) has been renamed to Func find(id:)"
+      ],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refined-nullable",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed"
+      ]
+    },
+    {
+      "id": "refined-parameter",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed"
+      ]
+    },
+    {
+      "id": "refined-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed"
+      ]
+    },
+    {
+      "id": "refined-return",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "INCONCLUSIVE",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "INCONCLUSIVE",
+          "findings": []
+        }
+      },
+      "violations": [
+        "observed-structural: breaking Swift change silently passed",
+        "observed-unrelated: breaking Swift change silently passed",
+        "observed-contract: failed to propagate independently established Swift regression",
+        "strict-contract: failed to propagate independently established Swift regression"
+      ]
+    },
+    {
+      "id": "refinement-added",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenRemove() has been removed"
+      ],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refinement-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "digesterDiagnostics": [],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "findings": []
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "unchanged",
+      "compilerStatus": "PASSING_USAGE",
+      "digesterDiagnostics": [],
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": []
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "observed-contract": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": []
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "findings": []
+        }
+      },
+      "violations": []
+    }
+  ]
+}

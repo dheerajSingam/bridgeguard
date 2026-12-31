@@ -177,6 +177,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--jobs', type=int, default=3)
     parser.add_argument('--case', action='append')
+    parser.add_argument('--cases', type=Path, default=HERE / 'cases.json', help='Scenario definitions used to build the native matrix')
     args = parser.parse_args()
     matrix, cli, output = args.matrix.resolve(), args.cli.resolve(), args.output.resolve()
     output.mkdir(parents=True)
@@ -198,7 +199,7 @@ def main():
         return 2
     baseline = output / 'baseline.json'
     expectations = {c['id']: c.get('structuralPolicyExpectation')
-                    for c in json.loads((HERE / 'cases.json').read_text())}
+                    for c in json.loads(args.cases.read_text())}
     rows = [r for r in data['scenarios'] if not args.case or r['id'] in args.case]
     expected = set(args.case or expectations.keys())
     if not rows or {r['id'] for r in rows} != expected or len(rows) != len(expected):

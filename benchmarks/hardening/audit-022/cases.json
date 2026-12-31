@@ -1,0 +1,242 @@
+[
+  {
+    "id": "order-required-field",
+    "replacement": {
+      "old": "data class Order(val _id: String)",
+      "new": "data class Order(val _id: String, val amount: Int)"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage() { _ = Order(_id: \"id\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "typename-nullable",
+    "replacement": {
+      "old": "class Model(val __typename: String)",
+      "new": "class Model(val __typename: String?)"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ model: Model) -> String { model.__typename }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "find-removed-plus-addition",
+    "replacement": {
+      "old": "class Service {\n    val label: String = \"stable\"\n    var _mutable: String = \"value\"\n    fun find(_id: String): String = _id",
+      "new": "class Added\nclass Service {\n    val label: String = \"stable\"\n    var _mutable: String = \"value\""
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service.find(_id: \"id\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "hidden-return",
+    "replacement": {
+      "old": "fun _hiddenReturn(): String = \"value\"",
+      "new": "fun _hiddenReturn(): Int = 1"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) -> String { service._hiddenReturn() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "hidden-parameter",
+    "replacement": {
+      "old": "fun _hiddenParameter(value: String): String = value",
+      "new": "fun _hiddenParameter(value: Int): String = value.toString()"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service._hiddenParameter(value: \"text\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "hidden-mutability",
+    "replacement": {
+      "old": "var _mutable: String = \"value\"",
+      "new": "val _mutable: String = \"value\""
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { service._mutable = \"next\" }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "hidden-conformance",
+    "replacement": {
+      "old": "class Marked : _Marker",
+      "new": "class Marked"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ value: Marked) -> any _Marker { value }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "hidden-method-removed",
+    "replacement": {
+      "old": "    fun _hiddenRemove(): String = \"value\"",
+      "new": "    // Removed"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service._hiddenRemove() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "parameter-label",
+    "replacement": {
+      "old": "fun find(_id: String): String = _id",
+      "new": "fun find(id: String): String = id"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service.find(_id: \"id\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "unchanged",
+    "replacement": {
+      "old": "val label: String = \"stable\"",
+      "new": "val label: String = \"stable\""
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service._hiddenReturn() }",
+        "expectedCandidateExit": 0
+      }
+    ],
+    "structuralPolicyExpectation": "OBSERVED_PASS"
+  },
+  {
+    "id": "addition",
+    "replacement": {
+      "old": "class Marked : _Marker",
+      "new": "class Marked : _Marker\nclass Added"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service._hiddenReturn() }",
+        "expectedCandidateExit": 0
+      }
+    ],
+    "structuralPolicyExpectation": "OBSERVED_PASS"
+  },
+  {
+    "id": "refined-removed",
+    "replacement": {
+      "old": "    @ShouldRefineInSwift\n    fun refined(value: String): String = value",
+      "new": "    // Removed"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "refined-return",
+    "replacement": {
+      "old": "fun refined(value: String): String = value",
+      "new": "fun refined(value: String): Int = value.length"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) -> String { service.__refinedValue(\"x\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "refined-parameter",
+    "replacement": {
+      "old": "fun refined(value: String): String = value",
+      "new": "fun refined(value: Int): String = value.toString()"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "refined-nullable",
+    "replacement": {
+      "old": "fun refinedNullable(): String = \"value\"",
+      "new": "fun refinedNullable(): String? = \"value\""
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) -> String { service.__refinedNullable() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "refinement-removed",
+    "replacement": {
+      "old": "    @ShouldRefineInSwift\n    fun refined(value: String): String = value",
+      "new": "    fun refined(value: String): String = value"
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  },
+  {
+    "id": "refinement-added",
+    "replacement": {
+      "old": "fun _hiddenRemove(): String = \"value\"",
+      "new": "@ShouldRefineInSwift\n    fun _hiddenRemove(): String = \"value\""
+    },
+    "fixtures": [
+      {
+        "name": "affected",
+        "source": "func usage(_ service: Service) { _ = service._hiddenRemove() }",
+        "expectedCandidateExit": 1
+      }
+    ]
+  }
+]

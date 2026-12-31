@@ -1,0 +1,881 @@
+{
+  "scope": "Local critical reproduction comparison, before and intermediate candidate; neither hosted qualification nor final release validation",
+  "candidateJarSHA256": "350fa1df19e7450dfe86a1680b952bc0f90e3cf589bb2aee09ac8116ce515847",
+  "implementations": {
+    "published-critical": {
+      "bridgeguard": "BridgeGuard 0.2.1",
+      "summary": {
+        "structuralCounts": {
+          "INCONCLUSIVE": 3
+        },
+        "caseCount": 3,
+        "violations": 6
+      },
+      "cases": [
+        {
+          "id": "find-removed-plus-addition",
+          "compilerStatus": "BREAKING_USAGE",
+          "digesterDiagnostics": [
+            "(Shared.h): Func Service.find(_id:) has been removed"
+          ],
+          "checks": {
+            "observed-structural": {
+              "exitCode": 0,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "PASS",
+              "contracts": null,
+              "findings": []
+            },
+            "observed-unrelated": {
+              "exitCode": 0,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "PASS",
+              "contracts": "PASSED",
+              "findings": []
+            },
+            "observed-contract": {
+              "exitCode": 1,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": []
+            },
+            "strict-structural": {
+              "exitCode": 3,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "REVIEW",
+              "contracts": null,
+              "findings": []
+            },
+            "strict-unrelated": {
+              "exitCode": 3,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "REVIEW",
+              "contracts": "PASSED",
+              "findings": []
+            },
+            "strict-contract": {
+              "exitCode": 1,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": []
+            }
+          },
+          "violations": [
+            "observed-structural: breaking Swift change silently passed",
+            "observed-unrelated: breaking Swift change silently passed"
+          ]
+        },
+        {
+          "id": "order-required-field",
+          "compilerStatus": "BREAKING_USAGE",
+          "digesterDiagnostics": [
+            "(Shared.h): Constructor Order.init(_id:) has been removed",
+            "(Shared.h): Func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount:",
+            "(Shared.h): Func Order.doCopy(_id:) has been renamed to Func doCopy(_id:amount:)"
+          ],
+          "checks": {
+            "observed-structural": {
+              "exitCode": 0,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "PASS",
+              "contracts": null,
+              "findings": []
+            },
+            "observed-unrelated": {
+              "exitCode": 0,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "PASS",
+              "contracts": "PASSED",
+              "findings": []
+            },
+            "observed-contract": {
+              "exitCode": 1,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": []
+            },
+            "strict-structural": {
+              "exitCode": 3,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "REVIEW",
+              "contracts": null,
+              "findings": []
+            },
+            "strict-unrelated": {
+              "exitCode": 3,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "REVIEW",
+              "contracts": "PASSED",
+              "findings": []
+            },
+            "strict-contract": {
+              "exitCode": 1,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": []
+            }
+          },
+          "violations": [
+            "observed-structural: breaking Swift change silently passed",
+            "observed-unrelated: breaking Swift change silently passed"
+          ]
+        },
+        {
+          "id": "typename-nullable",
+          "compilerStatus": "BREAKING_USAGE",
+          "digesterDiagnostics": [
+            "(Shared.h): Accessor Model.__typename.Get() has return type change from Swift.String to Swift.String?",
+            "(Shared.h): Constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String?",
+            "(Shared.h): Var Model.__typename has declared type change from Swift.String to Swift.String?"
+          ],
+          "checks": {
+            "observed-structural": {
+              "exitCode": 0,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "PASS",
+              "contracts": null,
+              "findings": []
+            },
+            "observed-unrelated": {
+              "exitCode": 0,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "PASS",
+              "contracts": "PASSED",
+              "findings": []
+            },
+            "observed-contract": {
+              "exitCode": 1,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": []
+            },
+            "strict-structural": {
+              "exitCode": 3,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "REVIEW",
+              "contracts": null,
+              "findings": []
+            },
+            "strict-unrelated": {
+              "exitCode": 3,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "REVIEW",
+              "contracts": "PASSED",
+              "findings": []
+            },
+            "strict-contract": {
+              "exitCode": 1,
+              "structuralStatus": "INCONCLUSIVE",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": []
+            }
+          },
+          "violations": [
+            "observed-structural: breaking Swift change silently passed",
+            "observed-unrelated: breaking Swift change silently passed"
+          ]
+        }
+      ]
+    },
+    "candidate-critical": {
+      "bridgeguard": "BridgeGuard 0.2.2",
+      "summary": {
+        "structuralCounts": {
+          "BREAKING": 3
+        },
+        "caseCount": 3,
+        "violations": 0
+      },
+      "cases": [
+        {
+          "id": "find-removed-plus-addition",
+          "compilerStatus": "BREAKING_USAGE",
+          "digesterDiagnostics": [
+            "(Shared.h): Func Service.find(_id:) has been removed"
+          ],
+          "checks": {
+            "observed-structural": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": null,
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedService(im)find_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "observed-unrelated": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "PASSED",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedService(im)find_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "observed-contract": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedService(im)find_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-structural": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": null,
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedService(im)find_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-unrelated": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "PASSED",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedService(im)find_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-contract": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedService(im)find_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+                }
+              ]
+            }
+          },
+          "violations": []
+        },
+        {
+          "id": "order-required-field",
+          "compilerStatus": "BREAKING_USAGE",
+          "digesterDiagnostics": [
+            "(Shared.h): Constructor Order.init(_id:) has been removed",
+            "(Shared.h): Func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount:",
+            "(Shared.h): Func Order.doCopy(_id:) has been renamed to Func doCopy(_id:amount:)"
+          ],
+          "checks": {
+            "observed-structural": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": null,
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG008",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "observed-unrelated": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "PASSED",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG008",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "observed-contract": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG008",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-structural": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": null,
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG008",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-unrelated": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "PASSED",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG008",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-contract": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": [
+                {
+                  "ruleId": "BG001",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG008",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+                  "message": "Public declaration removed"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG010",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+                  "message": "Additional overload may affect resolution of existing calls"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+                }
+              ]
+            }
+          },
+          "violations": []
+        },
+        {
+          "id": "typename-nullable",
+          "compilerStatus": "BREAKING_USAGE",
+          "digesterDiagnostics": [
+            "(Shared.h): Accessor Model.__typename.Get() has return type change from Swift.String to Swift.String?",
+            "(Shared.h): Constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String?",
+            "(Shared.h): Var Model.__typename has declared type change from Swift.String to Swift.String?"
+          ],
+          "checks": {
+            "observed-structural": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": null,
+              "findings": [
+                {
+                  "ruleId": "BG005",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+                  "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+                },
+                {
+                  "ruleId": "BG005",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedModel(py)__typename",
+                  "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "observed-unrelated": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "PASSED",
+              "findings": [
+                {
+                  "ruleId": "BG005",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+                  "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+                },
+                {
+                  "ruleId": "BG005",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedModel(py)__typename",
+                  "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "observed-contract": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": [
+                {
+                  "ruleId": "BG005",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+                  "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+                },
+                {
+                  "ruleId": "BG005",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedModel(py)__typename",
+                  "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-structural": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": null,
+              "findings": [
+                {
+                  "ruleId": "BG005",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+                  "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+                },
+                {
+                  "ruleId": "BG005",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedModel(py)__typename",
+                  "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-unrelated": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "PASSED",
+              "findings": [
+                {
+                  "ruleId": "BG005",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+                  "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+                },
+                {
+                  "ruleId": "BG005",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedModel(py)__typename",
+                  "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                }
+              ]
+            },
+            "strict-contract": {
+              "exitCode": 1,
+              "structuralStatus": "BREAKING",
+              "policyVerdict": "FAIL",
+              "contracts": "CONFIRMED_INCOMPATIBILITY",
+              "findings": [
+                {
+                  "ruleId": "BG005",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+                  "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+                },
+                {
+                  "ruleId": "BG005",
+                  "severity": "BREAKING",
+                  "identity": "c:objc(cs)SharedModel(py)__typename",
+                  "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                },
+                {
+                  "ruleId": "BG017",
+                  "severity": "POTENTIAL_BREAKING",
+                  "identity": null,
+                  "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+                }
+              ]
+            }
+          },
+          "violations": []
+        }
+      ]
+    }
+  }
+}

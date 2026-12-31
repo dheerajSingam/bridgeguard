@@ -1,0 +1,258 @@
+{
+  "scope": "Interrupted live local replay of 25 prior native cases and one additional throws case: infrastructure failure under high host load. No complete structural regression qualification is claimed.",
+  "candidateJarSHA256": "264fe7d46a471bb9d65e5cdc8ea2df6ae536f904a767153e7b8e1016e5d4f68f",
+  "bridgeguard": "0.2.2",
+  "toolchain": "Previously verified Kotlin/Native 2.3.21 frameworks; live selected Xcode 26.3 and Swift 6.2.4",
+  "cases": [
+    {
+      "matrix": "original",
+      "id": "class-removed",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": true,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted",
+      "exitCode": 1,
+      "elapsedSeconds": 239.91
+    },
+    {
+      "matrix": "original",
+      "id": "collection-element-type",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": true,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted",
+      "exitCode": 1,
+      "elapsedSeconds": 237.06
+    },
+    {
+      "matrix": "original",
+      "id": "generic-type",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": true,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted",
+      "exitCode": 1,
+      "elapsedSeconds": 240.184
+    },
+    {
+      "matrix": "original",
+      "id": "method-added",
+      "priorCompilerStatus": "PASSING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "original",
+      "id": "method-removed",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "original",
+      "id": "objcname-rename",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "original",
+      "id": "ordinary-rename",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "original",
+      "id": "overload-added",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "original",
+      "id": "parameter-nonnull-to-nullable",
+      "priorCompilerStatus": "PASSING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "original",
+      "id": "parameter-nullable-to-nonnull",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "parameter-type",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "property-removed",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "property-type",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "protocol-default",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "protocol-extension",
+      "priorCompilerStatus": "PASSING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "PASSED",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "protocol-required",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "return-nonnull-to-nullable",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "return-nullable-to-nonnull",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted"
+    },
+    {
+      "matrix": "original",
+      "id": "return-type",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "original",
+      "id": "unchanged",
+      "priorCompilerStatus": "PASSING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "extra",
+      "id": "class-rename",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": true,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted",
+      "exitCode": 1,
+      "elapsedSeconds": 238.624
+    },
+    {
+      "matrix": "extra",
+      "id": "kotlin-rename-swift-stable",
+      "priorCompilerStatus": "PASSING_USAGE",
+      "recordedByCompletedHarnessRow": true,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "PASSED",
+      "extractionError": "Operation not permitted",
+      "exitCode": 2,
+      "elapsedSeconds": 238.259
+    },
+    {
+      "matrix": "extra",
+      "id": "property-rename",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "extra",
+      "id": "protocol-requirement-removed",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": false,
+      "reportAvailable": false
+    },
+    {
+      "matrix": "overload",
+      "id": "overload-explicit-name",
+      "priorCompilerStatus": "PASSING_USAGE",
+      "recordedByCompletedHarnessRow": true,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "PASSED",
+      "extractionError": "Operation not permitted",
+      "exitCode": 2,
+      "elapsedSeconds": 127.637
+    },
+    {
+      "matrix": "throws",
+      "id": "throws-removed",
+      "priorCompilerStatus": "BREAKING_USAGE",
+      "recordedByCompletedHarnessRow": true,
+      "reportAvailable": true,
+      "structuralStatus": null,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "extractionError": "Operation not permitted",
+      "exitCode": 1,
+      "elapsedSeconds": 236.475
+    }
+  ],
+  "summary": {
+    "attemptedScenarioCount": 26,
+    "reportsAvailable": 16,
+    "completeStructuralResults": 0,
+    "completedHarnessRows": 7
+  }
+}

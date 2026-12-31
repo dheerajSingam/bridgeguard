@@ -1,0 +1,54 @@
+{
+  "scope": "Published v0.2.1 checks of actual previously built Kotlin/Native XCFrameworks; selected simulator ARM64 remains present",
+  "toolchain": {
+    "xcode": "26.3 (17C529)",
+    "swift": "6.2.4",
+    "sdk": "26.2",
+    "Kotlin/Native": "2.3.21"
+  },
+  "bridgeguard": "0.2.1",
+  "artifacts": {
+    "device-removal": {
+      "baseline": "static/Shared.xcframework (arm64 device and simulator)",
+      "candidate": "simulator-only.xcframework (arm64 simulator), generated using xcodebuild -create-xcframework -framework simulator/static/Shared.framework"
+    },
+    "x86-removal": {
+      "baseline": "universal/Shared.xcframework (arm64 and x86_64 simulator)",
+      "candidate": "static/Shared.xcframework (arm64 device and simulator)"
+    }
+  },
+  "checks": [
+    {
+      "id": "device-removal",
+      "policy": "observed",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": []
+    },
+    {
+      "id": "device-removal",
+      "policy": "strict",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": []
+    },
+    {
+      "id": "x86-removal",
+      "policy": "observed",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": []
+    },
+    {
+      "id": "x86-removal",
+      "policy": "strict",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": []
+    }
+  ]
+}

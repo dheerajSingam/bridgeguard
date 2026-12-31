@@ -26,6 +26,12 @@ xcodebuild -create-xcframework -framework "$matrix/method-removed/Shared.framewo
     -output "$reports/removed.xcframework" > "$reports/removed-xcframework.log" 2>&1
 xcodebuild -create-xcframework -framework "$artifacts/device/static/Shared.framework" \
     -output "$reports/device-only.xcframework" > "$reports/device-xcframework.log" 2>&1
+xcodebuild -create-xcframework -framework "$artifacts/simulator/static/Shared.framework" \
+    -output "$reports/simulator-only.xcframework" > "$reports/simulator-xcframework.log" 2>&1
+xcodebuild -create-xcframework \
+    -framework "$artifacts/universal/Shared.xcframework/ios-arm64_x86_64-simulator/Shared.framework" \
+    -framework "$artifacts/device/static/Shared.framework" \
+    -output "$reports/universal-and-device.xcframework" > "$reports/complete-universal.log" 2>&1
 
 check() {
     local label="$1" expected="$2" result=0
@@ -38,7 +44,7 @@ check() {
 }
 
 check universal 0 --old "$artifacts/static/Shared.xcframework" \
-    --new "$artifacts/universal/Shared.xcframework" --fixtures "$root/examples/kmp/swift-contract-tests"
+    --new "$reports/universal-and-device.xcframework" --fixtures "$root/examples/kmp/swift-contract-tests"
 cp -R "$artifacts/universal/Shared.xcframework" "$reports/stale-universal.xcframework"
 inner="$reports/stale-universal.xcframework/ios-arm64_x86_64-simulator/Shared.framework/Info.plist"
 plutil -replace CFBundleSupportedPlatforms -json '["iPhoneOS"]' "$inner"
@@ -51,6 +57,14 @@ check static-to-dynamic 0 --old "$artifacts/static/Shared.xcframework" \
 check removed-version 1 --old "$reports/baseline.xcframework" --new "$reports/removed.xcframework" \
     --fixtures "$matrix/method-removed/fixtures"
 check missing-slice 1 --old "$artifacts/static/Shared.xcframework" --new "$reports/device-only.xcframework"
+for policy in observed strict; do
+    check "device-removed-$policy" 1 --old "$artifacts/static/Shared.xcframework" \
+        --new "$reports/simulator-only.xcframework" --coverage "$policy"
+    check "intel-removed-$policy" 1 --old "$reports/universal-and-device.xcframework" \
+        --new "$artifacts/static/Shared.xcframework" --coverage "$policy"
+    check "simulator-removed-$policy" 1 --old "$reports/universal-and-device.xcframework" \
+        --new "$reports/device-only.xcframework" --coverage "$policy"
+done
 
 dependency="$artifacts/dependencies/DependencyKit.framework"
 dependent="$artifacts/dependent/Shared.framework"
@@ -77,7 +91,7 @@ def report(name):
     return json.loads((root / (name + '.json')).read_text())
 for name in ('universal', 'stale-universal', 'static-to-dynamic', 'configured-dependency'):
     data = report(name)
-    assert data['acceptedUnchangedObservations'] or data['structuralStatus'] == 'COMPATIBLE'
+    assert data['acceptedUnchangedObservations'] or data['acceptedConfirmedAdditions'] or data['structuralStatus'] == 'COMPATIBLE'
     assert data['contracts']['status'] == 'PASSED'
 removed = report('removed-version')
 assert removed['overallStatus'] == 'BREAKING'
@@ -85,7 +99,8 @@ assert removed['contracts']['status'] == 'CONFIRMED_INCOMPATIBILITY'
 assert removed['contracts']['baselineCompile']['exitCode'] == 0
 assert removed['contracts']['candidateCompile']['exitCode'] == 1
 assert any(f['ruleId'] == 'BG001' and f['severity'] == 'BREAKING' for f in removed['findings'])
-assert any(f['ruleId'] == 'BG014' and f['severity'] == 'BREAKING' for f in report('missing-slice')['findings'])
+for name in ('missing-slice', *(f'{target}-removed-{policy}' for target in ('device', 'intel', 'simulator') for policy in ('observed', 'strict'))):
+    assert any(f['ruleId'] == 'BG014' and f['severity'] == 'BREAKING' for f in report(name)['findings']), name
 missing = report('missing-dependency')
 assert missing['overallStatus'] == 'EXECUTION_ERROR'
 assert missing['contracts']['status'] in ('MISSING_DEPENDENCIES', 'MODULE_IMPORT_FAILED')

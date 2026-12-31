@@ -65,10 +65,14 @@ def main():
                 'bridgeguard': subprocess.check_output([cli, '--version'], text=True).strip(), 'scenarios': []}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         pending = [pool.submit(comparison, row, matrix, output, cli) for row in cases]
-        for future in as_completed(pending):
-            evidence['scenarios'].append(future.result())
-            evidence['scenarios'].sort(key=lambda row: row['id'])
-            (output / 'results.json').write_text(json.dumps(evidence, indent=2) + '\n')
+        try:
+            for future in as_completed(pending):
+                evidence['scenarios'].append(future.result())
+                evidence['scenarios'].sort(key=lambda row: row['id'])
+                (output / 'results.json').write_text(json.dumps(evidence, indent=2) + '\n')
+        except KeyboardInterrupt:
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
     return 0 if all(row.get('matchesCompiler') for row in evidence['scenarios']) else 1
 
 

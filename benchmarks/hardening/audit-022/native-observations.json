@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 1,
+  "scope": "Authored Kotlin/Native framework experiment using unchanged Swift consumer source",
+  "target": "arm64-apple-ios15.0-simulator",
+  "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.5+8-b631.30)",
+  "xcode": "Xcode 26.3\nBuild version 17C529",
+  "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0",
+  "sdk": "26.2",
+  "baseline": {
+    "klib": {
+      "exitCode": 0,
+      "elapsedSeconds": 2.247
+    },
+    "klibAbi": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.187
+    },
+    "framework": {
+      "exitCode": 0,
+      "elapsedSeconds": 10.223
+    },
+    "headerSha256": "30cd4dc19e7ce079e6a7ddc88d8f8a4159ba28d5b7b5e9eb2bcc230c57f379e8",
+    "import": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.947
+    },
+    "digester": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.094
+    },
+    "symbolgraph": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.093
+    }
+  },
+  "scenarios": [
+    {
+      "id": "addition",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.958
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.394
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 19.397
+        },
+        "headerSha256": "6e9373792fbbdd9134f476463bddafba66a088c366a6ea07367b3dc54a0ea89e",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.193
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.135
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.117
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.214,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.154,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "find-removed-plus-addition",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.284
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.176
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.27
+        },
+        "headerSha256": "609da44451566a2eab62c68c88fdad3c198e93977814df0617581755be6d99f0",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.873
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.098
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.097
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.125,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.12,
+            "diagnostics": [
+              "<MATRIX>/find-removed-plus-addition/fixtures/affected.swift:4:46: error: value of type 'Service' has no member 'find'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.find(_id: \"id\") }",
+              "  |                                              `- error: value of type 'Service' has no member 'find'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.031
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.find(_id:) has been removed"
+      ]
+    },
+    {
+      "id": "hidden-conformance",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.48
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.207
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.719
+        },
+        "headerSha256": "09bb4db51590a7510aea20412fbee7dc900b8ce9000fe945bbdbf71b6fd6599e",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.999
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.133
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.151
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.177,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.16,
+            "diagnostics": [
+              "<MATRIX>/hidden-conformance/fixtures/affected.swift:4:46: error: return expression of type 'Marked' does not conform to '_Marker'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ value: Marked) -> any _Marker { value }",
+              "  |                                              `- error: return expression of type 'Marked' does not conform to '_Marker'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.036
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Class Marked has removed conformance to _Marker"
+      ]
+    },
+    {
+      "id": "hidden-method-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.494
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.202
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.616
+        },
+        "headerSha256": "be60c2b5a06092dbd836d6665ef3b7cb9ef4ed4158c0cfb6d8ec05ec6a3dfa78",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.999
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.129
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.129
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.211,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.15,
+            "diagnostics": [
+              "<MATRIX>/hidden-method-removed/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '_hiddenRemove'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._hiddenRemove() }",
+              "  |                                              `- error: value of type 'Service' has no member '_hiddenRemove'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.039
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenRemove() has been removed"
+      ]
+    },
+    {
+      "id": "hidden-mutability",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.132
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.174
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 10.594
+        },
+        "headerSha256": "7db47e7e6350a26254dc041d4556eb6dff3ce01542c8f7dc48718894dd8ec81f",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.899
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.103
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.097
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.124,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.127,
+            "diagnostics": [
+              "<MATRIX>/hidden-mutability/fixtures/affected.swift:4:42: error: cannot assign to property: '_mutable' is a get-only property",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { service._mutable = \"next\" }",
+              "  |                                          `- error: cannot assign to property: '_mutable' is a get-only property",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.034
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Accessor Service._mutable.Set() has been removed"
+      ]
+    },
+    {
+      "id": "hidden-parameter",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.25
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.179
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 10.597
+        },
+        "headerSha256": "734cf92f67dafd1ff80b22b636cf7a181fd17fdb8e6fe74ce3b8f95f7947a41e",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.895
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.107
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.103
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.127,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.126,
+            "diagnostics": [
+              "<MATRIX>/hidden-parameter/fixtures/affected.swift:4:70: error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._hiddenParameter(value: \"text\") }",
+              "  |                                                                      `- error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.035
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32"
+      ]
+    },
+    {
+      "id": "hidden-return",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.213
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.182
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 10.53
+        },
+        "headerSha256": "83fd3f707bc7a614e7ccdec3773f77cdece94486f99d93ecd420df61fdebeb82",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.916
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.101
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.103
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.152,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.126,
+            "diagnostics": [
+              "<MATRIX>/hidden-return/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) -> String { service._hiddenReturn() }",
+              "  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.033
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32"
+      ]
+    },
+    {
+      "id": "order-required-field",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.416
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.171
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.379
+        },
+        "headerSha256": "14a5b16e4c6f177b2471656a474307b323a3befc9b6f9886913965f1414aabee",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.873
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.099
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.094
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.121,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.125,
+            "diagnostics": [
+              "<MATRIX>/order-required-field/fixtures/affected.swift:4:35: error: missing argument for parameter 'amount' in call",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = Order(_id: \"id\") }",
+              "  |                                   `- error: missing argument for parameter 'amount' in call",
+              "5 | ",
+              "",
+              "<MATRIX>/order-required-field/Shared.framework/Headers/Shared.h:169:1: note: 'init(_id:amount:)' declared here",
+              "167 | __attribute__((swift_name(\"Order\")))",
+              "168 | @interface SharedOrder : SharedBase",
+              "169 | - (instancetype)initWith_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"init(_id:amount:)\"))) __attribute__((objc_designated_initializer));",
+              "    | `- note: 'init(_id:amount:)' declared here",
+              "170 | - (SharedOrder *)doCopy_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"doCopy(_id:amount:)\")));",
+              "171 | - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name(\"isEqual(_:)\")));"
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.032
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Constructor Order.init(_id:) has been removed",
+        "(Shared.h): Func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount:",
+        "(Shared.h): Func Order.doCopy(_id:) has been renamed to Func doCopy(_id:amount:)"
+      ]
+    },
+    {
+      "id": "parameter-label",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.513
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.191
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.51
+        },
+        "headerSha256": "23fdca6efeb500da757b72b9706baaed3b8da132eff9963bb034044fb022d5e0",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.034
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.125
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.134
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.168,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.158,
+            "diagnostics": [
+              "<MATRIX>/parameter-label/fixtures/affected.swift:4:50: error: incorrect argument label in call (have '_id:', expected 'id:')",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.find(_id: \"id\") }",
+              "  |                                                  `- error: incorrect argument label in call (have '_id:', expected 'id:')",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.04
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service.find(_id:) has ObjC name change from find_id: to findId:",
+        "(Shared.h): Func Service.find(_id:) has been renamed to Func find(id:)"
+      ]
+    },
+    {
+      "id": "refined-nullable",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 4.395
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.499
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 26.932
+        },
+        "headerSha256": "60ff4b2419f6b51c8d7ccfcb5d6975dc2d3f6026a6f7182918790030f6f9d0c3",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.375
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.275
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.15
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.162,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.154,
+            "diagnostics": [
+              "<MATRIX>/refined-nullable/fixtures/affected.swift:4:52: error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) -> String { service.__refinedNullable() }",
+              "  |                                                    |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "  |                                                    |- note: coalesce using '??' to provide a default when the optional value contains 'nil'",
+              "  |                                                    `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.079
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "refined-parameter",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 4.596
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.506
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 27.854
+        },
+        "headerSha256": "6520da994c7f27adfb2b14741964bd29677b8cad8e46799bd45dc2b6d2d60cab",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.641
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.155
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.235
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.257,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.16,
+            "diagnostics": [
+              "<MATRIX>/refined-parameter/fixtures/affected.swift:4:61: error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+              "  |                                                             `- error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.038
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "refined-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.099
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.355
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 19.497
+        },
+        "headerSha256": "91430f9c8218eccfce8d3604362cbbdc0c05e6893835f2699d219deac03dd1df",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.214
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.134
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.168
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.144,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.137,
+            "diagnostics": [
+              "<MATRIX>/refined-removed/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '__refinedValue'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+              "  |                                              `- error: value of type 'Service' has no member '__refinedValue'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.05
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "refined-return",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.98
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.393
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 27.417
+        },
+        "headerSha256": "356583d25cc35f15c3471f16ada24ce50f7e414989d670727fd090a5ae9d11dd",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.457
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.212
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.134
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.202,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.142,
+            "diagnostics": [
+              "<MATRIX>/refined-return/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) -> String { service.__refinedValue(\"x\") }",
+              "  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.044
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "refinement-added",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 6.426
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.429
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 18.497
+        },
+        "headerSha256": "6bc20b55bc916a3016402c4c0eb41eef57f85906f832012f99ee0d35fdf8f63c",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.147
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.115
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.122
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.141,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.164,
+            "diagnostics": [
+              "<MATRIX>/refinement-added/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '_hiddenRemove'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._hiddenRemove() }",
+              "  |                                              `- error: value of type 'Service' has no member '_hiddenRemove'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.068
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenRemove() has been removed"
+      ]
+    },
+    {
+      "id": "refinement-removed",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 6.062
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.345
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 18.745
+        },
+        "headerSha256": "3f0ce977c8142c97cc504e5cbfddfd2763cc35f63c10784110c89c4d286091bf",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.324
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.132
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.12
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.154,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.161,
+            "diagnostics": [
+              "<MATRIX>/refinement-removed/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '__refinedValue'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+              "  |                                              `- error: value of type 'Service' has no member '__refinedValue'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.047
+      },
+      "digesterDiagnostics": []
+    },
+    {
+      "id": "typename-nullable",
+      "status": "BREAKING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 2.247
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.181
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 11.143
+        },
+        "headerSha256": "fdc739e607f30d668dd1a593a249994aae08b88ef72090d9d4a93032229b4fd0",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.971
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.098
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.094
+        }
+      },
+      "klibAbiChanged": true,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 1,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.152,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 1,
+            "elapsedSeconds": 0.122,
+            "diagnostics": [
+              "<MATRIX>/typename-nullable/fixtures/affected.swift:4:46: error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ model: Model) -> String { model.__typename }",
+              "  |                                              |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "  |                                              |- note: coalesce using '??' to provide a default when the optional value contains 'nil'",
+              "  |                                              `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'",
+              "5 | "
+            ]
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.033
+      },
+      "digesterDiagnostics": [
+        "(Shared.h): Accessor Model.__typename.Get() has return type change from Swift.String to Swift.String?",
+        "(Shared.h): Constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String?",
+        "(Shared.h): Var Model.__typename has declared type change from Swift.String to Swift.String?"
+      ]
+    },
+    {
+      "id": "unchanged",
+      "status": "PASSING_USAGE",
+      "hypothesisMatched": true,
+      "build": {
+        "klib": {
+          "exitCode": 0,
+          "elapsedSeconds": 3.317
+        },
+        "klibAbi": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.389
+        },
+        "framework": {
+          "exitCode": 0,
+          "elapsedSeconds": 19.067
+        },
+        "headerSha256": "30cd4dc19e7ce079e6a7ddc88d8f8a4159ba28d5b7b5e9eb2bcc230c57f379e8",
+        "import": {
+          "exitCode": 0,
+          "elapsedSeconds": 1.152
+        },
+        "digester": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.115
+        },
+        "symbolgraph": {
+          "exitCode": 0,
+          "elapsedSeconds": 0.134
+        }
+      },
+      "klibAbiChanged": false,
+      "fixtures": [
+        {
+          "name": "affected",
+          "expectedCandidateExit": 0,
+          "baseline": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.217,
+            "diagnostics": []
+          },
+          "candidate": {
+            "exitCode": 0,
+            "elapsedSeconds": 0.159,
+            "diagnostics": []
+          }
+        }
+      ],
+      "digesterCompare": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.044
+      },
+      "digesterDiagnostics": []
+    }
+  ]
+}

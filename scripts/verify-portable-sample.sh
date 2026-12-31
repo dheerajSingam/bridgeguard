@@ -25,7 +25,9 @@ with zipfile.ZipFile(archive) as sample:
 PY
 cd "$work/bridgeguard-sample"
 "$cli" --version
-"$cli" compare --baseline baseline.json --candidate baseline.json --format json > unchanged.json
+status=0
+"$cli" compare --baseline baseline.json --candidate baseline.json --format json > unchanged.json || status=$?
+test "$status" = 3
 status=0
 "$cli" compare --baseline baseline.json --candidate candidate.json \
     --current-version 1.4.0 --proposed-version 1.5.0 --format json --report regression.json > stdout.json || status=$?
@@ -38,7 +40,8 @@ from pathlib import Path
 unchanged = json.loads(Path('unchanged.json').read_text())
 regression = json.loads(Path('regression.json').read_text())
 assert unchanged['structuralStatus'] == 'INCONCLUSIVE'
-assert unchanged['acceptedUnchangedObservations'] is True
+assert unchanged['acceptedUnchangedObservations'] is False
+assert unchanged['policyVerdict'] == 'REVIEW'
 assert regression['structuralStatus'] == 'BREAKING'
 assert any(f['ruleId'] == 'BG002' and f['severity'] == 'BREAKING' for f in regression['findings'])
 assert regression['versionRecommendation']['suggestedMinimum'] == '2.0.0'
