@@ -54,6 +54,45 @@ assert b'\x1b[31m' in Path(sys.argv[1]).read_bytes()
 assert b'\x1b[' not in Path(sys.argv[2]).read_bytes()
 PYTEST
 printf 'PASS optional console color; saved report has no escape sequences\n'
+# Generic Swift spellings and identities containing backticks need literal Markdown spans.
+python3 - "$work" <<'PYTEST'
+import json,sys
+from pathlib import Path
+work=Path(sys.argv[1])
+for variant, spelling in (('generic-before', 'Array<String>'), ('generic-after', 'Array<Int>')):
+    snapshot=json.loads((work/'baseline.json').read_text())
+    declaration=next(d for d in snapshot['declarations'] if d['name']=='lookup')
+    declaration['identity'] += '`stable`'
+    declaration['returnType']['spelling']=spelling
+    declaration['name']='`lookup`'
+    (work/(variant+'.json')).write_text(json.dumps(snapshot))
+PYTEST
+for format in markdown console json; do
+    status=0
+    "$cli" compare --baseline "$work/generic-before.json" --candidate "$work/generic-after.json" --format "$format" --report "$work/generic-$format.report" --color always > "$work/generic-$format.stdout" || status=$?
+    test "$status" = 3
+done
+cmp "$work/generic-markdown.report" "$work/generic-markdown.stdout"
+cmp "$work/generic-json.report" "$work/generic-json.stdout"
+python3 - "$work" <<'PYTEST'
+import json,sys
+from pathlib import Path
+work=Path(sys.argv[1])
+markdown=(work/'generic-markdown.report').read_text()
+console=(work/'generic-console.report').read_text()
+assert '## BG004 [POTENTIAL_BREAKING]' in markdown
+assert 'Identity: `` c:objc(cs)BGUserService(im)lookupId:`stable` ``' in markdown
+assert 'Before: `` method `lookup`(id: String) -> Array<String> ``' in markdown
+assert 'After: `` method `lookup`(id: String) -> Array<Int> ``' in markdown
+assert '\x1b[' not in markdown
+assert 'Before: method `lookup`(id: String) -> Array<String>' in console
+assert 'After: method `lookup`(id: String) -> Array<Int>' in console
+report=json.loads((work/'generic-json.report').read_text())
+finding=next(f for f in report['findings'] if f['ruleId']=='BG004')
+assert finding['before']['returnType']['spelling']=='Array<String>'
+assert finding['after']['returnType']['spelling']=='Array<Int>'
+PYTEST
+printf 'PASS literal generic Markdown signatures, identity, and unchanged console/JSON\n'
 # The default practical policy accepts equal supported observations without asserting full coverage.
 "$cli" compare --baseline "$work/baseline.json" --candidate "$work/baseline.json" --format json > "$work/unchanged.json"
 status=0
