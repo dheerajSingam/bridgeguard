@@ -62,6 +62,17 @@ public class BridgeGuardPluginTest {
         assertFalse(Files.exists(project.resolve("build/bin/iosSimulatorArm64/releaseFramework/Sample.framework")));
     }
 
+    @Test public void defaultModuleNameUsesKotlinFrameworkIdentifierSpelling() throws Exception {
+        Path project = temp.newFolder("hyphenated").toPath();
+        Files.writeString(project.resolve("settings.gradle"), "rootProject.name = 'shared-api'\n");
+        Files.writeString(project.resolve("build.gradle"), """
+                plugins { id 'io.github.dheerajsingam.bridgeguard' }
+                assert bridgeGuard.moduleName.get() == 'shared_api'
+                assert bridgeGuard.framework.get().asFile.name == 'shared_api.framework'
+                """);
+        runner(project, "tasks", "--all", "--configuration-cache").build();
+    }
+
     @Test public void producerRunsAndOnlyExplicitUpdateWritesBaseline() throws Exception {
         Assume.assumeTrue(System.getProperty("os.name").startsWith("Mac"));
         Path project = setup();
@@ -120,6 +131,19 @@ public class BridgeGuardPluginTest {
         assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/check.json")).contains("\"structuralStatus\": \"BREAKING\""));
         runner(project, "bridgeGuardReport", "--configuration-cache").build();
         assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/report.json")).contains("\"structuralStatus\": \"BREAKING\""));
+    }
+
+    @Test public void missingApprovedBaselineExplainsHowToMigrate() throws Exception {
+        Path project = setup();
+        Files.writeString(project.resolve("candidate.json"),
+                TaskSupportTest.snapshot("", TaskSupportTest.declaration("1", "Candidate")));
+        Files.writeString(project.resolve("build.gradle"), """
+                tasks.named('bridgeGuardCheck') { candidate.set(layout.projectDirectory.file('candidate.json')) }
+                """, java.nio.file.StandardOpenOption.APPEND);
+        var result = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+        assertTrue(result.getOutput().contains("Approved baseline is missing or unreadable"));
+        assertTrue(result.getOutput().contains("approved historical framework"));
+        assertFalse(Files.exists(project.resolve("api/baseline.json")));
     }
 
     @Test public void configuredContractsParticipateInCheckWithOrWithoutHistoricalFramework() throws Exception {

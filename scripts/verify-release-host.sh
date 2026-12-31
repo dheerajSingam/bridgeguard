@@ -25,11 +25,20 @@ run_step() {
 run_step build "$gradle" --no-daemon --console=plain check :cli:installDist :cli:distZip :benchmarks:runBenchmark
 build_result=$?
 if [[ "$build_result" == 0 ]]; then
-    run_step clean-cli scripts/verify-clean-install.sh "cli/build/distributions/bridgeguard-$(cat VERSION).zip"
+    archive="cli/build/distributions/bridgeguard-$(cat VERSION).zip"
+    launcher="$root/cli/build/install/bridgeguard/bin/bridgeguard"
+    run_step clean-cli scripts/verify-clean-install.sh "$archive"
+    run_step readme scripts/verify-readme-quick-start.sh "$archive"
+    run_step portable-sample scripts/verify-portable-sample.sh "$launcher"
+    run_step cli-regressions env BRIDGEGUARD_CLI="$launcher" bash cli/test.sh
+    export BRIDGEGUARD_LOCAL_REPOSITORY="$logs/staged-repository"
     run_step plugin-publication gradle-plugin/verify-publication.sh
+    if [[ "$?" == 0 && -n "${BRIDGEGUARD_AUDIT_MATRIX:-}" ]]; then
+        run_step staged-audit scripts/verify-audit-gradle.sh "$BRIDGEGUARD_AUDIT_MATRIX" "$logs/staged-audit"
+    fi
     run_step external-projects python3 benchmarks/external-projects/run.py \
-        --gradle "$gradle" --cli cli/build/install/bridgeguard/bin/bridgeguard \
-        --output "$logs/external-projects" --include-regressions
+        --gradle "$gradle" --cli "$launcher" \
+        --output "$logs/external-projects" --include-regressions --include-large-library --extended-usage
 fi
 # Public API calls need no credentials. Record current Actions and registry status.
 curl --fail --silent --show-error --connect-timeout 15 --max-time 40 \
