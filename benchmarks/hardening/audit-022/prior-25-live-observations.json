@@ -1,0 +1,1304 @@
+{
+  "scope": "Live regression replay on preceding packaged candidate using previously compiler-built 25 native framework pairs and selected unchanged Swift patterns. The subsequent dependency reconciliation fix preserved all 25 portable verdicts; revised hosted live qualification remains pending.",
+  "candidateJarSHA256": "b0921009fcf3c90b056bae5d818ff95f359cbe509fa45f0f3db49aef90beeafd",
+  "cases": [
+    {
+      "cohort": "original",
+      "id": "class-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/class-removed/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/class-removed/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/class-removed/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.343,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG008",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: class Obsolete has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-9981175207392629645/fixtures/usage.swift:4:23: error: cannot find type 'Obsolete' in scope\n2 | import Shared\n3 | \n4 | func usage() { let _: Obsolete = Obsolete(value: \"old\") }\n  |                       `- error: cannot find type 'Obsolete' in scope\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: class Obsolete has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "collection-element-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/collection-element-type/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/collection-element-type/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/collection-element-type/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.167,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.collection() has return type change from [Swift.String] to [Shared.Record] [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-18156673397295828087/fixtures/usage.swift:4:60: error: cannot assign value of type '[Record]' to type '[String]'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: [String] = service.collection() }\n  |                                                            |- error: cannot assign value of type '[Record]' to type '[String]'\n  |                                                            `- note: arguments to generic parameter 'Element' ('Record' and 'String') are expected to be equal\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.collection() has return type change from [Swift.String] to [Shared.Record] [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "generic-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/generic-type/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/generic-type/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/generic-type/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.674,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.boxed() has return type change from Shared.Box<Foundation.NSString> to Shared.Box<Shared.Record> [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-17247507743335697638/fixtures/usage.swift:4:65: error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: Box<NSString> = service.boxed() }\n  |                                                                 `- error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'\n5 | \n\n/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/hardening-matrix/generic-type/Shared.framework/Headers/Shared.h:147:22: note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal\n145 | __attribute__((objc_subclassing_restricted))\n146 | __attribute__((swift_name(\"Box\")))\n147 | @interface SharedBox<T> : SharedBase\n    |                      `- note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal\n148 | - (instancetype)initWithValue:(T)value __attribute__((swift_name(\"init(value:)\"))) __attribute__((objc_designated_initializer));\n149 | @property (readonly) T value __attribute__((swift_name(\"value\")));\n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.boxed() has return type change from Shared.Box<Foundation.NSString> to Shared.Box<Shared.Record> [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "method-added",
+      "compilerStatus": "PASSING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/method-added/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/method-added/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/method-added/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.495,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "policyVerdict": "PASS",
+      "findings": [
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "method-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/method-removed/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/method-removed/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/method-removed/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.638,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.removeMe() has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-16826469349582114050/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'removeMe'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.removeMe() }\n  |                                                          `- error: value of type 'Service' has no member 'removeMe'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.removeMe() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "objcname-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/objcname-rename/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/objcname-rename/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/objcname-rename/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.745,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG002",
+          "severity": "BREAKING",
+          "message": "Exported name changed for the same stable identity"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.explicit() has been renamed to func revised() [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-13465741641513082605/fixtures/usage.swift:4:58: error: 'explicit()' has been renamed to 'revised()'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.explicit() }\n  |                                                          `- error: 'explicit()' has been renamed to 'revised()'\n5 | \n\nShared.Service.explicit:3:13: note: 'explicit()' was obsoleted in Swift 3\n1 | class Service {\n2 | @available(swift, obsoleted: 3, renamed: \"revised()\")\n3 |   open func explicit() -> String}\n  |             `- note: 'explicit()' was obsoleted in Swift 3\n4 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.explicit() has been renamed to func revised() [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "ordinary-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/ordinary-rename/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/ordinary-rename/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/ordinary-rename/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.879,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.read() has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-8508992879036472191/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'read'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.read() }\n  |                                                          `- error: value of type 'Service' has no member 'read'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.read() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "overload-added",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "typed-argument",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/overload-added/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/overload-added/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/overload-added/bridgeguard.json"
+      ],
+      "elapsedSeconds": 50.756,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG010",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Additional overload may affect resolution of existing calls"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.choose(value:) has parameter 0 type change from Swift.String? to Shared.KotlinInt? [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-7241200301745842904/fixtures/typed-argument.swift:4:72: error: cannot convert value of type 'String' to expected argument type 'KotlinInt'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.choose(value: \"one\") }\n  |                                                                        `- error: cannot convert value of type 'String' to expected argument type 'KotlinInt'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.choose(value:) has parameter 0 type change from Swift.String? to Shared.KotlinInt? [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "parameter-nonnull-to-nullable",
+      "compilerStatus": "PASSING_USAGE",
+      "pattern": "non-null-argument",
+      "matchesCompiler": true,
+      "exitCode": 3,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/parameter-nonnull-to-nullable/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/parameter-nonnull-to-nullable/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/parameter-nonnull-to-nullable/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.414,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "PASSED",
+      "policyVerdict": "REVIEW",
+      "findings": [
+        {
+          "id": "BG005",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.nonNullParameter(value:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.nonNullParameter(value:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "parameter-nullable-to-nonnull",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "nil-argument",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/parameter-nullable-to-nonnull/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/parameter-nullable-to-nonnull/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/parameter-nullable-to-nonnull/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.394,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG005",
+          "severity": "BREAKING",
+          "message": "Parameter 1 type nullability changed. Existing calls passing nil or an optional value no longer compile"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.nullableParameter(value:) has parameter 0 type change from Swift.String? to Swift.String [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-14905515841957121085/fixtures/nil-argument.swift:4:83: error: 'nil' is not compatible with expected argument type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.nullableParameter(value: nil) }\n  |                                                                                   `- error: 'nil' is not compatible with expected argument type 'String'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.nullableParameter(value:) has parameter 0 type change from Swift.String? to Swift.String [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "parameter-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/parameter-type/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/parameter-type/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/parameter-type/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.681,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.parameterType(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-11087211638500023208/fixtures/usage.swift:4:79: error: cannot convert value of type 'String' to expected argument type 'Int32'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.parameterType(value: \"one\") }\n  |                                                                               `- error: cannot convert value of type 'String' to expected argument type 'Int32'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.parameterType(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "property-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/property-removed/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/property-removed/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/property-removed/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.714,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: var Service.enabled has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-5488189066068528141/fixtures/usage.swift:4:42: error: value of type 'Service' has no member 'enabled'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { service.enabled = false; let _: Bool = service.enabled }\n  |                                          `- error: value of type 'Service' has no member 'enabled'\n5 | \n\n/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-5488189066068528141/fixtures/usage.swift:4:81: error: value of type 'Service' has no member 'enabled'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { service.enabled = false; let _: Bool = service.enabled }\n  |                                                                                 `- error: value of type 'Service' has no member 'enabled'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: var Service.enabled has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "property-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/property-type/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/property-type/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/property-type/bridgeguard.json"
+      ],
+      "elapsedSeconds": 53.543,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Property type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: accessor Service.label.Get() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: var Service.label has declared type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-10859074875007317377/fixtures/usage.swift:4:58: error: cannot convert value of type 'Int32' to specified type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.label }\n  |                                                          `- error: cannot convert value of type 'Int32' to specified type 'String'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: var Service.label has declared type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: accessor Service.label.Get() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "protocol-default",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "conformer",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/protocol-default/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/protocol-default/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/protocol-default/bridgeguard.json"
+      ],
+      "elapsedSeconds": 53.539,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG007",
+          "severity": "BREAKING",
+          "message": "New required protocol member"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Repository.put(record:) has been added as a protocol requirement [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-7610373870425114412/fixtures/conformer.swift:4:7: error: type 'Client' does not conform to protocol 'Repository'\n2 | import Shared\n3 | \n4 | class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }\n  |       |- error: type 'Client' does not conform to protocol 'Repository'\n  |       `- note: add stubs for conformance\n5 | \n\nShared.Repository.put:2:6: note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n1 | protocol Repository {\n2 | func put(record: Record)}\n  |      `- note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n3 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Repository.put(record:) has been added as a protocol requirement [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "protocol-extension",
+      "compilerStatus": "PASSING_USAGE",
+      "pattern": "conformer",
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/protocol-extension/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/protocol-extension/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/protocol-extension/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.516,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "policyVerdict": "PASS",
+      "findings": [
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "protocol-required",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "conformer",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/protocol-required/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/protocol-required/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/protocol-required/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.292,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG007",
+          "severity": "BREAKING",
+          "message": "New required protocol member"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Repository.put(record:) has been added as a protocol requirement [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-153207491672461897/fixtures/conformer.swift:4:7: error: type 'Client' does not conform to protocol 'Repository'\n2 | import Shared\n3 | \n4 | class Client: NSObject, Repository { func find(id: String) -> Record { Record(name: id) } }\n  |       |- error: type 'Client' does not conform to protocol 'Repository'\n  |       `- note: add stubs for conformance\n5 | \n\nShared.Repository.put:2:6: note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n1 | protocol Repository {\n2 | func put(record: Record)}\n  |      `- note: protocol requires function 'put(record:)' with type '(Record) -> Void'\n3 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Repository.put(record:) has been added as a protocol requirement [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "return-nonnull-to-nullable",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "direct-member",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/return-nonnull-to-nullable/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/return-nonnull-to-nullable/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/return-nonnull-to-nullable/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.569,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG005",
+          "severity": "BREAKING",
+          "message": "Return type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.nonNullResult() has return type change from Shared.Record to Shared.Record? [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-17658915412264538400/fixtures/direct-member.swift:4:72: error: value of optional type 'Record?' must be unwrapped to refer to member 'name' of wrapped base type 'Record'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.nonNullResult().name }\n  |                                                                        |- error: value of optional type 'Record?' must be unwrapped to refer to member 'name' of wrapped base type 'Record'\n  |                                                                        |- note: chain the optional using '?' to access member 'name' only for non-'nil' base values\n  |                                                                        `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.nonNullResult() has return type change from Shared.Record to Shared.Record? [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "return-nullable-to-nonnull",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "optional-chaining",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/return-nullable-to-nonnull/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/return-nullable-to-nonnull/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/return-nullable-to-nonnull/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.372,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG005",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type nullability changed. Direct reads can use the non-optional result; optional binding and other optional-specific usages may no longer compile"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.nullableResult() has return type change from Shared.Record? to Shared.Record [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-16385114469251313811/fixtures/optional-chaining.swift:4:75: error: cannot use optional chaining on non-optional value of type 'Record'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String? = service.nullableResult()?.name }\n  |                                                                           `- error: cannot use optional chaining on non-optional value of type 'Record'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.nullableResult() has return type change from Shared.Record? to Shared.Record [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "return-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/return-type/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/return-type/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/return-type/bridgeguard.json"
+      ],
+      "elapsedSeconds": 53.603,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.returnType() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-5168350872081474164/fixtures/usage.swift:4:58: error: cannot convert value of type 'Int32' to specified type 'String'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.returnType() }\n  |                                                          `- error: cannot convert value of type 'Int32' to specified type 'String'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.returnType() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "original",
+      "id": "unchanged",
+      "compilerStatus": "PASSING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-matrix/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-matrix/unchanged/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/unchanged/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-original-final-live/unchanged/bridgeguard.json"
+      ],
+      "elapsedSeconds": 53.527,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "policyVerdict": "PASS",
+      "findings": [],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "extra",
+      "id": "class-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-extra/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-extra/class-rename/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/class-rename/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/class-rename/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.643,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG008",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: class Obsolete has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-14875796704910051830/fixtures/usage.swift:4:23: error: cannot find type 'Obsolete' in scope\n2 | import Shared\n3 | \n4 | func usage() { let _: Obsolete = Obsolete(value: \"old\") }\n  |                       `- error: cannot find type 'Obsolete' in scope\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: class Obsolete has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "extra",
+      "id": "kotlin-rename-swift-stable",
+      "compilerStatus": "PASSING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 0,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-extra/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-extra/kotlin-rename-swift-stable/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/kotlin-rename-swift-stable/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/kotlin-rename-swift-stable/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.626,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "policyVerdict": "PASS",
+      "findings": [],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "extra",
+      "id": "property-rename",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "usage",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-extra/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-extra/property-rename/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/property-rename/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/property-rename/bridgeguard.json"
+      ],
+      "elapsedSeconds": 52.773,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: var Service.label has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-7408892979509178469/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'label'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.label }\n  |                                                          `- error: value of type 'Service' has no member 'label'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: var Service.label has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "extra",
+      "id": "protocol-requirement-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "pattern": "caller",
+      "matchesCompiler": true,
+      "exitCode": 1,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-extra/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-extra/protocol-requirement-removed/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/protocol-requirement-removed/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-extra-final-live/protocol-requirement-removed/bridgeguard.json"
+      ],
+      "elapsedSeconds": 52.75,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "policyVerdict": "FAIL",
+      "findings": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "id": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Repository.find(id:) has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "id": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-15736372181450025939/fixtures/caller.swift:4:67: error: value of type 'any Repository' has no member 'find'\n2 | import Shared\n3 | \n4 | func usage(_ repository: Repository) { let _: Record = repository.find(id: \"one\") }\n  |                                                                   `- error: value of type 'any Repository' has no member 'find'\n5 | \n",
+      "digester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Repository.find(id:) has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      }
+    },
+    {
+      "cohort": "overload",
+      "id": "overload-explicit-name",
+      "compilerStatus": "PASSING_USAGE",
+      "pattern": "nil-argument",
+      "matchesCompiler": true,
+      "exitCode": 3,
+      "command": [
+        "<repository>/build/verification/v0.2.2/final-frozen-cli/bridgeguard",
+        "check",
+        "--old",
+        "<repository>/build/hardening-overload/baseline/Shared.framework",
+        "--new",
+        "<repository>/build/hardening-overload/overload-explicit-name/Shared.framework",
+        "--fixtures",
+        "<repository>/build/verification/v0.2.2/prior-overload-final-live/overload-explicit-name/fixtures",
+        "--format",
+        "json",
+        "--report",
+        "<repository>/build/verification/v0.2.2/prior-overload-final-live/overload-explicit-name/bridgeguard.json"
+      ],
+      "elapsedSeconds": 51.515,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "PASSED",
+      "policyVerdict": "REVIEW",
+      "findings": [
+        {
+          "id": "BG010",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Additional overload may affect resolution of existing calls"
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "digester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,3241 @@
+{
+  "scope": "Revised packaged CLI live 17-case audit replay after exact graph/header reconciliation fix. Reused actual Kotlin/Native artifacts, re-ran extraction and both-policy unchanged Swift contracts.",
+  "sourceCommit": "4761c10752e23d9c216f4acdf38d476654d58181",
+  "candidateJarSHA256": "23c5cd15cceedb6acaa2dd18dd6452c3eb60f3664aefeac3e72a1f77c200242c",
+  "harnessExit": 0,
+  "summary": {
+    "structuralCounts": {
+      "INCONCLUSIVE": 7,
+      "BREAKING": 7,
+      "POTENTIAL_BREAKING": 3
+    },
+    "caseCount": 17,
+    "violations": 0,
+    "policyChecks": 102
+  },
+  "cases": [
+    {
+      "id": "addition",
+      "compilerStatus": "PASSING_USAGE",
+      "capturedDigesterDiagnostics": [],
+      "liveDigester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            }
+          ],
+          "elapsedSeconds": 0.705
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            }
+          ],
+          "elapsedSeconds": 3.243
+        },
+        "observed-contract": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            }
+          ],
+          "elapsedSeconds": 2.851
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            }
+          ],
+          "elapsedSeconds": 0.575
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            }
+          ],
+          "elapsedSeconds": 2.846
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            }
+          ],
+          "elapsedSeconds": 2.783
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "find-removed-plus-addition",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Func Service.find(_id:) has been removed"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.678
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 3.264
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-7073020291886690053/fixtures/affected.swift:4:47: error: value of type 'Service' has no member 'find'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.find(_id: \"id\") }\n  |                                               `- error: value of type 'Service' has no member 'find'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.839
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.571
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.848
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-7724302992252916598/fixtures/affected.swift:4:47: error: value of type 'Service' has no member 'find'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.find(_id: \"id\") }\n  |                                               `- error: value of type 'Service' has no member 'find'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedAdded(im)init",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.78
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "hidden-conformance",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Class Marked has removed conformance to _Marker"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedMarked",
+              "message": "Independent compiler/header signature changed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.559
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedMarked",
+              "message": "Independent compiler/header signature changed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.756
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-3802682037948375870/fixtures/affected.swift:4:47: error: return expression of type 'Marked' does not conform to '_Marker'\n2 | import Shared\n3 | \n4 | func usage0(_ value: Marked) -> any _Marker { value }\n  |                                               `- error: return expression of type 'Marked' does not conform to '_Marker'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedMarked",
+              "message": "Independent compiler/header signature changed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.763
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedMarked",
+              "message": "Independent compiler/header signature changed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.573
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedMarked",
+              "message": "Independent compiler/header signature changed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.796
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-432952704554245937/fixtures/affected.swift:4:47: error: return expression of type 'Marked' does not conform to '_Marker'\n2 | import Shared\n3 | \n4 | func usage0(_ value: Marked) -> any _Marker { value }\n  |                                               `- error: return expression of type 'Marked' does not conform to '_Marker'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedMarked",
+              "message": "Independent compiler/header signature changed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: class Marked has removed conformance to _Marker [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 3.069
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "hidden-method-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenRemove() has been removed"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.57
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.733
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-16522223502296382466/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '_hiddenRemove'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service._hiddenRemove() }\n  |                                               `- error: value of type 'Service' has no member '_hiddenRemove'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.779
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.564
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.808
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-3962272682660533505/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '_hiddenRemove'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service._hiddenRemove() }\n  |                                               `- error: value of type 'Service' has no member '_hiddenRemove'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 3.076
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "hidden-mutability",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Accessor Service._mutable.Set() has been removed"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG006",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(py)_mutable",
+              "message": "Writable property became read-only"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.621
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG006",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(py)_mutable",
+              "message": "Writable property became read-only"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.912
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-3613897373585415588/fixtures/affected.swift:4:43: error: cannot assign to property: '_mutable' is a get-only property\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { service._mutable = \"next\" }\n  |                                           `- error: cannot assign to property: '_mutable' is a get-only property\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG006",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(py)_mutable",
+              "message": "Writable property became read-only"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.939
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG006",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(py)_mutable",
+              "message": "Writable property became read-only"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.6
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG006",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(py)_mutable",
+              "message": "Writable property became read-only"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.943
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-9834650458862950375/fixtures/affected.swift:4:43: error: cannot assign to property: '_mutable' is a get-only property\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { service._mutable = \"next\" }\n  |                                           `- error: cannot assign to property: '_mutable' is a get-only property\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG006",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(py)_mutable",
+              "message": "Writable property became read-only"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Service._mutable.Set() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.964
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "hidden-parameter",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenParameterValue:",
+              "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.628
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenParameterValue:",
+              "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.908
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-15282072197655780338/fixtures/affected.swift:4:71: error: cannot convert value of type 'String' to expected argument type 'Int32'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service._hiddenParameter(value: \"text\") }\n  |                                                                       `- error: cannot convert value of type 'String' to expected argument type 'Int32'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenParameterValue:",
+              "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.942
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenParameterValue:",
+              "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.592
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenParameterValue:",
+              "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.954
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-3753875435174510108/fixtures/affected.swift:4:71: error: cannot convert value of type 'String' to expected argument type 'Int32'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service._hiddenParameter(value: \"text\") }\n  |                                                                       `- error: cannot convert value of type 'String' to expected argument type 'Int32'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenParameterValue:",
+              "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.971
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "hidden-return",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenReturn",
+              "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.543
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenReturn",
+              "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.698
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-13631394601850502126/fixtures/affected.swift:4:53: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) -> String { service._hiddenReturn() }\n  |                                                     `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenReturn",
+              "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.675
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenReturn",
+              "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.517
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenReturn",
+              "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.716
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "POTENTIAL_BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-307252737188415986/fixtures/affected.swift:4:53: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) -> String { service._hiddenReturn() }\n  |                                                     `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG004",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenReturn",
+              "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32 [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.792
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "order-required-field",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Constructor Order.init(_id:) has been removed",
+        "(Shared.h): Func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount:",
+        "(Shared.h): Func Order.doCopy(_id:) has been renamed to Func doCopy(_id:amount:)"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG008",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedOrder(py)amount",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.508
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG008",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedOrder(py)amount",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.694
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-6801411951271852767/fixtures/affected.swift:4:36: error: missing argument for parameter 'amount' in call\n2 | import Shared\n3 | \n4 | func usage0() { _ = Order(_id: \"id\") }\n  |                                    `- error: missing argument for parameter 'amount' in call\n5 | \n\n/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.2/native-audit-final/order-required-field/Shared.framework/Headers/Shared.h:169:1: note: 'init(_id:amount:)' declared here\n167 | __attribute__((swift_name(\"Order\")))\n168 | @interface SharedOrder : SharedBase\n169 | - (instancetype)initWith_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"init(_id:amount:)\"))) __attribute__((objc_designated_initializer));\n    | `- note: 'init(_id:amount:)' declared here\n170 | - (SharedOrder *)doCopy_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"doCopy(_id:amount:)\")));\n171 | - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name(\"isEqual(_:)\")));\n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG008",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedOrder(py)amount",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.667
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG008",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedOrder(py)amount",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.517
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG008",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedOrder(py)amount",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.68
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-8875393962582784238/fixtures/affected.swift:4:36: error: missing argument for parameter 'amount' in call\n2 | import Shared\n3 | \n4 | func usage0() { _ = Order(_id: \"id\") }\n  |                                    `- error: missing argument for parameter 'amount' in call\n5 | \n\n/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.2/native-audit-final/order-required-field/Shared.framework/Headers/Shared.h:169:1: note: 'init(_id:amount:)' declared here\n167 | __attribute__((swift_name(\"Order\")))\n168 | @interface SharedOrder : SharedBase\n169 | - (instancetype)initWith_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"init(_id:amount:)\"))) __attribute__((objc_designated_initializer));\n    | `- note: 'init(_id:amount:)' declared here\n170 | - (SharedOrder *)doCopy_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"doCopy(_id:amount:)\")));\n171 | - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name(\"isEqual(_:)\")));\n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG008",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)doCopy_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedOrder(im)initWith_id:amount:",
+              "message": "Additional overload may affect resolution of existing calls"
+            },
+            {
+              "ruleId": "BG015",
+              "severity": "COMPATIBLE",
+              "identity": "c:objc(cs)SharedOrder(py)amount",
+              "message": "Public declaration added"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Order.init(_id:) has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Order.doCopy(_id:) has been renamed to func doCopy(_id:amount:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.8
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "parameter-label",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Func Service.find(_id:) has ObjC name change from find_id: to findId:",
+        "(Shared.h): Func Service.find(_id:) has been renamed to Func find(id:)"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)findId:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.49
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)findId:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.671
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-11916992670871914976/fixtures/affected.swift:4:51: error: incorrect argument label in call (have '_id:', expected 'id:')\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.find(_id: \"id\") }\n  |                                                   `- error: incorrect argument label in call (have '_id:', expected 'id:')\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)findId:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.64
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)findId:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.504
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)findId:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.611
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-14631479594364129681/fixtures/affected.swift:4:51: error: incorrect argument label in call (have '_id:', expected 'id:')\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.find(_id: \"id\") }\n  |                                                   `- error: incorrect argument label in call (have '_id:', expected 'id:')\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)find_id:",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG010",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)findId:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has ObjC name change from find_id: to findId: [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service.find(_id:) has been renamed to func find(id:) [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.633
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refined-nullable",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [],
+      "liveDigester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:539ba27c764974829e024e67fa455f0c2b0e36c8b4a81e507ded85ab2c2b02fa",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef5365671b42114235cd71d7c4ab4c96ea1f6c1d8f30ae192098bc54f313b547",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 0.51
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:539ba27c764974829e024e67fa455f0c2b0e36c8b4a81e507ded85ab2c2b02fa",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef5365671b42114235cd71d7c4ab4c96ea1f6c1d8f30ae192098bc54f313b547",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.679
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-17059877001288218207/fixtures/affected.swift:4:53: error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) -> String { service.__refinedNullable() }\n  |                                                     |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n  |                                                     |- note: coalesce using '??' to provide a default when the optional value contains 'nil'\n  |                                                     `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:539ba27c764974829e024e67fa455f0c2b0e36c8b4a81e507ded85ab2c2b02fa",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef5365671b42114235cd71d7c4ab4c96ea1f6c1d8f30ae192098bc54f313b547",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.636
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:539ba27c764974829e024e67fa455f0c2b0e36c8b4a81e507ded85ab2c2b02fa",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef5365671b42114235cd71d7c4ab4c96ea1f6c1d8f30ae192098bc54f313b547",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 0.48
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:539ba27c764974829e024e67fa455f0c2b0e36c8b4a81e507ded85ab2c2b02fa",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef5365671b42114235cd71d7c4ab4c96ea1f6c1d8f30ae192098bc54f313b547",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.637
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-14100994783323844083/fixtures/affected.swift:4:53: error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) -> String { service.__refinedNullable() }\n  |                                                     |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n  |                                                     |- note: coalesce using '??' to provide a default when the optional value contains 'nil'\n  |                                                     `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:539ba27c764974829e024e67fa455f0c2b0e36c8b4a81e507ded85ab2c2b02fa",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef5365671b42114235cd71d7c4ab4c96ea1f6c1d8f30ae192098bc54f313b547",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.628
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refined-parameter",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [],
+      "liveDigester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef4ebe1718033ac4f341849b7898a14157faeb1a142e21d181588dd490059699",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 0.506
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef4ebe1718033ac4f341849b7898a14157faeb1a142e21d181588dd490059699",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.657
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-10875557989019707927/fixtures/affected.swift:4:62: error: cannot convert value of type 'String' to expected argument type 'Int32'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.__refinedValue(\"x\") }\n  |                                                              `- error: cannot convert value of type 'String' to expected argument type 'Int32'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef4ebe1718033ac4f341849b7898a14157faeb1a142e21d181588dd490059699",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.643
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef4ebe1718033ac4f341849b7898a14157faeb1a142e21d181588dd490059699",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 0.504
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef4ebe1718033ac4f341849b7898a14157faeb1a142e21d181588dd490059699",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.978
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-11520347865955438589/fixtures/affected.swift:4:62: error: cannot convert value of type 'String' to expected argument type 'Int32'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.__refinedValue(\"x\") }\n  |                                                              `- error: cannot convert value of type 'String' to expected argument type 'Int32'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:ef4ebe1718033ac4f341849b7898a14157faeb1a142e21d181588dd490059699",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            }
+          ],
+          "elapsedSeconds": 2.658
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refined-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [],
+      "liveDigester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 0.505
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.654
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-2858646324291197394/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '__refinedValue'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.__refinedValue(\"x\") }\n  |                                               `- error: value of type 'Service' has no member '__refinedValue'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.646
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 0.495
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.984
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-11919580077971866738/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '__refinedValue'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.__refinedValue(\"x\") }\n  |                                               `- error: value of type 'Service' has no member '__refinedValue'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.654
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refined-return",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [],
+      "liveDigester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:79b00e5b27155ef1bc3fafbeabd9ceb1bd8630369e0e4086a94304188b27524b",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 0.636
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:79b00e5b27155ef1bc3fafbeabd9ceb1bd8630369e0e4086a94304188b27524b",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.672
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-3945932423572583669/fixtures/affected.swift:4:53: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) -> String { service.__refinedValue(\"x\") }\n  |                                                     `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:79b00e5b27155ef1bc3fafbeabd9ceb1bd8630369e0e4086a94304188b27524b",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.663
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:79b00e5b27155ef1bc3fafbeabd9ceb1bd8630369e0e4086a94304188b27524b",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 0.503
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:79b00e5b27155ef1bc3fafbeabd9ceb1bd8630369e0e4086a94304188b27524b",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.664
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-14379915148552170679/fixtures/affected.swift:4:53: error: cannot convert return expression of type 'Int32' to return type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) -> String { service.__refinedValue(\"x\") }\n  |                                                     `- error: cannot convert return expression of type 'Int32' to return type 'String'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:79b00e5b27155ef1bc3fafbeabd9ceb1bd8630369e0e4086a94304188b27524b",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.711
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refinement-added",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Func Service._hiddenRemove() has been removed"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:f7cf6d6f982d9ef21049e25dd3c9315d79b1265ee337eb9f8346f5ef02991cc2",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.627
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:f7cf6d6f982d9ef21049e25dd3c9315d79b1265ee337eb9f8346f5ef02991cc2",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.666
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-11995686261033593439/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '_hiddenRemove'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service._hiddenRemove() }\n  |                                               `- error: value of type 'Service' has no member '_hiddenRemove'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:f7cf6d6f982d9ef21049e25dd3c9315d79b1265ee337eb9f8346f5ef02991cc2",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.661
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:f7cf6d6f982d9ef21049e25dd3c9315d79b1265ee337eb9f8346f5ef02991cc2",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.507
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:f7cf6d6f982d9ef21049e25dd3c9315d79b1265ee337eb9f8346f5ef02991cc2",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.656
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-1548833016517036868/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '_hiddenRemove'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service._hiddenRemove() }\n  |                                               `- error: value of type 'Service' has no member '_hiddenRemove'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG001",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedService(im)_hiddenRemove",
+              "message": "Public declaration removed"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:f7cf6d6f982d9ef21049e25dd3c9315d79b1265ee337eb9f8346f5ef02991cc2",
+              "message": "New independent declaration lacks a corroborated compatible structural addition"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: func Service._hiddenRemove() has been removed [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.715
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "refinement-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [],
+      "liveDigester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)refinedValue:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 0.52
+        },
+        "observed-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)refinedValue:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.644
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-648116943113149308/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '__refinedValue'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.__refinedValue(\"x\") }\n  |                                               `- error: value of type 'Service' has no member '__refinedValue'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)refinedValue:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.615
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)refinedValue:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 0.503
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)refinedValue:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.654
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-5906243317055928431/fixtures/affected.swift:4:47: error: value of type 'Service' has no member '__refinedValue'\n2 | import Shared\n3 | \n4 | func usage0(_ service: Service) { _ = service.__refinedValue(\"x\") }\n  |                                               `- error: value of type 'Service' has no member '__refinedValue'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG015",
+              "severity": "UNKNOWN",
+              "identity": "c:objc(cs)SharedService(im)refinedValue:",
+              "message": "Newly observed declaration; baseline inventory may be incomplete"
+            },
+            {
+              "ruleId": "BG016",
+              "severity": "UNKNOWN",
+              "identity": "header:Shared.h:c:objc(cs)SharedService:e0dca199b9144610a5ac6814e147a657ab78317ea83b745cfab9fd74773a7595",
+              "message": "Previously observed independent declaration is absent"
+            }
+          ],
+          "elapsedSeconds": 2.606
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "typename-nullable",
+      "compilerStatus": "BREAKING_USAGE",
+      "capturedDigesterDiagnostics": [
+        "(Shared.h): Accessor Model.__typename.Get() has return type change from Swift.String to Swift.String?",
+        "(Shared.h): Constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String?",
+        "(Shared.h): Var Model.__typename has declared type change from Swift.String to Swift.String?"
+      ],
+      "liveDigester": {
+        "status": "DIAGNOSTICS",
+        "exitCode": 1,
+        "stderr": "<unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]\n<unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]\n",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG005",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+              "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+            },
+            {
+              "ruleId": "BG005",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedModel(py)__typename",
+              "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.528
+        },
+        "observed-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG005",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+              "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+            },
+            {
+              "ruleId": "BG005",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedModel(py)__typename",
+              "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.637
+        },
+        "observed-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-458599609266073124/fixtures/affected.swift:4:47: error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ model: Model) -> String { model.__typename }\n  |                                               |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n  |                                               |- note: coalesce using '??' to provide a default when the optional value contains 'nil'\n  |                                               `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG005",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+              "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+            },
+            {
+              "ruleId": "BG005",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedModel(py)__typename",
+              "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.619
+        },
+        "strict-structural": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": null,
+          "findings": [
+            {
+              "ruleId": "BG005",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+              "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+            },
+            {
+              "ruleId": "BG005",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedModel(py)__typename",
+              "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 0.504
+        },
+        "strict-unrelated": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [
+            {
+              "ruleId": "BG005",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+              "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+            },
+            {
+              "ruleId": "BG005",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedModel(py)__typename",
+              "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.643
+        },
+        "strict-contract": {
+          "exitCode": 1,
+          "structuralStatus": "BREAKING",
+          "policyVerdict": "FAIL",
+          "contracts": "CONFIRMED_INCOMPATIBILITY",
+          "compilerDiagnostics": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-3950883594880737484/fixtures/affected.swift:4:47: error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n2 | import Shared\n3 | \n4 | func usage0(_ model: Model) -> String { model.__typename }\n  |                                               |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'\n  |                                               |- note: coalesce using '??' to provide a default when the optional value contains 'nil'\n  |                                               `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'\n5 | \n",
+          "findings": [
+            {
+              "ruleId": "BG005",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": "c:objc(cs)SharedModel(im)initWith__typename:",
+              "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+            },
+            {
+              "ruleId": "BG005",
+              "severity": "BREAKING",
+              "identity": "c:objc(cs)SharedModel(py)__typename",
+              "message": "Property type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: accessor Model.__typename.Get() has return type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "POTENTIAL_BREAKING",
+              "identity": null,
+              "message": "API Digester: <unknown>:0: error: API breakage: var Model.__typename has declared type change from Swift.String to Swift.String? [#api-digester-breaking-change]"
+            },
+            {
+              "ruleId": "BG017",
+              "severity": "UNKNOWN",
+              "identity": null,
+              "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+            }
+          ],
+          "elapsedSeconds": 2.625
+        }
+      },
+      "violations": []
+    },
+    {
+      "id": "unchanged",
+      "compilerStatus": "PASSING_USAGE",
+      "capturedDigesterDiagnostics": [],
+      "liveDigester": {
+        "status": "CLEAN",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "checks": {
+        "observed-structural": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": null,
+          "findings": [],
+          "elapsedSeconds": 0.474
+        },
+        "observed-unrelated": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [],
+          "elapsedSeconds": 3.082
+        },
+        "observed-contract": {
+          "exitCode": 0,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "PASS",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [],
+          "elapsedSeconds": 2.71
+        },
+        "strict-structural": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": null,
+          "findings": [],
+          "elapsedSeconds": 0.45
+        },
+        "strict-unrelated": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [],
+          "elapsedSeconds": 2.592
+        },
+        "strict-contract": {
+          "exitCode": 3,
+          "structuralStatus": "INCONCLUSIVE",
+          "policyVerdict": "REVIEW",
+          "contracts": "PASSED",
+          "compilerDiagnostics": "",
+          "findings": [],
+          "elapsedSeconds": 2.527
+        }
+      },
+      "violations": []
+    }
+  ]
+}
