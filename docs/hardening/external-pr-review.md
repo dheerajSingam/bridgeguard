@@ -33,3 +33,5 @@ The last network-enabled v0.2.1 refresh recorded PR #4 open at `2d67e4512712a22d
 - The CLI help issue's requested subcommand help was introduced in 0.2.1. The 0.2.2 candidate adds `-h`, `help COMMAND`, and `version` aliases and corresponding CLI regression checks. Review the issue status when network access is available; closure remains a maintainer decision.
 - `SECURITY.md` directs users to private vulnerability reporting when enabled. The previously verified repository setting was disabled. Enabling GitHub private vulnerability reporting is recommended subject to maintainer approval; no setting has been changed.
 - Prior hosted macOS runner allocation cancellations were resolved by retry. The current local compiler concurrency/timeouts are separately recorded in [v0.2.2 qualification](v0.2.2-readiness.md). Current hosted CI results require an exact candidate commit and a network-enabled run.
+
+- The v0.2.2 draft release notes use absolute repository documentation links so the same Markdown resolves from GitHub Releases. Historical published release-body link updates require maintainer approval and network-enabled access.
