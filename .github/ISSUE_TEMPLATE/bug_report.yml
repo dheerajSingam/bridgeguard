@@ -19,7 +19,7 @@ body:
     attributes:
       label: BridgeGuard version
       description: Output of `bridgeguard --version`, or the Gradle plugin version.
-      placeholder: 0.2.0
+      placeholder: 0.2.1
     validations:
       required: true
   - type: dropdown

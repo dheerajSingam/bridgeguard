@@ -1,10 +1,10 @@
 # Gradle plugin
 
-Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. Installation examples use the published `0.2.0` release. The 0.2.1 source candidate changes verification policy and log output as described below.
+Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. Installation examples use the published `0.2.1` release. Review the updated verification policy and migration instructions below.
 
 ## Install the published release
 
-Use [Plugin Portal version 0.2.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.0). The [public sample and verification script](../examples/public-kmp/README.md) exercise the published version with an isolated Gradle user home.
+Use [Plugin Portal version 0.2.1](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.1). The [public sample and verification script](../examples/public-kmp/README.md) exercise the published version with an isolated Gradle user home.
 
 Use JDK 21, Gradle 8.14.3 and Kotlin 2.3.21 for the documented project. An ARM64 Mac with Xcode and the iOS simulator SDK is required for live extraction and Swift consumer checks. See [supported platforms](supported-platforms.md) for measured toolchain combinations.
 
@@ -22,7 +22,7 @@ pluginManagement {
 // build.gradle.kts in your KMP module
 plugins {
     kotlin("multiplatform") version "2.3.21"
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.0"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.1"
 }
 
 kotlin {
@@ -62,7 +62,7 @@ bridgeGuard {
 ./gradlew bridgeGuardCheck
 ```
 
-## Swift consumer contracts (0.2.0)
+## Swift consumer contracts
 
 For the integrated workflow, configure the approved historical artifact and unchanged Swift fixtures. In 0.1.0, consumer verification required the separate `bridgeGuardConsumerCheck` task.
 
@@ -84,7 +84,7 @@ When fixtures are configured, `bridgeGuardCheck` compares the approved snapshot 
 
 ### Dependencies and compiler options
 
-Configure the relevant 0.2.0 options for frameworks that expose external types. Use search directories that exist on the build host. File collections accept Gradle file providers and paths with spaces. Compiler arguments are individual tokens.
+Configure the dependency options for frameworks that expose external types. Use search directories that exist on the build host. File collections accept Gradle file providers and paths with spaces. Compiler arguments are individual tokens.
 
 ```kotlin
 bridgeGuard {
@@ -113,11 +113,9 @@ The framework and module paths become `-F` and `-I`. Include directories reach t
 | `bridgeGuardReport` | Produce a structural report without failing on compatibility findings. Execution errors still fail. Writes `report.json`. |
 | `bridgeGuardUpdateBaseline` | Explicitly replace the approved API snapshot with the reviewed candidate. |
 
-`failOnInconclusive=true` is the default. In 0.2.0, confirmed breaks always fail verification even if the deprecated `failOnBreakingChanges=false` is set. `failOnInconclusive=false` allows exit-3 outcomes (potential and inconclusive) and logs the policy decision. Execution failures and confirmed breaks still fail. In 0.1.0 the legacy breaking switch is honored, so retain its default `true` for verification. Ordinary additions in 0.1.0 can be inconclusive because inventory coverage is provisional. `strictCoverage=true` disables the observed-policy allowances for unchanged snapshots and, in 0.2.0, corroborated compatible additions. A passed observed check can still have structural `INCONCLUSIVE` and coverage warnings. Report fields `acceptedUnchangedObservations` and `acceptedConfirmedAdditions` in 0.2.0 identify these allowances.
+### Current 0.2.1 policy
 
-### 0.2.1 candidate policy
-
-Confirmed breaks and execution errors always fail verification. Exit 3 means REVIEW. The `failOnInconclusive=false` setting only permits review outcomes with positive evidence of unchanged observations or corroborated ordinary additions, with no unresolved findings and passing configured contracts. Suspected removals, overload risks, changed signatures, incomplete contract verification and other unresolved compatibility risks still fail both policy settings. With `strictCoverage=true` and `failOnInconclusive=true`, missing coverage remains REVIEW even when observations match. `failOnInconclusive=false` allows only the harmless-coverage cases. Use `bridgeGuardReport` for non-gating inspection; it preserves the underlying policy outcome in its report.
+`failOnInconclusive=true` is the default. Confirmed breaks and execution errors always fail verification, including when the deprecated `failOnBreakingChanges=false` is configured. Exit 3 means REVIEW. The `failOnInconclusive=false` setting only permits review outcomes with positive evidence of unchanged observations or corroborated ordinary additions, with no unresolved findings and passing configured contracts. Suspected removals, overload risks, changed signatures, incomplete contract verification and other unresolved compatibility risks still fail both policy settings. With `strictCoverage=true` and `failOnInconclusive=true`, missing coverage remains REVIEW even when observations match. `failOnInconclusive=false` allows only the harmless-coverage cases. Use `bridgeGuardReport` for non-gating inspection; it preserves the underlying policy outcome in its report. Older 0.2.0 accepted all exit-3 outcomes with the relaxed flag. When upgrading, inspect the stricter 0.2.1 verdict and migrate the existing baseline after review.
 
 The normal Gradle check prints a bounded human-readable summary, including PASS, FAIL or REVIEW, declaration findings, coverage, Swift errors and the report location. Full JSON is written to the existing `build/reports/bridgeguard/` paths. Passing unrelated fixtures cannot override structural findings. A live binary-backed snapshot without corroborated direct inventory requires review even if normalized observations match. Stored legacy live snapshots without corroborated coverage also require migration. Snapshots with v0.2.0 provenance can require a reviewed migration using the historical framework.
 
@@ -166,3 +164,5 @@ In historical release testing, three TestKit tests passed on macOS. TestKit and 
 ## Maintainer release workflow
 
 Portal [validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52081442929/attempts/2) and [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52083788480) succeeded for 0.1.0 in December 2026. The [0.2.0 validate-only run](https://github.com/dheerajSingam/bridgeguard/actions/runs/52618415722/attempts/3) and [submission run](https://github.com/dheerajSingam/bridgeguard/actions/runs/52721539791) also succeeded. Future publication uses the version in `VERSION`, the [release checklist](release-checklist.md) and the separate manually dispatched [Plugin Portal workflow](../.github/workflows/publish-gradle-plugin.yml). Validation and submission require the owner's configured `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` credentials. Complete qualification and obtain approval before enabling submission. See [Gradle’s publication instructions](https://plugins.gradle.org/docs/publish-plugin).
+
+The published 0.2.1 release passed [Portal validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52849294692/attempts/2), [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52906871208) and a fresh isolated public installation. See [publication evidence](hardening/v0.2.1-publication.json).

@@ -1,0 +1,138 @@
+{
+  "source": "Same authored mixed source and method removal case, independently rebuilt with Kotlin/Native 2.3.21. Hosted Xcode 26.0.1/Swift 6.2 SDK 26.0 and local Xcode 26.3/Swift 6.2.4 SDK 26.2, iOS simulator ARM64, deployment 15.0. Structural saved-snapshot comparison on exact hosted candidate distribution, no cross-compiler contract claim.",
+  "baselineDeclarationsEqual": true,
+  "hostedDeclarations": 187,
+  "localDeclarations": 187,
+  "hostedScopes": 226,
+  "localScopes": 226,
+  "results": [
+    {
+      "scenario": "hosted-baseline-to-local-baseline-observed",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1; candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ]
+    },
+    {
+      "scenario": "hosted-baseline-to-local-baseline-strict",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1; candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ]
+    },
+    {
+      "scenario": "hosted-baseline-to-local-removal-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "identity": "c:objc(cs)SharedService(im)removeMe"
+        }
+      ],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1; candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ]
+    },
+    {
+      "scenario": "hosted-baseline-to-local-removal-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "identity": "c:objc(cs)SharedService(im)removeMe"
+        }
+      ],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.0; candidate=26.2).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1); candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1; candidate=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.0.1\nBuild version 17A400; candidate=Xcode 26.3\nBuild version 17C529)."
+      ]
+    },
+    {
+      "scenario": "local-baseline-to-hosted-baseline-observed",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15; candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ]
+    },
+    {
+      "scenario": "local-baseline-to-hosted-baseline-strict",
+      "exitCode": 3,
+      "policyVerdict": "REVIEW",
+      "structuralStatus": "INCONCLUSIVE",
+      "findings": [],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15; candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ]
+    },
+    {
+      "scenario": "local-baseline-to-hosted-removal-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "identity": "c:objc(cs)SharedService(im)removeMe"
+        }
+      ],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15; candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ]
+    },
+    {
+      "scenario": "local-baseline-to-hosted-removal-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "findings": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "identity": "c:objc(cs)SharedService(im)removeMe"
+        }
+      ],
+      "provenanceWarnings": [
+        "Extraction provenance mismatch (sdkVersion: baseline=26.2; candidate=26.0).",
+        "Extraction provenance mismatch (swift: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2); candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)).",
+        "Extraction provenance mismatch (swiftVersion: baseline=Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\nswift-driver version: 1.127.15; candidate=Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.127.14.1).",
+        "Extraction provenance mismatch (xcodeVersion: baseline=Xcode 26.3\nBuild version 17C529; candidate=Xcode 26.0.1\nBuild version 17A400)."
+      ]
+    }
+  ]
+}

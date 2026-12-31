@@ -33,23 +33,22 @@ BridgeGuard returned exit 1 with BG002 and confirmed the compiler failure. Swift
 
 ## Quick start
 
-The current published version is **0.2.0**. The source checkout also contains the [0.2.1 release candidate](docs/releases/v0.2.1.md), which is undergoing qualification.
-
+The current published version is [**0.2.1**](docs/releases/v0.2.1.md).
 
 ### Try a real regression in under five minutes
 
-Start in an empty directory with JDK 17 or newer, `curl`, `unzip` and `shasum` (available on macOS and typical Linux installations). Download the [released 0.2.0 CLI](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.0) and the [compiler-derived sample](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) directly from GitHub:
+Start in an empty directory with JDK 17 or newer, `curl`, `unzip` and `shasum` (available on macOS and typical Linux installations). Download the [released 0.2.1 CLI](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.1) and the [compiler-derived sample](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) directly from GitHub:
 
 ```sh
-curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.0/bridgeguard-0.2.0.zip
-curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.0/SHA256SUMS
+curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.1/bridgeguard-0.2.1.zip
+curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.1/SHA256SUMS
 curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip
 curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip.sha256
 shasum -a 256 -c SHA256SUMS
 shasum -a 256 -c bridgeguard-sample.zip.sha256
-unzip -q bridgeguard-0.2.0.zip
+unzip -q bridgeguard-0.2.1.zip
 unzip -q bridgeguard-sample.zip
-export PATH="$PWD/bridgeguard-0.2.0/bin:$PATH"
+export PATH="$PWD/bridgeguard-0.2.1/bin:$PATH"
 bridgeguard --version
 bridgeguard compare --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json
 rc=0
@@ -73,11 +72,11 @@ bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework \
 
 ## Gradle Plugin Portal
 
-Install the approved release [io.github.dheerajsingam.bridgeguard 0.2.0](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.0) in the module that produces your KMP framework:
+Install the approved release [io.github.dheerajsingam.bridgeguard 0.2.1](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.1) in the module that produces your KMP framework:
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.0"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.1"
 }
 
 bridgeGuard {
@@ -98,13 +97,13 @@ Run this on an Apple silicon CI runner with Xcode before a release:
 ./gradlew bridgeGuardCheck
 ```
 
-Configure `consumerFixtures` and retain the approved `baselineFramework` to run Swift consumer contracts as part of `bridgeGuardCheck`. See the [Gradle guide](docs/gradle-plugin.md) for dependency configuration, failure policy and baseline migration when upgrading from 0.1.0. The [release qualification checklist](docs/release-checklist.md) records installation verification.
+Configure `consumerFixtures` and retain the approved `baselineFramework` to run Swift consumer contracts as part of `bridgeGuardCheck`. See the [Gradle guide](docs/gradle-plugin.md) for dependency configuration, failure policy and baseline migration when upgrading an existing baseline. The [release qualification checklist](docs/release-checklist.md) records installation verification.
 
 ## Supported platforms and limits
 
 - Saved snapshot comparison: macOS and Linux, JDK 17 or newer.
 - Live framework/XCFramework extraction and Swift consumer type-checking: Apple silicon macOS, ARM64 iOS simulator. Release tests used Kotlin 2.3.21, Gradle 8.14.3 and Xcode 26.0.1/26.3.
-- Results can be breaking, potentially breaking, compatible or inconclusive. Compiler-backed confirmation applies to the supplied unchanged Swift usage. Unchanged observed coverage can pass with warnings; strict coverage requires complete evidence.
+- Results can be breaking, potentially breaking, compatible or inconclusive. Compiler-backed confirmation applies to the supplied unchanged Swift usage. Positively established unchanged or ordinary additions can pass with coverage warnings. Unresolved removals and potential breaks require review under both Gradle policies.
 - SKIE-generated Swift modules and direct Swift export are unverified. Other Apple targets, binary and runtime compatibility, and comprehensive downstream Swift compatibility are outside the verified scope.
 
 [Supported configurations and toolchains](docs/supported-platforms.md) · [Compatibility rules](docs/compatibility-rules.md)

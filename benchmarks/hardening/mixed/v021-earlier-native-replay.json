@@ -178,6 +178,233 @@
       "extractionError": null
     },
     {
+      "matrix": "original",
+      "id": "parameter-nonnull-to-nullable",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "non-null-argument",
+      "exitCode": 3,
+      "elapsedSeconds": 101.461,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "PASSED",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type nullability changed. Direct non-optional arguments remain valid; overrides, overload resolution and function references may change"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "parameter-nullable-to-nonnull",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "nil-argument",
+      "exitCode": 1,
+      "elapsedSeconds": 100.377,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "BREAKING",
+          "message": "Parameter 1 type nullability changed. Existing calls passing nil or an optional value no longer compile"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "parameter-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 52.252,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "property-removed",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 52.084,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "property-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 49.78,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Property type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "protocol-default",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "conformer",
+      "exitCode": 1,
+      "elapsedSeconds": 49.778,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG007",
+          "severity": "BREAKING",
+          "message": "New required protocol member"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "protocol-extension",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "conformer",
+      "exitCode": 0,
+      "elapsedSeconds": 49.063,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        },
+        {
+          "id": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "protocol-required",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "conformer",
+      "exitCode": 1,
+      "elapsedSeconds": 49.067,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG007",
+          "severity": "BREAKING",
+          "message": "New required protocol member"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "return-nonnull-to-nullable",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "direct-member",
+      "exitCode": 1,
+      "elapsedSeconds": 48.308,
+      "structuralStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "BREAKING",
+          "message": "Return type nullability changed. Existing consumers expecting a non-optional value now require unwrapping"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "return-nullable-to-nonnull",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "optional-chaining",
+      "exitCode": 1,
+      "elapsedSeconds": 48.372,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG005",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type nullability changed. Direct reads can use the non-optional result; optional binding and other optional-specific usages may no longer compile"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "return-type",
+      "compilerStatus": "BREAKING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 1,
+      "elapsedSeconds": 48.621,
+      "structuralStatus": "POTENTIAL_BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "matchesCompiler": true,
+      "rules": [
+        {
+          "id": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Return type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        }
+      ],
+      "extractionError": null
+    },
+    {
+      "matrix": "original",
+      "id": "unchanged",
+      "compilerStatus": "PASSING_USAGE",
+      "selectedPattern": "usage",
+      "exitCode": 0,
+      "elapsedSeconds": 48.599,
+      "structuralStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "matchesCompiler": true,
+      "rules": [],
+      "extractionError": null
+    },
+    {
       "matrix": "extra",
       "id": "class-rename",
       "compilerStatus": "BREAKING_USAGE",
@@ -298,18 +525,18 @@
     }
   ],
   "summary": {
-    "observedCases": 13,
-    "matchingCompiler": 13,
+    "observedCases": 25,
+    "matchingCompiler": 25,
     "structuralCounts": {
-      "BREAKING": 7,
-      "POTENTIAL_BREAKING": 4,
-      "INCONCLUSIVE": 2
+      "BREAKING": 12,
+      "POTENTIAL_BREAKING": 9,
+      "INCONCLUSIVE": 4
     },
     "exits": {
-      "1": 10,
-      "0": 2,
-      "3": 1
+      "1": 19,
+      "0": 4,
+      "3": 2
     }
   },
-  "replayCompleted": false
+  "replayCompleted": true
 }

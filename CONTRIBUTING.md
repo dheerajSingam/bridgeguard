@@ -14,7 +14,7 @@ python3 -m unittest discover -s fixtures/feasibility -p 'test_*.py' -v
 python3 -m unittest discover -s benchmarks/external-projects -p 'test_*.py' -v
 ```
 
-On Apple silicon macOS with Xcode, also run the [native framework matrix](benchmarks/hardening/README.md), [dependency and XCFramework fixture](fixtures/hardening-artifacts/README.md) and [staged Gradle integration](examples/kmp/README.md). `scripts/verify-public-plugin.sh` tests the currently published 0.2.0 plugin with a clean Gradle home. `gradle-plugin/verify-publication.sh` publishes only to an isolated local staging repository and verifies a fresh consumer of the current development version.
+On Apple silicon macOS with Xcode, also run the [native framework matrix](benchmarks/hardening/README.md), [dependency and XCFramework fixture](fixtures/hardening-artifacts/README.md) and [staged Gradle integration](examples/kmp/README.md). `scripts/verify-public-plugin.sh` tests the currently published 0.2.1 plugin with a clean Gradle home. `gradle-plugin/verify-publication.sh` publishes only to an isolated local staging repository and verifies a fresh consumer of the current development version.
 
 For offline development, the shell tests can use the Kotlin compiler and libraries from an extracted Gradle 8.14.3 distribution with `BRIDGEGUARD_GRADLE_LIB`, `BRIDGEGUARD_KOTLIN_LIB` and `GRADLE_LIB_DIR` pointing to its `lib` directory. Read the relevant module test script for its inputs. Direct Java compilation of the plugin is available with `gradle-plugin/compile-check.sh`; running TestKit requires a functioning Gradle host.
 

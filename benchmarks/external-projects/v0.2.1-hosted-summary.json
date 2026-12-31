@@ -1,0 +1,82 @@
+{
+  "run": 52837466328,
+  "attempt": 1,
+  "summary": {
+    "caseCount": 8,
+    "observedCases": 8,
+    "observedExternalProjects": 7,
+    "inconclusiveCases": 0,
+    "hypothesisMismatches": 1,
+    "digesterObservedCases": 8,
+    "extendedUsagePlanned": 14,
+    "extendedUsageObserved": 14,
+    "extendedUsageInconclusive": 0,
+    "extendedCaseAggregatesInconclusive": 0
+  },
+  "cases": [
+    {
+      "id": "datetime-day-rename",
+      "structural": "BREAKING",
+      "contract": "PASSED",
+      "exit": 1,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    },
+    {
+      "id": "serialization-patch",
+      "structural": "INCONCLUSIVE",
+      "contract": "PASSED",
+      "exit": 3,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    },
+    {
+      "id": "okio-patch",
+      "structural": "INCONCLUSIVE",
+      "contract": "PASSED",
+      "exit": 0,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    },
+    {
+      "id": "kermit-patch",
+      "structural": "INCONCLUSIVE",
+      "contract": "PASSED",
+      "exit": 0,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    },
+    {
+      "id": "koin-minor",
+      "structural": "BREAKING",
+      "contract": "PASSED",
+      "exit": 1,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    },
+    {
+      "id": "okio-native-base64-regression",
+      "structural": "BREAKING",
+      "contract": "CONFIRMED_INCOMPATIBILITY",
+      "exit": 1,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    },
+    {
+      "id": "ktor-client-patch",
+      "structural": "INCONCLUSIVE",
+      "contract": "PASSED",
+      "exit": 0,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    },
+    {
+      "id": "coroutines-patch",
+      "structural": "INCONCLUSIVE",
+      "contract": "PASSED",
+      "exit": 0,
+      "compilerAgreement": true,
+      "extendedAgreement": true
+    }
+  ]
+}

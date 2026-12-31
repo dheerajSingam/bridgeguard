@@ -1,6 +1,6 @@
 # Compatibility rules
 
-The [core module](../core/README.md) lists rules BG001–BG015. The behavior described here applies to the published `0.2.0` release. [Published 0.1.0](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) uses provisional symbol graph inventories and classifies known nullability changes as potential breaking.
+The [core module](../core/README.md) lists rules BG001–BG015. The behavior described here applies to the published `0.2.1` release. [Published 0.1.0](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) uses provisional symbol graph inventories and classifies known nullability changes as potential breaking.
 
 ## Evidence and verdicts
 
@@ -31,12 +31,12 @@ A passing baseline, successful candidate module import and an attributable sourc
 
 ## Policy and migration
 
-Structural and contract verdicts remain visible in the report. A confirmed break always fails. Default observed coverage can allow identical nonempty normalized observations or corroborated BG015 additions when all previous observations and extraction metadata are preserved and any configured contracts pass. This policy retains the inconclusive structural verdict and coverage warnings where coverage is incomplete. Strict coverage keeps such comparisons inconclusive and returns exit 3.
+Structural and contract verdicts remain visible in the report. A confirmed break always fails. Default observed coverage can allow identical nonempty normalized observations with sufficient corroboration or ordinary BG015 additions when previous observations are preserved and any configured contracts pass. Unresolved absences and potentially breaking changes require review under both verification policies. This policy retains the inconclusive structural verdict and coverage warnings where coverage is incomplete. Strict coverage keeps such comparisons inconclusive and returns exit 3.
 
 A changed or missing relevant compiler, SDK, Xcode, deployment target, extraction mechanism or parser provenance can make identity and signature comparison unreliable. Re-extract the exact historical artifact with the intended candidate toolchain where possible, inspect the differences and explicitly approve a migrated baseline. Preserve the prior baseline for review. A missing historical artifact limits what can be confirmed about regression origin.
 
 See the [CLI reference](cli-reference.md), [extractor design](extractor-design.md) and [supported platforms](supported-platforms.md) for configuration and scope.
 
-## 0.2.1 candidate refinements
+## 0.2.1 refinements
 
 Coverage may be established for an exact `(declaration kind, owner identity)` instead of an entire kind. A removed owner whose disappearance is corroborated can also establish the absence of its previously observed members. Missing inventory remains UNKNOWN, and unrelated passing Swift fixtures do not change its decision. Callable throwing and asynchronous effects, supported availability changes, and observed inheritance/conformance changes receive explicit findings when the extractor has evidence. Type changes and relationship changes with unresolved Swift semantics remain potential or unknown pending compiler evidence. Version-only provenance mismatches retain declaration comparisons and warning-guided migration.

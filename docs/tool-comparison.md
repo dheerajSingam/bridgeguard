@@ -23,6 +23,6 @@ Kotlin's official guidance documents enabling ABI validation, `checkKotlinAbi`, 
 
 Keep Kotlin ABI checking enabled for Kotlin clients. Digester is valuable when investigating a Swift API change or looking at declaration relationships that BridgeGuard does not yet classify fully. BridgeGuard's added value comes from KMP artifact resolution, repeatable baselines, coverage-aware rules, Gradle and CI orchestration and unchanged Swift consumer tests. No structural comparator proves that every possible downstream Swift program compiles. The measured timings in the benchmark use different cache states and do not establish a speed ranking.
 
-## v0.2.1 candidate
+## v0.2.1 evaluation
 
 On the [mixed framework experiment](hardening/v0.2.1-validation.md), Digester returned diagnostics for actual removed underscore exports, nested declaration changes, both suspend projections and relationship changes. These are areas in which its richer imported inventory is useful. BridgeGuard uses that inventory to corroborate exact direct owner scopes, and its Swift fixture runner separately checks real consumer expressions. Digester and BridgeGuard structural diagnostics remain separate from source compiler verdicts.

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "datetime-instant",
+    "baselineSwiftExit": 0,
+    "candidateSwiftExit": 1,
+    "bridgeguardExit": 1,
+    "diagnostic": "/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/qualification-0.2.1/external-added-probes/datetime-instant.swift:2:21: error: cannot find type 'Instant' in scope"
+  },
+  {
+    "id": "koin-scope",
+    "baselineSwiftExit": 0,
+    "candidateSwiftExit": 1,
+    "bridgeguardExit": 1,
+    "diagnostic": "/Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/qualification-0.2.1/external-added-probes/koin-scope.swift:2:80: error: missing argument for parameter 'scopeArchetype' in call"
+  }
+]

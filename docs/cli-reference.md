@@ -1,6 +1,6 @@
 # CLI reference
 
-The published CLI is version `0.2.0`. This checkout prepares `0.2.1`. Features added since 0.1.0 are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
+The published CLI is version `0.2.1`. Features added since 0.1.0 are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
 
 ## Build and run from source
 
@@ -16,7 +16,7 @@ The offline development build uses JDK 17+, Python 3 and Gradle 8.14.3's extract
 ./bridgeguard --help
 ```
 
-## Commands (0.1.0 and 0.2.0)
+## Commands
 
 ```sh
 bridgeguard doctor
@@ -54,7 +54,7 @@ Live `snapshot` accepts the repeatable options `--include-path DIRECTORY`, `--de
 | 2 | Execution/configuration failure, including artifact resolution, extraction, tools and missing dependencies. |
 | 3 | Potential breaking change or inconclusive analysis. |
 
-The default `--coverage observed` accepts identical nonempty normalized observations with matching provenance and passing requested contracts. In 0.2.0, it also accepts corroborated compatible additions if previous observations are preserved and the extraction metadata matches. JSON preserves `structuralStatus: INCONCLUSIVE` when incomplete coverage remains, plus `acceptedUnchangedObservations` or the 0.2.0 field `acceptedConfirmedAdditions`. 0.2.0 reports include `overallStatus`, which reflects confirmed contract failures in addition to structural findings. Successful contracts establish compatibility for the supplied source usages.
+The default `--coverage observed` can accept identical nonempty normalized observations with sufficient comparable evidence or corroborated ordinary additions when previous observations are preserved and requested contracts pass. Binary-backed graph-only equality and unresolved disappearance require review. JSON preserves `structuralStatus: INCONCLUSIVE` when incomplete coverage remains, plus `acceptedUnchangedObservations` or `acceptedConfirmedAdditions`. `overallStatus` reflects confirmed contract failures and `policyVerdict` reports PASS, FAIL or REVIEW. Successful contracts establish source compatibility for the supplied usages.
 
 `--coverage strict` keeps exit 3 when evidence is incomplete. Differing or partially recorded relevant toolchain provenance produces baseline migration guidance. Re-extract the approved artifact with the intended candidate toolchain, inspect the changes and explicitly approve a migrated baseline. Differing inventory corroboration appears in coverage warnings. Unresolved declaration disappearance is inconclusive. When baseline XCFramework metadata establishes the required target and the candidate lacks it, BG014 and exit 1 identify the missing slice. Unverified target evidence produces an inconclusive result.
 
@@ -64,9 +64,9 @@ Add `--current-version 1.4.0 --proposed-version 1.5.0` to get an informational r
 
 The CLI writes snapshots only to the requested output. Review any baseline replacement explicitly. See [compatibility rules](compatibility-rules.md), [supported platforms](supported-platforms.md) and [troubleshooting](troubleshooting.md).
 
-## 0.2.1 candidate behavior
+## 0.2.1 behavior
 
 - `snapshot --help`, `compare --help`, `check --help` and `doctor --help` provide command-specific guidance. Console output is bounded. Supply `--format json --report FILE` for detailed machine-readable output. JSON stdout remains available for integrations. The Gradle plugin saves full JSON and prints the console summary.
 - JSON `policyVerdict` is `PASS`, `FAIL` or `REVIEW`. `coverageOnly` indicates an inconclusive result with sufficient matching observations or confirmed ordinary additions and satisfied contracts. Only those results can be accepted under observed coverage. Binary-backed graph-only equality and legacy live snapshots without corroborated coverage remain REVIEW, because exports can be omitted from both observations. Structural statuses remain visible, and exit 3 always requires review on the CLI.
 - Matching declaration identities continue to be compared across toolchain versions. Identical nonempty observations can be accepted despite version-only provenance differences when both inventories corroborate all observed declarations. Preserve the warnings and explicitly review baseline migration. Differences in parser, deployment target or extraction method remain important uncertainty.
-- The candidate handles verified direct owner scopes and distinct Swift projections, including partial Digester-only underscore-prefixed observations. Universal simulator XCFramework inputs require actual binary architecture and platform evidence. Unsupported extra Swift module layouts produce an actionable configuration error.
+- Version 0.2.1 handles verified direct owner scopes and distinct Swift projections, including partial Digester-only underscore-prefixed observations. Universal simulator XCFramework inputs require actual binary architecture and platform evidence. Unsupported extra Swift module layouts produce an actionable configuration error.

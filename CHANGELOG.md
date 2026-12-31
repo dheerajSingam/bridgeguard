@@ -1,13 +1,13 @@
 # Changelog
 
-## 0.2.1 — release candidate
+## 0.2.1
 
 - Corroborate direct Objective-C declaration inventories by exact Swift owner and declaration kind, preserving nested names and suspend projections. Record partial Digester-only underscore exports.
 - Keep observed changes visible across toolchain provenance mismatches. Require REVIEW for uncorroborated binary-backed observations, unresolved removals and other compatibility risks under both verification policies.
 - Classify callable effects, availability, and observed inheritance or conformance changes with conservative verdicts. Recognize compiler-confirmed protocol conversion failures.
 - Verify universal simulator binaries and report unsupported generated Swift module layouts.
 - Save full Gradle JSON reports with bounded PASS/FAIL/REVIEW summaries, subcommand help and portable shell quick start.
-- Add realistic mixed Kotlin/Native regressions, adversarial policy cases and expanded external evaluation. See [qualification](docs/hardening/v0.2.1-readiness.md) for executed evidence and pending gates.
+- Add realistic mixed Kotlin/Native regressions, adversarial policy cases and expanded external evaluation. See [qualification](docs/hardening/v0.2.1-readiness.md) for executed hosted and local evidence, confirmed public installation and documented limitations.
 
 ## 0.2.0
 

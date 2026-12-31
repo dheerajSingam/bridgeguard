@@ -15,6 +15,6 @@ The published `0.2.0` release includes compiler inventory corroboration, directi
 - Investigate direct Kotlin Swift export, SKIE-generated Swift interfaces and additional Apple targets through dedicated reproducible experiments.
 - Evaluate organization-level version policies, additional report formats, Swift Package Manager integration and binary compatibility testing as separate capabilities.
 
-## 0.2.1 candidate
+## Published 0.2.1
 
-Follow the [current qualification record](hardening/v0.2.1-readiness.md). Full SKIE support, direct Swift export and exhaustive platform coverage remain deferred.
+The release adds scoped inventory corroboration, safer unresolved-risk verification, universal simulator binary checks and concise reporting. Follow the [final qualification record](hardening/v0.2.1-readiness.md). Full SKIE support, direct Swift export and exhaustive platform coverage remain deferred.

@@ -1,9 +1,9 @@
-# Current progress — v0.2.1 release candidate
+# Current progress — published v0.2.1
 
-- Phases 1–2: reproduced v0.2.0 declaration inventory, provenance and relaxed-policy defects. Implemented per-owner corroboration, explicit unresolved-risk policy, compiler-backed diagnostic improvements, binary verification of universal simulator XCFrameworks and bounded reports.
-- Phase 3: built 31 mixed Kotlin/Native mutations and independently type-checked Swift fixtures. The added exception-type usage validates a source regression when `@Throws` removal also removes an exported exception class. See [native qualification](docs/hardening/v0.2.1-validation.md) for measured replay outcomes. External Gradle builds attempted in the restricted environment failed at Gradle socket initialization; hosted execution required.
-- Phase 4: corrected bash/zsh quick start, documented limitations and added a security reporting policy. Current public installation instructions continue to refer to v0.2.0 until publication of v0.2.1.
-- Phases 5–6: qualification in progress. Conventional Gradle/hosted CI, fresh public installation and publication require network-enabled execution and approval. See [release readiness](docs/hardening/v0.2.1-readiness.md).
+- Phases 1–2: reproduced and fixed inventory, relaxed policy, provenance, consumer diagnostics and universal simulator defects within the verified source-compatibility scope.
+- Phase 3: 31 actual mixed native cases and eight adversarial comparisons passed policy assertions; earlier 25-case matrix and actual eight external version pairs across seven projects also matched compiler usage evidence. Local and hosted expanded evaluations completed, with one predeclared external usage hypothesis mismatch preserved as research evidence.
+- Phase 4: portable quick start, current published plugin and CLI instructions, security policy and explicit scope limits. PRs #4 and #5 reviewed and left unmerged.
+- Phases 5–6: all ten exact-commit hosted workflows passed. Maintainer approved publication; GitHub and Portal public artifacts were independently checked in isolated environments. Public CLI matches qualified ZIP and public plugin contains byte-identical staged implementation classes and Portal-added descriptor metadata. GO for early public testing within documented scope. See [final qualification](docs/hardening/v0.2.1-readiness.md) and [publication evidence](docs/hardening/v0.2.1-publication.json).
 
 The remainder of this file preserves historical progress through v0.2.0.
 

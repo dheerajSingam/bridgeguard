@@ -11,11 +11,11 @@ BridgeGuard's measurements come from distinct experimental cohorts. The authored
 | Report-derived reproduction fixtures | Three old Swift source failures and one generated-module import failure | [Measurements](real-world/evidence/release-hardening.json) |
 | Published external KMP dependency pairs | Six measured version pairs across five libraries; one confirmed Swift compiler regression and five passing selected usages | [Historical CI observations](external-projects/ci-results.json) |
 
-## v0.2.1 candidate measurements
+## v0.2.1 release measurements
 
 The [v0.2.1 model replay](results/model-benchmark-0.2.1.json) returned exit 0 with 42/42 authored or captured expected classifications: **18 breaking, 9 compatible, 8 potential, 7 inconclusive**. The known superclass-change model expectation was updated to potential based on documented Swift subtype impact and the real compiler regression. The finite authored model results are rule checks. They do not estimate independent downstream classification accuracy.
 
-The [mixed native evaluation](../docs/hardening/v0.2.1-validation.md) separates actual compiler-confirmed regressions from passing usage sites, structural verdicts and review outcomes. It includes 31 source mutations in a realistic Kotlin/Native module, including cases initially missed in v0.2.0. External v0.2.1 measurements remain pending where Gradle startup was blocked. Historical cohorts below retain their recorded measurements.
+The [mixed native evaluation](../docs/hardening/v0.2.1-validation.md) separates actual compiler-confirmed regressions from passing usage sites, structural verdicts and review outcomes. It includes 31 source mutations in a realistic Kotlin/Native module, including cases initially missed in v0.2.0. The subsequent normal-host and hosted expanded evaluations completed all eight external pairs and 14 additional usage probes. See the [final external evidence](external-projects/v0.2.1-hosted-summary.json). Historical cohorts below retain their recorded measurements.
 
 ## Authored model and captured-importer benchmark
 
@@ -39,7 +39,7 @@ The [0.2.0-dev CLI replay](hardening/current-bridgeguard-results.json) checked a
 
 On Xcode 26.3, Swift 6.2.4, iOS Simulator SDK 26.2 and JBR 21.0.5, individual live checks took 48.292–64.127 seconds and the four-worker replay took 393.4 seconds. These measurements include live structural extraction and contract compilation. Digester-only timings in the raw framework experiment used warmed per-artifact caches, so they are a different workload. The [coverage and provenance experiments](hardening/provenance-results.json) also demonstrate inconclusive results for graph-only removals and deployment/compiler metadata mismatches. The older Swift compiler's actual SDK extraction failed; same-SDK compiler-version migration remains unverified.
 
-The current matrix records standalone Kotlin/Native `klib dump-abi` observations and separate Swift API Digester diagnostics. Its local Gradle ABI-validator [attempt](hardening/abi-attempt.json) failed before project configuration, leaving all 25 candidate Gradle ABI checks unexecuted. Actual Gradle ABI validator results from the older five-mutation cohort remain available below. An Objective-C framework [ambiguity control](hardening/objc-overload-results.json) additionally demonstrates BG010 potential findings and a compiler-confirmed ambiguous call despite a no-change Digester diagnostic report.
+The historical 0.2.0 matrix records standalone Kotlin/Native `klib dump-abi` observations and separate Swift API Digester diagnostics. Its initial local Gradle ABI-validator [attempt](hardening/abi-attempt.json) failed before project configuration, leaving those checks unexecuted in that attempt. Actual hosted ABI validation and newer v0.2.1 measurements are preserved in the qualification reports. An Objective-C framework [ambiguity control](hardening/objc-overload-results.json) additionally demonstrates BG010 potential findings and a compiler-confirmed ambiguous call despite a no-change Digester diagnostic report.
 
 ## Historical feasibility cohort (0.1.0)
 

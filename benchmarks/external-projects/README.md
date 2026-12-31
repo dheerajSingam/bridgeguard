@@ -85,3 +85,7 @@ The [expanded evaluation](https://github.com/dheerajSingam/bridgeguard/actions/r
 | Ktor client core 3.1.2 → 3.1.3 | Pass / 2 pass | INCONCLUSIVE | 0 / 0 |
 
 The [regular hosted evaluation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52569788724) also succeeded with six pairs. [Case-level outcomes, timings, and artifact checksums](../../docs/hardening/hosted-qualification-79cbab7.json) keep these observations distinct from the historical cohort. A passing selected usage or observed-coverage exit 0 has limited coverage of the full generated umbrella framework.
+
+## Published v0.2.1 evaluation
+
+The expanded evaluation completed all eight pinned version pairs across seven external projects on the normal host and Xcode 26.0.1 hosted CI. All eight primary consumer comparisons agreed with independent Swift compilation; 14 additional usage probes passed both versions. Digester completed all eight comparisons. The datetime day-rename hypothesis differed from the selected passing usage. Additional `Instant` and Koin scope probes established actual different regressions, and the Okio base64 regression was confirmed. The four observed-policy passes establish bounded observations, while serialization remained REVIEW. [Normal-host results](v0.2.1-normal-host-results.json) · [Hosted summary](v0.2.1-hosted-summary.json) · [Additional probes](v0.2.1-additional-probes.json).

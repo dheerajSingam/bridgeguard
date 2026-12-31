@@ -1,0 +1,93 @@
+{
+  "version": "0.2.1",
+  "releaseCommit": "8835f52d3272485f4b11ce252fa29103f34c241d",
+  "githubRelease": {
+    "url": "https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.1",
+    "id": 504938708,
+    "assets": [
+      {
+        "id": 976097534,
+        "name": "bridgeguard-0.2.1.zip",
+        "size": 2561520,
+        "digest": "sha256:9ab26d7a227befbae7ba797446abba43c6289d1b40f15f9698696fb72683dc2a",
+        "browser_download_url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.1/bridgeguard-0.2.1.zip"
+      },
+      {
+        "id": 976097537,
+        "name": "SHA256SUMS",
+        "size": 88,
+        "digest": "sha256:5b591a9257dbd60265ff5347314395fa854e65b38efea3a8bbc6d6cb00c7fc28",
+        "browser_download_url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.1/SHA256SUMS"
+      }
+    ]
+  },
+  "githubReleaseRun": 52906541402,
+  "portalSubmissionRun": 52906871208,
+  "portalSubmissionConclusion": "success",
+  "publicMarkerStatus": 200,
+  "publicCliVerified": true,
+  "publicPluginVerified": true,
+  "publicZipSha256": "9ab26d7a227befbae7ba797446abba43c6289d1b40f15f9698696fb72683dc2a",
+  "publicZipBytes": 2561520,
+  "publicJarSha256": "70ba8303800968f03b54f065e82d31ad52bc1fdd81c2f5d81cff08bbd071c92e",
+  "publicJarBytes": 271396,
+  "stagedJarSha256": "635fa477c7fd437b24822f9cb5ae6c6c0206423380be8c9d004abab648db5b8a",
+  "archiveByteIdentical": false,
+  "compiledClassesByteIdentical": 79,
+  "changedArchiveEntries": [
+    "META-INF/gradle-plugins/io.github.dheerajsingam.bridgeguard.properties"
+  ],
+  "descriptorMetadata": [
+    "compatibility.feature.configuration-cache=UNDECLARED",
+    "compatibility.feature.isolated-projects=UNDECLARED"
+  ],
+  "licensesAndNoticesMatch": true,
+  "isolatedGradleHome": true,
+  "exitCodes": {
+    "addition": 0,
+    "baseline": 0,
+    "breaking": 1,
+    "cache-reuse": 0,
+    "configure": 0,
+    "environment": 0,
+    "unchanged": 0
+  },
+  "configurationCacheReused": true,
+  "approvedBaselinePreserved": true,
+  "reports": {
+    "unchanged": {
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "overallStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "baselineSwiftExit": 0,
+      "candidateSwiftExit": 0,
+      "findingIds": []
+    },
+    "addition": {
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "overallStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "baselineSwiftExit": 0,
+      "candidateSwiftExit": 0,
+      "findingIds": [
+        "BG015"
+      ]
+    },
+    "breaking": {
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "overallStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineSwiftExit": 0,
+      "candidateSwiftExit": 1,
+      "findingIds": [
+        "BG002",
+        "BG015"
+      ]
+    }
+  },
+  "swiftError": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-10418027088433617165/fixtures/Consumer.swift:4:13: error: value of type 'Service' has no member 'read'\n2 | \n3 | func consume(_ service: Service) -> String {\n4 |     service.read()\n  |             `- error: value of type 'Service' has no member 'read'\n5 | }\n6 |",
+  "publicCliBothShells": true
+}

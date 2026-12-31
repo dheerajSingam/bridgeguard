@@ -21,3 +21,5 @@ Reviewed both open PRs against the hardened development commit `79cbab7`. GitHub
 ## v0.2.1 follow-up
 
 The cached PR patches were reassessed against the candidate on 30 December. `git apply --check` returned 1 for PR #4 because `Reports.kt` was substantially revised for bounded output and policy verdicts. The Markdown formatting issue remains relevant and the earlier isolated rebase test passed. PR #5 returned 0 against the current working tree and its test-only coverage remains relevant after binary verification changes. Keep both PRs separate pending maintainer decision. A new network-enabled PR status check is pending; the recorded heads are from the previous qualification. Neither was merged or commented on.
+
+The final read-only PR refresh verified both heads remained open at qualification time. The hosted final package reproduced the unescaped Markdown span in PR #4 and both missing-slice verdicts in PR #5. Neither PR was merged or commented upon.

@@ -1,0 +1,151 @@
+{
+  "qualifiedZipSha256": "1d59503f0a6add688e1b7d4b5b0f549aca16402d91c9e75267cfa3e3e1d6d96d",
+  "qualifiedJarSha256": "3a6075c7877ddc71747b0c879c156dcd08e985814286892def420144b8581f97",
+  "command": [
+    "scripts/verify-hardening-artifacts.sh",
+    "build/verification/v0.2.1/guarded-final-dist/bridgeguard-0.2.1/bin/bridgeguard",
+    "build/verification/v0.2.1/frozen-artifact-qualification/artifacts",
+    "build/hardening-matrix"
+  ],
+  "exitCode": 0,
+  "allAssertionsPassed": true,
+  "environment": {
+    "macOS": "15.7.9",
+    "Swift": "6.2.4",
+    "Xcode": "26.3 (17C529)",
+    "SDK": "26.2",
+    "KotlinNative": "2.3.21"
+  },
+  "checks": [
+    {
+      "case": "configured-dependency",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "overallStatus": "INCONCLUSIVE",
+      "acceptedUnchangedObservations": true,
+      "contractStatus": "PASSED",
+      "baselineCompileExitCode": 0,
+      "candidateCompileExitCode": 0,
+      "candidateCompilerDiagnostic": "",
+      "reportExists": true,
+      "findingRules": [],
+      "stderr": ""
+    },
+    {
+      "case": "malformed-metadata",
+      "exitCode": 2,
+      "policyVerdict": null,
+      "structuralStatus": null,
+      "overallStatus": null,
+      "acceptedUnchangedObservations": null,
+      "contractStatus": null,
+      "baselineCompileExitCode": null,
+      "candidateCompileExitCode": null,
+      "candidateCompilerDiagnostic": null,
+      "reportExists": false,
+      "findingRules": [],
+      "stderr": "BridgeGuard: AvailableLibraries must be a nonempty array: /Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.1/frozen-artifact-qualification/artifacts/verification/malformed.xcframework/Info.plist\n"
+    },
+    {
+      "case": "missing-dependency",
+      "exitCode": 2,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "INCONCLUSIVE",
+      "overallStatus": "EXECUTION_ERROR",
+      "acceptedUnchangedObservations": false,
+      "contractStatus": "MISSING_DEPENDENCIES",
+      "baselineCompileExitCode": 0,
+      "candidateCompileExitCode": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-12863382560807700543/fixtures/Consumer.swift:2:8: error: no such module 'DependencyKit'\n1 | import Shared\n2 | import DependencyKit\n  |        `- error: no such module 'DependencyKit'\n3 | \n4 | func use(_ service: RecordService) -> String {\n",
+      "reportExists": true,
+      "findingRules": [],
+      "stderr": ""
+    },
+    {
+      "case": "missing-slice",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "overallStatus": "BREAKING",
+      "acceptedUnchangedObservations": false,
+      "contractStatus": null,
+      "baselineCompileExitCode": null,
+      "candidateCompileExitCode": null,
+      "candidateCompilerDiagnostic": null,
+      "reportExists": true,
+      "findingRules": [
+        {
+          "id": "BG014",
+          "severity": "BREAKING"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "removed-version",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "overallStatus": "BREAKING",
+      "acceptedUnchangedObservations": false,
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineCompileExitCode": 0,
+      "candidateCompileExitCode": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-10273969564896980943/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'removeMe'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.removeMe() }\n  |                                                          `- error: value of type 'Service' has no member 'removeMe'\n5 | \n",
+      "reportExists": true,
+      "findingRules": [
+        {
+          "id": "BG001",
+          "severity": "BREAKING"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "stale-universal",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "overallStatus": "INCONCLUSIVE",
+      "acceptedUnchangedObservations": true,
+      "contractStatus": "PASSED",
+      "baselineCompileExitCode": 0,
+      "candidateCompileExitCode": 0,
+      "candidateCompilerDiagnostic": "",
+      "reportExists": true,
+      "findingRules": [],
+      "stderr": "BridgeGuard artifact warning: Embedded framework Info.plist has conflicting platform metadata; the XCFramework metadata and both actual binary architectures establish iOS simulator support. Correct the embedded Info.plist when distributing this framework: /Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.1/frozen-artifact-qualification/artifacts/verification/stale-universal.xcframework/ios-arm64_x86_64-simulator/Shared.framework/Info.plist\n"
+    },
+    {
+      "case": "static-to-dynamic",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "overallStatus": "INCONCLUSIVE",
+      "acceptedUnchangedObservations": true,
+      "contractStatus": "PASSED",
+      "baselineCompileExitCode": 0,
+      "candidateCompileExitCode": 0,
+      "candidateCompilerDiagnostic": "",
+      "reportExists": true,
+      "findingRules": [],
+      "stderr": ""
+    },
+    {
+      "case": "universal",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "overallStatus": "INCONCLUSIVE",
+      "acceptedUnchangedObservations": true,
+      "contractStatus": "PASSED",
+      "baselineCompileExitCode": 0,
+      "candidateCompileExitCode": 0,
+      "candidateCompilerDiagnostic": "",
+      "reportExists": true,
+      "findingRules": [],
+      "stderr": ""
+    }
+  ]
+}

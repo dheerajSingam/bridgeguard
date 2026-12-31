@@ -1,6 +1,6 @@
 # KMP example (development)
 
-This example uses the locally staged `0.2.1` Gradle plugin and builds a real release `Shared` framework for ARM64 iOS simulator. Use JDK 21, Gradle 8.14.3, KGP 2.3.21 and ARM64 macOS with Xcode and the iOS simulator SDK. The [published 0.2.0 sample](../public-kmp/README.md) uses the public Plugin Portal separately.
+This example uses the locally staged `0.2.1` Gradle plugin and builds a real release `Shared` framework for ARM64 iOS simulator. Use JDK 21, Gradle 8.14.3, KGP 2.3.21 and ARM64 macOS with Xcode and the iOS simulator SDK. The [published 0.2.1 sample](../public-kmp/README.md) uses the public Plugin Portal separately.
 
 ## Stage and approve the initial API
 
