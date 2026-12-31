@@ -92,3 +92,23 @@ then run `CrossCapturedKt /path/to/replay` and compare the emitted
 `snapshot.json` files with `bridgeguard compare --baseline FILE --candidate FILE`
 under both coverage policies. These archives do not retain verified binary
 target inventories for the cross-toolchain replay.
+
+The same final candidate's portable native replay uses `NativeCaptured.kt`
+with the earlier `run.py` output (including `graphs/`, `digest.json`, and
+`Shared.framework/Headers/Shared.h` for the baseline and each scenario).
+Compile the replay against the final packaged implementation JAR and the
+same Kotlin runtime, then invoke it with the JAR, source commit, capture
+folder, JSON output and optional directory for recreated snapshots:
+
+```bash
+java -cp "$REPLAY_CLASSPATH" NativeCapturedKt "$CANDIDATE_JAR" "$SOURCE_COMMIT" \
+  /path/to/native-matrix results.json /path/to/recreated-snapshots
+```
+
+The resulting [17-case audit](portable-replay-observations.json),
+[31-case mixed](prior-mixed-portable-replay-observations.json), and
+[25-case earlier native](prior-25-portable-replay-observations.json)
+replays explicitly distinguish previous direct compiler observations from
+portable structural policy results. The [final consumer diagnostic retry](final-contract-regression-observations.json)
+uses the real framework artifacts and recreated snapshots to run actual
+unchanged Swift contracts.
