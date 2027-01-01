@@ -10,9 +10,9 @@
 | Public-install CI pins 0.2.2 and validates legacy REVIEW/3 | COMPLETED (updated workflow awaiting execution) |
 | Exact release end-to-end qualification | COMPLETED, all ten workflows |
 | Independent fresh KMP project, compatible addition, breaking removal, overload comparison and direct Swift evidence | PENDING hosted execution of the new public-install workflow |
-| Actual XCFramework and larger external-library evaluations | COMPLETED for measured scenarios, including Ktor |
+| Actual XCFramework and larger external-library evaluations | COMPLETED for measured scenarios, including Ktor and separate actual public CLI ambiguity control |
 | False-negative and unnecessary block investigations | COMPLETED for reproduced audit and dependency cases; follow-up independent results pending |
-| Install/configuration, actionable verdicts, baseline migration and dependency troubleshooting | COMPLETED for measured cases |
+| Install/configuration, actionable verdicts, baseline updates/migration and dependency troubleshooting | COMPLETED for measured cases, including explicit CLI snapshot update of an isolated approved copy |
 | Current version references and refreshed actual CLI demo | COMPLETED |
 | README bash and zsh post-download replay on actual public ZIP | COMPLETED; verbatim public-download CI rerun pending |
 | Supported platforms, limitations, benchmarks, PRs and issues | COMPLETED; unavailable configurations and open PR status documented |

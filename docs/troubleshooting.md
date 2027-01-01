@@ -16,9 +16,9 @@ The local development environment denied Gradle's lock communication socket (`Fi
 
 Start by checking the artifact path, the module name exported by `Modules/module.modulemap`, the public headers and the required ARM64 simulator slice. The compiler diagnostics in the JSON or console report identify missing modules and headers.
 
-In 0.1.0, the CLI accepts repeatable `--old-framework-path`, `--new-framework-path`, `--old-module-path` and `--new-module-path` options. The `snapshot` command accepts `--framework-search-path` and `--module-search-path`.
+The CLI accepts repeatable `--old-framework-path`, `--new-framework-path`, `--old-module-path` and `--new-module-path` options. The `snapshot` command accepts `--framework-search-path` and `--module-search-path`.
 
-The development version additionally accepts explicit dependency artifacts, include paths and compiler argument tokens. For example, a framework exposing a type from `DependencyKit` can use these inputs.
+Version 0.2.2 also accepts explicit dependency artifacts, include paths and compiler argument tokens. For example, a framework exposing a type from `DependencyKit` can use these inputs.
 
 ```sh
 bridgeguard check --old approved/Shared.xcframework --new candidate/Shared.xcframework \
@@ -28,7 +28,7 @@ bridgeguard check --old approved/Shared.xcframework --new candidate/Shared.xcfra
   --old-include-path approved/include --new-include-path candidate/include
 ```
 
-Configure the corresponding `baselineDependencyArtifacts`, `candidateDependencyArtifacts` and other per-side settings in the [development Gradle guide](gradle-plugin.md#dependencies-and-compiler-options). Use directories that exist and dependency versions compatible with each artifact. Include paths or arbitrary compiler arguments limit structural corroboration to graph observations on the measured Swift toolchain. Missing dependencies, compiler execution errors and invalid artifacts return exit 2 unless other evidence already confirms a break.
+Configure the corresponding `baselineDependencyArtifacts`, `candidateDependencyArtifacts` and other per-side settings in the [Gradle guide](gradle-plugin.md#dependencies-and-compiler-options). Use directories that exist and dependency versions compatible with each artifact. Include paths or arbitrary compiler arguments limit structural corroboration to graph observations on the measured Swift toolchain. Missing dependencies, compiler execution errors and invalid artifacts return exit 2 unless other evidence already confirms a break.
 
 The normal Gradle check requires a successful `bridgeGuardDump`. When extraction fails, the task logs contain the current failure and no fresh comparison report is produced. The standalone CLI `check` with both frameworks and fixtures can preserve useful compiler contract evidence even if extraction fails.
 
@@ -36,7 +36,7 @@ The normal Gradle check requires a successful `bridgeGuardDump`. When extraction
 
 In 0.2.2, equal incomplete inventories alone require REVIEW. Observed policy accepts unchanged or corroborated ordinary additions only when independent signatures, verified target evidence and sufficient comparable coverage are established, with no unresolved findings and passing configured contracts. The report records `acceptedConfirmedAdditions: true` in that case.
 
-An exit code 3 indicates potential or inconclusive analysis, including unresolved disappearances, changed provenance, baseline consumer failure or strict structural coverage. Ordinary additions can be inconclusive in the published 0.1.0 release. Read the report's findings and coverage flags. `failOnInconclusive=false` in published 0.2.0 permits exit 3. In 0.2.1 it permits only harmless coverage limitations with positive evidence, no unresolved changes and satisfied contracts. Both policy settings reject suspected removals and potential breaks. The 0.2.0 version always fails confirmed breaks, even if the legacy breaking policy is disabled. Keep `failOnBreakingChanges=true` when using 0.1.0.
+An exit code 3 indicates potential or inconclusive analysis, including unresolved disappearances, changed provenance, baseline consumer failure or strict structural coverage. Ordinary additions can be inconclusive in the published 0.1.0 release. Read the report's findings and coverage flags. `failOnInconclusive=false` in published 0.2.0 permits exit 3. Since 0.2.1 it permits only harmless coverage limitations. Version 0.2.2 further requires sufficient independent evidence, no unresolved changes and satisfied contracts. Both policy settings reject suspected removals and potential breaks. The 0.2.0 version always fails confirmed breaks, even if the legacy breaking policy is disabled. Keep `failOnBreakingChanges=true` when using 0.1.0.
 
 ## Toolchain or extraction provenance mismatch
 

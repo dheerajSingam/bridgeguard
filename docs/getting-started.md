@@ -49,13 +49,20 @@ bridgeGuard {
 }
 ```
 
-Run `./gradlew bridgeGuardUpdateBaseline` once for the approved release, review its output, and then run `./gradlew bridgeGuardCheck` on the candidate in CI. In 0.2.0, configure `consumerFixtures` and `baselineFramework` to run integrated Swift contracts in the main check. The [version-specific Gradle guide](gradle-plugin.md) includes the complete KMP configuration.
+Run `./gradlew bridgeGuardUpdateBaseline` once for the approved release, review its output, and then run `./gradlew bridgeGuardCheck` on the candidate in CI. Configure `consumerFixtures` and `baselineFramework` to run integrated Swift contracts in the main check. The [version-specific Gradle guide](gradle-plugin.md) includes the complete KMP configuration.
 
 ## 5. Interpret results
 
-Exit 0 means compatible within established evidence or an observed-coverage allowance. Exit 1 means a confirmed break, 2 means execution/configuration failure, and 3 means potential or inconclusive analysis. Review the status and coverage flags before approving a baseline. The observed default permits identical nonempty observations with matching provenance; development builds also permit verified compatible additions with previous observations preserved. `--coverage strict` requires complete structural evidence.
+| Result | Exit | What to do |
+| --- | --- | --- |
+| PASS | 0 | Review any bounded coverage warnings. The configured policy has enough evidence to accept the comparison. |
+| FAIL | 1 | Inspect the affected declarations and compiler diagnostics, then restore compatibility or plan a breaking release. |
+| REVIEW | 3 | Investigate missing or conflicting evidence and the affected APIs. Re-extract the historical framework or add relevant unchanged Swift fixtures before approving a new baseline. |
+| Error | 2 | Correct artifact paths, dependency resolution, toolchain configuration or invalid inputs. Rerun the check. |
 
-The maintainer reports that the Portal approved the public submission. Clean download verification remains an open release check. The [public installation sample](../examples/public-kmp/README.md) provides a reproducible test.
+Observed coverage accepts unchanged or ordinary added API only where independent evidence preserves existing declarations and target information, without unresolved findings. `--coverage strict` can require further review for incomplete coverage. Both policies reject confirmed breaking changes.
+
+The actual published 0.2.2 CLI and Plugin Portal plugin passed clean download and installation verification. The [public installation sample](../examples/public-kmp/README.md) provides a reproducible test, and [publication evidence](hardening/v0.2.2-publication.json) records the results.
 
 ## Development CLI from source
 

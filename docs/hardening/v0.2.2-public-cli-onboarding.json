@@ -1,0 +1,123 @@
+{
+  "baselineUpdate": {
+    "before-explicit-approval": {
+      "argv": [
+        "bridgeguard",
+        "compare",
+        "--baseline",
+        "build/verification/qualification-0.2.2/public-baseline-update/approved-copy.json",
+        "--candidate",
+        "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-public-0.2.2.JUEmd0/project/build/bridgeguard/candidate.json"
+      ],
+      "exitCode": 1,
+      "stdout": "BridgeGuard \u2014 Compatibility Check\nVerification decision: FAIL\nOverall result: BREAKING\nModule: Shared\nTarget: ios-simulator-arm64\nStructural result: BREAKING\nConfirmed breaking findings: 1; suspected or unresolved findings: 2; coverage warnings: 12\n\nBG002 [BREAKING] Exported name changed for the same stable identity\nIdentity: c:objc(cs)SharedService(im)stable\nBefore: method read() -> String\nAfter: method lookup() -> String\nEvidence: read\nEvidence: lookup\n\nBG017 [POTENTIAL_BREAKING] API Digester: <unknown>:0: error: API breakage: func Service.read() has been renamed to func lookup() [#api-digester-breaking-change]\nEvidence: Independent compiler API comparison\nRemediation: Review the affected Swift interface and compile unchanged consumers against both artifacts.\n\nBG017 [UNKNOWN] Saved API Digester dumps contain unexplained differences or unsupported evidence.\nRemediation: Run the comparison on macOS with a supported Xcode so swift-api-digester can diagnose the saved dumps.\n\nBG015 [COMPATIBLE] Public declaration added\nIdentity: c:objc(cs)SharedService(im)extra\nAfter: method extra() -> String\n\nCoverage limitations\n- Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.\n- Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.\n- Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.\n- Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.\n- Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.\n- Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.\n- Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.\n- Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.\n- Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.\n- Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.\n- 2 more coverage warnings in the full report.\nAPI Digester: DIAGNOSTICS \u2014 API Digester reported potentially incompatible API changes; Swift source impact requires reconciliation.\nDigester comparison exit: 1\n",
+      "stderr": "",
+      "seconds": 0.452
+    },
+    "explicit-snapshot-update": {
+      "argv": [
+        "bridgeguard",
+        "snapshot",
+        "--framework",
+        "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-public-0.2.2.JUEmd0/project/build/bin/iosSimulatorArm64/releaseFramework/Shared.framework",
+        "--output",
+        "build/verification/qualification-0.2.2/public-baseline-update/approved-copy.json"
+      ],
+      "exitCode": 0,
+      "stdout": "Snapshot saved (43 supported declarations; coverage is provisional)\n",
+      "stderr": "",
+      "seconds": 23.193
+    },
+    "after-explicit-approval": {
+      "argv": [
+        "bridgeguard",
+        "compare",
+        "--baseline",
+        "build/verification/qualification-0.2.2/public-baseline-update/approved-copy.json",
+        "--candidate",
+        "build/verification/qualification-0.2.2/public-baseline-update/approved-copy.json"
+      ],
+      "exitCode": 0,
+      "stdout": "BridgeGuard \u2014 Compatibility Check\nVerification decision: PASS\nModule: Shared\nTarget: ios-simulator-arm64\nObserved-policy acceptance: sufficient evidence of unchanged API; bounded coverage or provenance warnings remain.\nConfirmed breaking findings: 0; suspected or unresolved findings: 0; coverage warnings: 12\n\nCoverage limitations\n- Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.\n- Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.\n- Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.\n- 9 more coverage warnings in the full report.\nAPI Digester: CLEAN \u2014 API Digester emitted no compatibility diagnostics.\nDigester comparison exit: 0\n",
+      "stderr": "",
+      "seconds": 0.425
+    },
+    "preservation": {
+      "originalSha256": "849139c84c74879adb2d09c93a358cfe4906319eda7b510a6941d44f46dc8c10",
+      "updatedTestCopySha256": "aaebebb1225c092b86b19c5bcc80030425b6bb6ae74398a549d6382ea6aae6df",
+      "originalApprovedBaselinePreserved": true
+    }
+  },
+  "cliErrors": {
+    "missing-baseline": {
+      "command": [
+        "bridgeguard",
+        "compare",
+        "--baseline",
+        "build/verification/qualification-0.2.2/public-cli-errors/missing.json",
+        "--candidate",
+        "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-public-0.2.2.JUEmd0/cli/bridgeguard-sample/candidate.json"
+      ],
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "BridgeGuard: Approved baseline is missing or unreadable: build/verification/qualification-0.2.2/public-cli-errors/missing.json. Extract the approved historical framework, review its snapshot and explicitly approve it.\n"
+    },
+    "corrupt-baseline": {
+      "command": [
+        "bridgeguard",
+        "compare",
+        "--baseline",
+        "build/verification/qualification-0.2.2/public-cli-errors/corrupt.json",
+        "--candidate",
+        "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-public-0.2.2.JUEmd0/cli/bridgeguard-sample/candidate.json"
+      ],
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "BridgeGuard: Approved baseline is invalid: build/verification/qualification-0.2.2/public-cli-errors/corrupt.json. Unexpected JSON token at offset 1: Expected quotation mark '\"', but had 'i' instead at path: $\n"
+    },
+    "missing-framework": {
+      "command": [
+        "bridgeguard",
+        "snapshot",
+        "--framework",
+        "build/verification/qualification-0.2.2/public-cli-errors/Missing.framework",
+        "--output",
+        "build/verification/qualification-0.2.2/public-cli-errors/snapshot.json"
+      ],
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "BridgeGuard: Artifact directory not found: build/verification/qualification-0.2.2/public-cli-errors/Missing.framework\n"
+    },
+    "version": {
+      "command": [
+        "bridgeguard",
+        "version"
+      ],
+      "exitCode": 0,
+      "stdout": "BridgeGuard 0.2.2\n",
+      "stderr": ""
+    },
+    "help": {
+      "command": [
+        "bridgeguard",
+        "help",
+        "compare"
+      ],
+      "exitCode": 0,
+      "stdout": "Compare an approved baseline with a candidate snapshot.\n  compare --baseline baseline.json --candidate candidate.json --format json --report report.json\n  Optional: --coverage observed|strict --format console|json|markdown --color never|auto|always\n  With Swift contracts: --fixtures DIRECTORY --new ARTIFACT [--old ARTIFACT] [--deployment-target 15.0]\n  Use check --help for compiler and version options. Exit codes: 0 PASS, 1 breaking, 2 error, 3 REVIEW.\n",
+      "stderr": ""
+    },
+    "short-help": {
+      "command": [
+        "bridgeguard",
+        "compare",
+        "-h"
+      ],
+      "exitCode": 0,
+      "stdout": "Compare an approved baseline with a candidate snapshot.\n  compare --baseline baseline.json --candidate candidate.json --format json --report report.json\n  Optional: --coverage observed|strict --format console|json|markdown --color never|auto|always\n  With Swift contracts: --fixtures DIRECTORY --new ARTIFACT [--old ARTIFACT] [--deployment-target 15.0]\n  Use check --help for compiler and version options. Exit codes: 0 PASS, 1 breaking, 2 error, 3 REVIEW.\n",
+      "stderr": ""
+    }
+  },
+  "version": "0.2.2",
+  "publicArchiveSha256": "b2d632a398a26dc433acd9f1cf2bafe158039e60135689ddab3d9fc38d2c24e2"
+}

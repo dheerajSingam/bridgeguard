@@ -103,7 +103,7 @@ Configure `consumerFixtures` and retain the approved `baselineFramework` to run 
 - Saved snapshot comparison: macOS and Linux, JDK 17 or newer.
 - Live framework/XCFramework extraction and Swift consumer type-checking: Apple silicon macOS, ARM64 iOS simulator. Release tests used Kotlin 2.3.21, Gradle 8.14.3 and Xcode 26.0.1/26.3.
 - Results can be breaking, potentially breaking, compatible or inconclusive. Compiler-backed confirmation applies to the supplied unchanged Swift usage. Positively established unchanged or ordinary additions can pass with coverage warnings. Unresolved removals and potential breaks require review under both Gradle policies.
-- SKIE-generated Swift modules and direct Swift export are unverified. Other Apple targets, binary and runtime compatibility, and comprehensive downstream Swift compatibility are outside the verified scope.
+- SKIE-generated extra Swift module layouts are unsupported. Direct Swift export is unverified. Other Apple targets, binary and runtime compatibility, and comprehensive downstream Swift compatibility are outside the verified scope.
 
 [Supported configurations and toolchains](docs/supported-platforms.md) · [Compatibility rules](docs/compatibility-rules.md)
 
