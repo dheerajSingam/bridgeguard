@@ -1,0 +1,31 @@
+{
+  "version": "0.2.2",
+  "sourceCommit": "84b56e3c65e6e0b0f8421f3e7c407839abdaf5cb",
+  "publicArchiveSha256": "b2d632a398a26dc433acd9f1cf2bafe158039e60135689ddab3d9fc38d2c24e2",
+  "swift": "Apple Swift 6.2.4",
+  "xcode": "26.3",
+  "target": "arm64-apple-ios15.0-simulator",
+  "command": [
+    "bridgeguard",
+    "check",
+    "--old",
+    "old/Shared.xcframework",
+    "--new",
+    "new/Shared.xcframework",
+    "--fixtures",
+    "swift-contract-tests",
+    "--current-version",
+    "1.4.0",
+    "--proposed-version",
+    "1.5.0",
+    "--color",
+    "always",
+    "--report",
+    "comparison.txt"
+  ],
+  "exitCode": 1,
+  "elapsedSeconds": 49.884,
+  "replaySeconds": 54,
+  "frames": 19,
+  "pathNormalization": "Random Swift fixture directory and absolute report path displayed as project-relative paths."
+}

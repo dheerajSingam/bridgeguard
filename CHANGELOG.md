@@ -1,12 +1,12 @@
 # Changelog
 
-## 0.2.2 (candidate, unpublished)
+## 0.2.2
 
 - Preserve API Digester dumps and per-declaration evidence in schema 2 snapshots for independent structural diagnosis and safer saved comparisons.
 - Require positive, reconciled evidence before observed-policy acceptance and preserve unknown or conflicting observations. Older live baselines may require explicit migration.
 - Compare complete validated framework distribution target inventories, including device and universal simulator architectures.
 - Improve CLI help aliases, migration diagnostics and concise verification reporting.
-- See [candidate qualification](docs/hardening/v0.2.2-readiness.md) for actual validation status and remaining gates.
+- See [release qualification](docs/hardening/v0.2.2-readiness.md) for actual validation status and remaining gates.
 
 ## 0.2.1
 

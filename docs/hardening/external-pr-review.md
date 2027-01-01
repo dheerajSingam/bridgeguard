@@ -35,3 +35,7 @@ The last network-enabled v0.2.1 refresh recorded PR #4 open at `2d67e4512712a22d
 - Prior hosted macOS runner allocation cancellations were resolved by retry. The current local compiler concurrency/timeouts are separately recorded in [v0.2.2 qualification](v0.2.2-readiness.md). Current hosted CI results require an exact candidate commit and a network-enabled run.
 
 - The v0.2.2 draft release notes use absolute repository documentation links so the same Markdown resolves from GitHub Releases. Historical published release-body link updates require maintainer approval and network-enabled access.
+
+## v0.2.2 publication review
+
+The final exact-commit qualification refreshed PRs #4 and #5. Both remain open and their current patches conflict with the hardened implementation. PR #4 covers Markdown reporting and requires a rebase. PR #5 covers target provenance and requires a rebase plus alignment with binary-validated target evidence: missing binary evidence requires review. CLI help issue #1 remains open, with aliases and subcommand help tested in v0.2.2. Issues #2 and #3 remain open. Private vulnerability reporting is disabled. All ten qualification workflows passed. No PR was merged, no issue was closed, and repository settings were not changed.

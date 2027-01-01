@@ -1,6 +1,6 @@
 # CLI reference
 
-The published CLI is version `0.2.1`. Features added since 0.1.0 are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
+The published CLI is version `0.2.2`. Features added since 0.1.0 are marked below. The CLI builds deterministic snapshots, compares them and optionally type-checks unchanged Swift fixtures. Live Apple extraction supports ARM64 iOS simulator artifacts.
 
 ## Build and run from source
 
@@ -71,6 +71,6 @@ The CLI writes snapshots only to the requested output. Review any baseline repla
 - Matching declaration identities continue to be compared across toolchain versions. Identical nonempty observations can be accepted despite version-only provenance differences when both inventories corroborate all observed declarations. Preserve the warnings and explicitly review baseline migration. Differences in parser, deployment target or extraction method remain important uncertainty.
 - Version 0.2.1 handles verified direct owner scopes and distinct Swift projections, including partial Digester-only underscore-prefixed observations. Universal simulator XCFramework inputs require actual binary architecture and platform evidence. Unsupported extra Swift module layouts produce an actionable configuration error.
 
-## 0.2.2 candidate
+## 0.2.2 behavior
 
-`-h`, `help`, `help COMMAND` and `version` are aliases. Schema 2 reports retain independent declarations, digester dumps and `apiDigester` comparison evidence with diagnostic and execution status. `sufficientEvidence` records whether the comparison has adequate independent evidence for policy acceptance. Legacy live and incomplete graph-only baselines may need [migration](baseline-migration.md). Download examples above refer to the current published 0.2.1 release.
+`-h`, `help`, `help COMMAND` and `version` are aliases. Schema 2 reports retain independent declarations, digester dumps and `apiDigester` comparison evidence with diagnostic and execution status. `sufficientEvidence` records whether the comparison has adequate independent evidence for policy acceptance. Legacy live and incomplete graph-only baselines may need [migration](baseline-migration.md). Download examples refer to the published 0.2.2 release.

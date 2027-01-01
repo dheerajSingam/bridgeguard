@@ -1,0 +1,80 @@
+{
+  "version": "0.2.2",
+  "commit": "84b56e3c65e6e0b0f8421f3e7c407839abdaf5cb",
+  "githubRelease": {
+    "url": "https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.2",
+    "id": 506823186,
+    "assets": [
+      {
+        "id": 985485308,
+        "name": "bridgeguard-0.2.2.zip",
+        "size": 2642291,
+        "digest": "sha256:b2d632a398a26dc433acd9f1cf2bafe158039e60135689ddab3d9fc38d2c24e2",
+        "browser_download_url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.2/bridgeguard-0.2.2.zip"
+      },
+      {
+        "id": 985485306,
+        "name": "SHA256SUMS",
+        "size": 88,
+        "digest": "sha256:d7bd5989aba2b958a3b9aeafecd9dfd6a327f11f95f9ba0a289e88712d6ba07e",
+        "browser_download_url": "https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.2/SHA256SUMS"
+      }
+    ]
+  },
+  "githubReleaseRun": 53187790381,
+  "portalSubmissionRun": 53188080970,
+  "portalSubmissionComplete": true,
+  "portalMarkerStatus": 200,
+  "publicCliVerified": true,
+  "publicPluginVerified": true,
+  "toolchain": {
+    "xcode": "Xcode 26.3\nBuild version 17C529\n",
+    "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)\nTarget: arm64-apple-macosx15.0\n",
+    "environment": "Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip\n.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%\n\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\n\n------------------------------------------------------------\nGradle 8.14.3\n------------------------------------------------------------\n\nBuild time:    2025-07-04 13:15:44 UTC\nRevision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db\n\nKotlin:        2.0.21\nGroovy:        3.0.24\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.5 (JetBrains s.r.o. 21.0.5+8-b631.30)\nDaemon JVM:    /Applications/PyCharm.app/Contents/jbr/Contents/Home (no JDK specified, using current Java home)\nOS:            Mac OS X 15.7.9 aarch64\n\n"
+  },
+  "gradleExits": {
+    "cache-reuse": 0,
+    "configure": 0,
+    "unchanged": 0,
+    "baseline": 0,
+    "environment": 0,
+    "breaking": 1,
+    "addition": 0
+  },
+  "reports": {
+    "unchanged": {
+      "policyVerdict": "PASS",
+      "overallStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0
+    },
+    "addition": {
+      "policyVerdict": "PASS",
+      "overallStatus": "INCONCLUSIVE",
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0
+    },
+    "breaking": {
+      "policyVerdict": "FAIL",
+      "overallStatus": "BREAKING",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1
+    }
+  },
+  "publicZipSha256": "b2d632a398a26dc433acd9f1cf2bafe158039e60135689ddab3d9fc38d2c24e2",
+  "cacheReuseVerified": true,
+  "baselinePreserved": true,
+  "publicGradleJars": [
+    {
+      "name": "gradle-plugin-0.2.2.jar",
+      "sha256": "d64e2c8289f3fb1fe6917eb15a32e7d13e90e40c6f1985f39c49c42de2fb6327",
+      "licenseAndNoticesMatch": true,
+      "classVersions": [
+        61
+      ]
+    }
+  ]
+}

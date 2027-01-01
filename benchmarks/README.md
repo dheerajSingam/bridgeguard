@@ -73,3 +73,7 @@ The [0.1.0-era external CI evaluation](external-projects/ci-results.json) built 
 The [expanded runner](external-projects/README.md) adds twelve proposed alternative usage probes and an optional Ktor client-core pair. The [fresh local attempt](external-projects/hardening-attempt.json) made fourteen Gradle link attempts, which all failed before configuration because a Gradle socket was denied. Maven Central and Plugin Portal DNS probes also failed. Zero new external pairs or additional usages were observed. A separate local authored-framework smoke test verified the runner's aggregate usage logic. Ktor support remains unverified.
 
 Read the [methodology](../docs/benchmark-methodology.md) for labeling, scope and measurement details.
+
+## v0.2.2 release measurements
+
+All 42 model/captured labels matched (18 breaking, 9 compatible, 8 potential, 7 inconclusive). The hosted 31 mixed and 17 audit native cohorts completed 194 and 104 policy checks respectively, zero violations. The 25 prior native scenarios matched measured compiler results, with 19 FAIL, 2 REVIEW and 4 PASS. Eight external version pairs returned 3 FAIL, 4 REVIEW, 1 PASS. See [qualification evidence](../docs/hardening/v0.2.2-hosted-qualification.md) and the [expanded external summary](external-projects/v0.2.2-hosted-summary.json). These are separate measured cohorts.

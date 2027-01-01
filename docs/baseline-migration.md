@@ -1,6 +1,6 @@
 # Migrating an approved API baseline to 0.2.2
 
-Version 0.2.2 is a release candidate. Its schema 2 snapshots preserve a normalized Apple API Digester dump and independent declaration evidence alongside the existing Swift graph declarations, target evidence and extraction provenance. The original schema 1 baselines remain readable. Older live snapshots may lack the evidence needed for an affirmative compatibility verdict, even when their supported declarations are identical. Such comparisons can still report reliably established breaking changes.
+Version 0.2.2 schema 2 snapshots preserve a normalized Apple API Digester dump and independent declaration evidence alongside the existing Swift graph declarations, target evidence and extraction provenance. The original schema 1 baselines remain readable. Older live snapshots may lack the evidence needed for an affirmative compatibility verdict, even when their supported declarations are identical. Such comparisons can still report reliably established breaking changes.
 
 ## Re-extract the approved historical artifact
 

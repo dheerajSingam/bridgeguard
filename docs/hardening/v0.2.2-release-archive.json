@@ -1,0 +1,29 @@
+{
+  "commit": "84b56e3c65e6e0b0f8421f3e7c407839abdaf5cb",
+  "workflowRun": 53123065784,
+  "sha256": "b2d632a398a26dc433acd9f1cf2bafe158039e60135689ddab3d9fc38d2c24e2",
+  "sizeBytes": 2642291,
+  "checksumMatches": true,
+  "archiveIntegrity": true,
+  "licensesMatch": true,
+  "classVersions": {
+    "bridgeguard-0.2.2/lib/cli-0.2.2.jar": [
+      61
+    ],
+    "bridgeguard-0.2.2/lib/swift-0.2.2.jar": [
+      61
+    ],
+    "bridgeguard-0.2.2/lib/core-0.2.2.jar": [
+      61
+    ],
+    "bridgeguard-0.2.2/lib/compiler-0.2.2.jar": [
+      61
+    ],
+    "bridgeguard-0.2.2/lib/consumer-testing-0.2.2.jar": [
+      61
+    ],
+    "bridgeguard-0.2.2/lib/artifact-resolver-0.2.2.jar": [
+      61
+    ]
+  }
+}

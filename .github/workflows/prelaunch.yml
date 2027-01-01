@@ -33,6 +33,23 @@ jobs:
             ${{ runner.temp }}/bridgeguard-public-plugin.*/*.exit
             ${{ runner.temp }}/bridgeguard-public-plugin.*/*.json
           if-no-files-found: warn
+      - name: Verify a fresh independent KMP project against the public plugin
+        env:
+          BRIDGEGUARD_INDEPENDENT_OUTPUT: ${{ runner.temp }}/bridgeguard-independent-kmp
+        run: scripts/verify-independent-kmp.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: independent-public-kmp-verification
+          path: |
+            ${{ runner.temp }}/bridgeguard-independent-kmp/*.log
+            ${{ runner.temp }}/bridgeguard-independent-kmp/*.exit
+            ${{ runner.temp }}/bridgeguard-independent-kmp/*.json
+            ${{ runner.temp }}/bridgeguard-independent-kmp/*.kt
+            ${{ runner.temp }}/bridgeguard-independent-kmp/*.h
+            ${{ runner.temp }}/bridgeguard-independent-kmp/*.txt
+            ${{ runner.temp }}/bridgeguard-independent-kmp/project/consumer/*.swift
+          if-no-files-found: warn
   public-install:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -65,15 +82,16 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/consumer"
           HOME="$RUNNER_TEMP/consumer-home" bash --noprofile --norc -euxo pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
-          grep -F 'BridgeGuard 0.2.1' quick-start.log
+          grep -F 'BridgeGuard 0.2.2' quick-start.log
           grep -F 'BG002 [BREAKING]' comparison.txt
-          # Verify the published version's historical unchanged behavior separately
-          # from the portable README example (the next version requires review).
-          HOME="$RUNNER_TEMP/consumer-home" ./bridgeguard-0.2.1/bin/bridgeguard compare \
-            --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt
-          grep -F 'Verification decision: PASS' unchanged.txt
-          test -f bridgeguard-0.2.1/LICENSE
-          test -f bridgeguard-0.2.1/THIRD_PARTY_NOTICES.md
+          # The immutable historical sample lacks independent live baseline evidence.
+          rc=0
+          HOME="$RUNNER_TEMP/consumer-home" ./bridgeguard-0.2.2/bin/bridgeguard compare \
+            --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt || rc=$?
+          test "$rc" -eq 3
+          grep -F 'Verification decision: REVIEW' unchanged.txt
+          test -f bridgeguard-0.2.2/LICENSE
+          test -f bridgeguard-0.2.2/THIRD_PARTY_NOTICES.md
       - name: Verify published README commands in zsh
         shell: bash
         run: |
@@ -82,9 +100,11 @@ jobs:
           cd "$RUNNER_TEMP/zsh-consumer"
           HOME="$RUNNER_TEMP/zsh-home" zsh -f -eux -o pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
           grep -F 'BG002 [BREAKING]' comparison.txt
-          HOME="$RUNNER_TEMP/zsh-home" ./bridgeguard-0.2.1/bin/bridgeguard compare \
-            --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt
-          grep -F 'Verification decision: PASS' unchanged.txt
+          rc=0
+          HOME="$RUNNER_TEMP/zsh-home" ./bridgeguard-0.2.2/bin/bridgeguard compare \
+            --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt || rc=$?
+          test "$rc" -eq 3
+          grep -F 'Verification decision: REVIEW' unchanged.txt
       - name: Upload clean-install evidence
         if: always()
         uses: actions/upload-artifact@v6

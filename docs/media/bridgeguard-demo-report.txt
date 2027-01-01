@@ -1,0 +1,61 @@
+BridgeGuard — Compatibility Check
+Verification decision: FAIL
+Overall result: BREAKING
+Module: Shared
+Target: ios-simulator-arm64
+Structural result: BREAKING
+Confirmed breaking findings: 1; suspected or unresolved findings: 2; coverage warnings: 12
+
+BG002 [BREAKING] Exported name changed for the same stable identity
+Identity: c:objc(cs)SharedUserService(im)getUserId:
+Before: method getUser(id: String) -> User
+After: method lookupUser(id: String) -> User
+Evidence: getUser
+Evidence: lookupUser
+
+BG017 [POTENTIAL_BREAKING] API Digester: <unknown>:0: error: API breakage: func UserService.getUser(id:) has been renamed to func lookupUser(id:) [#api-digester-breaking-change]
+Evidence: Independent compiler API comparison
+Remediation: Review the affected Swift interface and compile unchanged consumers against both artifacts.
+
+BG017 [UNKNOWN] Saved API Digester dumps contain unexplained differences or unsupported evidence.
+Remediation: Run the comparison on macOS with a supported Xcode so swift-api-digester can diagnose the saved dumps.
+
+Coverage limitations
+- Complete declaration inventories were not established for: CLASS, ENUM, ENUM_CASE, FUNCTION, INITIALIZER, METHOD, PROPERTY, PROTOCOL, STRUCT, TYPE_ALIAS.
+- Baseline: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.
+- Baseline: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.
+- Baseline: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.
+- Baseline: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.
+- Baseline: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.
+- Candidate: Apple availability, callable effects, Objective-C selectors, and class extensibility are populated only where explicit evidence exists.
+- Candidate: Framework dependencies, binary compatibility, direct Swift export, and consumer behavior are outside this extractor's verified scope.
+- Candidate: Generic bounds, static/instance distinctions, and accessor-specific availability are not modeled.
+- Candidate: Swift API Digester corroborates direct Objective-C declaration inventories by kind and owner. Inherited initializer and unsupported Swift API inventories remain incomplete.
+- Candidate: Type spellings and optionality are derived from structured Swift fragments; aliases and semantic generic constraints are unresolved.
+- Some matched declarations have unknown fields: availability, parameters, return type.
+API Digester: DIAGNOSTICS — API Digester reported potentially incompatible API changes; Swift source impact requires reconciliation.
+Digester comparison exit: 1
+
+Version recommendation
+Current: 1.4.0
+Proposed: 1.5.0
+Suggested minimum: 2.0.0
+Meets recommendation: false
+Confirmed breaking API change; apply the configured breaking-change version policy.
+
+Swift consumer contracts
+CONFIRMED_INCOMPATIBILITY: The unchanged Swift fixtures compiled against the baseline and failed with a source API diagnostic against the candidate
+Compiler: Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+Target: arm64-apple-macosx15.0
+swift-driver version: 1.127.15
+Baseline import: exit 0
+Baseline compilation: exit 0
+Candidate import: exit 0
+Candidate compilation: exit 1
+swift-contract-tests/Consumer.swift:4:30: error: value of type 'UserService' has no member 'getUser'
+ 2 |
+ 3 | func checkExistingUsage(service: UserService) {
+ 4 |     let user: User = service.getUser(id: "42")
+   |                              `- error: value of type 'UserService' has no member 'getUser'
+ 5 |     let _: String = user.id
+ 6 |     let _: User? = service.optionalUser(id: "missing")

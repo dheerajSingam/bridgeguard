@@ -51,3 +51,5 @@ Published v0.2.1 completed full hosted and local native cohorts, plus eight exte
 ## 0.2.2 audit regression cohort
 
 The [audit fixture matrix](../benchmarks/hardening/audit-022/README.md) records authored actual Kotlin/Native reproductions of observed v0.2.1 false negatives separately from the model and previous external cohorts. For each case preserve old/new Swift compiler exits, Digester diagnostics, original release verdict and candidate verdict under both policies. A compatible usage blocked for review is a review result, not a successful compatibility classification. Prior release results are historical; see [current qualification](hardening/v0.2.2-readiness.md).
+
+The final v0.2.2 hosted benchmark and native/Gradle matrices passed on the exact published commit. The separate [final evidence report](hardening/v0.2.2-hosted-qualification.md) gives the structural, policy and compiler counts. Eight external version-pair results and 14 further usage probes are retained separately from authored regressions.

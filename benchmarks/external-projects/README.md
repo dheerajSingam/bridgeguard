@@ -89,3 +89,7 @@ The [regular hosted evaluation](https://github.com/dheerajSingam/bridgeguard/act
 ## Published v0.2.1 evaluation
 
 The expanded evaluation completed all eight pinned version pairs across seven external projects on the normal host and Xcode 26.0.1 hosted CI. All eight primary consumer comparisons agreed with independent Swift compilation; 14 additional usage probes passed both versions. Digester completed all eight comparisons. The datetime day-rename hypothesis differed from the selected passing usage. Additional `Instant` and Koin scope probes established actual different regressions, and the Okio base64 regression was confirmed. The four observed-policy passes establish bounded observations, while serialization remained REVIEW. [Normal-host results](v0.2.1-normal-host-results.json) · [Hosted summary](v0.2.1-hosted-summary.json) · [Additional probes](v0.2.1-additional-probes.json).
+
+## Published v0.2.2 evaluation
+
+The exact-commit expanded hosted run completed all eight pinned release pairs across seven projects, including Ktor, with Digester evidence for all eight and no disagreement between the selected direct Swift compiler outcomes and BridgeGuard's contract attribution. Fourteen further selected usage patterns compiled against both versions. The broader policy results were 3 FAIL, 4 REVIEW, 1 PASS. One predeclared usage hypothesis differed from the direct Swift result. See [hosted summary](v0.2.2-hosted-summary.json) and [full qualification](../../docs/hardening/v0.2.2-hosted-qualification.md).

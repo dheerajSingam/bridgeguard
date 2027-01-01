@@ -1,6 +1,6 @@
 # Troubleshooting
 
-The public installation version is 0.2.1. The 0.2.2 candidate reopens verification safety after reported false negatives. See the [candidate readiness report](hardening/v0.2.2-readiness.md) and [schema 2 migration guide](baseline-migration.md).
+The public installation version is 0.2.2, a safety release addressing reported false negatives in 0.2.1. See the [release readiness report](hardening/v0.2.2-readiness.md) and [schema 2 migration guide](baseline-migration.md).
 
 ## Swift or SDK missing
 
@@ -8,7 +8,7 @@ Run `bridgeguard doctor`. Use `xcode-select -p`, `xcodebuild -version` and `xcru
 
 ## Cannot resolve the Gradle plugin
 
-For the published release, use `io.github.dheerajsingam.bridgeguard` version `0.2.1` and `gradlePluginPortal()` in the plugin-management repositories. The [public installation sample](../examples/public-kmp/README.md) exercises clean resolution without a local Maven publication. It needs access to the Portal and public dependency repositories. See the [release checklist](release-checklist.md) for public installation evidence.
+For the published release, use `io.github.dheerajsingam.bridgeguard` version `0.2.2` and `gradlePluginPortal()` in the plugin-management repositories. The [public installation sample](../examples/public-kmp/README.md) exercises clean resolution without a local Maven publication. It needs access to the Portal and public dependency repositories. See the [release checklist](release-checklist.md) for public installation evidence.
 
 The local development environment denied Gradle's lock communication socket (`FileLockContentionHandler`, `java.net.SocketException: Operation not permitted`) before plugin resolution. Direct DNS requests to the registry were also blocked. Run Gradle on a normal build host or hosted macOS CI with a working network, JDK 21 and Gradle 8.14.3. The development CLI can also be compiled using the extracted Gradle compiler libraries without starting Gradle services. See [getting started](getting-started.md#development-cli-from-source) for details. Staged local Maven resolution validates a different installation route from the public release.
 
@@ -34,7 +34,7 @@ The normal Gradle check requires a successful `bridgeGuardDump`. When extraction
 
 ## No observed changes but exit code 3
 
-In the 0.2.2 candidate, equal incomplete inventories alone require REVIEW. Observed policy accepts unchanged or corroborated ordinary additions only when independent signatures, verified target evidence and sufficient comparable coverage are established, with no unresolved findings and passing configured contracts. The report records `acceptedConfirmedAdditions: true` in that case.
+In 0.2.2, equal incomplete inventories alone require REVIEW. Observed policy accepts unchanged or corroborated ordinary additions only when independent signatures, verified target evidence and sufficient comparable coverage are established, with no unresolved findings and passing configured contracts. The report records `acceptedConfirmedAdditions: true` in that case.
 
 An exit code 3 indicates potential or inconclusive analysis, including unresolved disappearances, changed provenance, baseline consumer failure or strict structural coverage. Ordinary additions can be inconclusive in the published 0.1.0 release. Read the report's findings and coverage flags. `failOnInconclusive=false` in published 0.2.0 permits exit 3. In 0.2.1 it permits only harmless coverage limitations with positive evidence, no unresolved changes and satisfied contracts. Both policy settings reject suspected removals and potential breaks. The 0.2.0 version always fails confirmed breaks, even if the legacy breaking policy is disabled. Keep `failOnBreakingChanges=true` when using 0.1.0.
 

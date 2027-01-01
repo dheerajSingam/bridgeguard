@@ -4,7 +4,7 @@ BridgeGuard compares the Swift-facing API imported from Kotlin/Native-generated 
 
 ## Host and feature matrix
 
-The following table records successful operations for the published 0.2.1 release commit `8835f52`. An unverified combination has no release qualification evidence.
+The following table records successful operations for the published 0.2.2 release commit `84b56e3`. An unverified combination has no release qualification evidence.
 
 | Operation | macOS (Apple silicon) | Linux (CI) | Windows / Intel macOS |
 | --- | --- | --- | --- |
@@ -14,15 +14,16 @@ The following table records successful operations for the published 0.2.1 releas
 | Resolve and exercise locally staged Gradle plugin | Verified | Verified for portable tasks and TestKit | Unverified |
 | Build and check a real KMP iOS simulator framework with Gradle | Verified | Unsupported | Windows unsupported, Intel macOS unverified |
 
-The release archive includes its JVM dependencies and requires JDK 17 or later. The documented Gradle environment uses JDK 21 and Gradle 8.14.3. Live extraction and consumer compilation require an Apple Swift toolchain and iOS simulator SDK. The [Plugin Portal 0.2.1 version](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.1) is publicly available and passed an isolated installation with a fresh Gradle user home. The [release checklist](release-checklist.md) records installation verification. Staged installation and actual KMP integration passed on hosted CI.
+The release archive includes its JVM dependencies and requires JDK 17 or later. The documented Gradle environment uses JDK 21 and Gradle 8.14.3. Live extraction and consumer compilation require an Apple Swift toolchain and iOS simulator SDK. The [Plugin Portal 0.2.2 version](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.2) is publicly available and passed an isolated installation with a fresh Gradle user home. The [release checklist](release-checklist.md) records installation verification. Staged installation and actual KMP integration passed on hosted CI.
 
 ## Verified toolchains
 
 | Environment | Versions and evidence |
 | --- | --- |
-| 0.2.1 release CI, portable CLI | Ubuntu and macOS runners, JDK 17 clean installation, JDK 21 and Gradle 8.14.3 build |
-| 0.2.1 release CI, KMP and Swift | GitHub Actions `macos-26` (ARM64), Xcode 26.0.1, Kotlin/Native 2.3.21, Gradle 8.14.3, JDK 21 |
+| 0.2.2 release CI, portable CLI | Ubuntu and macOS runners, JDK 17 clean installation, JDK 21 and Gradle 8.14.3 build |
+| 0.2.2 release CI, KMP and Swift | GitHub Actions `macos-26` (ARM64), Xcode 26.0.1, Kotlin/Native 2.3.21, Gradle 8.14.3, JDK 21 |
 | Historical local KMP feasibility and terminal demo | ARM64 macOS 15.7.9, Xcode 26.3, iOS simulator SDK 26.2, Swift 6.2.4, Kotlin/Native 2.3.21, Gradle 8.14.3, JDK 21 |
+| 0.2.2 clean public installation | ARM64 macOS 15.7.9, Xcode 26.3, Swift 6.2.4, Kotlin 2.3.21, Gradle 8.14.3, JBR 21.0.5. Fresh public CLI, plugin, real KMP framework, Swift contracts and configuration-cache reuse verified. |
 | 0.2.1 clean public installation | ARM64 macOS 15.7.9, Xcode 26.3, Swift 6.2.4, Kotlin 2.3.21, Gradle 8.14.3, JBR 21.0.5. Fresh public CLI and plugin resolution, real KMP integration, Swift contracts and cache reuse verified. |
 | 0.2.0-dev local hardening | ARM64 macOS 15.7.9, Xcode 26.3, iOS simulator SDK 26.2, Swift 6.2.4, Kotlin/Native 2.3.21, JBR 21.0.5. Direct Kotlin/Native framework builds, live CLI, compiler fixtures and direct JVM checks completed in the local hardening phase. |
 
@@ -49,6 +50,6 @@ Version 0.2.1 adds verification of universal ARM64/x86_64 iOS simulator bundles 
 
 The published [0.2.1 release](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.1) and [Plugin Portal listing](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.1) passed clean public installation. Hosted Xcode 26.0.1 / Swift 6.2 / SDK 26.0 and local Xcode 26.3 / Swift 6.2.4 / SDK 26.2 produced matching 187-declaration mixed baseline observations. Confirmed method removal remained breaking in both cross-toolchain directions. See [final qualification](hardening/v0.2.1-readiness.md).
 
-## 0.2.2 candidate scope
+## 0.2.2 measured scope
 
-Current validation is tracked in the [candidate report](hardening/v0.2.2-readiness.md). SKIE generated extra Swift modules are unsupported by the current module-map resolver. Direct Swift export remains unsupported/unverified. Kotlin 2.5.0, Gradle 9.9.4 and Xcode 27.x require actual qualification. Swift source compatibility, binary ABI compatibility and runtime behavior are distinct. The current live extraction target is ARM64 iOS simulator; complete binary metadata inspection does not imply source compatibility validation for every advertised target.
+Current validation is tracked in the [release report](hardening/v0.2.2-readiness.md). SKIE generated extra Swift modules are unsupported by the current module-map resolver. Direct Swift export remains unsupported/unverified. Kotlin 2.5.0, Gradle 9.9.4 and Xcode 27.x require actual qualification. Swift source compatibility, binary ABI compatibility and runtime behavior are distinct. The current live extraction target is ARM64 iOS simulator; complete binary metadata inspection does not imply source compatibility validation for every advertised target.

@@ -27,28 +27,28 @@ error: value of type 'UserService' has no member 'getUser'
 
 BridgeGuard returned exit 1 with BG002 and confirmed the compiler failure. Swift API Digester also reported the rename.
 
-![BridgeGuard 0.1.0 terminal demonstration of a Swift API regression](docs/media/bridgeguard-demo.gif)
+![BridgeGuard 0.2.2 terminal demonstration of a Swift API regression](docs/media/bridgeguard-demo.gif)
 
-[Recorded report](fixtures/feasibility/evidence/kmp-exported-name/bridgeguard-full-report.json) · [Replay and reproduce the demo](docs/media/README.md)
+[Recorded 0.2.2 report](docs/media/bridgeguard-demo-report.txt) · [Replay and reproduce the demo](docs/media/README.md)
 
 ## Quick start
 
-The current published version is [**0.2.1**](docs/releases/v0.2.1.md). Version 0.2.2 is undergoing safety qualification after reported false-negative results in 0.2.1. See the [candidate readiness report](docs/hardening/v0.2.2-readiness.md).
+The current published version is [**0.2.2**](docs/releases/v0.2.2.md). This experimental safety release addresses reported false negatives in 0.2.1. See the [qualification report](docs/hardening/v0.2.2-readiness.md).
 
 ### Try a real regression in under five minutes
 
-Start in an empty directory with JDK 17 or newer, `curl`, `unzip` and `shasum` (available on macOS and typical Linux installations). Download the [released 0.2.1 CLI](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.1) and the [compiler-derived sample](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) directly from GitHub:
+Start in an empty directory with JDK 17 or newer, `curl`, `unzip` and `shasum` (available on macOS and typical Linux installations). Download the [released 0.2.2 CLI](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.2.2) and the [compiler-derived sample](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) directly from GitHub:
 
 ```sh
-curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.1/bridgeguard-0.2.1.zip
-curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.1/SHA256SUMS
+curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.2/bridgeguard-0.2.2.zip
+curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.2.2/SHA256SUMS
 curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip
 curl -fLsSO https://github.com/dheerajSingam/bridgeguard/releases/download/v0.1.0/bridgeguard-sample.zip.sha256
 shasum -a 256 -c SHA256SUMS
 shasum -a 256 -c bridgeguard-sample.zip.sha256
-unzip -q bridgeguard-0.2.1.zip
+unzip -q bridgeguard-0.2.2.zip
 unzip -q bridgeguard-sample.zip
-export PATH="$PWD/bridgeguard-0.2.1/bin:$PATH"
+export PATH="$PWD/bridgeguard-0.2.2/bin:$PATH"
 bridgeguard --version
 rc=0
 bridgeguard compare --baseline bridgeguard-sample/baseline.json \
@@ -71,11 +71,11 @@ bridgeguard check --old old/Shared.xcframework --new new/Shared.xcframework \
 
 ## Gradle Plugin Portal
 
-Install the approved release [io.github.dheerajsingam.bridgeguard 0.2.1](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.1) in the module that produces your KMP framework:
+Install the approved release [io.github.dheerajsingam.bridgeguard 0.2.2](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.2) in the module that produces your KMP framework:
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.1"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.2"
 }
 
 bridgeGuard {

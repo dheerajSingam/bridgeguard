@@ -1,6 +1,21 @@
 # Release qualification checklist
 
-**Current candidate: [v0.2.2 qualification](hardening/v0.2.2-readiness.md) — NO-GO pending behavioral regression and hosted validation.** Published v0.2.1 remains available. Reported false-negative regressions supersede its earlier launch assessment. The [historical v0.2.1 qualification](hardening/v0.2.1-readiness.md) records the exact successfully tested cohorts and publication.
+**Current release: [v0.2.2 qualification](hardening/v0.2.2-readiness.md) — published verification complete.** Additional independent pre-launch testing is pending. All ten hosted qualification workflows, authorized GitHub and Portal publication, and clean public installation passed. See the [final evidence report](hardening/v0.2.2-hosted-qualification.md) and [publication evidence](hardening/v0.2.2-publication.json). Earlier releases and their tested cohorts remain recorded below.
+
+## v0.2.2 pre-launch follow-up
+
+| Check | Status |
+| --- | --- |
+| Actual public Gradle Plugin Portal installation and public CLI clean install | COMPLETED |
+| Public-install CI pins 0.2.2 and validates legacy REVIEW/3 | COMPLETED (updated workflow awaiting execution) |
+| Exact release end-to-end qualification | COMPLETED, all ten workflows |
+| Independent fresh KMP project, compatible addition, breaking removal, overload comparison and direct Swift evidence | PENDING hosted execution of the new public-install workflow |
+| Actual XCFramework and larger external-library evaluations | COMPLETED for measured scenarios, including Ktor |
+| False-negative and unnecessary block investigations | COMPLETED for reproduced audit and dependency cases; follow-up independent results pending |
+| Install/configuration, actionable verdicts, baseline migration and dependency troubleshooting | COMPLETED for measured cases |
+| Current version references and refreshed actual CLI demo | COMPLETED |
+| README bash and zsh post-download replay on actual public ZIP | COMPLETED; verbatim public-download CI rerun pending |
+| Supported platforms, limitations, benchmarks, PRs and issues | COMPLETED; unavailable configurations and open PR status documented |
 
 ## Historical v0.2.0 qualification
 

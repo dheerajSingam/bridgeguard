@@ -1,10 +1,10 @@
 # Gradle plugin
 
-Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. Installation examples use the published `0.2.1` release. Review the updated verification policy and migration instructions below.
+Use BridgeGuard in the KMP module producing an Objective-C framework for ARM64 iOS simulator. Installation examples use the published `0.2.2` release. Review the updated verification policy and migration instructions below.
 
 ## Install the published release
 
-Use [Plugin Portal version 0.2.1](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.1). The [public sample and verification script](../examples/public-kmp/README.md) exercise the published version with an isolated Gradle user home.
+Use [Plugin Portal version 0.2.2](https://plugins.gradle.org/plugin/io.github.dheerajsingam.bridgeguard/0.2.2). The [public sample and verification script](../examples/public-kmp/README.md) exercise the published version with an isolated Gradle user home.
 
 Use JDK 21, Gradle 8.14.3 and Kotlin 2.3.21 for the documented project. An ARM64 Mac with Xcode and the iOS simulator SDK is required for live extraction and Swift consumer checks. See [supported platforms](supported-platforms.md) for measured toolchain combinations.
 
@@ -22,7 +22,7 @@ pluginManagement {
 // build.gradle.kts in your KMP module
 plugins {
     kotlin("multiplatform") version "2.3.21"
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.1"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.2"
 }
 
 kotlin {
@@ -113,7 +113,7 @@ The framework and module paths become `-F` and `-I`. Include directories reach t
 | `bridgeGuardReport` | Produce a structural report without failing on compatibility findings. Execution errors still fail. Writes `report.json`. |
 | `bridgeGuardUpdateBaseline` | Explicitly replace the approved API snapshot with the reviewed candidate. |
 
-### Current 0.2.1 policy
+### 0.2.1 policy history
 
 `failOnInconclusive=true` is the default. Confirmed breaks and execution errors always fail verification, including when the deprecated `failOnBreakingChanges=false` is configured. Exit 3 means REVIEW. The `failOnInconclusive=false` setting only permits review outcomes with positive evidence of unchanged observations or corroborated ordinary additions, with no unresolved findings and passing configured contracts. Suspected removals, overload risks, changed signatures, incomplete contract verification and other unresolved compatibility risks still fail both policy settings. With `strictCoverage=true` and `failOnInconclusive=true`, missing coverage remains REVIEW even when observations match. `failOnInconclusive=false` allows only the harmless-coverage cases. Use `bridgeGuardReport` for non-gating inspection; it preserves the underlying policy outcome in its report. Older 0.2.0 accepted all exit-3 outcomes with the relaxed flag. When upgrading, inspect the stricter 0.2.1 verdict and migrate the existing baseline after review.
 
@@ -134,7 +134,7 @@ export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repos
 ./gradlew -p examples/kmp bridgeGuardUpdateBaseline
 ```
 
-The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.2` candidate).
+The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.2`).
 
 ```kotlin
 // settings.gradle.kts for the staged development build
@@ -167,6 +167,6 @@ Portal [validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52
 
 The published 0.2.1 release passed [Portal validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/52849294692/attempts/2), [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/52906871208) and a fresh isolated public installation. See [publication evidence](hardening/v0.2.1-publication.json).
 
-## 0.2.2 candidate policy
+## Current 0.2.2 policy
 
-Both supported verification policies require positive evidence that previous declarations and verified targets are retained. `failOnInconclusive=false` cannot accept unresolved independent signature or coverage differences, a potential Digester break, or compiler-confirmed failure. A legacy live baseline may require [explicit migration](baseline-migration.md). The staged example pins 0.2.2; the public examples remain on 0.2.1 until publication and clean installation verification.
+Both supported verification policies require positive evidence that previous declarations and verified targets are retained. `failOnInconclusive=false` cannot accept unresolved independent signature or coverage differences, a potential Digester break, or compiler-confirmed failure. A legacy live baseline may require [explicit migration](baseline-migration.md). The current public and staged examples pin 0.2.2. [Portal validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/53158451929), [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/53188080970) and clean public installation succeeded. See [publication evidence](hardening/v0.2.2-publication.json).

@@ -18,3 +18,7 @@ The published `0.2.0` release includes compiler inventory corroboration, directi
 ## Published 0.2.1
 
 The release adds scoped inventory corroboration, safer unresolved-risk verification, universal simulator binary checks and concise reporting. Follow the [final qualification record](hardening/v0.2.1-readiness.md). Full SKIE support, direct Swift export and exhaustive platform coverage remain deferred.
+
+## Published 0.2.2
+
+The safety release reconciles independent Swift API Digester, header, symbol graph, target and fixture evidence. All ten hosted qualification workflows and clean public installation passed. See the [final qualification report](hardening/v0.2.2-readiness.md). Full SKIE, direct Swift export and additional toolchains remain deferred.

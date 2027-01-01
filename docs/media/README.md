@@ -1,8 +1,8 @@
 # BridgeGuard terminal demonstration
 
-The 47-second [animated terminal recording](bridgeguard-demo.gif) and [asciinema-compatible replay](bridgeguard-demo.cast) were produced from actual BridgeGuard 0.1.0 output on an ARM64 Mac. The baseline and candidate XCFrameworks came from the exported-name Kotlin/Native feasibility experiment. Kotlin/Native 2.3.21 generated both frameworks, and the live check used Xcode 26.3, Swift 6.2.4 and iOS Simulator SDK 26.2.
+The 54-second [animated terminal recording](bridgeguard-demo.gif) and [asciinema-compatible replay](bridgeguard-demo.cast) were produced from the actual publicly downloaded BridgeGuard 0.2.2 CLI on an ARM64 Mac. The baseline and candidate XCFrameworks came from the exported-name Kotlin/Native feasibility experiment. Kotlin/Native 2.3.21 generated both frameworks, and the live check used Xcode 26.3, Swift 6.2.4 and iOS Simulator SDK 26.2.
 
-The check ran for 55.275 seconds and returned exit 1. It found BG002, a confirmed unchanged Swift consumer incompatibility, and a suggested minimum version of 2.0.0. The replay condenses compiler waiting time, adds reading pauses, and replaces the random temporary compiler fixture directory with the project-relative `swift-contract-tests/` path. The displayed command output and exit status come from the actual run.
+The check ran for 49.884 seconds and returned exit 1. It found BG002, the independent Digester rename diagnostic, a confirmed unchanged Swift consumer incompatibility, and a suggested minimum version of 2.0.0. The replay condenses compiler waiting time and adds reading pauses. Random temporary fixture and report paths are displayed as project-relative paths. The displayed command output and exit status come from the actual run. [Recorded report](bridgeguard-demo-report.txt) · [Capture evidence](bridgeguard-demo-evidence.json).
 
 To replay with asciinema installed:
 
@@ -28,9 +28,9 @@ xcodebuild -create-xcframework \
 export PATH="$PWD/cli/build/install/bridgeguard/bin:$PATH"
 bridgeguard check --old build/demo/old/Shared.xcframework \
   --new build/demo/new/Shared.xcframework --fixtures fixtures/feasibility/swift \
-  --current-version 1.4.0 --proposed-version 1.5.0 --color always
+  --current-version 1.4.0 --proposed-version 1.5.0 --color always --report comparison.txt
 ```
 
 The expected demonstrated result is BG002 with exit 1 and a confirmed contract regression. Refer to the [feasibility evidence](../feasibility-report.md) for the original experiment and coverage details.
 
-The recording demonstrates the published 0.1.0 behavior. The current development CLI preserves BG002, the confirmed compiler failure and exit 1; its reports additionally include overall status and expanded extraction provenance. This reproduction uses the CLI built from the checkout, so output formatting and compiler diagnostics may differ from the historical recording. The GIF remains a labeled 0.1.0 demonstration.
+The recording demonstrates the published 0.2.2 behavior using the original reproducible Kotlin/Native framework pair. The reproduction above uses a CLI built from the checkout; use the actual public 0.2.2 distribution from the [README quick start](../../README.md#quick-start) to reproduce the released result.

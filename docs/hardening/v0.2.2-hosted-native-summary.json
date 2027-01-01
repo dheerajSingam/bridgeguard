@@ -1,0 +1,1818 @@
+{
+  "commit": "84b56e3c65e6e0b0f8421f3e7c407839abdaf5cb",
+  "runId": 53123065907,
+  "ci-mixed": {
+    "summary": {
+      "structuralCounts": {
+        "INCONCLUSIVE": 5,
+        "BREAKING": 21,
+        "POTENTIAL_BREAKING": 5
+      },
+      "caseCount": 31,
+      "violations": 0
+    },
+    "compilerStatus": {
+      "PASSING_USAGE": 5,
+      "BREAKING_USAGE": 26
+    },
+    "caseChecks": 186,
+    "controlledChecks": 8,
+    "checkExits": {
+      "0": 15,
+      "3": 39,
+      "1": 140
+    },
+    "breakingUsageCases": 26,
+    "caseDetails": [
+      {
+        "id": "class-added",
+        "compilerStatus": "PASSING_USAGE",
+        "checkExits": {
+          "observed-structural": 0,
+          "observed-unrelated": 0,
+          "observed-contract": 0,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 3
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 0,
+            "diagnostics": []
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "class-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/class-removed/fixtures/usage.swift:4:21: error: cannot find type 'Obsolete' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ value: Obsolete) {}",
+              "  |                     `- error: cannot find type 'Obsolete' in scope",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Class Obsolete has been removed"
+        ]
+      },
+      {
+        "id": "collection-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/collection-type/fixtures/usage.swift:4:60: error: cannot assign value of type '[KotlinInt]' to type '[String]'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: [String] = service.items() }",
+              "  |                                                            |- error: cannot assign value of type '[KotlinInt]' to type '[String]'",
+              "  |                                                            `- note: arguments to generic parameter 'Element' ('KotlinInt' and 'String') are expected to be equal",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.items() has return type change from [Swift.String] to [Shared.KotlinInt]"
+        ]
+      },
+      {
+        "id": "companion-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/companion-removed/fixtures/usage.swift:4:38: error: value of type 'Service.Companion' has no member 'defaultRecord'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = Service.companion.defaultRecord() }",
+              "  |                                      `- error: value of type 'Service.Companion' has no member 'defaultRecord'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.Companion.defaultRecord() has been removed"
+        ]
+      },
+      {
+        "id": "conformance-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/conformance-removed/fixtures/usage.swift:4:50: error: value of type 'Child' does not conform to specified type 'Marked'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ child: Child) { let _: any Marked = child }",
+              "  |                                                  `- error: value of type 'Child' does not conform to specified type 'Marked'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Class Child has removed conformance to Marked"
+        ]
+      },
+      {
+        "id": "deprecation-error",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/deprecation-error/fixtures/usage.swift:4:46: error: 'migrate()' is unavailable: use read",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                              `- error: 'migrate()' is unavailable: use read",
+              "5 | ",
+              "",
+              "Shared.Service.migrate:3:13: note: 'migrate()' has been explicitly marked unavailable here",
+              "1 | class Service {",
+              "2 | @available(*, unavailable, message: \"use read\")",
+              "3 |   open func migrate() -> String}",
+              "  |             `- note: 'migrate()' has been explicitly marked unavailable here",
+              "4 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.migrate() has been removed"
+        ]
+      },
+      {
+        "id": "deprecation-hidden",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/deprecation-hidden/fixtures/usage.swift:4:46: error: value of type 'Service' has no member 'migrate'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                              `- error: value of type 'Service' has no member 'migrate'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.migrate() has been removed"
+        ]
+      },
+      {
+        "id": "deprecation-warning",
+        "compilerStatus": "PASSING_USAGE",
+        "checkExits": {
+          "observed-structural": 0,
+          "observed-unrelated": 0,
+          "observed-contract": 0,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 3
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 0,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/deprecation-warning/fixtures/usage.swift:4:46: warning: 'migrate()' is deprecated: use read [#DeprecatedDeclaration]",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                              `- warning: 'migrate()' is deprecated: use read [#DeprecatedDeclaration]",
+              "5 | ",
+              "",
+              "[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>"
+            ]
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "enum-case-added",
+        "compilerStatus": "PASSING_USAGE",
+        "checkExits": {
+          "observed-structural": 0,
+          "observed-unrelated": 0,
+          "observed-contract": 0,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 3
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 0,
+            "diagnostics": []
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "enum-case-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/enum-case-removed/fixtures/usage.swift:4:31: error: type 'Mode' has no member 'inactive'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { let _: Mode = .inactive }",
+              "  |                               `- error: type 'Mode' has no member 'inactive'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Var Mode.inactive has been removed"
+        ]
+      },
+      {
+        "id": "extension-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/extension-removed/fixtures/usage.swift:4:43: error: value of type 'Record' has no member 'decorated'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ record: Record) { _ = record.decorated() }",
+              "  |                                           `- error: value of type 'Record' has no member 'decorated'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Record.decorated() has been removed"
+        ]
+      },
+      {
+        "id": "generic-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/generic-type/fixtures/usage.swift:4:65: error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: Box<NSString> = service.boxed() }",
+              "  |                                                                 `- error: cannot assign value of type 'Box<Record>' to type 'Box<NSString>'",
+              "5 | ",
+              "",
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/generic-type/Shared.framework/Headers/Shared.h:149:22: note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal",
+              "147 | __attribute__((objc_subclassing_restricted))",
+              "148 | __attribute__((swift_name(\"Box\")))",
+              "149 | @interface SharedBox<T> : SharedBase",
+              "    |                      `- note: arguments to generic parameter 'T' ('Record' and 'NSString') are expected to be equal",
+              "150 | - (instancetype)initWithValue:(T)value __attribute__((swift_name(\"init(value:)\"))) __attribute__((objc_designated_initializer));",
+              "151 | @property (readonly) T value __attribute__((swift_name(\"value\")));"
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.boxed() has return type change from Shared.Box<Foundation.NSString> to Shared.Box<Shared.Record>"
+        ]
+      },
+      {
+        "id": "initializer-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/initializer-removed/fixtures/usage.swift:4:20: error: 'init()' is unavailable",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = Constructible() }",
+              "  |                    `- error: 'init()' is unavailable",
+              "5 | ",
+              "",
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/initializer-removed/Shared.framework/Headers/Shared.h:27:1: note: 'init()' has been explicitly marked unavailable here",
+              " 25 | __attribute__((swift_name(\"KotlinBase\")))",
+              " 26 | @interface SharedBase : NSObject",
+              " 27 | - (instancetype)init __attribute__((unavailable));",
+              "    | `- note: 'init()' has been explicitly marked unavailable here",
+              " 28 | + (instancetype)new __attribute__((unavailable));",
+              " 29 | + (void)initialize __attribute__((objc_requires_super));"
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Constructor Constructible.init() has been removed"
+        ]
+      },
+      {
+        "id": "method-added",
+        "compilerStatus": "PASSING_USAGE",
+        "checkExits": {
+          "observed-structural": 0,
+          "observed-unrelated": 0,
+          "observed-contract": 0,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 3
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 0,
+            "diagnostics": []
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "method-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/method-removed/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'removeMe'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: String = service.removeMe() }",
+              "  |                                                          `- error: value of type 'Service' has no member 'removeMe'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.removeMe() has been removed"
+        ]
+      },
+      {
+        "id": "nested-collision",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/nested-collision/fixtures/usage.swift:4:46: error: value of type 'First.Entry' has no member 'detail'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ entry: First.Entry) { _ = entry.detail() }",
+              "  |                                              `- error: value of type 'First.Entry' has no member 'detail'",
+              "5 | "
+            ]
+          },
+          {
+            "pattern": "other-entry",
+            "old": 0,
+            "new": 0,
+            "diagnostics": []
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func First.Entry.detail() has been removed"
+        ]
+      },
+      {
+        "id": "nullable-return",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/nullable-return/fixtures/usage.swift:4:58: error: value of optional type 'Record?' must be unwrapped to a value of type 'Record'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: Record = service.maybeRecord() }",
+              "  |                                                          |- error: value of optional type 'Record?' must be unwrapped to a value of type 'Record'",
+              "  |                                                          |- note: coalesce using '??' to provide a default when the optional value contains 'nil'",
+              "  |                                                          `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.maybeRecord() has return type change from Shared.Record to Shared.Record?"
+        ]
+      },
+      {
+        "id": "numeric-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/numeric-type/fixtures/usage.swift:4:57: error: cannot convert value of type 'Int64' to specified type 'Int32'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { let _: Int32 = service.number() }",
+              "  |                                                         `- error: cannot convert value of type 'Int64' to specified type 'Int32'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.number() has return type change from Swift.Int32 to Swift.Int64"
+        ]
+      },
+      {
+        "id": "ordinary-class-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/ordinary-class-rename/fixtures/usage.swift:4:21: error: cannot find type 'Obsolete' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ value: Obsolete) {}",
+              "  |                     `- error: cannot find type 'Obsolete' in scope",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Class Obsolete has been removed"
+        ]
+      },
+      {
+        "id": "ordinary-method-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/ordinary-method-rename/fixtures/usage.swift:4:46: error: value of type 'Service' has no member 'read'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.read() }",
+              "  |                                              `- error: value of type 'Service' has no member 'read'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.read() has been removed"
+        ]
+      },
+      {
+        "id": "required-member",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/required-member/fixtures/usage.swift:4:13: error: type 'ClientRepo' does not conform to protocol 'Repository'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | final class ClientRepo: NSObject, Repository { func find(id: String) -> Record { Record(id: id, count: 0) } }",
+              "  |             |- error: type 'ClientRepo' does not conform to protocol 'Repository'",
+              "  |             `- note: add stubs for conformance",
+              "5 | ",
+              "",
+              "Shared.Repository.count:2:6: note: protocol requires function 'count()' with type '() -> Int32'",
+              "1 | protocol Repository {",
+              "2 | func count() -> Int32}",
+              "  |      `- note: protocol requires function 'count()' with type '() -> Int32'",
+              "3 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Repository.count() has been added as a protocol requirement"
+        ]
+      },
+      {
+        "id": "superclass-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/superclass-removed/fixtures/usage.swift:4:46: error: cannot convert value of type 'Child' to specified type 'Parent'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ child: Child) { let _: Parent = child }",
+              "  |                                              `- error: cannot convert value of type 'Child' to specified type 'Parent'",
+              "5 | "
+            ]
+          },
+          {
+            "pattern": "inherited-member",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/superclass-removed/fixtures/inherited-member.swift:4:40: error: value of type 'Child' has no member 'inherited'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ child: Child) { _ = child.inherited() }",
+              "  |                                        `- error: value of type 'Child' has no member 'inherited'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Class Child has changed its super class from Shared.Parent to Shared.KotlinBase"
+        ]
+      },
+      {
+        "id": "suspend-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/suspend-removed/fixtures/usage.swift:4:81: error: value of type 'Service' has no member 'fetch'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) async throws { let _: Record = try await service.fetch(id: \"one\") }",
+              "  |                                                                                 `- error: value of type 'Service' has no member 'fetch'",
+              "5 | "
+            ]
+          },
+          {
+            "pattern": "completion",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/suspend-removed/fixtures/completion.swift:4:42: error: value of type 'Service' has no member 'fetch'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { service.fetch(id: \"one\") { record, error in _ = record } }",
+              "  |                                          `- error: value of type 'Service' has no member 'fetch'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.fetch(id:) has been removed",
+          "(Shared.h): Func Service.fetch(id:completionHandler:) has been removed"
+        ]
+      },
+      {
+        "id": "suspend-to-sync",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/suspend-to-sync/fixtures/usage.swift:4:59: error: extra trailing closure passed in call",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { service.fetch(id: \"one\") { record, error in _ = record } }",
+              "  |                                                           `- error: extra trailing closure passed in call",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.fetch(id:completionHandler:) has been removed",
+          "(Shared.h): Func Service.fetch(id:) has ObjC name change from fetchId:completionHandler: to fetchId:"
+        ]
+      },
+      {
+        "id": "swift-name-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/swift-name-rename/fixtures/usage.swift:4:46: error: 'explicit()' has been renamed to 'revised()'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.explicit() }",
+              "  |                                              `- error: 'explicit()' has been renamed to 'revised()'",
+              "5 | ",
+              "",
+              "Shared.Service.explicit:3:13: note: 'explicit()' was obsoleted in Swift 3",
+              "1 | class Service {",
+              "2 | @available(swift, obsoleted: 3, renamed: \"revised()\")",
+              "3 |   open func explicit() -> String}",
+              "  |             `- note: 'explicit()' was obsoleted in Swift 3",
+              "4 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.explicit() has been renamed to Func revised()"
+        ]
+      },
+      {
+        "id": "throws-added",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/throws-added/fixtures/usage.swift:4:38: error: call can throw, but it is not marked with 'try' and the error is not handled",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.migrate() }",
+              "  |                                      `- error: call can throw, but it is not marked with 'try' and the error is not handled",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.migrate() has ObjC name change from migrate to migrateAndReturnError:",
+          "(Shared.h): Func Service.migrate() is now throwing"
+        ]
+      },
+      {
+        "id": "throws-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 0,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/throws-removed/fixtures/usage.swift:4:45: warning: no calls to throwing functions occur within 'try' expression",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) throws { _ = try service.throwsMe() }",
+              "  |                                             `- warning: no calls to throwing functions occur within 'try' expression",
+              "5 | "
+            ]
+          },
+          {
+            "pattern": "exception-type",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/throws-removed/fixtures/exception-type.swift:4:25: error: cannot find type 'KotlinIllegalArgumentException' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ exception: KotlinIllegalArgumentException) {}",
+              "  |                         `- error: cannot find type 'KotlinIllegalArgumentException' in scope",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Class KotlinIllegalArgumentException has been removed",
+          "(Shared.h): Func Service.throwsMe() has ObjC name change from throwsMeAndReturnError: to throwsMe"
+        ]
+      },
+      {
+        "id": "top-level-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/top-level-removed/fixtures/usage.swift:4:20: error: cannot find 'ApiKt' in scope",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = ApiKt.topLevel(id: \"one\") }",
+              "  |                    `- error: cannot find 'ApiKt' in scope",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Class ApiKt has been removed"
+        ]
+      },
+      {
+        "id": "unchanged",
+        "compilerStatus": "PASSING_USAGE",
+        "checkExits": {
+          "observed-structural": 0,
+          "observed-unrelated": 0,
+          "observed-contract": 0,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 3
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 0,
+            "diagnostics": []
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "underscore-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/underscore-removed/fixtures/usage.swift:4:46: error: value of type 'Service' has no member '_internalSpelling'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._internalSpelling() }",
+              "  |                                              `- error: value of type 'Service' has no member '_internalSpelling'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service._internalSpelling() has been removed"
+        ]
+      },
+      {
+        "id": "underscore-suspend-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "usage",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-mixed-native/underscore-suspend-removed/fixtures/usage.swift:4:69: error: value of type 'Service' has no member '_hiddenLooking'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) async throws { _ = try await service._hiddenLooking(id: \"one\") }",
+              "  |                                                                     `- error: value of type 'Service' has no member '_hiddenLooking'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service._hiddenLooking(id:) has been removed",
+          "(Shared.h): Func Service._hiddenLooking(id:completionHandler:) has been removed"
+        ]
+      }
+    ]
+  },
+  "ci-audit-022": {
+    "summary": {
+      "structuralCounts": {
+        "INCONCLUSIVE": 7,
+        "BREAKING": 7,
+        "POTENTIAL_BREAKING": 3
+      },
+      "caseCount": 17,
+      "violations": 0
+    },
+    "compilerStatus": {
+      "PASSING_USAGE": 2,
+      "BREAKING_USAGE": 15
+    },
+    "caseChecks": 102,
+    "controlledChecks": 2,
+    "checkExits": {
+      "0": 6,
+      "3": 40,
+      "1": 58
+    },
+    "breakingUsageCases": 15,
+    "caseDetails": [
+      {
+        "id": "addition",
+        "compilerStatus": "PASSING_USAGE",
+        "checkExits": {
+          "observed-structural": 0,
+          "observed-unrelated": 0,
+          "observed-contract": 0,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 3
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 0,
+            "diagnostics": []
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "find-removed-plus-addition",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/find-removed-plus-addition/fixtures/affected.swift:4:46: error: value of type 'Service' has no member 'find'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.find(_id: \"id\") }",
+              "  |                                              `- error: value of type 'Service' has no member 'find'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.find(_id:) has been removed"
+        ]
+      },
+      {
+        "id": "hidden-conformance",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/hidden-conformance/fixtures/affected.swift:4:46: error: return expression of type 'Marked' does not conform to '_Marker'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ value: Marked) -> any _Marker { value }",
+              "  |                                              `- error: return expression of type 'Marked' does not conform to '_Marker'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Class Marked has removed conformance to _Marker"
+        ]
+      },
+      {
+        "id": "hidden-method-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/hidden-method-removed/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '_hiddenRemove'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._hiddenRemove() }",
+              "  |                                              `- error: value of type 'Service' has no member '_hiddenRemove'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service._hiddenRemove() has been removed"
+        ]
+      },
+      {
+        "id": "hidden-mutability",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/hidden-mutability/fixtures/affected.swift:4:42: error: cannot assign to property: '_mutable' is a get-only property",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { service._mutable = \"next\" }",
+              "  |                                          `- error: cannot assign to property: '_mutable' is a get-only property",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Accessor Service._mutable.Set() has been removed"
+        ]
+      },
+      {
+        "id": "hidden-parameter",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/hidden-parameter/fixtures/affected.swift:4:70: error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._hiddenParameter(value: \"text\") }",
+              "  |                                                                      `- error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service._hiddenParameter(value:) has parameter 0 type change from Swift.String to Swift.Int32"
+        ]
+      },
+      {
+        "id": "hidden-return",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/hidden-return/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) -> String { service._hiddenReturn() }",
+              "  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service._hiddenReturn() has return type change from Swift.String to Swift.Int32"
+        ]
+      },
+      {
+        "id": "order-required-field",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/order-required-field/fixtures/affected.swift:4:35: error: missing argument for parameter 'amount' in call",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage() { _ = Order(_id: \"id\") }",
+              "  |                                   `- error: missing argument for parameter 'amount' in call",
+              "5 | ",
+              "",
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/order-required-field/Shared.framework/Headers/Shared.h:169:1: note: 'init(_id:amount:)' declared here",
+              "167 | __attribute__((swift_name(\"Order\")))",
+              "168 | @interface SharedOrder : SharedBase",
+              "169 | - (instancetype)initWith_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"init(_id:amount:)\"))) __attribute__((objc_designated_initializer));",
+              "    | `- note: 'init(_id:amount:)' declared here",
+              "170 | - (SharedOrder *)doCopy_id:(NSString *)_id amount:(int32_t)amount __attribute__((swift_name(\"doCopy(_id:amount:)\")));",
+              "171 | - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name(\"isEqual(_:)\")));"
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Constructor Order.init(_id:) has been removed",
+          "(Shared.h): Func Order.doCopy(_id:) has ObjC name change from doCopy_id: to doCopy_id:amount:",
+          "(Shared.h): Func Order.doCopy(_id:) has been renamed to Func doCopy(_id:amount:)"
+        ]
+      },
+      {
+        "id": "parameter-label",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/parameter-label/fixtures/affected.swift:4:50: error: incorrect argument label in call (have '_id:', expected 'id:')",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.find(_id: \"id\") }",
+              "  |                                                  `- error: incorrect argument label in call (have '_id:', expected 'id:')",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service.find(_id:) has ObjC name change from find_id: to findId:",
+          "(Shared.h): Func Service.find(_id:) has been renamed to Func find(id:)"
+        ]
+      },
+      {
+        "id": "refined-nullable",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/refined-nullable/fixtures/affected.swift:4:52: error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) -> String { service.__refinedNullable() }",
+              "  |                                                    |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "  |                                                    |- note: coalesce using '??' to provide a default when the optional value contains 'nil'",
+              "  |                                                    `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "refined-parameter",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/refined-parameter/fixtures/affected.swift:4:61: error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+              "  |                                                             `- error: cannot convert value of type 'String' to expected argument type 'Int32'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "refined-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/refined-removed/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '__refinedValue'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+              "  |                                              `- error: value of type 'Service' has no member '__refinedValue'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "refined-return",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/refined-return/fixtures/affected.swift:4:52: error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) -> String { service.__refinedValue(\"x\") }",
+              "  |                                                    `- error: cannot convert return expression of type 'Int32' to return type 'String'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "refinement-added",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/refinement-added/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '_hiddenRemove'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service._hiddenRemove() }",
+              "  |                                              `- error: value of type 'Service' has no member '_hiddenRemove'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Func Service._hiddenRemove() has been removed"
+        ]
+      },
+      {
+        "id": "refinement-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 3,
+          "observed-unrelated": 3,
+          "observed-contract": 1,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/refinement-removed/fixtures/affected.swift:4:46: error: value of type 'Service' has no member '__refinedValue'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ service: Service) { _ = service.__refinedValue(\"x\") }",
+              "  |                                              `- error: value of type 'Service' has no member '__refinedValue'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": []
+      },
+      {
+        "id": "typename-nullable",
+        "compilerStatus": "BREAKING_USAGE",
+        "checkExits": {
+          "observed-structural": 1,
+          "observed-unrelated": 1,
+          "observed-contract": 1,
+          "strict-structural": 1,
+          "strict-unrelated": 1,
+          "strict-contract": 1
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 1,
+            "diagnostics": [
+              "/Users/runner/work/bridgeguard/bridgeguard/benchmarks/build/ci-audit-022-native/typename-nullable/fixtures/affected.swift:4:46: error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "2 | import Shared",
+              "3 | ",
+              "4 | func usage(_ model: Model) -> String { model.__typename }",
+              "  |                                              |- error: value of optional type 'String?' must be unwrapped to a value of type 'String'",
+              "  |                                              |- note: coalesce using '??' to provide a default when the optional value contains 'nil'",
+              "  |                                              `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'",
+              "5 | "
+            ]
+          }
+        ],
+        "digesterDiagnostics": [
+          "(Shared.h): Accessor Model.__typename.Get() has return type change from Swift.String to Swift.String?",
+          "(Shared.h): Constructor Model.init(__typename:) has parameter 0 type change from Swift.String to Swift.String?",
+          "(Shared.h): Var Model.__typename has declared type change from Swift.String to Swift.String?"
+        ]
+      },
+      {
+        "id": "unchanged",
+        "compilerStatus": "PASSING_USAGE",
+        "checkExits": {
+          "observed-structural": 0,
+          "observed-unrelated": 0,
+          "observed-contract": 0,
+          "strict-structural": 3,
+          "strict-unrelated": 3,
+          "strict-contract": 3
+        },
+        "directSwift": [
+          {
+            "pattern": "affected",
+            "old": 0,
+            "new": 0,
+            "diagnostics": []
+          }
+        ],
+        "digesterDiagnostics": []
+      }
+    ]
+  },
+  "prior25": {
+    "counts": {
+      "BREAKING_USAGE": 19,
+      "PASSING_USAGE": 6
+    },
+    "structuralCounts": {
+      "BREAKING": 12,
+      "POTENTIAL_BREAKING": 9,
+      "INCONCLUSIVE": 4
+    },
+    "exitCounts": {
+      "1": 19,
+      "0": 4,
+      "3": 2
+    },
+    "matched": 25,
+    "cases": [
+      {
+        "id": "class-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "class-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "collection-element-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "generic-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "kotlin-rename-swift-stable",
+        "compilerStatus": "PASSING_USAGE",
+        "exitCode": 0,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED"
+      },
+      {
+        "id": "method-added",
+        "compilerStatus": "PASSING_USAGE",
+        "exitCode": 0,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED"
+      },
+      {
+        "id": "method-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "objcname-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "ordinary-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "overload-added",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "overload-explicit-name",
+        "compilerStatus": "PASSING_USAGE",
+        "exitCode": 3,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "PASSED"
+      },
+      {
+        "id": "parameter-nonnull-to-nullable",
+        "compilerStatus": "PASSING_USAGE",
+        "exitCode": 3,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "PASSED"
+      },
+      {
+        "id": "parameter-nullable-to-nonnull",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "parameter-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "property-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "property-rename",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "property-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "protocol-default",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "protocol-extension",
+        "compilerStatus": "PASSING_USAGE",
+        "exitCode": 0,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED"
+      },
+      {
+        "id": "protocol-required",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "protocol-requirement-removed",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "return-nonnull-to-nullable",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "return-nullable-to-nonnull",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "return-type",
+        "compilerStatus": "BREAKING_USAGE",
+        "exitCode": 1,
+        "structuralStatus": "POTENTIAL_BREAKING",
+        "contractStatus": "CONFIRMED_INCOMPATIBILITY"
+      },
+      {
+        "id": "unchanged",
+        "compilerStatus": "PASSING_USAGE",
+        "exitCode": 0,
+        "structuralStatus": "INCONCLUSIVE",
+        "contractStatus": "PASSED"
+      }
+    ]
+  },
+  "toolchain": {
+    "target": "arm64-apple-ios15.0-simulator",
+    "kotlinNative": "Kotlin/Native: 2.3.21\ninfo: kotlinc-native 2.3.21 (JRE 21.0.13.1+2-LTS)",
+    "swift": "Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0",
+    "xcode": "Xcode 26.0.1\nBuild version 17A400",
+    "sdk": "26.0"
+  },
+  "gradleAudit": {
+    "find-removed-plus-addition-relaxed-affected": 1,
+    "find-removed-plus-addition-relaxed-structural": 1,
+    "find-removed-plus-addition-relaxed-unrelated": 1,
+    "find-removed-plus-addition-strict-affected": 1,
+    "find-removed-plus-addition-strict-structural": 1,
+    "find-removed-plus-addition-strict-unrelated": 1,
+    "order-required-field-relaxed-affected": 1,
+    "order-required-field-relaxed-structural": 1,
+    "order-required-field-relaxed-unrelated": 1,
+    "order-required-field-strict-affected": 1,
+    "order-required-field-strict-structural": 1,
+    "order-required-field-strict-unrelated": 1,
+    "typename-nullable-relaxed-affected": 1,
+    "typename-nullable-relaxed-structural": 1,
+    "typename-nullable-relaxed-unrelated": 1,
+    "typename-nullable-strict-affected": 1,
+    "typename-nullable-strict-structural": 1,
+    "typename-nullable-strict-unrelated": 1
+  },
+  "artifactChecks": {
+    "configured-dependency": 0,
+    "device-removed-observed": 1,
+    "device-removed-strict": 1,
+    "intel-removed-observed": 1,
+    "intel-removed-strict": 1,
+    "malformed-metadata": 2,
+    "missing-dependency": 2,
+    "missing-slice": 1,
+    "removed-version": 1,
+    "simulator-removed-observed": 1,
+    "simulator-removed-strict": 1,
+    "stale-universal": 0,
+    "static-to-dynamic": 0,
+    "universal": 0
+  },
+  "kotlinAbi": [
+    {
+      "id": "unchanged",
+      "status": "UNCHANGED_ABI",
+      "exitCode": 0,
+      "approvedDumpPreserved": true
+    },
+    {
+      "id": "method-added",
+      "status": "CHANGED_ABI",
+      "exitCode": 1,
+      "approvedDumpPreserved": true
+    },
+    {
+      "id": "method-removed",
+      "status": "CHANGED_ABI",
+      "exitCode": 1,
+      "approvedDumpPreserved": true
+    },
+    {
+      "id": "ordinary-rename",
+      "status": "CHANGED_ABI",
+      "exitCode": 1,
+      "approvedDumpPreserved": true
+    },
+    {
+      "id": "objcname-rename",
+      "status": "UNCHANGED_ABI",
+      "exitCode": 0,
+      "approvedDumpPreserved": true
+    },
+    {
+      "id": "return-nonnull-to-nullable",
+      "status": "CHANGED_ABI",
+      "exitCode": 1,
+      "approvedDumpPreserved": true
+    },
+    {
+      "id": "protocol-required",
+      "status": "CHANGED_ABI",
+      "exitCode": 1,
+      "approvedDumpPreserved": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Architecture
 
-BridgeGuard separates deterministic, platform-independent API comparison from Apple compiler integration. The current published version is `0.2.1`. The following describes the v0.2.2 candidate changes, currently undergoing [qualification](hardening/v0.2.2-readiness.md). The [published 0.1.0 release](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) uses the same snapshot foundation and initially relied on provisional Swift symbol graph coverage.
+BridgeGuard separates deterministic, platform-independent API comparison from Apple compiler integration. The current published version is `0.2.2`. See the [qualification report](hardening/v0.2.2-readiness.md) for measured coverage and limitations. The [published 0.1.0 release](https://github.com/dheerajSingam/bridgeguard/releases/tag/v0.1.0) uses the same snapshot foundation and initially relied on provisional Swift symbol graph coverage.
 
 | Module | Responsibility |
 | --- | --- |
