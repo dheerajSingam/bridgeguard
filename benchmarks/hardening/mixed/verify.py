@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from threading import Event
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from run import command
@@ -45,7 +46,7 @@ def compare(folder, cli, label, baseline, candidate, coverage, contract=None):
     return result
 
 
-def audit_case(row, matrix, output, cli, baseline, unrelated, policy_expectations):
+def audit_case(row, matrix, output, cli, baseline, unrelated, policy_expectations, cancelled):
     name = row['id']
     folder = output / name
     folder.mkdir()
@@ -54,6 +55,9 @@ def audit_case(row, matrix, output, cli, baseline, unrelated, policy_expectation
     evidence = {'id': name, 'compilerStatus': row['status'], 'hypothesisMatched': row['hypothesisMatched'],
                 'swift': row['fixtures'], 'digesterDiagnostics': row.get('digesterDiagnostics', []),
                 'checks': {}, 'violations': []}
+    if cancelled.is_set():
+        evidence['violations'].append('Audit cancelled before extraction')
+        return evidence
     for label in ('klib', 'klibAbi', 'framework', 'import', 'digester', 'symbolgraph'):
         if row['build'].get(label, {}).get('exitCode') != 0:
             evidence['violations'].append(f'Independent {label} failed')
@@ -83,6 +87,9 @@ def audit_case(row, matrix, output, cli, baseline, unrelated, policy_expectation
             ('unrelated', (unrelated, old, new)),
             ('contract', (fixtures, old, new)),
         ):
+            if cancelled.is_set():
+                evidence['violations'].append('Audit cancelled before remaining policy comparisons')
+                return evidence
             key = f'{policy}-{label}'
             measurement = compare(folder, cli, key, baseline, candidate, policy, contract)
             evidence['checks'][key] = measurement
@@ -207,12 +214,18 @@ def main():
     if any(data['baseline'].get(label, {}).get('exitCode') != 0 for label in
            ('klib', 'klibAbi', 'framework', 'import', 'digester', 'symbolgraph')):
         parser.error('Baseline native compilation or extraction evidence is incomplete')
+    cancelled = Event()
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        jobs = [pool.submit(audit_case, row, matrix, output, cli, baseline, unrelated, expectations) for row in rows]
-        for future in as_completed(jobs):
-            evidence['cases'].append(future.result())
-            evidence['cases'].sort(key=lambda c: c['id'])
-            save()
+        jobs = [pool.submit(audit_case, row, matrix, output, cli, baseline, unrelated, expectations, cancelled) for row in rows]
+        try:
+            for future in as_completed(jobs):
+                evidence['cases'].append(future.result())
+                evidence['cases'].sort(key=lambda c: c['id'])
+                save()
+        except KeyboardInterrupt:
+            cancelled.set()
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
     evidence['controlled'] = controlled_policy_checks(output, cli, baseline, matrix, unrelated)
     counts = Counter(c['checks'].get('observed-structural', {}).get('structuralStatus', 'UNOBSERVED')
                      for c in evidence['cases'])
