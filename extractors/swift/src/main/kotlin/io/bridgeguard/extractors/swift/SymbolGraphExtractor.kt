@@ -332,7 +332,7 @@ class SymbolGraphExtractor {
     private fun graphObservation(declaration: Declaration, header: HeaderRecord? = null): DeclarationEvidence {
         val complete = when (declaration.kind) {
             DeclarationKind.METHOD, DeclarationKind.FUNCTION, DeclarationKind.INITIALIZER ->
-                declaration.parameters != null && declaration.parameters.all { it.type != null && it.label != null } &&
+                declaration.parameters?.all { it.type != null && it.label != null } == true &&
                     (declaration.kind == DeclarationKind.INITIALIZER || declaration.returnType != null)
             DeclarationKind.PROPERTY -> declaration.propertyType != null && declaration.writable != null
             else -> true
