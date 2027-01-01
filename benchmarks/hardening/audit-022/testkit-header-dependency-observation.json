@@ -1,0 +1,14 @@
+{
+  "scope": "Actual Swift compiler and Digester execution using the header-only Objective-C framework and dependency layout from the staged Gradle TestKit test. This is standalone CLI integration evidence, not execution of Gradle TestKit.",
+  "candidateJarSHA256": "23c5cd15cceedb6acaa2dd18dd6452c3eb60f3664aefeac3e72a1f77c200242c",
+  "exitCode": 0,
+  "policyVerdict": "PASS",
+  "structuralStatus": "INCONCLUSIVE",
+  "sufficientEvidence": true,
+  "contractStatus": "PASSED",
+  "baselineCompileExit": 0,
+  "candidateCompileExit": 0,
+  "digesterStatus": "CLEAN",
+  "digesterExit": 0,
+  "findings": []
+}
