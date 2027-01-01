@@ -1,0 +1,599 @@
+{
+  "scope": "Actual revised-package compiler and binary-backed XCFramework artifact integration verification. Interrupted setup reused verified exact package passed controls. Remaining controls resumed sequentially; unchanged and missing dependency controls reused exact-package reports from byte-identical original artifact and fixture copies. All final workflow assertions executed unchanged.",
+  "candidateJarSHA256": "23c5cd15cceedb6acaa2dd18dd6452c3eb60f3664aefeac3e72a1f77c200242c",
+  "harnessExit": 0,
+  "cases": [
+    {
+      "case": "configured-dependency",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [],
+      "stderr": null
+    },
+    {
+      "case": "device-removed-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "identity": null,
+          "message": "Candidate artifact no longer supports the verified baseline target ios-arm64",
+          "before": null,
+          "after": null,
+          "evidence": [
+            "ios-arm64"
+          ],
+          "remediation": "Ship the required platform and architecture slice."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "device-removed-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "identity": null,
+          "message": "Candidate artifact no longer supports the verified baseline target ios-arm64",
+          "before": null,
+          "after": null,
+          "evidence": [
+            "ios-arm64"
+          ],
+          "remediation": "Ship the required platform and architecture slice."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "intel-removed-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "identity": null,
+          "message": "Candidate artifact no longer supports the verified baseline target ios-simulator-x86_64",
+          "before": null,
+          "after": null,
+          "evidence": [
+            "ios-simulator-x86_64"
+          ],
+          "remediation": "Ship the required platform and architecture slice."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "intel-removed-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "identity": null,
+          "message": "Candidate artifact no longer supports the verified baseline target ios-simulator-x86_64",
+          "before": null,
+          "after": null,
+          "evidence": [
+            "ios-simulator-x86_64"
+          ],
+          "remediation": "Ship the required platform and architecture slice."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "malformed-metadata",
+      "exitCode": 2,
+      "policyVerdict": null,
+      "structuralStatus": null,
+      "baselineTargets": null,
+      "candidateTargets": null,
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": null,
+      "digesterExit": null,
+      "findings": [],
+      "stderr": "BridgeGuard: AvailableLibraries must be a nonempty array: /Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.2/artifacts-reconciled/verification/malformed.xcframework/Info.plist\n"
+    },
+    {
+      "case": "missing-dependency",
+      "exitCode": 2,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "INCONCLUSIVE",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": "MISSING_DEPENDENCIES",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-15093800362182906598/fixtures/Consumer.swift:2:8: error: no such module 'DependencyKit'\n1 | import Shared\n2 | import DependencyKit\n  |        `- error: no such module 'DependencyKit'\n3 | \n4 | func use(_ service: RecordService) -> String {\n",
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [],
+      "stderr": null
+    },
+    {
+      "case": "missing-slice",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": null,
+      "candidateTargets": null,
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": null,
+      "digesterExit": null,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "message": "Candidate artifact is missing the requested iOS simulator ARM64 slice",
+          "identity": null,
+          "before": null,
+          "after": null,
+          "evidence": [
+            "No XCFramework slice for ios-simulator-arm64: /Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.2/artifacts-reconciled/verification/device-only.xcframework",
+            "Baseline target evidence: XCFRAMEWORK_METADATA"
+          ],
+          "remediation": "Ship the required platform and architecture slice."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "removed-version",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1,
+      "candidateCompilerDiagnostic": "/var/folders/jf/gfrynv5n22df1yp_cpxh87900000gp/T/bridgeguard-contract-1122293207197999774/fixtures/usage.swift:4:58: error: value of type 'Service' has no member 'removeMe'\n2 | import Shared\n3 | \n4 | func usage(_ service: Service) { let _: String = service.removeMe() }\n  |                                                          `- error: value of type 'Service' has no member 'removeMe'\n5 | \n",
+      "extractionError": null,
+      "digesterStatus": "DIAGNOSTICS",
+      "digesterExit": 1,
+      "findings": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "identity": "c:objc(cs)SharedService(im)removeMe",
+          "message": "Public declaration removed",
+          "before": {
+            "identity": "c:objc(cs)SharedService(im)removeMe",
+            "kind": "METHOD",
+            "name": "removeMe",
+            "owner": "c:objc(cs)SharedService",
+            "parameters": [],
+            "returnType": {
+              "spelling": "String",
+              "nullability": "NON_NULL"
+            },
+            "propertyType": null,
+            "writable": null,
+            "required": null,
+            "open": null,
+            "availability": null,
+            "selector": "removeMe",
+            "genericParameters": null,
+            "inheritance": null,
+            "conformances": null,
+            "isThrowing": false,
+            "isAsync": false
+          },
+          "after": null,
+          "evidence": [],
+          "remediation": "Preserve the previous exported declaration or provide an equivalent compatible entry point."
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "identity": null,
+          "message": "API Digester: <unknown>:0: error: API breakage: func Service.removeMe() has been removed [#api-digester-breaking-change]",
+          "before": null,
+          "after": null,
+          "evidence": [
+            "Independent compiler API comparison"
+          ],
+          "remediation": "Review the affected Swift interface and compile unchanged consumers against both artifacts."
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "UNKNOWN",
+          "identity": null,
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence.",
+          "before": null,
+          "after": null,
+          "evidence": [],
+          "remediation": "Run the comparison on macOS with a supported Xcode so swift-api-digester can diagnose the saved dumps."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "simulator-removed-observed",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": null,
+      "candidateTargets": null,
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": null,
+      "digesterExit": null,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "message": "Candidate artifact is missing the requested iOS simulator ARM64 slice",
+          "identity": null,
+          "before": null,
+          "after": null,
+          "evidence": [
+            "No XCFramework slice for ios-simulator-arm64: /Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.2/artifacts-reconciled/verification/device-only.xcframework",
+            "Baseline target evidence: XCFRAMEWORK_METADATA"
+          ],
+          "remediation": "Ship the required platform and architecture slice."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "simulator-removed-strict",
+      "exitCode": 1,
+      "policyVerdict": "FAIL",
+      "structuralStatus": "BREAKING",
+      "baselineTargets": null,
+      "candidateTargets": null,
+      "contractStatus": null,
+      "baselineCompileExit": null,
+      "candidateCompileExit": null,
+      "candidateCompilerDiagnostic": null,
+      "extractionError": null,
+      "digesterStatus": null,
+      "digesterExit": null,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "BREAKING",
+          "message": "Candidate artifact is missing the requested iOS simulator ARM64 slice",
+          "identity": null,
+          "before": null,
+          "after": null,
+          "evidence": [
+            "No XCFramework slice for ios-simulator-arm64: /Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.2/artifacts-reconciled/verification/device-only.xcframework",
+            "Baseline target evidence: XCFRAMEWORK_METADATA"
+          ],
+          "remediation": "Ship the required platform and architecture slice."
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "stale-universal",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [],
+      "stderr": "BridgeGuard artifact warning: Embedded framework Info.plist has conflicting platform metadata; the XCFramework metadata and both actual binary architectures establish iOS simulator support. Correct the embedded Info.plist when distributing this framework: /Users/dheer/Desktop/Projects/bridgeguard-phase0/build/verification/v0.2.2/artifacts-reconciled/verification/stale-universal.xcframework/ios-arm64_x86_64-simulator/Shared.framework/Info.plist\n"
+    },
+    {
+      "case": "static-to-dynamic",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [],
+      "stderr": ""
+    },
+    {
+      "case": "universal",
+      "exitCode": 0,
+      "policyVerdict": "PASS",
+      "structuralStatus": "INCONCLUSIVE",
+      "baselineTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        }
+      ],
+      "candidateTargets": [
+        {
+          "platform": "ios",
+          "variant": null,
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "arm64"
+        },
+        {
+          "platform": "ios",
+          "variant": "simulator",
+          "architecture": "x86_64"
+        }
+      ],
+      "contractStatus": "PASSED",
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0,
+      "candidateCompilerDiagnostic": "",
+      "extractionError": null,
+      "digesterStatus": "CLEAN",
+      "digesterExit": 0,
+      "findings": [
+        {
+          "ruleId": "BG014",
+          "severity": "COMPATIBLE",
+          "identity": null,
+          "message": "Candidate artifact supports an additional verified target ios-simulator-x86_64",
+          "before": null,
+          "after": null,
+          "evidence": [],
+          "remediation": null
+        }
+      ],
+      "stderr": ""
+    }
+  ]
+}
