@@ -1,0 +1,122 @@
+{
+  "releaseVersion": "0.2.2",
+  "releaseCommit": "84b56e3c65e6e0b0f8421f3e7c407839abdaf5cb",
+  "verificationCommit": "d143fa4ced553c8be1c121bc3e427c5a2aa6ee49",
+  "workflowRun": 53190242815,
+  "conclusion": "success",
+  "artifactSha256": "f072b857a98341526b385de490f88f12f2f2c92ca9228deddf199eefc9ee6edf",
+  "toolchain": {
+    "xcode": "Xcode 26.0.1\nBuild version 17A400\n",
+    "swift": "Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)\nTarget: arm64-apple-macosx26.0\n",
+    "Kotlin": "2.3.21",
+    "Gradle": "8.14.3",
+    "JDK": "21"
+  },
+  "results": {
+    "unchanged": {
+      "gradleExit": 0,
+      "policyVerdict": "PASS",
+      "structural": "INCONCLUSIVE",
+      "contract": "PASSED",
+      "directSwiftExits": {},
+      "rules": [],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0
+    },
+    "addition": {
+      "gradleExit": 0,
+      "policyVerdict": "PASS",
+      "structural": "INCONCLUSIVE",
+      "contract": "PASSED",
+      "directSwiftExits": {
+        "Lookup": 0,
+        "NilLookup": 0,
+        "Tracking": 0
+      },
+      "rules": [
+        {
+          "ruleId": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 0
+    },
+    "removal": {
+      "gradleExit": 1,
+      "policyVerdict": "FAIL",
+      "structural": "BREAKING",
+      "contract": "CONFIRMED_INCOMPATIBILITY",
+      "directSwiftExits": {
+        "NilLookup": 0,
+        "Lookup": 0,
+        "Tracking": 1
+      },
+      "rules": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func DispatchDesk.trackingCode(parcel:) has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1
+    },
+    "overload": {
+      "gradleExit": 1,
+      "policyVerdict": "FAIL",
+      "structural": "POTENTIAL_BREAKING",
+      "contract": "CONFIRMED_INCOMPATIBILITY",
+      "directSwiftExits": {
+        "NilLookup": 0,
+        "Tracking": 0,
+        "Lookup": 1
+      },
+      "rules": [
+        {
+          "ruleId": "BG004",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Parameter 1 type spelling changed; compiler evidence is needed for type equivalence or conversion"
+        },
+        {
+          "ruleId": "BG010",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "Additional overload may affect resolution of existing calls"
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func DispatchDesk.resolve(key:) has parameter 0 type change from Swift.String? to ParcelAuditKit.KotlinInt? [#api-digester-breaking-change]"
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ],
+      "baselineCompileExit": 0,
+      "candidateCompileExit": 1
+    }
+  },
+  "baselineSwiftExits": {
+    "baseline-Lookup.swift.exit": 0,
+    "baseline-NilLookup.swift.exit": 0,
+    "baseline-Tracking.swift.exit": 0
+  },
+  "directCompilerDiagnostics": {
+    "overload-Lookup.swift.log": "<INDEPENDENT_PROJECT>/project/consumer/Lookup.swift:3:23: error: cannot convert value of type 'String' to expected argument type 'KotlinInt'\n1 | import ParcelAuditKit\n2 | func useLookup(_ desk: DispatchDesk) -> String {\n3 |     desk.resolve(key: \"A-42\")\n  |                       `- error: cannot convert value of type 'String' to expected argument type 'KotlinInt'\n4 | }\n5 | \n",
+    "removal-Tracking.swift.log": "<INDEPENDENT_PROJECT>/project/consumer/Tracking.swift:3:10: error: value of type 'DispatchDesk' has no member 'trackingCode'\n1 | import ParcelAuditKit\n2 | func useTracking(_ desk: DispatchDesk, _ parcel: Parcel) -> String {\n3 |     desk.trackingCode(parcel: parcel)\n  |          `- error: value of type 'DispatchDesk' has no member 'trackingCode'\n4 | }\n5 | \n"
+  },
+  "baselinePreservationAsserted": true
+}

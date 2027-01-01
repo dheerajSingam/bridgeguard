@@ -1,21 +1,23 @@
 # Release qualification checklist
 
-**Current release: [v0.2.2 qualification](hardening/v0.2.2-readiness.md) — published verification complete.** Additional independent pre-launch testing is pending. All ten hosted qualification workflows, authorized GitHub and Portal publication, and clean public installation passed. See the [final evidence report](hardening/v0.2.2-hosted-qualification.md) and [publication evidence](hardening/v0.2.2-publication.json). Earlier releases and their tested cohorts remain recorded below.
+**Current release: [v0.2.2 qualification](hardening/v0.2.2-readiness.md) — GO for experimental public testing within documented configurations.** All ten hosted qualification workflows, authorized GitHub and Portal publication, and clean public installation passed. See the [final evidence report](hardening/v0.2.2-hosted-qualification.md) and [publication evidence](hardening/v0.2.2-publication.json). Earlier releases and their tested cohorts remain recorded below.
 
 ## v0.2.2 pre-launch follow-up
 
 | Check | Status |
 | --- | --- |
 | Actual public Gradle Plugin Portal installation and public CLI clean install | COMPLETED |
-| Public-install CI pins 0.2.2 and validates legacy REVIEW/3 | COMPLETED (updated workflow awaiting execution) |
-| Exact release end-to-end qualification | COMPLETED, all ten workflows |
-| Independent fresh KMP project, compatible addition, breaking removal, overload comparison and direct Swift evidence | PENDING hosted execution of the new public-install workflow |
+| Public-install CI pins 0.2.2 and validates legacy REVIEW/3 | COMPLETED, [updated public-install CI](https://github.com/dheerajSingam/bridgeguard/actions/runs/53190242815) |
+| Exact release end-to-end qualification | COMPLETED, all ten workflows. Updated public-install CI also passed. |
+| Independent fresh KMP project, compatible addition, breaking removal, overload comparison and direct Swift evidence | COMPLETED, [independent KMP evidence](hardening/v0.2.2-independent-public-kmp.json) |
 | Actual XCFramework and larger external-library evaluations | COMPLETED for measured scenarios, including Ktor and separate actual public CLI ambiguity control |
-| False-negative and unnecessary block investigations | COMPLETED for reproduced audit and dependency cases; follow-up independent results pending |
+| False-negative and unnecessary block investigations | COMPLETED for reproduced audit and dependency cases; independent addition and breaking usage classifications matched direct Swift |
 | Install/configuration, actionable verdicts, baseline updates/migration and dependency troubleshooting | COMPLETED for measured cases, including explicit CLI snapshot update of an isolated approved copy |
 | Current version references and refreshed actual CLI demo | COMPLETED |
-| README bash and zsh post-download replay on actual public ZIP | COMPLETED; verbatim public-download CI rerun pending |
+| README bash and zsh post-download replay on actual public ZIP | COMPLETED; verbatim public-download CI rerun passed |
 | Supported platforms, limitations, benchmarks, PRs and issues | COMPLETED; unavailable configurations and open PR status documented |
+
+The independent public-plugin case used a fresh `ParcelAuditKit` KMP project and Gradle home. Unchanged and added APIs passed, removal and overload changes failed, and the affected Swift expressions confirmed both failures. The original baseline remained unchanged. A separate actual Objective-C ambiguity case returned FAIL/1 for the broken nil call and REVIEW/3 for the typed call that compiled. The published source remains commit `84b56e3`; the new consumer workflow ran on documentation/test commit `d143fa4`. The latter's repeat push workflows are separate from release qualification; the CLI and Gradle repeat attempts reported failure, awaiting job-evidence classification, while native and external repeats were still running at the latest observation.
 
 ## Historical v0.2.0 qualification
 
