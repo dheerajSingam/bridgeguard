@@ -1,6 +1,7 @@
 package io.bridgeguard.compiler
 
 import io.bridgeguard.artifact.ArtifactResolver
+import io.bridgeguard.artifact.CompilerArguments
 import io.bridgeguard.artifact.ProcessLifecycle
 import java.io.IOException
 import java.nio.file.Files
@@ -40,6 +41,11 @@ class SwiftSymbolGraphCommand {
         includePaths: List<Path> = emptyList(),
         compilerArguments: List<String> = emptyList()
     ): Output {
+        try {
+            CompilerArguments.validate(compilerArguments)
+        } catch (error: IllegalArgumentException) {
+            throw ExtractionException(error.message ?: "Invalid compiler arguments")
+        }
         if (!System.getProperty("os.name").startsWith("Mac")) throw ExtractionException("An Apple Swift toolchain is required")
         if (framework.target() != ArtifactResolver.Target.IOS_SIMULATOR_ARM64) throw ExtractionException("Unsupported target: ${framework.target()}")
         if (!deploymentTarget.matches(Regex("[0-9]+(?:\\.[0-9]+){1,2}"))) throw ExtractionException("Invalid iOS deployment target: $deploymentTarget")

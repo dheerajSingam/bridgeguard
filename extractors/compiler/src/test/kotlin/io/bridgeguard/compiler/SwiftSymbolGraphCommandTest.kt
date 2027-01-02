@@ -29,6 +29,14 @@ fun main(args: Array<String>) {
         check(interpret(0, "unexpected output").status == SwiftSymbolGraphCommand.DigestStatus.FAILED)
         check(interpret(0, "").status == SwiftSymbolGraphCommand.DigestStatus.CLEAN)
         check(runCatching { command.extract(resolved, deploymentTarget = "invalid") }.exceptionOrNull() is SwiftSymbolGraphCommand.ExtractionException)
+        val approved = work.resolve("approved.json")
+        approved.writeText("approved baseline")
+        val unsafe = listOf("-Xfrontend", "-serialize-diagnostics-path", "-Xfrontend", approved.toString())
+        val unsupported = runCatching { command.extract(resolved, compilerArguments = unsafe) }.exceptionOrNull()
+        check(unsupported is SwiftSymbolGraphCommand.ExtractionException &&
+            unsupported.message?.contains("Unsupported custom compiler argument") == true && unsupported.evidence == null)
+        check(Files.readString(approved) == "approved baseline")
+        println("PASS extraction rejects output-writing compiler arguments before invoking compiler")
         if (!System.getProperty("os.name").startsWith("Mac")) {
             check(runCatching { command.extract(resolved) }.exceptionOrNull() is SwiftSymbolGraphCommand.ExtractionException)
             println("PASS unsupported non-macOS compiler invocation; integration skipped")

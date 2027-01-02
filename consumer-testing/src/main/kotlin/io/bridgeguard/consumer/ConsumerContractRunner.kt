@@ -1,6 +1,7 @@
 package io.bridgeguard.consumer
 
 import io.bridgeguard.artifact.ArtifactResolver
+import io.bridgeguard.artifact.CompilerArguments
 import io.bridgeguard.artifact.ProcessLifecycle
 import java.io.IOException
 import java.nio.file.Files
@@ -90,6 +91,12 @@ class ConsumerContractRunner {
             return "Invalid iOS deployment target: ${config.deploymentTarget}"
         }
         if (config.timeoutSeconds !in 1..3600) return "Compiler timeout must be between 1 and 3600 seconds"
+        try {
+            CompilerArguments.validate(config.baselineCompilerArguments)
+            CompilerArguments.validate(config.candidateCompilerArguments)
+        } catch (error: IllegalArgumentException) {
+            return error.message ?: "Invalid compiler arguments"
+        }
         if (!config.fixtures.isDirectory()) return "Swift fixture directory does not exist: ${config.fixtures}"
         val searchPaths = config.baselineFrameworkSearchPaths + config.candidateFrameworkSearchPaths +
             config.baselineModuleSearchPaths + config.candidateModuleSearchPaths + config.baselineIncludePaths + config.candidateIncludePaths

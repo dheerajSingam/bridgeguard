@@ -1,6 +1,7 @@
 package io.bridgeguard.consumer
 
 import io.bridgeguard.artifact.ArtifactResolver
+import io.bridgeguard.artifact.CompilerArguments
 import io.bridgeguard.artifact.ProcessLifecycle
 import java.io.IOException
 import java.nio.file.Files
@@ -36,6 +37,7 @@ fun main(args: Array<String>) {
         check(runner.check(config.copy(fixtures = work.resolve("missing"))).status == ContractStatus.INVALID_CONFIGURATION)
         check(runner.check(config.copy(deploymentTarget = "abc")).status == ContractStatus.INVALID_CONFIGURATION)
         println("PASS invalid configuration and deployment target")
+        testCompilerArgumentSafety(runner, config, work)
         testFixtureDiscovery(work)
         testProcessLifecycle(work)
         if (!System.getProperty("os.name").startsWith("Mac")) {
@@ -298,4 +300,36 @@ private fun testProcessLifecycle(work: Path) {
         println("PASS direct compiler process terminates on interruption and timeout")
         if (interruptDescendants && timeoutDescendants) println("PASS compiler descendants terminate on interruption and timeout")
     }
+}
+
+private fun testCompilerArgumentSafety(runner: ConsumerContractRunner, config: ContractConfiguration, work: Path) {
+    val approved = work.resolve("approved.json")
+    approved.writeText("approved baseline")
+    val safe = listOf("-D", "FEATURE", "-DOTHER_FEATURE", "-Xcc", "-DFEATURE=1",
+        "-Xcc", "-UOLD_FEATURE", "-warnings-as-errors", "-Xcc", "-Wno-deprecated-declarations",
+        "-swift-version", "6")
+    CompilerArguments.validate(safe)
+    val dangerous = listOf(
+        listOf("-Xfrontend", "-serialize-diagnostics-path", "-Xfrontend", approved.toString()),
+        listOf("-o", approved.toString()),
+        listOf("@${approved}"),
+        listOf("-Xcc", "-fmodule-map-file=${approved}"),
+        listOf("-Xcc", "-Wp,-MF,${approved}"),
+        listOf("-Xcc", "@${approved}"),
+        listOf("-D", "-serialize-diagnostics-path"),
+        listOf("-swift-version", "@${approved}"),
+        listOf("-Xcc"),
+    )
+    for (arguments in dangerous) {
+        val old = runner.check(config.copy(baselineCompilerArguments = arguments))
+        val new = runner.check(config.copy(candidateCompilerArguments = arguments))
+        check(old.status == ContractStatus.INVALID_CONFIGURATION && new.status == ContractStatus.INVALID_CONFIGURATION) {
+            "Unexpected result for ${arguments.first()}: ${old.status}, ${new.status}"
+        }
+        check(old.explanation.contains("Unsupported custom compiler argument") &&
+            new.explanation.contains("Unsupported custom compiler argument"))
+        check(Files.readString(approved) == "approved baseline")
+        check(old.sdkProbe == null && new.sdkProbe == null)
+    }
+    println("PASS both consumer compiler argument lists reject output-writing and indirect arguments before any compiler invocation")
 }
