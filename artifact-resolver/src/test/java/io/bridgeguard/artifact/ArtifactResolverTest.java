@@ -98,6 +98,19 @@ public final class ArtifactResolverTest {
         failure(INVALID_ARTIFACT, missingExecutable);
         pass("declared executable may not be missing");
 
+        Path unnamedExecutable = framework(root.resolve("unnamed-executable/Shared.framework"));
+        Path archive = unnamedExecutable.resolve("CustomBinary");
+        Files.write(archive, "!<arch>\n".getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+        failure(INVALID_ARTIFACT, unnamedExecutable);
+        Files.delete(archive);
+        Path machO = unnamedExecutable.resolve("OtherBinary");
+        Files.write(machO, new byte[]{(byte) 0xcf, (byte) 0xfa, (byte) 0xed, (byte) 0xfe});
+        failure(INVALID_ARTIFACT, unnamedExecutable);
+        Files.delete(machO);
+        write(unnamedExecutable.resolve("notes.txt"), "This framework is header-only.");
+        equal(null, resolver.resolve(unnamedExecutable, IOS_SIMULATOR_ARM64).binary());
+        pass("unidentified archive and Mach-O prevent header-only classification; ordinary text resources remain supported");
+
         Path badBinaryPath = root.resolve("binary-path.xcframework");
         framework(badBinaryPath.resolve("slice/Shared.framework"));
         String entry = library("slice", "Shared.framework", "ios", "simulator", "arm64");

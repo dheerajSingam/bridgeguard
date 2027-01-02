@@ -283,12 +283,50 @@ public final class ArtifactResolver {
         String executable = plist.containsKey("CFBundleExecutable")
                 ? requiredString(plist, "CFBundleExecutable", metadata) : frameworkName;
         if (!plist.containsKey("CFBundleExecutable") && advertisedBinary == null
-                && !Files.exists(framework.resolve(executable), LinkOption.NOFOLLOW_LINKS)) return null;
+                && !Files.exists(framework.resolve(executable), LinkOption.NOFOLLOW_LINKS)) {
+            // A framework with an unidentified native binary is not a header-only probe.
+            // Require authoritative executable metadata before verifying its actual target.
+            rejectUnidentifiedBinaries(framework);
+            return null;
+        }
         Path binary = containedFile(framework, executable, Failure.INVALID_ARTIFACT);
         if (advertisedBinary != null && !binary.equals(advertisedBinary)) {
             throw malformed(metadata, "XCFramework BinaryPath and framework executable disagree");
         }
         return binary;
+    }
+
+    private static void rejectUnidentifiedBinaries(Path framework) throws IOException {
+        // The fallback only applies to header-only probes. Inspect real files without
+        // following directory symlinks, including native payloads in nested directories.
+        try (var paths = Files.walk(framework)) {
+            var files = paths.filter(Files::isRegularFile).iterator();
+            while (files.hasNext()) {
+                Path file = files.next();
+                byte[] prefix;
+                try (var input = Files.newInputStream(file)) {
+                    prefix = input.readNBytes(8);
+                }
+                if (hasNativeBinaryMagic(prefix)) {
+                    throw new ResolutionException(Failure.INVALID_ARTIFACT,
+                            "Framework contains an unidentified native binary: " + file
+                                    + ". Supply CFBundleExecutable or XCFramework BinaryPath metadata identifying the executable.");
+                }
+            }
+        } catch (java.io.UncheckedIOException error) {
+            throw error.getCause();
+        }
+    }
+
+    private static boolean hasNativeBinaryMagic(byte[] prefix) {
+        if (prefix.length >= 4) {
+            // Mach-O 32/64-bit and fat binaries, in both byte orders.
+            int magic = java.nio.ByteBuffer.wrap(prefix).getInt();
+            if (Set.of(0xfeedface, 0xcefaedfe, 0xfeedfacf, 0xcffaedfe,
+                    0xcafebabe, 0xbebafeca, 0xcafebabf, 0xbfbafeca).contains(magic)) return true;
+        }
+        String archiveMagic = new String(prefix, java.nio.charset.StandardCharsets.US_ASCII);
+        return archiveMagic.equals("!<arch>\n") || archiveMagic.equals("!<thin>\n");
     }
 
     private ResolvedFramework resolveFramework(

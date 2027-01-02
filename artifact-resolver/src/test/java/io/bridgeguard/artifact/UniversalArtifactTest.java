@@ -96,6 +96,13 @@ public final class UniversalArtifactTest {
             reject(renamed, INVALID_ARTIFACT, "Required artifact path is missing");
             System.out.println("PASS nonstandard executable metadata, BinaryPath fallback and contradictory executable rejection");
 
+            Path unnamed = work.resolve("unnamed/Shared.framework");
+            copyTree(thin, unnamed);
+            Files.move(unnamed.resolve("Shared"), unnamed.resolve("UnidentifiedBinary"));
+            command("plutil", "-remove", "CFBundleExecutable", unnamed.resolve("Info.plist").toString());
+            reject(unnamed, INVALID_ARTIFACT, "unidentified native binary");
+            System.out.println("PASS actual renamed native archive without metadata cannot be treated as header-only");
+
             Path stale = work.resolve("stale.xcframework");
             copyTree(universal, stale);
             Path inner = stale.resolve(SLICE).resolve("Info.plist");

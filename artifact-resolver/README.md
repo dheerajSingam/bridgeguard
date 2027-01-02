@@ -55,8 +55,9 @@ An absent advertisement for a previously verified target establishes a loss
 of distributed support. A target that is still advertised but lacks binary
 evidence remains unresolved and requires review. The selected executable is
 resolved using `CFBundleExecutable` and `BinaryPath` when provided, with a
-framework-name fallback only when those fields are absent. A binary-backed
-standalone framework records its verified architectures. Header-only inputs retain an unknown target set.
+framework-name fallback only when those fields are absent. A bundle with
+an unidentified Mach-O or archive must supply executable metadata before
+analysis. A binary-backed standalone framework records its verified architectures. Header-only inputs retain an unknown target set.
 Only iOS Simulator ARM64 is supported for declaration extraction.
 
 ## Run tests
