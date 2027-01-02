@@ -43,9 +43,10 @@ public abstract class CompilerInputs {
 
     List<Path> protectedPaths() {
         List<Path> paths = new ArrayList<>();
-        // A search directory can legitimately contain the project's build directory.
-        // Protect explicitly selected artifacts without treating an entire search root as an artifact.
-        for (File file : getDependencyArtifacts()) paths.add(file.toPath());
+        for (ConfigurableFileCollection files : List.of(getFrameworkSearchPaths(), getModuleSearchPaths(),
+                getIncludePaths(), getDependencyArtifacts())) {
+            for (File file : files) paths.add(file.toPath());
+        }
         return paths;
     }
 

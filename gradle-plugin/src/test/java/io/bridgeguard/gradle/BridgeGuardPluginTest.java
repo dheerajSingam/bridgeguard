@@ -244,6 +244,25 @@ public class BridgeGuardPluginTest {
         assertTrue(report.contains(dependency.getParent().toString()));
     }
 
+    @Test public void staleCandidateSnapshotCannotPassAgainstRebuiltFrameworkWithoutFixtures() throws Exception {
+        Assume.assumeTrue(System.getProperty("os.name").startsWith("Mac"));
+        Path project = setup();
+        runner(project, "bridgeGuardUpdateBaseline").build();
+        Path baseline = project.resolve("api/baseline.json");
+        byte[] approved = Files.readAllBytes(baseline);
+        runner(project, "bridgeGuardCheck").build();
+        Files.writeString(project.resolve("build.gradle"), """
+                tasks.named('linkReleaseFrameworkIosSimulatorArm64') { methodName.set('renamed') }
+                bridgeGuard.failOnInconclusive.set(false)
+                """, java.nio.file.StandardOpenOption.APPEND);
+        runner(project, "linkReleaseFrameworkIosSimulatorArm64").build();
+        var result = runner(project, "bridgeGuardCheck", "-x", "bridgeGuardDump").buildAndFail();
+        assertTrue(result.getOutput().contains("does not match its snapshot"));
+        assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/check.json"))
+                .contains("\"policyVerdict\": \"ERROR\""));
+        assertArrayEquals(approved, Files.readAllBytes(baseline));
+    }
+
     @Test public void failedProducerDependencyCannotLeaveEarlierPassReport() throws Exception {
         Path project = setup();
         Path report = project.resolve("build/reports/bridgeguard/check.json");
