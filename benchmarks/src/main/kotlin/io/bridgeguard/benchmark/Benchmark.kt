@@ -23,7 +23,15 @@ private val requirement = method.copy(identity = "requirement", owner = protocol
 private val enumeration = Declaration("enum", DeclarationKind.ENUM, "Region", availability = availability)
 private val enumCase = Declaration("case", DeclarationKind.ENUM_CASE, "north", enumeration.identity, availability = availability)
 
-private fun api(vararg declarations: Declaration) = ApiSnapshot("Shared", target, complete, declarations.toList(), availableTargets = setOf(target))
+private fun api(vararg declarations: Declaration): ApiSnapshot {
+    // The isolated method/property scenarios model members of Service, not dangling
+    // declarations. Keep that unchanged owner in the complete authored inventory.
+    val values = declarations.toList()
+    val inventory = if (values.any { it.owner == service.identity } && values.none { it.identity == service.identity }) {
+        listOf(service) + values
+    } else values
+    return ApiSnapshot("Shared", target, complete, inventory, availableTargets = setOf(target))
+}
 
 private data class Scenario(val id: String, val description: String, val source: String, val expected: ComparisonStatus,
                             val expectedRule: String?, val rationale: String, val old: ApiSnapshot, val new: ApiSnapshot)

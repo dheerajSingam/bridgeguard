@@ -95,23 +95,37 @@ object CompatibilityEngine {
         }
         val oldTargets = old.availableTargets
         val newTargets = new.availableTargets
-        if (oldTargets != null && newTargets != null) {
-            for (removed in (oldTargets - newTargets).sortedBy { it.toString() }) {
+        val oldVerified = old.verifiedTargets ?: oldTargets
+        val newAdvertised = new.advertisedTargets ?: newTargets
+        // A verified historical target absent from a completely parsed advertisement is
+        // confirmed removed, even if another slice of the candidate could not be validated.
+        if (oldVerified != null && newAdvertised != null) {
+            for (removed in (oldVerified - newAdvertised).sortedBy { it.toString() }) {
                 findings += Finding("BG014", Severity.BREAKING, null, null, null,
                     "Candidate artifact no longer supports the verified baseline target $removed", listOf(removed.toString()),
                     "Ship the required platform and architecture slice.")
             }
+        }
+        if (oldTargets != null && newTargets != null) {
             for (added in (newTargets - oldTargets).sortedBy { it.toString() }) {
                 findings += Finding("BG014", Severity.COMPATIBLE, null, null, null,
                     "Candidate artifact supports an additional verified target $added")
             }
-        } else if (oldTargets != newTargets) {
+        }
+        fun requiresCompleteTargets(snapshot: ApiSnapshot): Boolean =
+            snapshot.extraction.toolchain["artifactObservation"] == "binary-backed" ||
+                snapshot.extraction.toolchain["targetEvidence"] == "XCFRAMEWORK_METADATA" ||
+                snapshot.extraction.toolchain["targetInventory"] == "incomplete" ||
+                snapshot.verifiedTargets != null || snapshot.advertisedTargets != null
+        val incompleteTargets = (oldTargets == null && requiresCompleteTargets(old)) ||
+            (newTargets == null && requiresCompleteTargets(new)) || oldTargets == null && newTargets != null ||
+            oldTargets != null && newTargets == null
+        if (incompleteTargets) {
             findings += Finding("BG014", Severity.UNKNOWN, null, null, null,
-                "Complete validated target evidence is missing from one artifact; target retention cannot be established.",
+                "Complete validated target evidence is missing from one or both artifacts; target retention cannot be established.",
                 remediation = "Re-extract both artifacts with validated binary and XCFramework target metadata.")
-        } else if (old.extraction.toolchain["artifactObservation"] == "binary-backed" ||
-            new.extraction.toolchain["artifactObservation"] == "binary-backed") {
-            warnings += "Neither snapshot establishes the complete validated binary target inventory."
+        } else if (oldTargets == null && newTargets == null) {
+            warnings += "Complete validated binary target inventories are unavailable for these snapshots."
         }
         if (old.target != new.target) {
             comparableProvenance = false
@@ -206,7 +220,16 @@ object CompatibilityEngine {
             if (new.extraction.covers(declaration) || declaration.identity in independence.confirmed) return true
             return declaration.owner?.let(before::get)?.let { removedWithCoverage(it, visited) } ?: false
         }
+        val validOldOwnership = validateOwnership(old, "Baseline", warnings)
+        val validNewOwnership = validateOwnership(new, "Candidate", warnings)
+        val validOwnership = validOldOwnership && validNewOwnership
         val unobservedFields = mutableSetOf<String>()
+        for ((snapshot, inventory) in listOf(old to before, new to after)) {
+            for (declaration in snapshot.declarations) {
+                val isProtocolMember = declaration.owner?.let { inventory[it]?.kind } == DeclarationKind.PROTOCOL
+                unobservedFields += unknownFields(declaration, isProtocolMember)
+            }
+        }
         for ((identity, declaration) in before) {
             val replacement = after[identity]
             if (replacement == null) {
@@ -240,13 +263,10 @@ object CompatibilityEngine {
                     remediation = "Preserve the previous exported declaration or provide an equivalent compatible entry point.")
             } else {
                 findings += compareDeclaration(declaration, replacement)
-                val isProtocolMember = declaration.owner?.let { before[it]?.kind } == DeclarationKind.PROTOCOL
-                unobservedFields += unknownFields(declaration, isProtocolMember)
-                unobservedFields += unknownFields(replacement, isProtocolMember)
             }
         }
         if (unobservedFields.isNotEmpty()) {
-            warnings += "Some matched declarations have unknown fields: ${unobservedFields.sorted().joinToString()}."
+            warnings += "Some declarations (including additions or removals) have unknown fields: ${unobservedFields.sorted().joinToString()}."
         }
         for ((identity, declaration) in after) {
             if (identity in before) continue
@@ -282,8 +302,7 @@ object CompatibilityEngine {
             findings += Finding(rule, severity, identity, null, declaration, message)
         }
         sufficientEvidence = reconcileEvidence(old, new, findings, warnings, unobservedFields, coverageShrank,
-            digesterComparisonClean) && !(oldTargets == null && newTargets == null &&
-            (old.extraction.toolchain["artifactObservation"] == "binary-backed" || new.extraction.toolchain["artifactObservation"] == "binary-backed"))
+            digesterComparisonClean) && validOwnership && !incompleteTargets
         return result()
     }
 
@@ -403,6 +422,15 @@ object CompatibilityEngine {
             it.after?.kind in setOf(DeclarationKind.CLASS, DeclarationKind.PROTOCOL, DeclarationKind.STRUCT, DeclarationKind.ENUM) }
             .mapNotNull { it.identity }.toSet()
         var fullyObserved = !incomplete && !coverageShrank
+        for ((role, evidence) in listOf("Baseline" to oldEvidence, "Candidate" to newEvidence)) {
+            val disagreements = inconsistentDigesterRecords(evidence)
+            for (identity in disagreements.sorted()) {
+                fullyObserved = false
+                findings += Finding("BG016", Severity.UNKNOWN, identity, oldDeclarations[identity], newDeclarations[identity],
+                    "$role confirmed independent signature does not match its saved API Digester declaration.",
+                    remediation = migration)
+            }
+        }
         fun explicitlyUnavailable(record: DeclarationEvidence): Boolean = record.detail == "Explicitly unavailable Objective-C declaration"
         fun stableHeaderContext(record: DeclarationEvidence): Boolean = explicitlyUnavailable(record) ||
             record.detail == "Generated header context (directive or forward declaration)"
@@ -457,6 +485,85 @@ object CompatibilityEngine {
                 else "Run the comparison on macOS with a supported Xcode so swift-api-digester can diagnose the saved dumps.")
         }
         return fullyObserved
+    }
+
+    /** A claimed compiler-confirmed signature must be present in the same saved dump.
+     * Replaying two identical inconsistent snapshots must not certify compatibility. */
+    private fun inconsistentDigesterRecords(evidence: ArtifactEvidence): Set<String> {
+        val records = evidence.declarations.filter {
+            it.state == EvidenceState.CONFIRMED && "swift-api-digester" in it.sources
+        }
+        if (records.isEmpty()) return emptySet()
+        fun stripInvocation(value: JsonElement): JsonElement = when (value) {
+            is JsonObject -> JsonObject(value.filterKeys { it !in setOf("location", "tool_arguments") }
+                .mapValues { stripInvocation(it.value) })
+            is JsonArray -> JsonArray(value.map(::stripInvocation))
+            else -> value
+        }
+        val signatures = runCatching {
+            val nodes = mutableSetOf<JsonElement>()
+            fun visit(node: JsonObject) {
+                val nominal = node["kind"]?.jsonPrimitive?.contentOrNull == "TypeDecl"
+                nodes += stripInvocation(if (nominal) JsonObject(node - "children") else node)
+                if (nominal) node["children"]?.jsonArray?.forEach { visit(it.jsonObject) }
+            }
+            digesterRoot(requireNotNull(evidence.digesterDump))["children"]?.jsonArray?.forEach { visit(it.jsonObject) }
+            nodes
+        }.getOrElse { emptySet() }
+        return records.filter { record ->
+            val signature = runCatching {
+                Json.parseToJsonElement(requireNotNull(record.signature)).jsonObject.getValue("digester")
+            }.getOrNull()
+            signature == null || stripInvocation(signature) !in signatures
+        }.map { it.identity }.toSet()
+    }
+
+    /** A member can belong to a type imported from a different module. Require saved
+     * compiler evidence of that external container instead of assuming every missing owner
+     * is an extension. Cyclic and non-nominal ownership claims are never adequate evidence. */
+    private fun validateOwnership(snapshot: ApiSnapshot, role: String, warnings: MutableList<String>): Boolean {
+        val inventory = snapshot.declarations.associateBy { it.identity }
+        val externalOwners = mutableSetOf<String>()
+        snapshot.evidence?.digesterDump?.let { dump ->
+            runCatching {
+                fun visit(node: JsonObject) {
+                    if (node["kind"]?.jsonPrimitive?.contentOrNull != "TypeDecl") return
+                    val module = node["moduleName"]?.jsonPrimitive?.contentOrNull
+                    val usr = node["usr"]?.jsonPrimitive?.contentOrNull
+                    if (usr != null && !module.isNullOrBlank() && module != snapshot.module &&
+                        node["isExternal"]?.jsonPrimitive?.booleanOrNull == true) externalOwners += usr
+                    node["children"]?.jsonArray?.forEach { visit(it.jsonObject) }
+                }
+                digesterRoot(dump)["children"]?.jsonArray?.forEach { visit(it.jsonObject) }
+            }.onFailure { externalOwners.clear() }
+        }
+        val ownerKinds = setOf(DeclarationKind.CLASS, DeclarationKind.STRUCT, DeclarationKind.ENUM, DeclarationKind.PROTOCOL)
+        val problems = mutableSetOf<String>()
+        for (declaration in snapshot.declarations) {
+            val visited = mutableSetOf(declaration.identity)
+            var owner = declaration.owner
+            while (owner != null) {
+                if (!visited.add(owner)) {
+                    problems += "${declaration.identity}: owner cycle involving $owner"
+                    break
+                }
+                val parent = inventory[owner]
+                if (parent == null) {
+                    if (owner !in externalOwners) problems += "${declaration.identity}: unresolved owner $owner"
+                    break
+                }
+                if (parent.kind !in ownerKinds) {
+                    problems += "${declaration.identity}: owner $owner is not a nominal declaration"
+                    break
+                }
+                owner = parent.owner
+            }
+        }
+        if (problems.isNotEmpty()) {
+            warnings += "$role contains unresolved declaration ownership: ${problems.sorted().joinToString("; ")}. " +
+                "Re-extract the complete compiler inventory and review ownership before approving a baseline."
+        }
+        return problems.isEmpty()
     }
 
     private fun withoutWarningDeprecation(node: JsonObject): JsonObject {

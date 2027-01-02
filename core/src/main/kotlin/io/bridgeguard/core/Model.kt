@@ -1,6 +1,6 @@
 package io.bridgeguard.core
 
-const val SNAPSHOT_SCHEMA_VERSION = 2
+const val SNAPSHOT_SCHEMA_VERSION = 3
 
 enum class DeclarationKind { CLASS, PROTOCOL, ENUM, ENUM_CASE, FUNCTION, METHOD, INITIALIZER, PROPERTY, STRUCT, TYPE_ALIAS }
 enum class Nullability { NON_NULL, NULLABLE, UNKNOWN }
@@ -142,10 +142,27 @@ data class ApiSnapshot(
     val schemaVersion: Int = SNAPSHOT_SCHEMA_VERSION,
     val availableTargets: Set<ApiTarget>? = null,
     val evidence: ArtifactEvidence? = null,
+    val artifactIdentity: ArtifactIdentity? = null,
+    /** All verified targets, even when another slice is invalid or cannot be inspected. */
+    val verifiedTargets: Set<ApiTarget>? = null,
+    /** Complete target advertisements, parsed from bundle metadata (not binary proof). */
+    val advertisedTargets: Set<ApiTarget>? = null,
 ) {
     init {
         require(schemaVersion in 1..SNAPSHOT_SCHEMA_VERSION) { "Unsupported snapshot schema: $schemaVersion" }
         require(schemaVersion >= 2 || evidence == null) { "Independent evidence requires snapshot schema 2" }
+        require(schemaVersion >= 3 || (artifactIdentity == null && verifiedTargets == null && advertisedTargets == null)) {
+            "Artifact identity and partial target evidence require snapshot schema 3"
+        }
+        require(advertisedTargets == null || verifiedTargets == null || advertisedTargets.containsAll(verifiedTargets)) {
+            "Verified targets must be advertised"
+        }
+        require(availableTargets == null || verifiedTargets == null || availableTargets == verifiedTargets) {
+            "Complete and verified target inventories disagree"
+        }
+        require(availableTargets == null || advertisedTargets == null || availableTargets == advertisedTargets) {
+            "Complete and advertised target inventories disagree"
+        }
         require(module.isNotBlank()) { "Module must be nonblank" }
         require(declarations.map { it.identity }.toSet().size == declarations.size) { "Duplicate declaration identities" }
         require(availableTargets == null || target in availableTargets) { "Snapshot target must be included in known artifact targets" }

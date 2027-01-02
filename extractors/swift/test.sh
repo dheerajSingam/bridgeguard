@@ -12,6 +12,7 @@ classes=$(mktemp -d "${TMPDIR:-/tmp}/bridgeguard-swift-classes.XXXXXX")
 trap 'rm -rf "$classes"' EXIT
 "$java" -cp "$lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -jvm-target 17 \
     -classpath "$classpath" -d "$classes" \
+    "$root/core/src/main/kotlin/io/bridgeguard/core/ArtifactIdentity.kt" \
     "$root/core/src/main/kotlin/io/bridgeguard/core/Model.kt" \
     "$root/core/src/main/kotlin/io/bridgeguard/core/SnapshotJson.kt" \
     "$root/core/src/main/kotlin/io/bridgeguard/core/CompatibilityEngine.kt" \

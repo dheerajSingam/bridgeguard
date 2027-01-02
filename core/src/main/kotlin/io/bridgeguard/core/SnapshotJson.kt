@@ -29,6 +29,13 @@ object SnapshotJson {
                 put("limitations", strings(normalized.extraction.limitations))
             })
             put("availableTargets", normalized.availableTargets?.sortedBy { it.toString() }?.map(::target)?.let(::JsonArray) ?: JsonNull)
+            normalized.artifactIdentity?.let { identity -> put("artifactIdentity", buildJsonObject {
+                put("format", identity.format)
+                put("artifactSha256", identity.artifactSha256)
+                put("compilerInputsSha256", identity.compilerInputsSha256)
+            }) }
+            normalized.verifiedTargets?.let { put("verifiedTargets", JsonArray(it.sortedBy(ApiTarget::toString).map(::target))) }
+            normalized.advertisedTargets?.let { put("advertisedTargets", JsonArray(it.sortedBy(ApiTarget::toString).map(::target))) }
             put("declarations", JsonArray(normalized.declarations.map(::declaration)))
             normalized.evidence?.let { evidence -> put("evidence", buildJsonObject {
                 evidence.digesterDump?.let { put("digesterDump", it) }
@@ -48,7 +55,9 @@ object SnapshotJson {
 
     fun decode(text: String): ApiSnapshot {
         val root = json.parseToJsonElement(text).jsonObject
-        val schema = root.getValue("schemaVersion").jsonPrimitive.int
+        val schemaField = root.getValue("schemaVersion").jsonPrimitive
+        require(!schemaField.isString) { "Snapshot schema version must be a number" }
+        val schema = schemaField.int
         require(schema in 1..SNAPSHOT_SCHEMA_VERSION) { "Unsupported snapshot schema: $schema" }
         val extraction = root.getValue("extraction").jsonObject
         return ApiSnapshot(
@@ -68,7 +77,12 @@ object SnapshotJson {
             ),
             declarations = root.getValue("declarations").jsonArray.map(::readDeclaration),
             schemaVersion = schema,
-            availableTargets = root.optional("availableTargets")?.jsonArray?.map(::readTarget)?.toSet(),
+            availableTargets = readTargetSet(root.optional("availableTargets")),
+            artifactIdentity = root.optional("artifactIdentity")?.jsonObject?.let {
+                ArtifactIdentity(it.string("artifactSha256"), it.string("compilerInputsSha256"), it.string("format"))
+            },
+            verifiedTargets = readTargetSet(root.optional("verifiedTargets")),
+            advertisedTargets = readTargetSet(root.optional("advertisedTargets")),
             evidence = root.optional("evidence")?.jsonObject?.let { evidence -> ArtifactEvidence(
                 digesterDump = evidence.optionalString("digesterDump"),
                 declarations = evidence.getValue("declarations").jsonArray.map { record -> record.jsonObject.let {
@@ -141,6 +155,11 @@ object SnapshotJson {
         put("platform", value.platform)
         put("variant", value.variant?.let(::JsonPrimitive) ?: JsonNull)
         put("architecture", value.architecture)
+    }
+
+    private fun readTargetSet(element: JsonElement?): Set<ApiTarget>? = element?.jsonArray?.map(::readTarget)?.let { targets ->
+        require(targets.size == targets.toSet().size) { "Duplicate artifact targets" }
+        targets.toSet()
     }
 
     private fun readTarget(element: JsonElement) = element.jsonObject.let {

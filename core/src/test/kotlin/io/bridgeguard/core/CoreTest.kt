@@ -1,5 +1,7 @@
 package io.bridgeguard.core
 
+import java.nio.file.Files
+
 private val simulator = ApiTarget("ios", "simulator", "arm64")
 private val device = ApiTarget("ios", null, "arm64")
 private val extraction = ExtractionMetadata("fixture", "test-id-v1", DeclarationKind.entries.toSet(), mapOf("swift" to "6.2.4"))
@@ -12,7 +14,11 @@ private fun withEvidence(value: ApiSnapshot, extra: List<DeclarationEvidence> = 
     value.copy(evidence = ArtifactEvidence("""{"ABIRoot":{"children":[],"json_format_version":8}}""",
         value.declarations.map { DeclarationEvidence(it.identity, "signature:${it.identity}", setOf("digester"), EvidenceState.CONFIRMED) } + extra,
         complete))
-private fun report(before: Declaration, after: Declaration) = CompatibilityEngine.compare(snapshot(before), snapshot(after))
+private fun report(before: Declaration, after: Declaration): ComparisonReport {
+    fun completeOwner(value: Declaration): ApiSnapshot =
+        if (value.owner == service.identity) snapshot(service, value) else snapshot(value)
+    return CompatibilityEngine.compare(completeOwner(before), completeOwner(after))
+}
 private fun assertRule(report: ComparisonReport, id: String, severity: Severity) {
     check(report.findings.any { it.ruleId == id && it.severity == severity }) { "Expected $id $severity; got ${report.findings}" }
 }
@@ -49,6 +55,7 @@ fun main() {
         },
         "unsupported schema rejected" to {
             expectFailure { SnapshotJson.decode(SnapshotJson.encode(snapshot()).replace("\"schemaVersion\": $SNAPSHOT_SCHEMA_VERSION", "\"schemaVersion\": 99")) }
+            expectFailure { SnapshotJson.decode(SnapshotJson.encode(snapshot()).replace("\"schemaVersion\": $SNAPSHOT_SCHEMA_VERSION", "\"schemaVersion\": \"$SNAPSHOT_SCHEMA_VERSION\"")) }
         },
         "duplicate IDs rejected" to { expectFailure { snapshot(method, method.copy(name = "other")) } },
         "removed declaration" to {
@@ -317,6 +324,109 @@ fun main() {
             val addition = CompatibilityEngine.compare(snapshot(service), old)
             assertRule(addition, "BG014", Severity.COMPATIBLE)
             check(addition.status == ComparisonStatus.COMPATIBLE)
+        },
+        "strict coverage validates new fields and unresolved ownership before accepting an addition" to {
+            val old = snapshot(service, method)
+            val incomplete = method.copy(identity = "additional", name = "additional", parameters = null,
+                returnType = null, availability = null)
+            val missingOwner = method.copy(identity = "additional", name = "additional", owner = "absent")
+            for (invalid in listOf(incomplete, missingOwner)) {
+                val candidate = old.copy(declarations = old.declarations + invalid)
+                val comparison = CompatibilityEngine.compare(old, candidate)
+                check(comparison.status == ComparisonStatus.INCONCLUSIVE && !comparison.coverageOnly)
+                check(comparison.coverageWarnings.isNotEmpty())
+            }
+            val valid = method.copy(identity = "additional", name = "additional")
+            check(CompatibilityEngine.compare(old, old.copy(declarations = old.declarations + valid)).status == ComparisonStatus.COMPATIBLE)
+            val cycle = service.copy(owner = method.identity)
+            val cyclic = snapshot(cycle, method)
+            check(!CompatibilityEngine.compare(cyclic, cyclic).coverageOnly)
+            check(CompatibilityEngine.compare(cyclic, cyclic).status == ComparisonStatus.INCONCLUSIVE)
+            val invalidWithRemoval = snapshot(service, missingOwner)
+            assertRule(CompatibilityEngine.compare(old, invalidWithRemoval), "BG001", Severity.BREAKING)
+        },
+        "equal inconsistent independent compiler evidence cannot certify compatibility" to {
+            val node = """{"kind":"TypeDecl","declKind":"Class","usr":"class","printedName":"Service"}"""
+            val original = withEvidence(snapshot(service))
+            val record = DeclarationEvidence(service.identity, """{"digester":$node}""",
+                setOf("swift-api-digester"), EvidenceState.CONFIRMED, signatureComplete = true)
+            val consistent = original.copy(evidence = original.evidence!!.copy(declarations = listOf(record),
+                digesterDump = """{"ABIRoot":{"children":[$node],"json_format_version":8}}"""))
+            check(CompatibilityEngine.compare(consistent, consistent).status == ComparisonStatus.COMPATIBLE)
+            val inconsistent = consistent.copy(evidence = consistent.evidence!!.copy(declarations = listOf(record.copy(
+                signature = record.signature!!.replace("Service", "Conflicting")))))
+            val review = CompatibilityEngine.compare(inconsistent, inconsistent)
+            assertRule(review, "BG016", Severity.UNKNOWN)
+            check(review.status == ComparisonStatus.INCONCLUSIVE && !review.coverageOnly)
+        },
+        "observed policy rejects dangling owners while compiler-proven external extensions remain comparable" to {
+            val extension = method.copy(owner = "external")
+            val orphan = withEvidence(snapshot(service, extension))
+            val invalid = CompatibilityEngine.compare(orphan, orphan)
+            check(invalid.status == ComparisonStatus.INCONCLUSIVE && !invalid.coverageOnly)
+            val dump = """{"ABIRoot":{"children":[{"kind":"TypeDecl","usr":"external","moduleName":"Foundation","isExternal":true,"children":[]}],"json_format_version":8}}"""
+            val proven = orphan.copy(evidence = orphan.evidence!!.copy(digesterDump = dump))
+            check(CompatibilityEngine.compare(proven, proven).status == ComparisonStatus.COMPATIBLE)
+        },
+        "partial artifact inventories block acceptance but preserve confirmed target removals" to {
+            val intel = ApiTarget("ios", "simulator", "x86_64")
+            val other = ApiTarget("tvos", null, "arm64")
+            val metadata = extraction.copy(toolchain = mapOf("artifactObservation" to "binary-backed", "targetInventory" to "incomplete"))
+            val old = withEvidence(snapshot(service)).copy(extraction = metadata, availableTargets = null,
+                verifiedTargets = setOf(simulator, device, intel), advertisedTargets = setOf(simulator, device, intel, other))
+            val unchanged = CompatibilityEngine.compare(old, old)
+            assertRule(unchanged, "BG014", Severity.UNKNOWN)
+            check(unchanged.status == ComparisonStatus.INCONCLUSIVE && !unchanged.coverageOnly)
+            for (lost in listOf(device, intel)) {
+                val removed = old.copy(verifiedTargets = old.verifiedTargets!! - lost, advertisedTargets = old.advertisedTargets!! - lost)
+                val comparison = CompatibilityEngine.compare(old, removed)
+                assertRule(comparison, "BG014", Severity.BREAKING)
+                val unverified = old.copy(verifiedTargets = old.verifiedTargets - lost)
+                val review = CompatibilityEngine.compare(old, unverified)
+                check(review.status == ComparisonStatus.INCONCLUSIVE && review.findings.none { it.severity == Severity.BREAKING })
+            }
+            check(SnapshotJson.decode(SnapshotJson.encode(old)) == old.normalized())
+            expectFailure { old.copy(verifiedTargets = old.verifiedTargets!! + ApiTarget("macos", null, "arm64")) }
+        },
+        "artifact identity fingerprints bytes, metadata, compiler inputs and relocated roots" to {
+            val temp = Files.createTempDirectory("bridgeguard-identity-test")
+            try {
+                val artifact = Files.createDirectories(temp.resolve("Shared.xcframework"))
+                val slice = Files.createDirectories(artifact.resolve("ios-arm64-simulator/Shared.framework"))
+                Files.writeString(artifact.resolve("Info.plist"), "simulator")
+                val binary = Files.writeString(slice.resolve("Shared"), "old image")
+                val dependencyRoot = Files.createDirectories(temp.resolve("search"))
+                val dependency = Files.createDirectories(dependencyRoot.resolve("Other.framework"))
+                val header = Files.writeString(dependency.resolve("Other.h"), "old header")
+                fun capture(deployment: String = "15.0", arguments: List<String> = emptyList()) =
+                    ArtifactIdentity.capture(artifact, deployment, listOf(dependencyRoot), compilerArguments = arguments)
+                val first = capture()
+                check(capture("15.0.0") == first)
+                val alias = Files.createSymbolicLink(temp.resolve("alias.xcframework"), artifact)
+                check(ArtifactIdentity.capture(alias, "15.0", listOf(dependencyRoot)) == first)
+                val saved = snapshot(service).copy(artifactIdentity = first)
+                check(SnapshotJson.decode(SnapshotJson.encode(saved)) == saved.normalized())
+                check(SnapshotJson.decode(SnapshotJson.encode(saved.copy(schemaVersion = 2, artifactIdentity = null))).artifactIdentity == null)
+                Files.writeString(dependencyRoot.resolve("diagnostics.json"), "unrelated report")
+                check(capture() == first)
+                Files.writeString(binary, "new image")
+                check(capture().artifactSha256 != first.artifactSha256)
+                Files.writeString(binary, "old image")
+                Files.writeString(artifact.resolve("Info.plist"), "simulator and device")
+                check(capture().artifactSha256 != first.artifactSha256)
+                Files.writeString(artifact.resolve("Info.plist"), "simulator")
+                Files.writeString(header, "new header")
+                val dependencyChanged = capture()
+                check(dependencyChanged.artifactSha256 == first.artifactSha256 && dependencyChanged.compilerInputsSha256 != first.compilerInputsSha256)
+                Files.writeString(header, "old header")
+                check(capture(arguments = listOf("-DTEST")).compilerInputsSha256 != first.compilerInputsSha256)
+                val loop = Files.createSymbolicLink(slice.resolve("loop"), artifact)
+                expectFailure { capture() }
+                Files.delete(loop)
+                check(capture() == first)
+            } finally {
+                Files.walk(temp).use { it.sorted(Comparator.reverseOrder()).forEach(Files::deleteIfExists) }
+            }
         },
         "coverage shrink cannot be accepted despite a clean digester comparison" to {
             val old = withEvidence(snapshot(service, method))
