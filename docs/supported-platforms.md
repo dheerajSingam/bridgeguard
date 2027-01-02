@@ -53,3 +53,7 @@ The published [0.2.1 release](https://github.com/dheerajSingam/bridgeguard/relea
 ## 0.2.2 measured scope
 
 Current validation is tracked in the [release report](hardening/v0.2.2-readiness.md). SKIE generated extra Swift modules are unsupported by the current module-map resolver. Direct Swift export remains unsupported/unverified. Kotlin 2.5.0, Gradle 9.9.4 and Xcode 27.x require actual qualification. Swift source compatibility, binary ABI compatibility and runtime behavior are distinct. The current live extraction target is ARM64 iOS simulator; complete binary metadata inspection does not imply source compatibility validation for every advertised target.
+
+## 0.2.3 candidate
+
+See the [candidate qualification report](hardening/v0.2.3-readiness.md) for the exact locally tested and pending hosted configurations. This maintenance release retains the same supported live source-analysis target and does not expand the platform support promise. Verified binary target retention is separate from Swift compiler verification for the ARM64 iOS simulator. The current published installation remains v0.2.2 until the candidate is approved and published.

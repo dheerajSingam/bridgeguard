@@ -1,4 +1,10 @@
-# Current progress — v0.2.2 candidate
+# Current progress — v0.2.3 candidate
+
+- Reproduced v0.2.2 audit false PASS and integrity failures and implemented schema 3 identity, report lifecycle, fixture traversal, target inventory, coverage validation, compiler diagnostics and subprocess safety. Independent review identified additional compiler-output and implicit dependency risks; both were addressed.
+- Executed portable/core, resolver, extractor, consumer, direct Gradle policy and fresh Kotlin/Native checks. The complete local CLI suite passed on the integrated comparison code. Full hosted and staged Gradle qualification remain pending due to local socket and DNS restrictions. [Candidate readiness and results](docs/hardening/v0.2.3-readiness.md).
+- Public installation remains at v0.2.2. The candidate is unpublished. No public release or Portal submission will occur without maintainer approval.
+
+# Historical development progress — v0.2.2 candidate
 
 - Reopening release qualification after reported v0.2.1 false negatives. See [the v0.2.2 qualification record](docs/hardening/v0.2.2-readiness.md).
 - Implemented independent API Digester diagnosis, versioned declaration evidence reconciliation, safe acceptance and complete validated XCFramework target inventory in source commit `00c5e44`. Local core 56 checks, extractor, consumer and resolver tests passed; critical before/after and intermediate 31-case replay evidence recorded. The final local candidate ZIP passed clean CLI, bash/zsh quick start, archive integrity and migration probes.

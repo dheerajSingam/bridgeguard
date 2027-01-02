@@ -33,7 +33,7 @@ BridgeGuard returned exit 1 with BG002 and confirmed the compiler failure. Swift
 
 ## Quick start
 
-The current published version is [**0.2.2**](docs/releases/v0.2.2.md). This experimental safety release addresses reported false negatives in 0.2.1. See the [qualification report](docs/hardening/v0.2.2-readiness.md).
+The current published version is [**0.2.2**](docs/releases/v0.2.2.md). This experimental safety release addresses reported false negatives in 0.2.1. See the [qualification report](docs/hardening/v0.2.2-readiness.md). The subsequent audit found safety issues in v0.2.2. The v0.2.3 maintenance candidate is undergoing [release qualification](docs/hardening/v0.2.3-readiness.md). The installation commands below use the current public artifacts.
 
 ### Try a real regression in under five minutes
 

@@ -134,7 +134,7 @@ export BRIDGEGUARD_LOCAL_REPOSITORY="$PWD/gradle-plugin/build/verification-repos
 ./gradlew -p examples/kmp bridgeGuardUpdateBaseline
 ```
 
-The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (`0.2.2`).
+The example uses the local Maven repository exclusively for the BridgeGuard coordinate while public repositories resolve other dependencies. To consume the development artifact elsewhere, add the staged repository for the BridgeGuard group and pin the version in `VERSION` (currently the 0.2.3 candidate).
 
 ```kotlin
 // settings.gradle.kts for the staged development build
@@ -153,7 +153,7 @@ pluginManagement {
 
 ```kotlin
 plugins {
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.2"
+    id("io.github.dheerajsingam.bridgeguard") version "0.2.3"
 }
 ```
 
@@ -169,4 +169,10 @@ The published 0.2.1 release passed [Portal validation](https://github.com/dheera
 
 ## Current 0.2.2 policy
 
-Both supported verification policies require positive evidence that previous declarations and verified targets are retained. `failOnInconclusive=false` cannot accept unresolved independent signature or coverage differences, a potential Digester break, or compiler-confirmed failure. A legacy live baseline may require [explicit migration](baseline-migration.md). The current public and staged examples pin 0.2.2. [Portal validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/53158451929), [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/53188080970) and clean public installation succeeded. See [publication evidence](hardening/v0.2.2-publication.json).
+Both supported verification policies require positive evidence that previous declarations and verified targets are retained. `failOnInconclusive=false` cannot accept unresolved independent signature or coverage differences, a potential Digester break, or compiler-confirmed failure. A legacy live baseline may require [explicit migration](baseline-migration.md). The public sample pins 0.2.2; the staged sample follows the development VERSION. [Portal validation](https://github.com/dheerajSingam/bridgeguard/actions/runs/53158451929), [submission](https://github.com/dheerajSingam/bridgeguard/actions/runs/53188080970) and clean public installation succeeded. See [publication evidence](hardening/v0.2.2-publication.json).
+
+## 0.2.3 candidate safety changes
+
+The main check validates the candidate artifact against its freshly generated snapshot, even when no Swift fixtures are configured. Its pre-verification task invalidates the previous report before same-project framework build and extraction tasks. A failure before Gradle schedules verification (such as settings or configuration failure) cannot produce a current verification report; use the Gradle exit status as well as the report. Do not run concurrent verifications into the same report path.
+
+The distinct ERROR report verdict indicates an execution or configuration failure. Report and snapshot outputs cannot alias protected inputs. Custom compiler arguments now accept only supported definition, warning and Swift language-version settings; configure paths and dependency artifacts through the existing typed properties. Neither verification policy can waive missing or conflicting required evidence or a confirmed break. See [migration](baseline-migration.md).

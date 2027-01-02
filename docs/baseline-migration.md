@@ -1,4 +1,4 @@
-# Migrating an approved API baseline to 0.2.2
+# Migrating an approved API baseline
 
 Version 0.2.2 schema 2 snapshots preserve a normalized Apple API Digester dump and independent declaration evidence alongside the existing Swift graph declarations, target evidence and extraction provenance. The original schema 1 baselines remain readable. Older live snapshots may lack the evidence needed for an affirmative compatibility verdict, even when their supported declarations are identical. Such comparisons can still report reliably established breaking changes.
 
@@ -24,3 +24,11 @@ If the historical framework cannot be obtained, preserve the old baseline, revie
 The portable comparison engine uses saved evidence on Linux or macOS. A sufficiently reconciled unchanged interface may pass offline; changed or missing evidence may require review or an Apple toolchain to diagnose. The schema stores the compiler dump within the JSON snapshot so both travel together. This increases storage based on the exported API size. In a preliminary real mixed-framework extraction, the compiler dump was about 220 KB and the complete snapshot about 801 KB (uncompressed). Measure your own artifacts rather than treating this as a general storage estimate. The new snapshot includes no framework binary.
 
 Exit 0 means the configured verification policy has enough positive evidence, exit 1 means a confirmed break, exit 2 means execution/configuration failure and exit 3 means review is required. Strict coverage can require further review even when observed policy accepts a sufficiently reconciled result.
+
+## Version 0.2.3 candidate: schema 3 artifact provenance
+
+New live artifact snapshots store SHA-256 fingerprints of the artifact tree and explicitly declared compiler inputs. The artifact fingerprint covers the distribution contents, including unselected XCFramework slices and metadata. Moving an unchanged artifact to another location preserves the fingerprint. Changes to binary or header contents require a fresh candidate snapshot. This is a content-integrity check, not a cryptographic signature of approval.
+
+Schema 1 and 2 snapshots remain readable for portable comparisons. When providing a matching historical or candidate artifact to `compare`, a missing fingerprint requires review, and a content mismatch is an execution error. A compiler-input context mismatch requires review. Use `check --old APPROVED_ARTIFACT --new CANDIDATE_ARTIFACT` for live extraction of both sides, or re-extract each snapshot with the same explicit input paths and compiler settings. Approve historical baseline changes only after review. Do not use a new candidate to manufacture the historical baseline.
+
+Keep artifacts and compiler inputs unchanged throughout verification; the fingerprints check the declared input trees before and after compilation/extraction but do not make actively modified files atomic or capture all implicit SDK state.

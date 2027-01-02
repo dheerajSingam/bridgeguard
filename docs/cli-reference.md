@@ -74,3 +74,11 @@ The CLI writes snapshots only to the requested output. Review any baseline repla
 ## 0.2.2 behavior
 
 `-h`, `help`, `help COMMAND` and `version` are aliases. Schema 2 reports retain independent declarations, digester dumps and `apiDigester` comparison evidence with diagnostic and execution status. `sufficientEvidence` records whether the comparison has adequate independent evidence for policy acceptance. Legacy live and incomplete graph-only baselines may need [migration](baseline-migration.md). Download examples refer to the published 0.2.2 release.
+
+## 0.2.3 candidate behavior
+
+`compare --baseline BASE --candidate CANDIDATE --new ARTIFACT` validates artifact identity even without Swift fixtures. Supply `--old ARTIFACT` to validate historical evidence where available. Legacy paired snapshots may return REVIEW with BG018; re-extract the approved historical artifact and review migration. A content mismatch returns ERROR (2). Confirmed breaks still take precedence.
+
+Reports use PASS (0), FAIL (1), ERROR (2) and REVIEW (3). A verification initializes a requested report to ERROR before compiler work and replaces it with the current result. Report paths must be separate from input files and directories, including aliases. A failed verification whose report location cannot safely be accessed returns an error and does not modify the protected input. Always consume the process exit code alongside the report. CLI writers of the same canonical report path serialize through a persistent hidden lock file. Use separate build output directories for concurrent Gradle and CLI runs.
+
+Custom compiler arguments are restricted to definitions (Swift `-D`, Clang `-Xcc -DNAME=VALUE` and `-Xcc -UNAME`), supported warning settings and `-swift-version`. Configure search paths through the explicit framework, module and include flags. Arbitrary frontend argument forwarding, response files and output-writing flags are rejected. This protects approved baselines from writes by the compiler.

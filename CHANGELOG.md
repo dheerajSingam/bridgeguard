@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3 (unreleased)
+
+- Prevent skipped symlinked Swift fixtures, stale artifact/snapshot pairings, report overwrites of approved inputs and stale PASS reports.
+- Preserve metadata-resolved executable names and verified partial XCFramework target evidence.
+- Validate strict declaration completeness and ownership, recognize additional compiler-confirmed source failures, and preserve relative header imports.
+- Distinguish ERROR from FAIL, restrict compiler passthrough to supported safe settings and improve cancellation cleanup.
+- See the [candidate qualification](docs/hardening/v0.2.3-readiness.md) for tested results and remaining gates.
+
 ## 0.2.2
 
 - Preserve API Digester dumps and per-declaration evidence in schema 2 snapshots for independent structural diagnosis and safer saved comparisons.

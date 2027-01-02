@@ -1,0 +1,96 @@
+{
+  "sourceCommit": "e609b47",
+  "environment": {
+    "macOS": "15.7.9",
+    "architecture": "arm64",
+    "Xcode": "26.3 (17C529)",
+    "Swift": "6.2.4",
+    "iOSSimulatorSDK": "26.2",
+    "KotlinNative": "2.3.21",
+    "JDK": "JBR 21.0.5"
+  },
+  "buildCommand": "konanc -p framework -target ios_simulator_arm64 -Xstatic-framework -o <variant>/WarehouseKit <variant>/Warehouse.kt",
+  "directSwiftCommand": "xcrun swiftc -typecheck -sdk <iPhoneSimulator SDK> -target arm64-apple-ios15.0-simulator -F <variant> -module-cache-path <variant>/swift-cache <variant>/fixtures/Consumer.swift",
+  "consumerSource": "import WarehouseKit\nfunc use(_ warehouse: Warehouse, _ dispatch: Dispatch) -> String { warehouse.lookup(dispatch: dispatch) }\n",
+  "cases": [
+    {
+      "variant": "baseline",
+      "kotlinSource": "package warehouse\nclass Dispatch(val code: String)\nclass Warehouse {\n    fun lookup(dispatch: Dispatch): String = dispatch.code\n    fun quantity(): Int = 2\n}\n",
+      "buildExit": 0,
+      "directSwiftExit": 0,
+      "directSwiftDiagnostic": "",
+      "snapshotExit": 0,
+      "bridgeGuardExit": 0,
+      "policyVerdict": "PASS",
+      "contractStatus": "PASSED",
+      "structuralStatus": "INCONCLUSIVE",
+      "digesterStatus": "CLEAN",
+      "findings": []
+    },
+    {
+      "variant": "addition",
+      "kotlinSource": "package warehouse\nclass Dispatch(val code: String)\nclass Warehouse {\n    fun lookup(dispatch: Dispatch): String = dispatch.code\n    fun describe(): String = \"warehouse\"\n    fun quantity(): Int = 2\n}\n",
+      "buildExit": 0,
+      "directSwiftExit": 0,
+      "directSwiftDiagnostic": "",
+      "snapshotExit": 0,
+      "bridgeGuardExit": 0,
+      "policyVerdict": "PASS",
+      "contractStatus": "PASSED",
+      "structuralStatus": "INCONCLUSIVE",
+      "digesterStatus": "CLEAN",
+      "findings": [
+        {
+          "ruleId": "BG015",
+          "severity": "COMPATIBLE",
+          "message": "Public declaration added"
+        }
+      ]
+    },
+    {
+      "variant": "removal",
+      "kotlinSource": "package warehouse\nclass Dispatch(val code: String)\nclass Warehouse {\n    fun quantity(): Int = 2\n}\n",
+      "buildExit": 0,
+      "directSwiftExit": 1,
+      "directSwiftDiagnostic": "<variant>/fixtures/Consumer.swift:2:78: error: value of type 'Warehouse' has no member 'lookup'\n1 | import WarehouseKit\n2 | func use(_ warehouse: Warehouse, _ dispatch: Dispatch) -> String { warehouse.lookup(dispatch: dispatch) }\n  |                                                                              `- error: value of type 'Warehouse' has no member 'lookup'\n3 |",
+      "snapshotExit": 0,
+      "bridgeGuardExit": 1,
+      "policyVerdict": "FAIL",
+      "contractStatus": "CONFIRMED_INCOMPATIBILITY",
+      "structuralStatus": "BREAKING",
+      "digesterStatus": "DIAGNOSTICS",
+      "findings": [
+        {
+          "ruleId": "BG001",
+          "severity": "BREAKING",
+          "message": "Public declaration removed"
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "POTENTIAL_BREAKING",
+          "message": "API Digester: <unknown>:0: error: API breakage: func Warehouse.lookup(dispatch:) has been removed [#api-digester-breaking-change]"
+        },
+        {
+          "ruleId": "BG017",
+          "severity": "UNKNOWN",
+          "message": "Saved API Digester dumps contain unexplained differences or unsupported evidence."
+        }
+      ]
+    }
+  ],
+  "stalePair": [
+    {
+      "policy": "observed",
+      "exit": 2,
+      "verdict": "ERROR",
+      "error": "Candidate artifact does not match its snapshot. Re-extract the actual artifact; review and explicitly migrate the approved baseline if necessary."
+    },
+    {
+      "policy": "strict",
+      "exit": 2,
+      "verdict": "ERROR",
+      "error": "Candidate artifact does not match its snapshot. Re-extract the actual artifact; review and explicitly migrate the approved baseline if necessary."
+    }
+  ],
+  "scope": "Fresh authored Kotlin/Native producer sources outside existing fixtures; actual Swift type-checking. Gradle was not involved; staged Gradle independent project is separately pending CI. Source commit contains the CLI behavior used; subsequent report locking does not alter comparison classification."
+}

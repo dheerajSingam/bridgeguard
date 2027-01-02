@@ -1,6 +1,8 @@
 # Release qualification checklist
 
-**Current release: [v0.2.2 qualification](hardening/v0.2.2-readiness.md) — GO for experimental public testing within documented configurations.** All ten hosted qualification workflows, authorized GitHub and Portal publication, and clean public installation passed. See the [final evidence report](hardening/v0.2.2-hosted-qualification.md) and [publication evidence](hardening/v0.2.2-publication.json). Earlier releases and their tested cohorts remain recorded below.
+**Current candidate: [v0.2.3 qualification](hardening/v0.2.3-readiness.md) — NO-GO pending hosted exact-commit CI and staged Gradle verification.** The later v0.2.2 audit found release-blocking false PASS and baseline/report integrity defects. Fixes and local evidence are recorded in the candidate report; no candidate publication has been requested or performed.
+
+**Previously qualified published release: [v0.2.2 qualification](hardening/v0.2.2-readiness.md) — qualified for experimental public testing within the then-tested configurations.** All ten hosted qualification workflows, authorized GitHub and Portal publication, and clean public installation passed. See the [final evidence report](hardening/v0.2.2-hosted-qualification.md) and [publication evidence](hardening/v0.2.2-publication.json). Earlier releases and their tested cohorts remain recorded below.
 
 ## v0.2.2 pre-launch follow-up
 
