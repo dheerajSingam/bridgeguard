@@ -100,10 +100,25 @@ with tempfile.TemporaryDirectory(prefix="bridgeguard-report-safety-") as tempora
                 time.sleep(0.05)
             else:
                 raise AssertionError("verification did not invalidate the previous PASS")
-            process.terminate()
-            process.wait(timeout=15)
-            assert not report.exists() or json.loads(report.read_text())["policyVerdict"] == "ERROR"
-            print("PASS interrupted verification cannot leave prior PASS")
+            # A second invocation targeting the same report must wait until the
+            # current writer releases its lease, then write its own current failure.
+            second = subprocess.Popen([cli, "check", "--old", str(work / "missing.framework"),
+                                       "--new", str(work / "missing2.framework"), "--format", "json",
+                                       "--report", str(report)], cwd=work,
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                time.sleep(0.3)
+                assert second.poll() is None, "concurrent report writer did not wait"
+                process.terminate()
+                process.wait(timeout=15)
+                assert second.wait(timeout=15) == 2
+                assert json.loads(report.read_text())["policyVerdict"] == "ERROR"
+                assert "Artifact directory not found" in json.loads(report.read_text())["extractionError"]
+            finally:
+                if second.poll() is None:
+                    second.kill()
+                    second.wait()
+            print("PASS interrupted verification and serialized writers cannot leave prior PASS")
         finally:
             if process.poll() is None:
                 process.kill()

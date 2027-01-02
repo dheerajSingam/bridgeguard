@@ -1,5 +1,10 @@
 package io.bridgeguard.cli
 
+import java.nio.channels.FileChannel
+import java.nio.channels.FileLock
+import java.io.Closeable
+import java.nio.channels.OverlappingFileLockException
+import java.nio.file.StandardOpenOption
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path
@@ -35,6 +40,42 @@ object OutputSafety {
         if (Files.exists(path, LinkOption.NOFOLLOW_LINKS)) return path.toRealPath()
         val parent = path.parent ?: return path.normalize()
         return canonical(parent).resolve(path.fileName).normalize()
+    }
+
+    /**
+     * Serialize CLI writers of the same canonical report destination. Keep the
+     * sidecar in place so a waiting process cannot accidentally lock a different inode.
+     */
+    @JvmStatic
+    fun lease(destination: Path, protectedPaths: Array<Path>): ReportLease {
+        val sidecar = destination.resolveSibling("." + destination.fileName + ".bridgeguard.lock")
+        val lockPath = validate(sidecar, *protectedPaths)
+        Files.createDirectories(lockPath.parent)
+        val channel = FileChannel.open(lockPath, StandardOpenOption.CREATE, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS)
+        try {
+            while (true) {
+                try {
+                    val lock = channel.tryLock()
+                    if (lock != null) return ReportLease(channel, lock)
+                } catch (_: OverlappingFileLockException) {
+                    // Another invocation in this JVM owns the same report.
+                }
+                Thread.sleep(50)
+            }
+        } catch (error: Throwable) {
+            channel.close()
+            throw error
+        }
+    }
+
+    class ReportLease(private val channel: FileChannel, private val lock: FileLock) : Closeable {
+        override fun close() {
+            try {
+                lock.release()
+            } finally {
+                channel.close()
+            }
+        }
     }
 
     @JvmStatic

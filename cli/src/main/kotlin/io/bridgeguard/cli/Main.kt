@@ -90,6 +90,14 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
                 } else print(failure)
             }
             2
+        } finally {
+            options?.reportLeases?.asReversed()?.forEach { lease ->
+                try {
+                    lease.close()
+                } catch (error: IOException) {
+                    System.err.println("BridgeGuard: Could not release report lock: ${error.message}")
+                }
+            }
         }
     }
 
@@ -99,17 +107,26 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         // Validate every explicit destination before touching any of them.
         val destinations = mutableSetOf<Path>()
         var invalidOutput: Exception? = null
+        val inputs = protectedPaths(options)
         for (path in requested) {
             try {
-                destinations.add(OutputSafety.validate(path, *protectedPaths(options)))
+                destinations.add(OutputSafety.validate(path, *inputs))
             } catch (error: Exception) {
                 if (invalidOutput == null) invalidOutput = error
             }
         }
         // Remove old results before any compilation or validation can fail. If
         // this process is interrupted, each destination will be absent or ERROR.
-        options.reportDestinations = destinations.toList()
-        for (output in destinations) {
+        // Ordered acquisition also prevents deadlock for malformed duplicate-output invocations.
+        for (output in destinations.sorted()) {
+            try {
+                options.reportLeases += OutputSafety.lease(output, inputs + destinations)
+                options.reportDestinations = options.reportDestinations + listOf(output)
+            } catch (error: Exception) {
+                if (invalidOutput == null) invalidOutput = error
+            }
+        }
+        for (output in options.reportDestinations) {
             Files.deleteIfExists(output)
             OutputSafety.write(output, failureReport(options, "Verification started but has not completed. Rerun the check and inspect its exit code."))
         }
@@ -580,6 +597,7 @@ private class Options(arguments: List<String>, allowed: Set<String>, repeatable:
     private val values = mutableMapOf<String, MutableList<String>>()
     private var error: String? = null
     var reportDestinations: List<Path> = emptyList()
+    val reportLeases = mutableListOf<OutputSafety.ReportLease>()
     init {
         var index = 0
         while (index < arguments.size) {

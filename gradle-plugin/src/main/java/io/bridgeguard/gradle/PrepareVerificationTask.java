@@ -1,5 +1,7 @@
 package io.bridgeguard.gradle;
 
+import io.bridgeguard.cli.OutputSafety;
+
 import org.gradle.api.DefaultTask;
 import org.gradle.api.file.ConfigurableFileCollection;
 import org.gradle.api.file.RegularFileProperty;
@@ -24,6 +26,9 @@ public abstract class PrepareVerificationTask extends DefaultTask {
     public void prepare() throws IOException {
         Path output = getReport().get().getAsFile().toPath();
         Path[] inputs = getProtectedPaths().getFiles().stream().map(file -> file.toPath()).toArray(Path[]::new);
-        Files.deleteIfExists(TaskSupport.safeOutput(output, inputs));
+        Path checked = TaskSupport.safeOutput(output, inputs);
+        try (var lease = OutputSafety.lease(checked, inputs)) {
+            Files.deleteIfExists(checked);
+        }
     }
 }
