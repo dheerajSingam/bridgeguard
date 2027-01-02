@@ -89,6 +89,12 @@ jobs:
           PYTEST
           ./gradlew --no-daemon --console=plain -p examples/kmp bridgeGuardReport
           cmp "$RUNNER_TEMP/approved.json" examples/kmp/api/baseline.json
+      - name: Verify independent fresh KMP project against the staged plugin
+        if: runner.os == 'macOS'
+        env:
+          BRIDGEGUARD_LOCAL_REPOSITORY: ${{ runner.temp }}/bridgeguard-plugin-maven
+          BRIDGEGUARD_INDEPENDENT_OUTPUT: ${{ runner.temp }}/bridgeguard-independent-kmp-candidate
+        run: scripts/verify-independent-kmp.sh
       - name: Publish testing evidence
         if: always()
         uses: actions/upload-artifact@v6
@@ -99,4 +105,7 @@ jobs:
             gradle-plugin/build/publication-verification.*/publish.log
             gradle-plugin/build/publication-verification.*/consume.log
             examples/kmp/build/reports/bridgeguard/
+            ${{ runner.temp }}/bridgeguard-independent-kmp-candidate/*.log
+            ${{ runner.temp }}/bridgeguard-independent-kmp-candidate/*.exit
+            ${{ runner.temp }}/bridgeguard-independent-kmp-candidate/*.json
           if-no-files-found: warn

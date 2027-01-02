@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exercise the published 0.2.2 plugin using only the public Plugin Portal.
+# Exercise the currently documented published plugin using only the public Plugin Portal.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 gradle="${BRIDGEGUARD_GRADLE_BIN:-$root/gradlew}"
@@ -42,7 +42,7 @@ p = Path(sys.argv[1]); p.write_text(p.read_text().replace('"baseline"', '"update
 PY
 run body-change pass bridgeGuardCheck
 cp "$consumer/build/reports/bridgeguard/check.json" "$work/body-change.json"
-# 0.2.2 accepts corroborated compatible additions under observed coverage.
+# Corroborated compatible additions must pass under observed coverage.
 python3 - "$source_file" <<'PY'
 from pathlib import Path
 import sys

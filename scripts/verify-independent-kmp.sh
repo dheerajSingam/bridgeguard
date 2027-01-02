@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Independently exercise the public plugin in a new project with a distinct API.
+# Independently exercise the published or explicitly staged plugin in a new project.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 gradle="${BRIDGEGUARD_GRADLE_BIN:-$root/gradlew}"
@@ -7,7 +7,14 @@ work="${BRIDGEGUARD_INDEPENDENT_OUTPUT:-$(mktemp -d "${TMPDIR:-/tmp}/bridgeguard
 mkdir -p "$work/project/src/commonMain/kotlin/dispatch" "$work/project/consumer" "$work/gradle-home"
 project="$work/project"
 export GRADLE_USER_HOME="$work/gradle-home"
-unset BRIDGEGUARD_LOCAL_REPOSITORY
+local_repository="${BRIDGEGUARD_LOCAL_REPOSITORY:-}"
+public_version="$(sed -nE 's/.*id\("io.github.dheerajsingam.bridgeguard"\) version "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' "$root/examples/public-kmp/build.gradle.kts")"
+version="${BRIDGEGUARD_TEST_VERSION:-$public_version}"
+if [[ -n "$local_repository" ]]; then
+    version="${BRIDGEGUARD_TEST_VERSION:-$(cat "$root/VERSION")}"
+fi
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+printf 'BridgeGuard version: %s\n' "$version"
 printf 'Independent KMP evidence: %s\n' "$work"
 test "$(uname -s)" = Darwin && test "$(uname -m)" = arm64
 xcodebuild -version > "$work/xcode.txt"
@@ -20,7 +27,7 @@ EOF
 cat > "$project/build.gradle.kts" <<'EOF'
 plugins {
     kotlin("multiplatform") version "2.3.21"
-    id("io.github.dheerajsingam.bridgeguard") version "0.2.2"
+    id("io.github.dheerajsingam.bridgeguard") version "BRIDGEGUARD_TEST_VERSION"
 }
 kotlin {
     iosSimulatorArm64 { binaries.framework { baseName = "ParcelAuditKit"; isStatic = true } }
@@ -33,6 +40,18 @@ bridgeGuard {
     failOnInconclusive.set(false)
 }
 EOF
+python3 - "$project" "$version" "$local_repository" <<'PYCONFIG'
+from pathlib import Path
+import sys
+project, version, repository = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+build = project / "build.gradle.kts"
+build.write_text(build.read_text().replace("BRIDGEGUARD_TEST_VERSION", version))
+if repository:
+    settings = project / "settings.gradle.kts"
+    settings.write_text(settings.read_text().replace("repositories { gradlePluginPortal() }",
+        'repositories { exclusiveContent { forRepository { maven { url = uri("' + Path(repository).resolve().as_uri() +
+        '") } }; filter { includeGroup("io.github.dheerajsingam.bridgeguard") } }; gradlePluginPortal() }'))
+PYCONFIG
 source_file="$project/src/commonMain/kotlin/dispatch/Dispatch.kt"
 cat > "$work/baseline.kt" <<'EOF'
 package dispatch

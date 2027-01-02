@@ -75,6 +75,11 @@ jobs:
           if not command:
               raise SystemExit("README quick-start command block missing")
           (root / "quick-start.sh").write_text(command.group(1) + "\n")
+          release = re.search(r"/releases/download/v([0-9]+\.[0-9]+\.[0-9]+)/bridgeguard-\1\.zip", command.group(1))
+          if not release:
+              raise SystemExit("README does not contain a versioned published CLI archive")
+          with open(__import__("os").environ["GITHUB_ENV"], "a") as env:
+              env.write("PUBLIC_VERSION=" + release.group(1) + "\n")
           PY
       - name: Install the released CLI and run documentation verbatim on a fresh runner
         shell: bash
@@ -82,16 +87,16 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/consumer"
           HOME="$RUNNER_TEMP/consumer-home" bash --noprofile --norc -euxo pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
-          grep -F 'BridgeGuard 0.2.2' quick-start.log
+          grep -F "BridgeGuard $PUBLIC_VERSION" quick-start.log
           grep -F 'BG002 [BREAKING]' comparison.txt
           # The immutable historical sample lacks independent live baseline evidence.
           rc=0
-          HOME="$RUNNER_TEMP/consumer-home" ./bridgeguard-0.2.2/bin/bridgeguard compare \
+          HOME="$RUNNER_TEMP/consumer-home" "./bridgeguard-$PUBLIC_VERSION/bin/bridgeguard" compare \
             --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt || rc=$?
           test "$rc" -eq 3
           grep -F 'Verification decision: REVIEW' unchanged.txt
-          test -f bridgeguard-0.2.2/LICENSE
-          test -f bridgeguard-0.2.2/THIRD_PARTY_NOTICES.md
+          test -f "bridgeguard-$PUBLIC_VERSION/LICENSE"
+          test -f "bridgeguard-$PUBLIC_VERSION/THIRD_PARTY_NOTICES.md"
       - name: Verify published README commands in zsh
         shell: bash
         run: |
@@ -101,7 +106,7 @@ jobs:
           HOME="$RUNNER_TEMP/zsh-home" zsh -f -eux -o pipefail "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee quick-start.log
           grep -F 'BG002 [BREAKING]' comparison.txt
           rc=0
-          HOME="$RUNNER_TEMP/zsh-home" ./bridgeguard-0.2.2/bin/bridgeguard compare \
+          HOME="$RUNNER_TEMP/zsh-home" "./bridgeguard-$PUBLIC_VERSION/bin/bridgeguard" compare \
             --baseline bridgeguard-sample/baseline.json --candidate bridgeguard-sample/baseline.json > unchanged.txt || rc=$?
           test "$rc" -eq 3
           grep -F 'Verification decision: REVIEW' unchanged.txt
