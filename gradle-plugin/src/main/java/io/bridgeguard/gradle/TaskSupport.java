@@ -1,6 +1,7 @@
 package io.bridgeguard.gradle;
 
 import io.bridgeguard.cli.BridgeGuardCli;
+import io.bridgeguard.cli.OutputSafety;
 import org.gradle.api.GradleException;
 import org.gradle.api.logging.Logger;
 
@@ -14,13 +15,11 @@ final class TaskSupport {
 
     enum Mode { CHECK, REPORT_ONLY }
 
-    static void safeOutput(Path output, Path... protectedPaths) throws IOException {
-        Path resolved = output.toFile().getCanonicalFile().toPath();
-        for (Path path : protectedPaths) {
-            Path protectedPath = path.toFile().getCanonicalFile().toPath();
-            if (resolved.startsWith(protectedPath) || protectedPath.startsWith(resolved)) {
-                throw new GradleException("BridgeGuard output overlaps a protected input: " + output + " and " + path);
-            }
+    static Path safeOutput(Path output, Path... protectedPaths) throws IOException {
+        try {
+            return OutputSafety.validate(output, protectedPaths);
+        } catch (IllegalArgumentException unsafe) {
+            throw new GradleException(unsafe.getMessage(), unsafe);
         }
     }
 
@@ -33,7 +32,9 @@ final class TaskSupport {
     static void invoke(List<String> arguments, Path output, Mode mode,
                        boolean failOnInconclusive, Logger logger) throws IOException {
         // A failed invocation cannot accidentally leave a previous generated report or candidate as evidence.
-        Files.deleteIfExists(output);
+        if (arguments.isEmpty() || !List.of("compare", "check").contains(arguments.get(0))) {
+            Files.deleteIfExists(OutputSafety.validate(output));
+        }
         int result = new BridgeGuardCli(true, mode == Mode.CHECK && !failOnInconclusive).run(arguments);
         if (result == 0 && Files.isRegularFile(output)) {
             return;

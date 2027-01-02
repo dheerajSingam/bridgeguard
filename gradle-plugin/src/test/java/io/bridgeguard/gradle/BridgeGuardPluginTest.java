@@ -244,6 +244,42 @@ public class BridgeGuardPluginTest {
         assertTrue(report.contains(dependency.getParent().toString()));
     }
 
+    @Test public void failedProducerDependencyCannotLeaveEarlierPassReport() throws Exception {
+        Path project = setup();
+        Path report = project.resolve("build/reports/bridgeguard/check.json");
+        Files.createDirectories(report.getParent());
+        Files.writeString(report, "{\"policyVerdict\":\"PASS\"}");
+        Files.writeString(project.resolve("build.gradle"), """
+                tasks.register('failedCompilation') {
+                    doLast { throw new GradleException('simulated failed compilation') }
+                }
+                tasks.named('linkReleaseFrameworkIosSimulatorArm64') { dependsOn('failedCompilation') }
+                """, java.nio.file.StandardOpenOption.APPEND);
+        for (int attempt = 0; attempt < 2; attempt++) {
+            Files.writeString(report, "{\"policyVerdict\":\"PASS\"}");
+            var result = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+            assertTrue(result.getOutput().contains("simulated failed compilation"));
+            if (attempt == 1) assertTrue(result.getOutput().contains("Reusing configuration cache"));
+            assertFalse("Report from a previous run survived a failed prerequisite", Files.exists(report));
+        }
+    }
+
+    @Test public void reportPreparationProtectsConfiguredCandidateAndBaselineAliases() throws Exception {
+        Path project = setup();
+        Path candidate = project.resolve("candidate.json");
+        Files.writeString(candidate, TaskSupportTest.snapshot("", TaskSupportTest.declaration("1", "Candidate")));
+        byte[] original = Files.readAllBytes(candidate);
+        Files.writeString(project.resolve("build.gradle"), """
+                tasks.named('bridgeGuardCheck') {
+                    candidate.set(layout.projectDirectory.file('candidate.json'))
+                    report.set(layout.projectDirectory.file('candidate.json'))
+                }
+                """, java.nio.file.StandardOpenOption.APPEND);
+        var result = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
+        assertTrue(result.getOutput().contains("overlaps a protected input"));
+        assertArrayEquals(original, Files.readAllBytes(candidate));
+    }
+
     private static void retainFramework(Path project) throws Exception {
         Path original = project.resolve("build/bin/iosSimulatorArm64/releaseFramework/Sample.framework");
         Path retained = project.resolve("approved/Sample.framework");

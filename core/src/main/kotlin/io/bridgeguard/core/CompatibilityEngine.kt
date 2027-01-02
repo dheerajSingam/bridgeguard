@@ -124,8 +124,6 @@ object CompatibilityEngine {
             findings += Finding("BG014", Severity.UNKNOWN, null, null, null,
                 "Complete validated target evidence is missing from one or both artifacts; target retention cannot be established.",
                 remediation = "Re-extract both artifacts with validated binary and XCFramework target metadata.")
-        } else if (oldTargets == null && newTargets == null) {
-            warnings += "Complete validated binary target inventories are unavailable for these snapshots."
         }
         if (old.target != new.target) {
             comparableProvenance = false

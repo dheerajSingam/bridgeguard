@@ -9,6 +9,7 @@ if [[ -z "${BRIDGEGUARD_CLI:-}" ]]; then
     "$root/cli/build.sh"
 fi
 test -x "$cli"
+python3 "$root/cli/report-safety-test.py" "$cli"
 "$cli" --version
 test "$("$cli" version)" = "$("$cli" --version)"
 "$cli" --help > "$work/help.txt"
@@ -222,6 +223,40 @@ assert report['contracts']['candidateCompile']['exitCode']==1
 assert "has no member 'lookup'" in report['contracts']['candidateCompile']['stderr']
 PY
     printf 'PASS live Swift extraction, path spaces, confirmed consumer regression and JSON report\n'
+    # A stale candidate snapshot must not pass against an independently modified artifact,
+    # even when all configured Swift fixtures use only unrelated API.
+    mkdir "$work/unrelated"
+    printf 'import BridgeSample\n' > "$work/unrelated/Stable.swift"
+    for coverage in observed strict; do
+        rc=0
+        "$cli" compare --baseline "$work/live-baseline.json" --candidate "$work/live-baseline.json" \
+            --old "$work/baseline path/BridgeSample.framework" --new "$work/candidate path/BridgeSample.framework" \
+            --fixtures "$work/unrelated" --coverage "$coverage" --format json > "$work/stale-$coverage.json" || rc=$?
+        test "$rc" = 2
+        python3 - "$work/stale-$coverage.json" <<'PYTEST'
+import json,sys
+report=json.load(open(sys.argv[1]))
+assert report['policyVerdict']=='ERROR'
+assert 'does not match its snapshot' in report['extractionError']
+PYTEST
+    done
+    printf 'PASS stale candidate cannot pass despite unrelated fixtures under either policy\n'
+    cp "$work/live-baseline.json" "$work/protected-copy.json"
+    rc=0
+    "$cli" compare --baseline "$work/live-baseline.json" --candidate "$work/live-baseline.json" \
+        --old "$work/baseline path/BridgeSample.framework" --new "$work/baseline path/BridgeSample.framework" \
+        --fixtures "$work/unrelated" --new-compiler-arg -Xfrontend \
+        --new-compiler-arg -serialize-diagnostics-path --new-compiler-arg -Xfrontend \
+        --new-compiler-arg "$work/live-baseline.json" --format json > "$work/unsafe-compiler-args.json" || rc=$?
+    test "$rc" = 2
+    cmp "$work/protected-copy.json" "$work/live-baseline.json"
+    python3 - "$work/unsafe-compiler-args.json" <<'PYTEST'
+import json,sys
+report=json.load(open(sys.argv[1]))
+assert report['policyVerdict']=='ERROR'
+assert 'compiler argument' in report['extractionError'].lower()
+PYTEST
+    printf 'PASS compiler arguments cannot overwrite the approved baseline\n'
     status=0
     "$cli" compare --baseline "$work/live-baseline.json" --candidate "$work/live-candidate.json" \
         --old "$work/baseline path/BridgeSample.framework" --new "$work/candidate path/BridgeSample.framework" \
@@ -262,6 +297,22 @@ assert r['acceptedUnchangedObservations'] is True
 assert r['contracts']['status']=='PASSED'
 PYTEST
     printf 'PASS unchanged real framework and consumer check with exit 0\n'
+    # The selected framework's implicit -F root may contain third-party modules.
+    # Adding a sibling changes compiler-input provenance even if the primary artifact bytes match.
+    mkdir -p "$work/baseline path/Other.framework/Headers"
+    printf '/* newly available dependency */\n' > "$work/baseline path/Other.framework/Headers/Other.h"
+    rc=0
+    "$cli" compare --baseline "$work/live-baseline.json" --candidate "$work/live-baseline.json" \
+        --new "$work/baseline path/BridgeSample.framework" --format json > "$work/implicit-dependency.json" || rc=$?
+    test "$rc" = 3
+    python3 - "$work/implicit-dependency.json" <<'PYTEST'
+import json,sys
+report=json.load(open(sys.argv[1]))
+assert report['policyVerdict']=='REVIEW'
+assert any(f['ruleId']=='BG018' and 'compiler inputs differ' in f['message'] for f in report['findings'])
+PYTEST
+    printf 'PASS implicit framework dependency changes require review\n'
+
 else
     printf 'Apple-only CLI checks skipped on non-macOS host\n'
 fi

@@ -86,17 +86,19 @@ public abstract class CompareTask extends DefaultTask {
         List<String> args = new ArrayList<>(List.of("compare", "--baseline", baseline.toString(), "--candidate", candidate.toString(),
                 "--coverage", getStrictCoverage().get() ? "strict" : "observed",
                 "--format", getFormat().get(), "--report", report.toString()));
-        if (getFixtures().isPresent()) {
-            args.addAll(List.of("--fixtures", getFixtures().get().getAsFile().getAbsolutePath(),
-                    "--new", getFramework().get().getAsFile().getAbsolutePath(),
+        if (getFramework().isPresent()) {
+            args.addAll(List.of("--new", getFramework().get().getAsFile().getAbsolutePath(),
                     "--deployment-target", getDeploymentTarget().get()));
             getCandidateCompiler().appendArguments(args, "new");
-            if (getBaselineFramework().isPresent() && Files.exists(getBaselineFramework().get().getAsFile().toPath())) {
-                args.addAll(List.of("--old", getBaselineFramework().get().getAsFile().getAbsolutePath()));
-                getBaselineCompiler().appendArguments(args, "old");
-            } else {
-                getLogger().warn("BridgeGuard historical framework is unavailable; configured Swift fixtures will be checked against the candidate only and cannot establish a regression.");
-            }
+        }
+        if (getBaselineFramework().isPresent() && Files.exists(getBaselineFramework().get().getAsFile().toPath())) {
+            args.addAll(List.of("--old", getBaselineFramework().get().getAsFile().getAbsolutePath()));
+            getBaselineCompiler().appendArguments(args, "old");
+        } else if (getFixtures().isPresent()) {
+            getLogger().warn("BridgeGuard historical framework is unavailable; configured Swift fixtures will be checked against the candidate only and cannot establish a regression.");
+        }
+        if (getFixtures().isPresent()) {
+            args.addAll(List.of("--fixtures", getFixtures().get().getAsFile().getAbsolutePath()));
         }
         TaskSupport.invoke(args, report, mode(), getFailOnInconclusive().get(), getLogger());
     }

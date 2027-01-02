@@ -1,6 +1,8 @@
 package io.bridgeguard.cli
 
 import io.bridgeguard.artifact.ArtifactResolver
+import io.bridgeguard.artifact.CompilerArguments
+import io.bridgeguard.artifact.ProcessLifecycle
 import io.bridgeguard.compiler.SwiftSymbolGraphCommand
 import io.bridgeguard.consumer.*
 import io.bridgeguard.core.*
@@ -9,10 +11,9 @@ import kotlinx.serialization.json.*
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
-import java.nio.file.StandardCopyOption
 import kotlin.system.exitProcess
 
-private const val VERSION = "0.2.2"
+private const val VERSION = "0.2.3"
 private val initialTarget = ApiTarget("ios", "simulator", "arm64")
 private val artifactTarget = ArtifactResolver.Target.IOS_SIMULATOR_ARM64
 private val snapshotInputs = setOf("framework-search-path", "module-search-path", "include-path", "compiler-arg", "dependency-artifact")
@@ -21,6 +22,8 @@ private val sideInputs = listOf("old", "new").flatMap { side ->
 }.toSet()
 private val comparisonOptions = setOf("format", "report", "color", "coverage", "current-version", "proposed-version", "zero-major-policy")
 private val contractOptions = setOf("fixtures", "old", "new", "target", "deployment-target") + sideInputs
+private val protectedInputOptions = setOf("baseline", "candidate", "old", "new", "fixtures", "framework", "header", "graphs") +
+    (snapshotInputs + sideInputs).filterNot { it.endsWith("compiler-arg") }
 
 fun main(args: Array<String>) {
     exitProcess(BridgeGuardCli().run(args.toList()))
@@ -45,11 +48,23 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             println(subcommandHelp.getValue(helpCommand!!))
             return 0
         }
+        val command = arguments.first()
+        var options: Options? = null
         return try {
-            when (arguments.first()) {
-                "snapshot" -> snapshot(Options(arguments.drop(1), setOf("framework", "header", "graphs", "module", "output", "target", "deployment-target", "kotlin-compiler-version") + snapshotInputs, snapshotInputs))
-                "compare" -> compare(Options(arguments.drop(1), setOf("baseline", "candidate") + comparisonOptions + contractOptions, sideInputs))
-                "check" -> check(Options(arguments.drop(1), comparisonOptions + contractOptions + setOf("old-kotlin-compiler-version", "new-kotlin-compiler-version"), sideInputs))
+            when (command) {
+                "snapshot" -> {
+                    options = Options(arguments.drop(1), setOf("framework", "header", "graphs", "module", "output", "target", "deployment-target", "kotlin-compiler-version") + snapshotInputs, snapshotInputs)
+                    options.validate()
+                    snapshot(options)
+                }
+                "compare", "check" -> {
+                    val inputs = if (command == "compare") setOf("baseline", "candidate") else setOf("old-kotlin-compiler-version", "new-kotlin-compiler-version")
+                    options = Options(arguments.drop(1), inputs + comparisonOptions + contractOptions, sideInputs)
+                    beginReport(options)
+                    options.validate()
+                    validateReportOptions(options)
+                    if (command == "compare") compare(options) else check(options)
+                }
                 "doctor" -> {
                     require(arguments.size == 1) { "doctor does not accept options" }
                     doctor()
@@ -57,11 +72,65 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
                 else -> throw IllegalArgumentException("Unknown command ${arguments.first()}; use --help")
             }
         } catch (error: Exception) {
-            System.err.println("BridgeGuard: ${error.message ?: error.javaClass.simpleName}")
+            val message = error.message ?: error.javaClass.simpleName
+            System.err.println("BridgeGuard: $message")
             if (arguments.contains("--verbose")) error.printStackTrace(System.err)
+            if (command in setOf("compare", "check") && options != null) {
+                // The initial ERROR marker already invalidated any earlier PASS. Replace
+                // it with the current failure when possible, including option parsing errors.
+                val failure = failureReport(options, message)
+                try {
+                    options.reportDestinations.forEach { OutputSafety.write(it, failure) }
+                } catch (writeError: Exception) {
+                    System.err.println("BridgeGuard: Could not save the failure report: ${writeError.message}")
+                }
+                if (concise) {
+                    print(humanReport(null, null, message, null, null, markdown = false, compact = true))
+                    options.reportDestinations.forEach { println("Detailed report: $it") }
+                } else print(failure)
+            }
             2
         }
     }
+
+    private fun beginReport(options: Options) {
+        val requested = options.paths("report")
+        if (requested.isEmpty()) return
+        // Validate every explicit destination before touching any of them.
+        val destinations = mutableSetOf<Path>()
+        var invalidOutput: Exception? = null
+        for (path in requested) {
+            try {
+                destinations.add(OutputSafety.validate(path, *protectedPaths(options)))
+            } catch (error: Exception) {
+                if (invalidOutput == null) invalidOutput = error
+            }
+        }
+        // Remove old results before any compilation or validation can fail. If
+        // this process is interrupted, each destination will be absent or ERROR.
+        options.reportDestinations = destinations.toList()
+        for (output in destinations) {
+            Files.deleteIfExists(output)
+            OutputSafety.write(output, failureReport(options, "Verification started but has not completed. Rerun the check and inspect its exit code."))
+        }
+        invalidOutput?.let { throw it }
+    }
+
+    private fun protectedPaths(options: Options): Array<Path> =
+        protectedInputOptions.flatMap { options.paths(it) }.toTypedArray()
+
+    private fun validateReportOptions(options: Options) {
+        require((options.optional("format") ?: "console") in setOf("console", "markdown", "json")) {
+            "Unknown report format: ${options.optional("format")}"
+        }
+        require((options.optional("color") ?: "never") in setOf("never", "always", "auto")) {
+            "Invalid --color: expected never, always or auto"
+        }
+    }
+
+    private fun failureReport(options: Options, message: String): String =
+        if ("json" in options.values("format")) jsonReport(null, null, message, null, null)
+        else humanReport(null, null, message, null, null, markdown = options.optional("format") == "markdown")
 
     private fun snapshot(options: Options): Int {
         validateTarget(options.optional("target"))
@@ -69,6 +138,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         val framework = options.optional("framework")
         val header = options.optional("header")
         require(listOfNotNull(graphs, framework, header).size == 1) { "Specify exactly one of --framework, --header or --graphs" }
+        val output = OutputSafety.validate(Path.of(options.required("output")), *protectedPaths(options))
         val result = if (graphs != null) {
             require(options.optional("deployment-target") == null) { "Deployment target comes from existing symbol graph metadata" }
             require(snapshotInputs.none { options.values(it).isNotEmpty() }) { "Compiler inputs only apply to live framework extraction" }
@@ -80,7 +150,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             require(options.optional("module") == null) { "Module name is resolved from the artifact" }
             extract(resolve(framework!!), options.optional("deployment-target") ?: "15.0", inputs(options))
         }
-        write(Path.of(options.required("output")), SnapshotJson.encode(withKotlinVersion(result, options.optional("kotlin-compiler-version"))))
+        OutputSafety.write(output, SnapshotJson.encode(withKotlinVersion(result, options.optional("kotlin-compiler-version"))))
         println("Snapshot saved (${result.declarations.size} supported declarations; coverage is provisional)")
         return 0
     }
@@ -91,26 +161,67 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         validateTarget(options.optional("target"))
         val baseline = readSnapshot(Path.of(options.required("baseline")), true)
         val candidate = readSnapshot(Path.of(options.required("candidate")), false)
-        val (comparison, digest) = compareEvidence(baseline, candidate)
         val fixtures = options.optional("fixtures")
-        val contracts = if (fixtures == null) {
-            require((contractOptions - "fixtures").none { options.values(it).isNotEmpty() }) { "Contract options require --fixtures" }
-            null
-        } else {
-            try {
-                val old = options.optional("old")?.let(::resolve)
-                val new = resolve(options.required("new"))
-                require(candidate.target == initialTarget && (old == null || baseline.target == initialTarget)) { "Contract artifacts must match snapshot targets" }
-                require(old == null || old.moduleName() == baseline.module) { "Historical artifact module differs from the baseline snapshot" }
-                require(new.moduleName() == candidate.module) { "Candidate artifact module differs from the candidate snapshot" }
-                require(old != null || sideInputs.filter { it.startsWith("old-") }.none { options.values(it).isNotEmpty() }) { "Old compiler inputs require --old ARTIFACT" }
-                runContracts(old, new, Path.of(fixtures), deploymentForComparison(options, candidate),
-                    inputs(options, "old"), inputs(options, "new"))
-            } catch (error: Exception) {
-                ContractResult(ContractStatus.INVALID_CONFIGURATION, error.message ?: "Invalid consumer contract configuration")
+        val provenanceFindings = mutableListOf<Finding>()
+        var artifactError: String? = null
+        var contracts: ContractResult? = null
+        try {
+            val old = options.optional("old")?.let(::resolve)
+            val new = options.optional("new")?.let(::resolve)
+            require(fixtures == null || new != null) { "--fixtures requires --new ARTIFACT" }
+            require(new != null || old != null || options.optional("deployment-target") == null) {
+                "Deployment target requires a paired framework artifact"
+            }
+            require(old != null || sideInputs.filter { it.startsWith("old-") }.none { options.values(it).isNotEmpty() }) { "Old compiler inputs require --old ARTIFACT" }
+            require(new != null || sideInputs.filter { it.startsWith("new-") }.none { options.values(it).isNotEmpty() }) { "New compiler inputs require --new ARTIFACT" }
+            require(new == null || candidate.target == initialTarget) { "Candidate artifact must match the snapshot target" }
+            require(old == null || baseline.target == initialTarget) { "Historical artifact must match the snapshot target" }
+            require(old == null || old.moduleName() == baseline.module) { "Historical artifact module differs from the baseline snapshot" }
+            require(new == null || new.moduleName() == candidate.module) { "Candidate artifact module differs from the candidate snapshot" }
+            val deployment = deploymentForComparison(options, candidate)
+            val oldInputs = inputs(options, "old")
+            val newInputs = inputs(options, "new")
+            val oldIdentity = old?.let { artifactIdentity(it, deployment, oldInputs) }
+            val newIdentity = new?.let { artifactIdentity(it, deployment, newInputs) }
+            fun validateIdentity(role: String, snapshot: ApiSnapshot, actual: ArtifactIdentity?) {
+                if (actual == null) return
+                val saved = snapshot.artifactIdentity
+                if (saved != null && saved.artifactSha256 != actual.artifactSha256) {
+                    throw IllegalArgumentException("$role artifact does not match its snapshot. Re-extract the actual artifact; review and explicitly migrate the approved baseline if necessary.")
+                }
+                val reason = when {
+                    saved == null -> "$role snapshot has no artifact identity."
+                    saved.compilerInputsSha256 != actual.compilerInputsSha256 -> "$role compiler inputs differ from those recorded in the snapshot."
+                    else -> null
+                }
+                if (reason != null) provenanceFindings += Finding("BG018", Severity.UNKNOWN, null, null, null, reason,
+                    listOf("Artifact/snapshot provenance is incomplete"), "Re-extract the framework with the same declared compiler inputs. Review and explicitly approve any baseline migration; use check for a live comparison.")
+            }
+            validateIdentity("Historical", baseline, oldIdentity)
+            validateIdentity("Candidate", candidate, newIdentity)
+            if (fixtures != null) {
+                contracts = runContracts(old, requireNotNull(new), Path.of(fixtures), deployment, oldInputs, newInputs)
+            }
+            require(old == null || oldIdentity == artifactIdentity(old, deployment, oldInputs)) { "Historical artifact or compiler inputs changed during verification; rerun the check." }
+            require(new == null || newIdentity == artifactIdentity(new, deployment, newInputs)) { "Candidate artifact or compiler inputs changed during verification; regenerate the snapshot and rerun." }
+        } catch (error: Exception) {
+            artifactError = error.message ?: "Invalid artifact or consumer contract configuration"
+            if (fixtures != null && contracts == null) {
+                contracts = ContractResult(ContractStatus.INVALID_CONFIGURATION, artifactError)
             }
         }
-        return report(comparison, contracts, options, digest)
+        val (comparison, digest) = compareEvidence(baseline, candidate, provenanceFindings)
+        return report(comparison, contracts, options, digest, artifactError)
+    }
+
+    private fun artifactIdentity(framework: ArtifactResolver.ResolvedFramework, deployment: String, inputs: CompilerInputs): ArtifactIdentity {
+        val frameworkPaths = (listOf(framework.frameworkSearchPath()) + inputs.frameworkPaths).distinct()
+        val identity = ArtifactIdentity.capture(framework.artifact(), deployment, frameworkPaths, inputs.modulePaths,
+            inputs.includePaths, inputs.compilerArguments)
+        require(ArtifactResolver().resolve(framework.artifact(), artifactTarget) == framework) {
+            "Framework metadata changed during verification. Finish building the artifact and rerun the check."
+        }
+        return identity
     }
 
     private fun check(options: Options): Int {
@@ -122,8 +233,8 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             resolve(options.required("new"))
         } catch (error: ArtifactResolver.ResolutionException) {
             if (error.failure() != ArtifactResolver.Failure.MISSING_SLICE) throw error
-            val confirmed = baseline.availableTargets()?.contains(artifactTarget) == true &&
-                error.availableTargets()?.contains(artifactTarget) == false
+            val confirmed = baseline.verifiedTargets().contains(artifactTarget) &&
+                error.advertisedTargets()?.contains(artifactTarget) == false
             val finding = ArtifactFinding("BG014", if (confirmed) Severity.BREAKING else Severity.UNKNOWN,
                 "Candidate artifact is missing the requested iOS simulator ARM64 slice", error.message.orEmpty(), baseline.targetEvidence().name)
             emit(null, null, options, artifactFinding = finding)
@@ -138,13 +249,22 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             emit(null, contracts, options, extractionError = message)
             return 2
         }
+        // Capture the artifacts before compilation as well as during extraction so
+        // evidence from two different versions of a framework cannot be combined.
+        val initialIdentities = if (options.optional("fixtures") != null)
+            artifactIdentity(baseline, deployment, oldInputs) to artifactIdentity(candidate, deployment, newInputs)
+        else null
         // Contract checks remain meaningful even when structural extraction fails, but that failure is never a compatibility pass.
         val contracts = options.optional("fixtures")?.let {
             runContracts(baseline, candidate, Path.of(it), deployment, oldInputs, newInputs)
         }
         val (comparison, digest) = try {
-            compareEvidence(withKotlinVersion(extract(baseline, deployment, oldInputs), options.optional("old-kotlin-compiler-version")),
-                withKotlinVersion(extract(candidate, deployment, newInputs), options.optional("new-kotlin-compiler-version")))
+            val oldSnapshot = withKotlinVersion(extract(baseline, deployment, oldInputs), options.optional("old-kotlin-compiler-version"))
+            val newSnapshot = withKotlinVersion(extract(candidate, deployment, newInputs), options.optional("new-kotlin-compiler-version"))
+            require(initialIdentities == null || initialIdentities == (oldSnapshot.artifactIdentity to newSnapshot.artifactIdentity)) {
+                "Artifact or compiler inputs changed between Swift compilation and extraction. Rerun verification."
+            }
+            compareEvidence(oldSnapshot, newSnapshot)
         } catch (error: Exception) {
             emit(null, contracts, options, error.message ?: "Extraction failed")
             return if (contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY) 1 else 2
@@ -165,7 +285,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         }
     }
 
-    private fun compareEvidence(baseline: ApiSnapshot, candidate: ApiSnapshot): Pair<ComparisonReport, SwiftSymbolGraphCommand.DigestComparison?> {
+    private fun compareEvidence(baseline: ApiSnapshot, candidate: ApiSnapshot, additionalFindings: List<Finding> = emptyList()): Pair<ComparisonReport, SwiftSymbolGraphCommand.DigestComparison?> {
         val old = baseline.evidence?.digesterDump
         val new = candidate.evidence?.digesterDump
         val digest = if (old != null && new != null && baseline.module == candidate.module && baseline.target == candidate.target)
@@ -184,15 +304,15 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
                 "Verify the Apple toolchain and re-extract the approved historical artifact if the saved format is incompatible."))
             else -> emptyList()
         }
-        return CompatibilityEngine.compare(baseline, candidate, findings, digest?.status == SwiftSymbolGraphCommand.DigestStatus.CLEAN) to digest
+        return CompatibilityEngine.compare(baseline, candidate, findings + additionalFindings, digest?.status == SwiftSymbolGraphCommand.DigestStatus.CLEAN) to digest
     }
 
-    private fun report(comparison: ComparisonReport, contracts: ContractResult?, options: Options, digest: SwiftSymbolGraphCommand.DigestComparison? = null): Int {
+    private fun report(comparison: ComparisonReport, contracts: ContractResult?, options: Options, digest: SwiftSymbolGraphCommand.DigestComparison? = null, executionError: String? = null): Int {
         val versions = versionOptions(options)
         val recommendation = versions?.let { (current, proposed, policy) ->
             SemVerPolicy.recommend(comparison, current, proposed, policy, contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY)
         }
-        val contractsSatisfied = contracts == null || contracts.status == ContractStatus.PASSED
+        val contractsSatisfied = executionError == null && (contracts == null || contracts.status == ContractStatus.PASSED)
         val mayAcceptCoverage = !strictCoverage(options) || allowHarmlessCoverage
         val acceptUnchanged = mayAcceptCoverage && comparison.status == ComparisonStatus.INCONCLUSIVE &&
             comparison.unchangedCoverageAcceptable && comparison.findings.isEmpty() && contractsSatisfied
@@ -200,16 +320,10 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             comparison.onlyConfirmedAdditions && contractsSatisfied
         val acceptInformational = mayAcceptCoverage && comparison.status == ComparisonStatus.INCONCLUSIVE &&
             comparison.onlyInformationalChanges && contractsSatisfied
-        emit(comparison, contracts, options, recommendation = recommendation, acceptedUnchanged = acceptUnchanged,
+        emit(comparison, contracts, options, extractionError = executionError, recommendation = recommendation, acceptedUnchanged = acceptUnchanged,
             acceptedAdditions = acceptAdditions, acceptedInformational = acceptInformational, digest = digest)
-        return when {
-            comparison.status == ComparisonStatus.BREAKING || contracts?.status == ContractStatus.CONFIRMED_INCOMPATIBILITY -> 1
-            digest?.status == SwiftSymbolGraphCommand.DigestStatus.FAILED -> 2
-            contracts?.status in setOf(ContractStatus.INVALID_CONFIGURATION, ContractStatus.TOOLCHAIN_FAILURE, ContractStatus.MISSING_DEPENDENCIES, ContractStatus.MODULE_IMPORT_FAILED) -> 2
-            acceptUnchanged || acceptAdditions || acceptInformational -> 0
-            comparison.status != ComparisonStatus.COMPATIBLE || !contractsSatisfied -> 3
-            else -> 0
-        }
+        return policyDecision(overallStatus(comparison, contracts, executionError, null, digest),
+            acceptUnchanged, acceptAdditions, acceptInformational).exitCode
     }
 
     private fun strictCoverage(options: Options): Boolean = when (options.optional("coverage") ?: "observed") {
@@ -232,12 +346,13 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             "json" -> jsonReport(comparison, contracts, extractionError, artifactFinding, recommendation, acceptedUnchanged, acceptedAdditions, digest, acceptedInformational)
             else -> throw IllegalArgumentException("Unknown report format: $format")
         }
-        val reportPath = options.optional("report")
-        reportPath?.let { write(Path.of(it), output) }
+        val reportPath = options.reportDestinations.singleOrNull()
+        if (Thread.currentThread().isInterrupted) throw InterruptedException("Verification was interrupted. Rerun the check.")
+        reportPath?.let { OutputSafety.write(it, output) }
         val display = if (concise || format == "console") {
             humanReport(comparison, contracts, extractionError, artifactFinding, recommendation, markdown = false,
                 acceptedUnchanged = acceptedUnchanged, acceptedAdditions = acceptedAdditions, acceptedInformational = acceptedInformational, compact = true, digest = digest) +
-                (reportPath?.let { "Detailed report: ${Path.of(it).toAbsolutePath().normalize()}\n" } ?: "")
+                (reportPath?.let { "Detailed report: ${it.toAbsolutePath().normalize()}\n" } ?: "")
         } else output
         print(if ((format == "console" || concise) && color) colorReport(display) else display)
     }
@@ -252,7 +367,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             else -> ""
         }
         val code = when (status) {
-            "BREAKING" -> "31"
+            "BREAKING", "EXECUTION_ERROR" -> "31"
             "POTENTIAL_BREAKING", "INCONCLUSIVE", "UNKNOWN" -> "33"
             "COMPATIBLE" -> "32"
             else -> null
@@ -295,6 +410,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         val modulePaths = options.paths(flag("module-search-path", "module-path"))
         val includePaths = options.paths(flag("include-path"))
         val compilerArgs = options.values(flag("compiler-arg"))
+        CompilerArguments.validate(compilerArgs)
         (frameworkPaths + modulePaths + includePaths).forEach { require(Files.isDirectory(it)) { "Compiler search directory does not exist: $it" } }
         return CompilerInputs(frameworkPaths.distinct(), modulePaths, includePaths, compilerArgs)
     }
@@ -315,22 +431,34 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         snapshot.copy(extraction = snapshot.extraction.copy(toolchain = snapshot.extraction.toolchain + ("kotlinCompilerVersion" to version)))
     }
 
-    private fun extract(framework: ArtifactResolver.ResolvedFramework, deployment: String, inputs: CompilerInputs): ApiSnapshot =
-        SwiftSymbolGraphCommand().extract(framework, deployment, inputs.frameworkPaths, inputs.modulePaths,
+    private fun extract(framework: ArtifactResolver.ResolvedFramework, deployment: String, inputs: CompilerInputs,
+                        sourceHeader: Path? = null): ApiSnapshot {
+        fun capture() = artifactIdentity(framework, deployment, inputs)
+        val before = if (sourceHeader == null) capture() else null
+        fun Set<ArtifactResolver.Target>.apiTargets() = map {
+            ApiTarget(it.platform(), it.variant()?.takeIf(String::isNotBlank), it.architecture())
+        }.toSet()
+        return SwiftSymbolGraphCommand().extract(framework, deployment, inputs.frameworkPaths, inputs.modulePaths,
             includePaths = inputs.includePaths, compilerArguments = inputs.compilerArguments).use { generated ->
             val extractor = SymbolGraphExtractor()
             val graph = extractor.extractFiles(generated.graphFiles, framework.moduleName(), initialTarget)
-            val snapshot = extractor.corroborateLiveInventory(graph, generated.digesterFile, framework.publicHeaders())
+            val snapshot = extractor.corroborateLiveInventory(graph, generated.digesterFile,
+                sourceHeader?.let(::listOf) ?: framework.publicHeaders(),
+                if (sourceHeader == null) framework.artifact() else null)
+            require(before == null || before == capture()) { "Framework or compiler inputs changed during extraction. Rebuild and retry." }
             val metadata = snapshot.extraction.copy(toolchain = snapshot.extraction.toolchain + mapOf(
                 "swiftVersion" to generated.swiftVersion, "sdkVersion" to generated.sdkVersion,
                 "xcodeVersion" to generated.xcodeVersion, "targetEvidence" to framework.targetEvidence().name,
-                "artifactObservation" to if (Files.isRegularFile(framework.framework().resolve(framework.moduleName()))) "binary-backed" else "header-only"
+                "artifactObservation" to if (framework.binary() != null) "binary-backed" else "header-only"
             ) + (if (generated.digesterFile != null) mapOf("digesterVersion" to generated.swiftVersion) else emptyMap()),
                 limitations = snapshot.extraction.limitations + listOfNotNull(generated.inventoryDiagnostic))
-            snapshot.copy(extraction = metadata, availableTargets = framework.availableTargets()?.map {
-                ApiTarget(it.platform(), it.variant()?.takeIf(String::isNotBlank), it.architecture())
-            }?.toSet())
+            snapshot.copy(extraction = metadata,
+                availableTargets = framework.availableTargets()?.apiTargets(),
+                advertisedTargets = framework.advertisedTargets()?.apiTargets(),
+                verifiedTargets = framework.verifiedTargets().apiTargets().takeIf { it.isNotEmpty() || framework.advertisedTargets() != null },
+                artifactIdentity = before)
         }
+    }
 
     private fun extractHeader(header: Path, module: String, deployment: String, inputs: CompilerInputs): ApiSnapshot {
         require(Files.isRegularFile(header) && Files.isReadable(header) && header.fileName.toString().endsWith(".h")) { "Expected a readable Objective-C .h file: $header" }
@@ -340,11 +468,18 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             val framework = temp.resolve("$module.framework")
             val umbrella = framework.resolve("Headers/$module.h")
             Files.createDirectories(umbrella.parent)
-            Files.copy(header, umbrella)
+            val original = header.toAbsolutePath().normalize()
+            val source = original.toString()
+            require(source.none { it == '\n' || it == '\r' || it == '"' || it == '\\' }) {
+                "Objective-C header path contains characters unsupported by an import directive: $original"
+            }
+            // Keep the actual header at its original location. Clang resolves quoted
+            // imports relative to that source, including nested or parent directories.
+            Files.writeString(umbrella, "#import \"$source\"\n")
             val moduleMap = framework.resolve("Modules/module.modulemap")
             Files.createDirectories(moduleMap.parent)
             Files.writeString(moduleMap, "framework module $module { umbrella header \"$module.h\" export * }\n")
-            val snapshot = extract(resolve(framework.toString()), deployment, inputs)
+            val snapshot = extract(resolve(framework.toString()), deployment, inputs, original)
             return snapshot.copy(extraction = snapshot.extraction.copy(limitations = snapshot.extraction.limitations +
                 "Header-only extraction does not establish framework binary or architecture availability."))
         } finally {
@@ -366,31 +501,25 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
             listOf("xcrun", "--find", "swift-api-digester"), listOf("xcrun", "--find", "clang"))
         var failures = 0
         for (command in commands) {
-            val process = try { ProcessBuilder(command).redirectErrorStream(true).start() } catch (error: IOException) {
-                println("FAIL ${command.joinToString(" ")}: ${error.message}"); failures++; continue
+            val log = Files.createTempFile("bridgeguard-doctor-", ".log")
+            try {
+                val process = try {
+                    ProcessBuilder(command).redirectErrorStream(true).redirectOutput(log.toFile()).start()
+                } catch (error: IOException) {
+                    println("ERROR ${command.joinToString(" ")}: ${error.message}")
+                    failures++
+                    continue
+                }
+                val completed = ProcessLifecycle.waitFor(process, 60)
+                val status = if (completed) process.exitValue() else -1
+                val output = Files.readString(log).trim()
+                println("${if (status == 0) "PASS" else "ERROR"} ${command.joinToString(" ")}\n$output")
+                if (status != 0) failures++
+            } finally {
+                Files.deleteIfExists(log)
             }
-            val output = process.inputStream.bufferedReader().readText().trim()
-            val status = process.waitFor()
-            println("${if (status == 0) "PASS" else "FAIL"} ${command.joinToString(" ")}\n$output")
-            if (status != 0) failures++
         }
         return if (failures == 0) 0 else 2
-    }
-
-    private fun write(path: Path, text: String) {
-        val destination = path.toAbsolutePath().normalize()
-        Files.createDirectories(destination.parent)
-        val temporary = Files.createTempFile(destination.parent, ".bridgeguard-", ".tmp")
-        try {
-            Files.writeString(temporary, text)
-            try {
-                Files.move(temporary, destination, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
-            } catch (_: java.nio.file.AtomicMoveNotSupportedException) {
-                Files.move(temporary, destination, StandardCopyOption.REPLACE_EXISTING)
-            }
-        } finally {
-            Files.deleteIfExists(temporary)
-        }
     }
 
     private val help = """
@@ -399,7 +528,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         snapshot --framework ARTIFACT --output FILE [--target ios-simulator-arm64]
         snapshot --header HEADER --module NAME --output FILE
         snapshot --graphs DIRECTORY --module NAME --output FILE
-        compare --baseline FILE --candidate FILE [--fixtures DIRECTORY --new ARTIFACT [--old ARTIFACT]]
+        compare --baseline FILE --candidate FILE [--new ARTIFACT [--old ARTIFACT] [--fixtures DIRECTORY]]
         check --old ARTIFACT --new ARTIFACT [--fixtures DIRECTORY] [--format console|json|markdown] [--report FILE]
         Inputs: snapshot --framework-search-path PATH --module-search-path PATH --include-path PATH
           --dependency-artifact ARTIFACT --compiler-arg ARG --kotlin-compiler-version VERSION
@@ -416,7 +545,7 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         --help
 
         Exit codes: 0 PASS (compatible or harmless observed coverage accepted), 1 FAIL (breaking change),
-        2 FAIL (execution/configuration failure), 3 REVIEW (unresolved risk or strict coverage review).
+        2 ERROR (execution/configuration failure), 3 REVIEW (unresolved risk or strict coverage review).
         Use COMMAND --help for examples and options.
         Apple artifact extraction currently supports ios-simulator-arm64. Graph coverage remains provisional.
     """.trimIndent()
@@ -432,7 +561,8 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
         "compare" to """Compare an approved baseline with a candidate snapshot.
             |  compare --baseline baseline.json --candidate candidate.json --format json --report report.json
             |  Optional: --coverage observed|strict --format console|json|markdown --color never|auto|always
-            |  With Swift contracts: --fixtures DIRECTORY --new ARTIFACT [--old ARTIFACT] [--deployment-target 15.0]
+            |  Validate snapshot provenance: --new ARTIFACT [--old ARTIFACT] [--deployment-target 15.0]
+            |  To compile Swift contracts, add --fixtures DIRECTORY.
             |  Use check --help for compiler and version options. Exit codes: 0 PASS, 1 breaking, 2 error, 3 REVIEW.""".trimMargin(),
         "check" to """Extract and compare two frameworks or XCFrameworks.
             |  check --old OLD --new NEW --fixtures DIRECTORY --format json --report report.json
@@ -448,18 +578,32 @@ class BridgeGuardCli(private val concise: Boolean = false, private val allowHarm
 
 private class Options(arguments: List<String>, allowed: Set<String>, repeatable: Set<String> = emptySet()) {
     private val values = mutableMapOf<String, MutableList<String>>()
+    private var error: String? = null
+    var reportDestinations: List<Path> = emptyList()
     init {
         var index = 0
         while (index < arguments.size) {
             val flag = arguments[index++]
             if (flag == "--verbose") continue
-            require(flag.startsWith("--") && flag.removePrefix("--") in allowed) { "Unknown option $flag" }
             val key = flag.removePrefix("--")
-            require(index < arguments.size && (key.endsWith("compiler-arg") || !arguments[index].startsWith("--"))) { "Option $flag requires a value" }
+            if (!flag.startsWith("--") || key !in allowed) {
+                invalid("Unknown option $flag")
+                continue
+            }
+            if (index >= arguments.size || arguments[index].startsWith("--")) {
+                invalid("Option $flag requires a value")
+                continue
+            }
             val optionValues = values.getOrPut(key) { mutableListOf() }
-            require(optionValues.isEmpty() || key in repeatable) { "Duplicate option $flag" }
+            if (optionValues.isNotEmpty() && key !in repeatable) invalid("Duplicate option $flag")
             optionValues.add(arguments[index++])
         }
+    }
+    private fun invalid(message: String) {
+        if (error == null) error = message
+    }
+    fun validate() {
+        require(error == null) { error.orEmpty() }
     }
     fun optional(key: String): String? = values[key]?.singleOrNull()
     fun values(key: String): List<String> = values[key].orEmpty()

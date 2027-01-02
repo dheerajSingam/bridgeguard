@@ -95,6 +95,18 @@ public class TaskSupportTest {
         }
     }
 
+    @Test public void reportPathAliasesAreRejectedBeforeWriting() throws Exception {
+        Path approved = temp.newFile("approved.json").toPath();
+        Files.writeString(approved, "approved");
+        Path alias = approved.resolveSibling("hardlink.json");
+        Files.createLink(alias, approved);
+        assertThrows(GradleException.class, () -> TaskSupport.safeOutput(alias, approved));
+        assertEquals("approved", Files.readString(approved));
+        Path symlink = approved.resolveSibling("symlink.json");
+        Files.createSymbolicLink(symlink, approved);
+        assertThrows(GradleException.class, () -> TaskSupport.safeOutput(symlink, approved));
+    }
+
     @Test public void reportOnlyAllowsStructuralFindingsButStillRejectsExecutionFailure() throws Exception {
         String baseline = snapshot("", declaration("1", "Before"));
         String renamed = snapshot("", declaration("1", "After"));

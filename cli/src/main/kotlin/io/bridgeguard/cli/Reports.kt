@@ -33,17 +33,22 @@ internal fun overallStatus(comparison: ComparisonReport?, contracts: ContractRes
     else -> "INCONCLUSIVE"
 }
 
-private fun policyVerdict(overall: String, acceptedUnchanged: Boolean, acceptedAdditions: Boolean, acceptedInformational: Boolean): String = when {
-    overall in setOf("BREAKING", "EXECUTION_ERROR") -> "FAIL"
-    overall == "COMPATIBLE" || acceptedUnchanged || acceptedAdditions || acceptedInformational -> "PASS"
-    else -> "REVIEW"
+internal enum class VerificationDecision(val exitCode: Int) {
+    PASS(0), FAIL(1), ERROR(2), REVIEW(3)
+}
+
+internal fun policyDecision(overall: String, acceptedUnchanged: Boolean, acceptedAdditions: Boolean, acceptedInformational: Boolean): VerificationDecision = when {
+    overall == "BREAKING" -> VerificationDecision.FAIL
+    overall == "EXECUTION_ERROR" -> VerificationDecision.ERROR
+    overall == "COMPATIBLE" || acceptedUnchanged || acceptedAdditions || acceptedInformational -> VerificationDecision.PASS
+    else -> VerificationDecision.REVIEW
 }
 
 internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResult?, error: String?, artifactFinding: ArtifactFinding?, recommendation: VersionRecommendation?, markdown: Boolean, acceptedUnchanged: Boolean = false, acceptedAdditions: Boolean = false, compact: Boolean = false, digest: SwiftSymbolGraphCommand.DigestComparison? = null, acceptedInformational: Boolean = false): String = buildString {
     val heading = if (markdown) "# " else ""
     appendLine("${heading}BridgeGuard — Compatibility Check")
     val overall = overallStatus(comparison, contracts, error, artifactFinding, digest)
-    val decision = policyVerdict(overall, acceptedUnchanged, acceptedAdditions, acceptedInformational)
+    val decision = policyDecision(overall, acceptedUnchanged, acceptedAdditions, acceptedInformational).name
     appendLine("Verification decision: $decision")
     if (decision != "PASS" || overall == "COMPATIBLE") appendLine("Overall result: $overall")
     if (comparison != null) {
@@ -94,7 +99,7 @@ internal fun humanReport(comparison: ComparisonReport?, contracts: ContractResul
         appendLine("Evidence: ${artifactFinding.evidence}")
         appendLine("Baseline target evidence: ${artifactFinding.baselineTargetEvidence}")
     }
-    if (error != null) appendLine("Extraction failed: $error")
+    if (error != null) appendLine("Verification error: $error")
     digest?.let {
         appendLine("API Digester: ${it.status} — ${it.explanation}")
         it.invocation?.let { invocation ->
@@ -141,9 +146,11 @@ internal fun jsonReport(comparison: ComparisonReport?, contracts: ContractResult
         put("schemaVersion", 1)
         val overall = overallStatus(comparison, contracts, error, artifactFinding, digest)
         put("overallStatus", overall)
-        put("policyVerdict", policyVerdict(overall, acceptedUnchanged, acceptedAdditions, acceptedInformational))
-        put("coverageOnly", comparison?.coverageOnly == true && (contracts == null || contracts.status == ContractStatus.PASSED))
-        put("sufficientEvidence", comparison?.sufficientEvidence?.let(::JsonPrimitive) ?: JsonNull)
+        put("policyVerdict", policyDecision(overall, acceptedUnchanged, acceptedAdditions, acceptedInformational).name)
+        put("coverageOnly", overall !in setOf("BREAKING", "EXECUTION_ERROR") && comparison?.coverageOnly == true &&
+            (contracts == null || contracts.status == ContractStatus.PASSED))
+        put("sufficientEvidence", if (overall == "EXECUTION_ERROR") JsonPrimitive(false)
+            else comparison?.sufficientEvidence?.let(::JsonPrimitive) ?: JsonNull)
         put("structuralStatus", (comparison?.status?.name ?: artifactFinding?.let {
             if (it.severity == Severity.BREAKING) "BREAKING" else "INCONCLUSIVE"
         })?.let(::JsonPrimitive) ?: JsonNull)
