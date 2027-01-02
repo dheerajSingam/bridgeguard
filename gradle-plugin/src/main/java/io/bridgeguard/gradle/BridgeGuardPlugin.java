@@ -3,12 +3,11 @@ package io.bridgeguard.gradle;
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
 import org.gradle.api.file.ProjectLayout;
-import org.gradle.api.file.ConfigurableFileCollection;
 import org.gradle.api.file.DirectoryProperty;
-import org.gradle.api.file.RegularFile;
-import org.gradle.api.provider.Provider;
 import org.gradle.api.tasks.TaskProvider;
 
+import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Registers tasks lazily and wires the configured KMP producer's declared outputs. */
@@ -37,11 +36,9 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             task.getSnapshot().set(layout.getBuildDirectory().file("bridgeguard/candidate.json"));
             task.getProtectedBaseline().set(extension.getBaseline());
         });
-        var prepareCheck = prepareVerification(project, extension, "bridgeGuardPrepareCheck", extension.getReport());
-        var prepareReport = prepareVerification(project, extension, "bridgeGuardPrepareReport",
-                layout.getBuildDirectory().file("reports/bridgeguard/report.json"));
-        var prepareConsumer = prepareVerification(project, extension, "bridgeGuardPrepareConsumerCheck",
-                layout.getBuildDirectory().file("reports/bridgeguard/consumer.json"));
+        var prepareCheck = prepareVerification(project, "bridgeGuardPrepareCheck");
+        var prepareReport = prepareVerification(project, "bridgeGuardPrepareReport");
+        var prepareConsumer = prepareVerification(project, "bridgeGuardPrepareConsumerCheck");
         // Ordering constraints do not schedule preparation on unrelated builds.
         // When verification is scheduled, invalidate its old report before any
         // same-project work, including transitive Kotlin compilation tasks.
@@ -95,15 +92,11 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             task.getStrictCoverage().set(extension.getStrictCoverage());
             task.getReport().set(layout.getBuildDirectory().file("reports/bridgeguard/consumer.json"));
         });
-        project.getTasks().register("bridgeGuardUpdateBaseline", UpdateBaselineTask.class, task -> {
+        var update = project.getTasks().register("bridgeGuardUpdateBaseline", UpdateBaselineTask.class, task -> {
             task.setGroup("verification");
             task.setDescription("Explicitly replace the approved API baseline with the current candidate snapshot.");
             task.getCandidate().set(dump.flatMap(SnapshotTask::getSnapshot));
             task.getBaseline().set(extension.getBaseline());
-            configureProtectedPaths(task.getProtectedPaths(), extension);
-            task.getProtectedPaths().from(extension.getReport(),
-                    layout.getBuildDirectory().file("reports/bridgeguard/report.json"),
-                    layout.getBuildDirectory().file("reports/bridgeguard/consumer.json"));
         });
 
         // KMP creates its link tasks after the plugin is applied. Resolve the configured producer
@@ -112,20 +105,40 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
             // Resolve only the configured file locations, with no dependency on
             // executing the candidate-producing task. This also captures explicit
             // task-level overrides before configuration-cache serialization.
-            configurePreparation(prepareCheck, check.get());
-            configurePreparation(prepareReport, report.get());
+            // Cache the configured locations themselves rather than provider-backed
+            // collections. Optional directory provider transforms cannot reliably
+            // be restored by Gradle's configuration cache (even on the first build).
+            List<File> sharedInputs = protectedLocations(extension);
+            var dumpTask = dump.get();
+            protectDirectory(sharedInputs, dumpTask.getFramework());
+            protectCompilerInputs(sharedInputs, dumpTask.getCandidateCompiler());
+            var snapshot = dumpTask.getSnapshot().getLocationOnly().get().getAsFile();
+            List<File> verificationInputs = new ArrayList<>(sharedInputs);
+            verificationInputs.add(extension.getBaseline().getLocationOnly().get().getAsFile());
+            verificationInputs.add(dumpTask.getProtectedBaseline().getLocationOnly().get().getAsFile());
+            verificationInputs.add(snapshot);
+            configurePreparation(prepareCheck, check.get(), verificationInputs);
+            configurePreparation(prepareReport, report.get(), verificationInputs);
             var consumerTask = consumer.get();
             var consumerReport = consumerTask.getReport().getLocationOnly().get();
-            var protectedBaseline = consumerTask.getProtectedBaseline().getLocationOnly().get();
+            List<File> consumerInputs = new ArrayList<>(verificationInputs);
+            consumerInputs.add(consumerTask.getProtectedBaseline().getLocationOnly().get().getAsFile());
+            protectDirectory(consumerInputs, consumerTask.getFramework());
+            protectDirectory(consumerInputs, consumerTask.getBaselineFramework());
+            protectDirectory(consumerInputs, consumerTask.getFixtures());
+            protectCompilerInputs(consumerInputs, consumerTask.getCandidateCompiler());
+            protectCompilerInputs(consumerInputs, consumerTask.getBaselineCompiler());
             prepareConsumer.configure(task -> {
                 task.getReport().set(consumerReport);
-                task.getProtectedPaths().from(protectedBaseline.getAsFile());
-                protectDirectory(task.getProtectedPaths(), consumerTask.getFramework());
-                protectDirectory(task.getProtectedPaths(), consumerTask.getBaselineFramework());
-                protectDirectory(task.getProtectedPaths(), consumerTask.getFixtures());
-                protectCompilerInputs(task.getProtectedPaths(), consumerTask.getCandidateCompiler());
-                protectCompilerInputs(task.getProtectedPaths(), consumerTask.getBaselineCompiler());
+                task.getProtectedPaths().setFrom(consumerInputs);
             });
+            List<File> updateInputs = new ArrayList<>(sharedInputs);
+            updateInputs.add(snapshot);
+            updateInputs.add(extension.getReport().getLocationOnly().get().getAsFile());
+            updateInputs.add(check.get().getReport().getLocationOnly().get().getAsFile());
+            updateInputs.add(report.get().getReport().getLocationOnly().get().getAsFile());
+            updateInputs.add(consumerReport.getAsFile());
+            update.configure(task -> task.getProtectedPaths().setFrom(updateInputs));
             String name = extension.getFrameworkBuildTask().get();
             if (!name.isBlank() && project.getTasks().getNames().contains(name)) {
                 var producer = project.getTasks().named(name);
@@ -141,51 +154,54 @@ public final class BridgeGuardPlugin implements Plugin<Project> {
         });
     }
 
-    private static TaskProvider<PrepareVerificationTask> prepareVerification(Project project,
-            BridgeGuardExtension extension, String name, Provider<RegularFile> report) {
-        return project.getTasks().register(name, PrepareVerificationTask.class, task -> {
-            task.getReport().set(report);
-            configureProtectedPaths(task.getProtectedPaths(), extension);
-            task.getProtectedPaths().from(extension.getBaseline(),
-                    project.getLayout().getBuildDirectory().file("bridgeguard/candidate.json"));
-            task.getOutputs().upToDateWhen(ignored -> false);
-        });
+    private static TaskProvider<PrepareVerificationTask> prepareVerification(Project project, String name) {
+        return project.getTasks().register(name, PrepareVerificationTask.class, task ->
+                task.getOutputs().upToDateWhen(ignored -> false));
     }
 
     private static void configurePreparation(TaskProvider<PrepareVerificationTask> preparation,
-            CompareTask comparison) {
+            CompareTask comparison, List<File> sharedInputs) {
         var report = comparison.getReport().getLocationOnly().get();
-        var baseline = comparison.getBaseline().getLocationOnly().get().getAsFile();
-        var candidate = comparison.getCandidate().getLocationOnly().get().getAsFile();
+        List<File> protectedPaths = new ArrayList<>(sharedInputs);
+        protectedPaths.add(comparison.getBaseline().getLocationOnly().get().getAsFile());
+        protectedPaths.add(comparison.getCandidate().getLocationOnly().get().getAsFile());
+        protectDirectory(protectedPaths, comparison.getFramework());
+        protectDirectory(protectedPaths, comparison.getBaselineFramework());
+        protectDirectory(protectedPaths, comparison.getFixtures());
+        protectCompilerInputs(protectedPaths, comparison.getCandidateCompiler());
+        protectCompilerInputs(protectedPaths, comparison.getBaselineCompiler());
         preparation.configure(task -> {
             task.getReport().set(report);
-            task.getProtectedPaths().from(baseline, candidate);
-            protectDirectory(task.getProtectedPaths(), comparison.getFramework());
-            protectDirectory(task.getProtectedPaths(), comparison.getBaselineFramework());
-            protectDirectory(task.getProtectedPaths(), comparison.getFixtures());
-            protectCompilerInputs(task.getProtectedPaths(), comparison.getCandidateCompiler());
-            protectCompilerInputs(task.getProtectedPaths(), comparison.getBaselineCompiler());
+            task.getProtectedPaths().setFrom(protectedPaths);
         });
     }
 
-    private static void protectDirectory(ConfigurableFileCollection paths, DirectoryProperty directory) {
+    private static void protectDirectory(List<File> paths, DirectoryProperty directory) {
         var location = directory.getLocationOnly().getOrNull();
-        if (location != null) paths.from(location.getAsFile());
+        if (location != null) paths.add(location.getAsFile());
     }
 
-    private static void protectCompilerInputs(ConfigurableFileCollection paths, CompilerInputs inputs) {
-        paths.from(inputs.getFrameworkSearchPaths(), inputs.getModuleSearchPaths(),
-                inputs.getIncludePaths(), inputs.getDependencyArtifacts());
+    private static void protectCompilerInputs(List<File> paths, CompilerInputs inputs) {
+        paths.addAll(inputs.getFrameworkSearchPaths().getFiles());
+        paths.addAll(inputs.getModuleSearchPaths().getFiles());
+        paths.addAll(inputs.getIncludePaths().getFiles());
+        paths.addAll(inputs.getDependencyArtifacts().getFiles());
     }
 
-    private static void configureProtectedPaths(ConfigurableFileCollection paths, BridgeGuardExtension extension) {
-        paths.from(extension.getFramework(),
-                extension.getBaselineFramework().map(value -> List.of(value.getAsFile())).orElse(List.of()),
-                extension.getConsumerFixtures().map(value -> List.of(value.getAsFile())).orElse(List.of()),
-                extension.getCandidateFrameworkSearchPaths(), extension.getCandidateModuleSearchPaths(),
-                extension.getCandidateIncludePaths(), extension.getCandidateDependencyArtifacts(),
-                extension.getBaselineFrameworkSearchPaths(), extension.getBaselineModuleSearchPaths(),
-                extension.getBaselineIncludePaths(), extension.getBaselineDependencyArtifacts());
+    private static List<File> protectedLocations(BridgeGuardExtension extension) {
+        List<File> paths = new ArrayList<>();
+        protectDirectory(paths, extension.getFramework());
+        protectDirectory(paths, extension.getBaselineFramework());
+        protectDirectory(paths, extension.getConsumerFixtures());
+        paths.addAll(extension.getCandidateFrameworkSearchPaths().getFiles());
+        paths.addAll(extension.getCandidateModuleSearchPaths().getFiles());
+        paths.addAll(extension.getCandidateIncludePaths().getFiles());
+        paths.addAll(extension.getCandidateDependencyArtifacts().getFiles());
+        paths.addAll(extension.getBaselineFrameworkSearchPaths().getFiles());
+        paths.addAll(extension.getBaselineModuleSearchPaths().getFiles());
+        paths.addAll(extension.getBaselineIncludePaths().getFiles());
+        paths.addAll(extension.getBaselineDependencyArtifacts().getFiles());
+        return paths;
     }
 
     private static void configureArtifactTask(ArtifactTask task, BridgeGuardExtension extension) {

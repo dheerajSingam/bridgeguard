@@ -56,7 +56,7 @@ public class BridgeGuardPluginTest {
         Path project = setup();
         var result = runner(project, "tasks", "--all", "--configuration-cache").build();
         for (String task : new String[]{"bridgeGuardDump", "bridgeGuardCheck", "bridgeGuardConsumerCheck", "bridgeGuardReport", "bridgeGuardUpdateBaseline"}) {
-            assertTrue(result.getOutput().contains(task));
+            assertTrue(result.getOutput(), result.getOutput().contains(task));
         }
         assertFalse(Files.exists(project.resolve("api/baseline.json")));
         assertFalse(Files.exists(project.resolve("build/bin/iosSimulatorArm64/releaseFramework/Sample.framework")));
@@ -87,14 +87,14 @@ public class BridgeGuardPluginTest {
         assertArrayEquals(approved, Files.readAllBytes(baseline));
         assertTrue(Files.exists(project.resolve("build/reports/bridgeguard/check.json")));
         var repeat = runner(project, "bridgeGuardCheck", "--configuration-cache").build();
-        assertTrue(repeat.getOutput().contains("Reusing configuration cache"));
+        assertTrue(repeat.getOutput(), repeat.getOutput().contains("Reusing configuration cache"));
         assertArrayEquals(approved, Files.readAllBytes(baseline));
         var report = Files.readString(project.resolve("build/reports/bridgeguard/check.json"));
         assertTrue(report.contains("\"acceptedUnchangedObservations\": true"));
         Files.writeString(project.resolve("build.gradle"), "\nbridgeGuard.strictCoverage.set(true)\n",
                 java.nio.file.StandardOpenOption.APPEND);
         var strict = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
-        assertTrue(strict.getOutput().contains("inconclusive coverage"));
+        assertTrue(strict.getOutput(), strict.getOutput().contains("inconclusive coverage"));
         assertArrayEquals(approved, Files.readAllBytes(baseline));
     }
 
@@ -105,7 +105,7 @@ public class BridgeGuardPluginTest {
         Files.writeString(project.resolve("build.gradle"), "\nbridgeGuard.frameworkBuildTask.set('missingProducer')\n",
                 java.nio.file.StandardOpenOption.APPEND);
         var result = runner(project, "bridgeGuardDump").buildAndFail();
-        assertTrue(result.getOutput().contains("is missing or declares no outputs"));
+        assertTrue(result.getOutput(), result.getOutput().contains("is missing or declares no outputs"));
         assertFalse(Files.exists(project.resolve("build/bridgeguard/candidate.json")));
     }
 
@@ -125,9 +125,9 @@ public class BridgeGuardPluginTest {
                 tasks.named('bridgeGuardReport') { candidate.set(layout.projectDirectory.file('candidate.json')) }
                 """, java.nio.file.StandardOpenOption.APPEND);
         var failed = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
-        assertTrue(failed.getOutput().contains("confirmed breaking changes always fail") ||
+        assertTrue(failed.getOutput(), failed.getOutput().contains("confirmed breaking changes always fail") ||
                 failed.getOutput().contains("Confirmed breaking changes always fail"));
-        assertTrue(failed.getOutput().contains("reported breaking changes"));
+        assertTrue(failed.getOutput(), failed.getOutput().contains("reported breaking changes"));
         assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/check.json")).contains("\"structuralStatus\": \"BREAKING\""));
         runner(project, "bridgeGuardReport", "--configuration-cache").build();
         assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/report.json")).contains("\"structuralStatus\": \"BREAKING\""));
@@ -141,8 +141,8 @@ public class BridgeGuardPluginTest {
                 tasks.named('bridgeGuardCheck') { candidate.set(layout.projectDirectory.file('candidate.json')) }
                 """, java.nio.file.StandardOpenOption.APPEND);
         var result = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
-        assertTrue(result.getOutput().contains("Approved baseline is missing or unreadable"));
-        assertTrue(result.getOutput().contains("approved historical framework"));
+        assertTrue(result.getOutput(), result.getOutput().contains("Approved baseline is missing or unreadable"));
+        assertTrue(result.getOutput(), result.getOutput().contains("approved historical framework"));
         assertFalse(Files.exists(project.resolve("api/baseline.json")));
     }
 
@@ -169,7 +169,7 @@ public class BridgeGuardPluginTest {
 
         retainFramework(project);
         var passed = runner(project, "bridgeGuardCheck", "--configuration-cache").build();
-        assertTrue(passed.getOutput().contains("Reusing configuration cache"));
+        assertTrue(passed.getOutput(), passed.getOutput().contains("Reusing configuration cache"));
         assertTrue(Files.readString(report).contains("\"status\": \"PASSED\""));
         assertNull(passed.task(":bridgeGuardConsumerCheck"));
         assertArrayEquals(approved, Files.readAllBytes(baseline));
@@ -196,8 +196,8 @@ public class BridgeGuardPluginTest {
         assertTrue(unresolved.contains("\"coverageOnly\": false"));
         assertTrue(unresolved.contains("\"status\": \"PASSED\""));
         assertTrue(unresolved.contains("\"ruleId\": \"BG001\""));
-        assertTrue(review.getOutput().contains("Verification decision: REVIEW"));
-        assertTrue(review.getOutput().contains("Detailed report:"));
+        assertTrue(review.getOutput(), review.getOutput().contains("Verification decision: REVIEW"));
+        assertTrue(review.getOutput(), review.getOutput().contains("Detailed report:"));
         assertFalse(review.getOutput().contains("\"schemaVersion\": 1"));
         assertArrayEquals(approved, Files.readAllBytes(baseline));
     }
@@ -216,7 +216,7 @@ public class BridgeGuardPluginTest {
                 tasks.named('linkReleaseFrameworkIosSimulatorArm64') { exposeDependency.set(true) }
                 """, java.nio.file.StandardOpenOption.APPEND);
         var missing = runner(project, "bridgeGuardDump").buildAndFail();
-        assertTrue(missing.getOutput().contains("Dependency/Dependency.h"));
+        assertTrue(missing.getOutput(), missing.getOutput().contains("Dependency/Dependency.h"));
 
         Path fixtures = Files.createDirectories(project.resolve("swift-contract-tests"));
         Files.writeString(fixtures.resolve("Consumer.swift"), """
@@ -257,7 +257,7 @@ public class BridgeGuardPluginTest {
                 """, java.nio.file.StandardOpenOption.APPEND);
         runner(project, "linkReleaseFrameworkIosSimulatorArm64").build();
         var result = runner(project, "bridgeGuardCheck", "-x", "bridgeGuardDump").buildAndFail();
-        assertTrue(result.getOutput().contains("does not match its snapshot"));
+        assertTrue(result.getOutput(), result.getOutput().contains("does not match its snapshot"));
         assertTrue(Files.readString(project.resolve("build/reports/bridgeguard/check.json"))
                 .contains("\"policyVerdict\": \"ERROR\""));
         assertArrayEquals(approved, Files.readAllBytes(baseline));
@@ -277,8 +277,8 @@ public class BridgeGuardPluginTest {
         for (int attempt = 0; attempt < 2; attempt++) {
             Files.writeString(report, "{\"policyVerdict\":\"PASS\"}");
             var result = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
-            assertTrue(result.getOutput().contains("simulated failed compilation"));
-            if (attempt == 1) assertTrue(result.getOutput().contains("Reusing configuration cache"));
+            assertTrue(result.getOutput(), result.getOutput().contains("simulated failed compilation"));
+            if (attempt == 1) assertTrue(result.getOutput(), result.getOutput().contains("Reusing configuration cache"));
             assertFalse("Report from a previous run survived a failed prerequisite", Files.exists(report));
         }
     }
@@ -295,7 +295,7 @@ public class BridgeGuardPluginTest {
                 }
                 """, java.nio.file.StandardOpenOption.APPEND);
         var result = runner(project, "bridgeGuardCheck", "--configuration-cache").buildAndFail();
-        assertTrue(result.getOutput().contains("overlaps a protected input"));
+        assertTrue(result.getOutput(), result.getOutput().contains("overlaps a protected input"));
         assertArrayEquals(original, Files.readAllBytes(candidate));
     }
 
