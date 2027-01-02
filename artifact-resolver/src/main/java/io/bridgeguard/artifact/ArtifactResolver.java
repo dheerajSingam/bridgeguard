@@ -26,29 +26,44 @@ public final class ArtifactResolver {
         private static final long serialVersionUID = 1L;
         private final Failure failure;
         private final Set<Target> availableTargets;
+        private final Set<Target> verifiedTargets;
+        private final Set<Target> advertisedTargets;
 
         public ResolutionException(Failure failure, String message) {
             super(message);
             this.failure = failure;
             this.availableTargets = null;
+            this.verifiedTargets = Set.of();
+            this.advertisedTargets = null;
         }
 
         public ResolutionException(Failure failure, String message, Throwable cause) {
             super(message, cause);
             this.failure = failure;
             this.availableTargets = null;
+            this.verifiedTargets = Set.of();
+            this.advertisedTargets = null;
         }
 
-        private ResolutionException(Failure failure, String message, Set<Target> availableTargets) {
+        private ResolutionException(Failure failure, String message, Set<Target> availableTargets,
+                                    Set<Target> verifiedTargets, Set<Target> advertisedTargets) {
             super(message);
             this.failure = failure;
             this.availableTargets = availableTargets == null ? null : Set.copyOf(availableTargets);
+            this.verifiedTargets = Set.copyOf(verifiedTargets);
+            this.advertisedTargets = Set.copyOf(advertisedTargets);
         }
 
         /** Complete verified alternate target inventory, if the requested slice is absent. */
         public Set<Target> availableTargets() {
             return availableTargets;
         }
+
+        /** Independently verified alternate binary targets, even for a partially validated distribution. */
+        public Set<Target> verifiedTargets() { return verifiedTargets; }
+
+        /** Complete metadata inventory, if parsed; an unverified advertised entry does not prove support. */
+        public Set<Target> advertisedTargets() { return advertisedTargets; }
 
         public Failure failure() {
             return failure;
@@ -80,11 +95,23 @@ public final class ArtifactResolver {
             Target target,
             TargetEvidence targetEvidence,
             List<String> warnings,
-            Set<Target> availableTargets) {
+            Set<Target> availableTargets,
+            Path binary,
+            Set<Target> verifiedTargets,
+            Set<Target> advertisedTargets) {
         public ResolvedFramework {
             publicHeaders = List.copyOf(publicHeaders);
             warnings = List.copyOf(warnings);
             availableTargets = availableTargets == null ? null : Set.copyOf(availableTargets);
+            verifiedTargets = Set.copyOf(verifiedTargets);
+            advertisedTargets = advertisedTargets == null ? null : Set.copyOf(advertisedTargets);
+        }
+
+        public ResolvedFramework(Path artifact, Path framework, String moduleName, Path moduleMap,
+                                 List<Path> publicHeaders, Target target, TargetEvidence targetEvidence, List<String> warnings,
+                                 Set<Target> availableTargets) {
+            this(artifact, framework, moduleName, moduleMap, publicHeaders, target, targetEvidence, warnings,
+                    availableTargets, null, availableTargets == null ? Set.of() : availableTargets, availableTargets);
         }
 
         public ResolvedFramework(Path artifact, Path framework, String moduleName, Path moduleMap,
@@ -194,7 +221,8 @@ public final class ArtifactResolver {
                 if (framework.availableTargets() == null) {
                     complete = false;
                     warnings.add("Selected XCFramework slice has no binary target evidence; complete distribution target coverage cannot be established.");
-                } else available.addAll(framework.availableTargets());
+                }
+                available.addAll(framework.verifiedTargets());
                 continue;
             }
             try {
@@ -212,7 +240,8 @@ public final class ArtifactResolver {
                 }
                 BinaryTarget.verify(binary, slice.architectures(), null, slice.platform(), slice.variant());
                 available.addAll(slice.targets());
-            } catch (ResolutionException error) {
+            } catch (IOException | InvalidPathException error) {
+                if (Thread.currentThread().isInterrupted()) throw error;
                 complete = false;
                 warnings.add("Cannot verify advertised XCFramework slice " + slice.identifier() + ": " + error.getMessage());
             }
@@ -221,11 +250,12 @@ public final class ArtifactResolver {
         if (selected == null) {
             throw new ResolutionException(Failure.MISSING_SLICE,
                     "No XCFramework slice for ios-simulator-arm64: " + root
-                            + (warnings.isEmpty() ? "" : ". " + String.join("; ", warnings)), completeTargets);
+                            + (warnings.isEmpty() ? "" : ". " + String.join("; ", warnings)), completeTargets, available, advertisedTargets);
         }
         warnings.addAll(framework.warnings());
         return new ResolvedFramework(framework.artifact(), framework.framework(), framework.moduleName(),
-                framework.moduleMap(), framework.publicHeaders(), target, framework.targetEvidence(), warnings, completeTargets);
+                framework.moduleMap(), framework.publicHeaders(), target, framework.targetEvidence(), warnings, completeTargets,
+                framework.binary(), available, advertisedTargets);
     }
 
     private Path sliceFramework(Path root, Slice slice) throws IOException {
@@ -249,6 +279,7 @@ public final class ArtifactResolver {
 
     private Path frameworkBinary(Path framework, Path metadata, Map<String, Object> plist, Path advertisedBinary) throws IOException {
         String frameworkName = framework.getFileName().toString().replaceFirst("\\.framework$", "");
+        if (!plist.containsKey("CFBundleExecutable") && advertisedBinary != null) return advertisedBinary;
         String executable = plist.containsKey("CFBundleExecutable")
                 ? requiredString(plist, "CFBundleExecutable", metadata) : frameworkName;
         if (!plist.containsKey("CFBundleExecutable") && advertisedBinary == null
@@ -332,7 +363,8 @@ public final class ArtifactResolver {
             available = new HashSet<>();
             for (String architecture : actual) available.add(new Target(target.platform(), target.variant(), architecture));
         }
-        return new ResolvedFramework(artifact, framework, module.name(), moduleMap, headers, target, evidence, warnings, available);
+        return new ResolvedFramework(artifact, framework, module.name(), moduleMap, headers, target, evidence, warnings, available,
+                binary, available == null ? Set.of() : available, available);
     }
 
     private static String requiredString(Map<?, ?> dictionary, String key, Path source) throws ResolutionException {

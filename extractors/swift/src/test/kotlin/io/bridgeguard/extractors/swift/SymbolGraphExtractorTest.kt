@@ -152,6 +152,24 @@ fun main(args: Array<String>) {
         check(!checkNotNull(independent.digesterDump).contains("tool_arguments"))
         check(!checkNotNull(independent.digesterDump).contains(header.toString()))
         check(SnapshotJson.decode(SnapshotJson.encode(corroborated)) == corroborated)
+        // Preserve compiler evidence from a header reached through a quoted relative import.
+        // The actual captured declaration and digester locations remain the same, but the
+        // umbrella header now imports a nested file instead of containing the declarations.
+        val importedDirectory = Files.createDirectory(temp.resolve("nested"))
+        val importedHeader = importedDirectory.resolve("Shared.h")
+        Files.copy(header, importedHeader)
+        val umbrella = temp.resolve("Umbrella.h")
+        Files.writeString(umbrella, "#import \"nested/Shared.h\"\n")
+        val importedDigest = temp.resolve("imported-digester.json").also {
+            Files.writeString(it, remapped.replace(header.toString(), importedHeader.toString()))
+        }
+        val importedSnapshot = extractor.corroborateLiveInventory(kmpBaseline, importedDigest, listOf(umbrella), temp)
+        check(importedSnapshot.evidence?.declarations?.single { it.identity == getUserEvidence.identity }?.sources == getUserEvidence.sources)
+        Files.delete(importedHeader)
+        val missingImport = extractor.corroborateLiveInventory(kmpBaseline, importedDigest, listOf(umbrella), temp)
+        check(missingImport.evidence?.complete == false && missingImport.extraction.completeScopes.isEmpty())
+        check(missingImport.evidence?.limitations?.any { "Cannot inspect quoted header import" in it } == true)
+        println("PASS quoted relative imports participate in declaration evidence; missing imports remain unresolved")
 
         // Exercise a missing graph declaration with a leading underscore in its parameter label,
         // rather than the method name. Start from real compiler type nodes; the changed label is authored.

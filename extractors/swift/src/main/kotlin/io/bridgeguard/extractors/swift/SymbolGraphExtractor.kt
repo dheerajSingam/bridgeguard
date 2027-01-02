@@ -33,16 +33,41 @@ class SymbolGraphExtractor {
      * A successful digester dump is required from the same live compiler invocation environment.
      * Saved graphs cannot establish this coverage by themselves.
      */
-    fun corroborateLiveInventory(snapshot: ApiSnapshot, digesterFile: Path?, publicHeaders: List<Path>): ApiSnapshot {
-        val headers = try { publicHeaders.flatMap(::readHeader) } catch (_: Exception) {
-            return limitedInventory(snapshot, "Unable to read generated public headers.")
+    fun corroborateLiveInventory(snapshot: ApiSnapshot, digesterFile: Path?, publicHeaders: List<Path>,
+                                 headerRoot: Path? = null): ApiSnapshot {
+        val headerPaths = linkedSetOf<Path>()
+        val headers = mutableListOf<HeaderRecord>()
+        val unresolvedImports = mutableSetOf<String>()
+        try {
+            val root = headerRoot?.toRealPath()
+            val pending = ArrayDeque(publicHeaders.map { it.toAbsolutePath().normalize() })
+            while (pending.isNotEmpty()) {
+                val path = pending.removeFirst()
+                val real = path.toRealPath()
+                if (root != null && !real.startsWith(root)) {
+                    unresolvedImports += "Quoted header import escapes the framework: ${path.fileName}"
+                    continue
+                }
+                if (!headerPaths.add(real)) continue
+                val content = headerContent(real)
+                headers += readHeader(real, content)
+                for (line in content.lines()) {
+                    val name = quotedHeaderImport.find(line)?.groupValues?.get(1) ?: continue
+                    val imported = path.parent.resolve(name).normalize()
+                    if (!Files.isRegularFile(imported) || !Files.isReadable(imported)) {
+                        unresolvedImports += "Cannot inspect quoted header import \"$name\" in ${path.fileName}"
+                    } else pending.addLast(imported)
+                }
+            }
+        } catch (_: Exception) {
+            return limitedInventory(snapshot, "Unable to read generated public headers.", headers)
         }
+        if (unresolvedImports.isNotEmpty()) return limitedInventory(snapshot, unresolvedImports.sorted().joinToString("; "), headers)
         if (digesterFile == null) return limitedInventory(snapshot, "Swift API Digester evidence unavailable.", headers)
         try {
             val dump = Json.parseToJsonElement(Files.readString(digesterFile)) as JsonObject
             val root = dump.obj("ABIRoot")
             if (root.integer("json_format_version") != 8) return limitedInventory(snapshot, "Unsupported Swift API Digester inventory format.", headers)
-            val headerPaths = publicHeaders.map { it.toRealPath() }.toSet()
             val evidence = mutableListOf<DeclarationEvidence>()
             val matchedHeaderRecords = mutableSetOf<HeaderRecord>()
             val inventory = mutableMapOf<InventoryScope, MutableSet<InventoryEntry>>()
@@ -397,11 +422,14 @@ class SymbolGraphExtractor {
      * declaration text, not guessed Swift types. Unrecognized text is retained as unsupported evidence.
      * The source locations remain local to this invocation and are never written into the snapshot.
      */
-    private fun readHeader(path: Path): List<HeaderRecord> {
-        val file = path.toRealPath()
-        val content = Files.readString(file).replace(Regex("/\\*.*?\\*/", RegexOption.DOT_MATCHES_ALL)) { comment ->
+    private val quotedHeaderImport = Regex("^\\s*#\\s*(?:import|include)\\s+\"([^\"]+)\"")
+
+    private fun headerContent(path: Path): String =
+        Files.readString(path).replace(Regex("/\\*.*?\\*/", RegexOption.DOT_MATCHES_ALL)) { comment ->
             comment.value.map { if (it == '\n') '\n' else ' ' }.joinToString("")
         }
+
+    private fun readHeader(file: Path, content: String): List<HeaderRecord> {
         val records = mutableListOf<HeaderRecord>()
         var owner = "module"
         var requirement = ""

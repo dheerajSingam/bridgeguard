@@ -67,6 +67,35 @@ public final class UniversalArtifactTest {
                     "Missing alternate binary must leave coverage unresolved");
             System.out.println("PASS missing alternate binary cannot prove complete target inventory");
 
+            var missingAlternate = RESOLVER.resolve(invalidAlternate, IOS_SIMULATOR_ARM64);
+            check(missingAlternate.verifiedTargets().equals(Set.of(IOS_SIMULATOR_ARM64, intelSimulator)),
+                    "Unrelated invalid slice must not discard verified simulator targets");
+            check(missingAlternate.advertisedTargets().equals(Set.of(IOS_SIMULATOR_ARM64, intelSimulator, armDevice)),
+                    "Advertised but unverified device support must remain observable");
+            System.out.println("PASS partial target evidence distinguishes advertised and verified targets");
+
+            Path renamed = work.resolve("renamed.xcframework");
+            copyTree(combined, renamed);
+            Path renamedFramework = renamed.resolve(SLICE);
+            Path renamedBinary = renamedFramework.resolve("SharedBinary");
+            Files.move(renamedFramework.resolve("Shared"), renamedBinary);
+            replacePlist(renamedFramework.resolve("Info.plist"), "CFBundleExecutable", "-string", "SharedBinary");
+            Path renamedMetadata = renamed.resolve("Info.plist");
+            int simulatorIndex = 0;
+            // Resolve the simulator entry by identifier; xcodebuild does not promise array order.
+            while (!property(renamedMetadata, "AvailableLibraries." + simulatorIndex + ".LibraryIdentifier").equals("ios-arm64_x86_64-simulator")) simulatorIndex++;
+            replacePlist(renamedMetadata, "AvailableLibraries." + simulatorIndex + ".BinaryPath", "-string", "Shared.framework/SharedBinary");
+            var nonstandard = RESOLVER.resolve(renamed, IOS_SIMULATOR_ARM64);
+            check(nonstandard.binary().equals(renamedBinary.toRealPath()), "Selected binary must be resolved from metadata");
+            check(nonstandard.availableTargets().equals(Set.of(IOS_SIMULATOR_ARM64, intelSimulator, armDevice)),
+                    "Nonstandard executable retains complete validated target coverage");
+            command("plutil", "-remove", "CFBundleExecutable", renamedFramework.resolve("Info.plist").toString());
+            check(RESOLVER.resolve(renamed, IOS_SIMULATOR_ARM64).binary().equals(renamedBinary.toRealPath()),
+                    "Explicit XCFramework BinaryPath must supply the executable when inner metadata omits its name");
+            command("plutil", "-insert", "CFBundleExecutable", "-string", "Shared", renamedFramework.resolve("Info.plist").toString());
+            reject(renamed, INVALID_ARTIFACT, "Required artifact path is missing");
+            System.out.println("PASS nonstandard executable metadata, BinaryPath fallback and contradictory executable rejection");
+
             Path stale = work.resolve("stale.xcframework");
             copyTree(universal, stale);
             Path inner = stale.resolve(SLICE).resolve("Info.plist");
@@ -112,6 +141,13 @@ public final class UniversalArtifactTest {
         } catch (ArtifactResolver.ResolutionException error) {
             check(error.failure() == failure && error.getMessage().contains(diagnostic), error.toString());
         }
+    }
+
+    private static String property(Path path, String key) throws Exception {
+        var process = new ProcessBuilder("plutil", "-extract", key, "raw", "-o", "-", path.toString()).start();
+        var value = new String(process.getInputStream().readAllBytes()).strip();
+        check(process.waitFor() == 0, "Missing plist key " + key + " in " + path);
+        return value;
     }
 
     private static void replacePlist(Path path, String key, String option, String value) throws Exception {
