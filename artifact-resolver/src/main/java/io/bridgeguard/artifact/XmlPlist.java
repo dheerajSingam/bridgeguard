@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import static io.bridgeguard.artifact.ArtifactResolver.Failure.MALFORMED_METADATA;
 import static io.bridgeguard.artifact.ArtifactResolver.Failure.UNSUPPORTED_METADATA;
@@ -48,12 +47,10 @@ final class XmlPlist {
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
             try {
-                if (!process.waitFor(15, TimeUnit.SECONDS)) {
-                    process.destroyForcibly();
+                if (!ProcessLifecycle.waitFor(process, 15)) {
                     throw malformed(path, "plutil conversion timed out");
                 }
             } catch (InterruptedException interrupted) {
-                process.destroyForcibly();
                 Thread.currentThread().interrupt();
                 throw new IOException("Interrupted while converting property list", interrupted);
             }

@@ -7,7 +7,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 
 import static io.bridgeguard.artifact.ArtifactResolver.Failure.INVALID_ARTIFACT;
 import static io.bridgeguard.artifact.ArtifactResolver.Failure.UNSUPPORTED_ARTIFACT;
@@ -91,12 +90,10 @@ final class BinaryTarget {
             builder.environment().put("LC_ALL", "C");
             Process process = builder.start();
             try {
-                if (!process.waitFor(30, TimeUnit.SECONDS)) {
-                    process.destroyForcibly();
+                if (!ProcessLifecycle.waitFor(process, 30)) {
                     throw invalid(binary, args[0] + " binary inspection timed out. Check the selected Xcode toolchain.");
                 }
             } catch (InterruptedException interrupted) {
-                process.destroyForcibly();
                 Thread.currentThread().interrupt();
                 throw new IOException("Interrupted during framework binary inspection", interrupted);
             }
