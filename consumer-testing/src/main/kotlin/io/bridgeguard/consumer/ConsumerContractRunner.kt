@@ -1,13 +1,12 @@
 package io.bridgeguard.consumer
 
 import io.bridgeguard.artifact.ArtifactResolver
+import io.bridgeguard.artifact.ProcessLifecycle
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
-import java.util.concurrent.TimeUnit
 import kotlin.io.path.exists
 import kotlin.io.path.isDirectory
-import kotlin.io.path.isRegularFile
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 
@@ -72,7 +71,7 @@ class ConsumerContractRunner {
             work = Files.createTempDirectory("bridgeguard-contract-")
             execute(configuration, work)
         } catch (error: IOException) {
-            ContractResult(ContractStatus.INCONCLUSIVE, "Could not prepare consumer fixtures: ${error.message}")
+            ContractResult(ContractStatus.INVALID_CONFIGURATION, "Could not prepare consumer fixtures: ${error.message}")
         } finally {
             work?.let { directory ->
                 Files.walk(directory).use { paths ->
@@ -101,10 +100,7 @@ class ConsumerContractRunner {
         val fixtureDirectory = work.resolve("fixtures")
         Files.createDirectories(fixtureDirectory)
         val originalRoot = config.fixtures.toRealPath()
-        val sources = Files.walk(originalRoot).use { paths ->
-            paths.filter { it.isRegularFile() && it.fileName.toString().endsWith(".swift") }
-                .sorted().toList()
-        }
+        val sources = discoverFixtureSources(originalRoot)
         if (sources.isEmpty()) return ContractResult(ContractStatus.INVALID_CONFIGURATION, "No Swift source fixtures found")
         val copies = sources.map { source ->
             if (!source.toRealPath().startsWith(originalRoot)) {
@@ -214,7 +210,7 @@ class ConsumerContractRunner {
         "has no member", "incorrect argument label", "missing argument for parameter", "extra argument",
         "extra trailing closure passed in call", "call can throw, but it is not marked with 'try'",
         "cannot convert value of type", "cannot convert return expression of type", "cannot assign value of type", "get-only property", "is inaccessible due to",
-        "ambiguous use of", "does not conform to protocol", "does not conform to specified type", "cannot find type", "cannot find '", "is unavailable",
+        "ambiguous use of", "is ambiguous for type lookup in this context", "cannot call value of non-function type", "does not conform to protocol", "does not conform to specified type", "cannot find type", "cannot find '", "is unavailable",
         "value of optional type", "cannot use optional chaining", "requires that", "has been renamed to",
         "is not compatible with expected argument type"
     ).any { diagnostic.contains(it) } ||
@@ -225,9 +221,7 @@ class ConsumerContractRunner {
         val stderr = work.resolve("$name.stderr")
         return try {
             val process = ProcessBuilder(command).directory(work.toFile()).redirectOutput(stdout.toFile()).redirectError(stderr.toFile()).start()
-            if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
-                runCatching { process.descendants().use { descendants -> descendants.forEach { it.destroyForcibly() } } }
-                runCatching { process.destroyForcibly() }
+            if (!ProcessLifecycle.waitFor(process, timeout)) {
                 CompilerEvidence(command, null, read(stdout), read(stderr), "Compiler timed out after $timeout seconds")
             } else CompilerEvidence(command, process.exitValue(), read(stdout), read(stderr))
         } catch (error: IOException) {

@@ -1,8 +1,12 @@
 package io.bridgeguard.consumer
 
 import io.bridgeguard.artifact.ArtifactResolver
+import io.bridgeguard.artifact.ProcessLifecycle
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.io.path.writeText
 
 fun main(args: Array<String>) {
@@ -32,6 +36,8 @@ fun main(args: Array<String>) {
         check(runner.check(config.copy(fixtures = work.resolve("missing"))).status == ContractStatus.INVALID_CONFIGURATION)
         check(runner.check(config.copy(deploymentTarget = "abc")).status == ContractStatus.INVALID_CONFIGURATION)
         println("PASS invalid configuration and deployment target")
+        testFixtureDiscovery(work)
+        testProcessLifecycle(work)
         if (!System.getProperty("os.name").startsWith("Mac")) {
             check(runner.check(config).status == ContractStatus.TOOLCHAIN_FAILURE)
             println("PASS Apple toolchain requirement; Swift integration not run on this host")
@@ -42,6 +48,25 @@ fun main(args: Array<String>) {
         check(regression.baselineCompile?.exitCode == 0 && regression.candidateCompile?.exitCode == 1)
         check(regression.candidateCompile?.stderr?.contains("has no member 'lookup'") == true)
         println("PASS real Swift baseline success / candidate exported-name regression (paths with spaces)")
+
+        // A stable fixture in the configured directory cannot mask a regression fixture behind a directory link.
+        val linkedRoot = Files.createDirectory(work.resolve("linked fixtures"))
+        linkedRoot.resolve("Stable.swift").writeText("import BridgeSample\nfunc stable() {}\n")
+        Files.createSymbolicLink(linkedRoot.resolve("Hidden"), source)
+        val rejected = runner.check(config.copy(fixtures = linkedRoot))
+        check(rejected.status == ContractStatus.INVALID_CONFIGURATION &&
+            rejected.explanation.contains("escapes its source directory")) { rejected.toString() }
+        Files.delete(linkedRoot.resolve("Hidden"))
+        val linkedInside = Files.createDirectory(linkedRoot.resolve("ZActual"))
+        Files.copy(source.resolve("Consumer.swift"), linkedInside.resolve("Consumer.swift"))
+        Files.createSymbolicLink(linkedRoot.resolve("Alias"), Path.of("ZActual"))
+        val followed = runner.check(config.copy(fixtures = linkedRoot))
+        check(followed.status == ContractStatus.CONFIRMED_INCOMPATIBILITY &&
+            followed.baselineCompile?.exitCode == 0 && followed.candidateCompile?.exitCode == 1 &&
+            followed.candidateCompile.command.count { it.endsWith("Consumer.swift") } == 1 &&
+            followed.candidateCompile.command.any { it.endsWith("/Alias/Consumer.swift") }) { followed.toString() }
+        println("PASS linked fixture discovery, external link rejection, and one compilation per physical source")
+
         val same = runner.check(config.copy(candidate = baseline))
         check(same.status == ContractStatus.PASSED) { same.toString() }
         println("PASS unchanged Swift API against both artifacts")
@@ -114,6 +139,30 @@ fun main(args: Array<String>) {
             oldHeader.writeText(oldText)
             renameHeader.writeText(newText)
         }
+        // Newly ambiguous type lookup and a method converted to a property are attributable source failures.
+        val ambiguityFixture = Files.createDirectory(work.resolve("ambiguity fixture"))
+        ambiguityFixture.resolve("Date.swift").writeText("import Foundation\nimport BridgeSample\nfunc use(_ date: Date) {}\n")
+        val methodFixture = Files.createDirectory(work.resolve("method fixture"))
+        methodFixture.resolve("Callable.swift").writeText("import BridgeSample\nfunc use(_ service: UserService) { _ = service.changeable() }\n")
+        try {
+            renameHeader.writeText(newText + "\n__attribute__((swift_name(\"Date\"))) @interface BGDate : NSObject\n@end\n")
+            val ambiguity = runner.check(config.copy(fixtures = ambiguityFixture))
+            check(ambiguity.status == ContractStatus.CONFIRMED_INCOMPATIBILITY &&
+                ambiguity.baselineCompile?.exitCode == 0 && ambiguity.candidateCompile?.exitCode == 1 &&
+                ambiguity.candidateCompile.stderr.contains("is ambiguous for type lookup in this context")) { ambiguity.toString() }
+            println("PASS attributable Swift type lookup ambiguity")
+
+            oldHeader.writeText(oldText.replace("@end", "- (NSString *)changeable;\n@end"))
+            renameHeader.writeText(newText.replace("@end", "@property (readonly) NSString *changeable;\n@end"))
+            val property = runner.check(config.copy(fixtures = methodFixture))
+            check(property.status == ContractStatus.CONFIRMED_INCOMPATIBILITY &&
+                property.baselineCompile?.exitCode == 0 && property.candidateCompile?.exitCode == 1 &&
+                property.candidateCompile.stderr.contains("cannot call value of non-function type")) { property.toString() }
+            println("PASS attributable method-to-property incompatibility")
+        } finally {
+            oldHeader.writeText(oldText)
+            renameHeader.writeText(newText)
+        }
         val missingImport = work.resolve("bad fixtures")
         Files.createDirectories(missingImport)
         missingImport.resolve("Bad.swift").writeText("import DefinitelyMissingBridgeGuardModule\n")
@@ -165,5 +214,88 @@ fun main(args: Array<String>) {
 
     } finally {
         Files.walk(work).use { it.sorted(Comparator.reverseOrder()).forEach { path -> Files.deleteIfExists(path) } }
+    }
+}
+
+private fun testFixtureDiscovery(work: Path) {
+    val root = Files.createDirectory(work.resolve("fixture discovery"))
+    val physical = Files.createDirectory(root.resolve("ZActual"))
+    physical.resolve("Consumer.swift").writeText("func consumer() {}\n")
+    Files.createSymbolicLink(root.resolve("Alias"), Path.of("ZActual"))
+    check(discoverFixtureSources(root).map { root.toRealPath().relativize(it).toString() } == listOf("Alias/Consumer.swift"))
+
+    fun rejected(link: Path, target: Path, message: String) {
+        Files.createSymbolicLink(link, target)
+        try {
+            val failure = runCatching { discoverFixtureSources(root) }.exceptionOrNull()
+            check(failure is IOException && failure.message?.contains(message) == true) { failure.toString() }
+        } finally {
+            Files.delete(link)
+        }
+    }
+    rejected(physical.resolve("Loop"), root, "Symlink cycle")
+    rejected(root.resolve("Missing"), Path.of("does-not-exist"), "Cannot access linked fixture")
+    rejected(root.resolve("Outside"), Files.createDirectory(work.resolve("outside fixture discovery")), "escapes its source directory")
+    // A non-regular .swift entry is not a readable fixture and must not be silently skipped.
+    val pipe = root.resolve("Unreadable.swift")
+    if (System.getProperty("os.name").startsWith("Mac") || System.getProperty("os.name").startsWith("Linux")) {
+        check(ProcessBuilder("mkfifo", pipe.toString()).start().waitFor() == 0)
+        val failure = runCatching { discoverFixtureSources(root) }.exceptionOrNull()
+        check(failure is IOException && failure.message?.contains("Cannot read Swift fixture") == true)
+        Files.delete(pipe)
+    }
+    println("PASS fixture discovery detects cycles, dangling links, and external directory links")
+}
+
+private fun testProcessLifecycle(work: Path) {
+    fun test(interrupt: Boolean): Boolean {
+        val marker = work.resolve(if (interrupt) "interrupt.pid" else "timeout.pid")
+        val compiler = ProcessBuilder("/bin/sh", "-c", "/bin/sleep 60 & echo \$! > \"\$1\"; wait", "compiler", marker.toString()).start()
+        val result = AtomicReference<Any>()
+        val worker = Thread {
+            try {
+                result.set(ProcessLifecycle.waitFor(compiler, if (interrupt) 60 else 2))
+            } catch (error: InterruptedException) {
+                result.set(error)
+            }
+        }
+        var child: ProcessHandle? = null
+        try {
+            worker.start()
+            val markerDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+            while ((!Files.exists(marker) || Files.size(marker) == 0L) && System.nanoTime() < markerDeadline) Thread.sleep(10)
+            check(Files.exists(marker))
+            child = ProcessHandle.of(Files.readString(marker).trim().toLong()).orElseThrow()
+            val enumerationAvailable = try {
+                check(compiler.descendants().use { it.anyMatch { descendant -> descendant.pid() == child.pid() } })
+                true
+            } catch (error: RuntimeException) {
+                // Managed macOS can prohibit native process enumeration, even for a child we started.
+                if (error.message != "Operation not permitted") throw error
+                println("BLOCKED descendant cancellation assertion: OS denies process enumeration")
+                false
+            }
+            if (interrupt) worker.interrupt()
+            worker.join(5000)
+            check(!worker.isAlive && if (interrupt) result.get() is InterruptedException else result.get() == false)
+            check(!compiler.isAlive) { "Compiler process survived cancellation" }
+            if (enumerationAvailable) {
+                val childDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3)
+                while (child.isAlive && System.nanoTime() < childDeadline) Thread.sleep(10)
+                check(!child.isAlive) { "Compiler descendant survived cancellation: ${child.pid()}" }
+            }
+            return enumerationAvailable
+        } finally {
+            child?.destroyForcibly()
+            compiler.destroyForcibly()
+            if (worker.isAlive) worker.interrupt()
+        }
+    }
+
+    if (System.getProperty("os.name").startsWith("Mac") || System.getProperty("os.name").startsWith("Linux")) {
+        val interruptDescendants = test(interrupt = true)
+        val timeoutDescendants = test(interrupt = false)
+        println("PASS direct compiler process terminates on interruption and timeout")
+        if (interruptDescendants && timeoutDescendants) println("PASS compiler descendants terminate on interruption and timeout")
     }
 }

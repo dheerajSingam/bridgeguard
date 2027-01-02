@@ -1,10 +1,10 @@
 package io.bridgeguard.compiler
 
 import io.bridgeguard.artifact.ArtifactResolver
+import io.bridgeguard.artifact.ProcessLifecycle
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
-import java.util.concurrent.TimeUnit
 import kotlin.io.path.isDirectory
 import kotlin.io.path.isRegularFile
 import kotlin.io.path.readText
@@ -143,11 +143,7 @@ class SwiftSymbolGraphCommand {
         fun read(path: Path) = if (Files.exists(path)) path.readText() else ""
         val result = try {
             val process = ProcessBuilder(command).directory(directory.toFile()).redirectOutput(stdout.toFile()).redirectError(stderr.toFile()).start()
-            if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
-                // Process enumeration can itself be prohibited by a managed macOS environment.
-                // Preserve the original timeout diagnostic and still terminate the direct child.
-                runCatching { process.descendants().use { descendants -> descendants.forEach { it.destroyForcibly() } } }
-                runCatching { process.destroyForcibly() }
+            if (!ProcessLifecycle.waitFor(process, timeout)) {
                 Evidence(command, null, read(stdout), read(stderr), "Timed out after $timeout seconds")
             } else Evidence(command, process.exitValue(), read(stdout), read(stderr))
         } catch (error: IOException) {
